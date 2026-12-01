@@ -1,0 +1,984 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useEffect, useState, useCallback, useRef } from 'react';
+import {
+  Play,
+  Pause,
+  Loader2,
+  Star,
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  X,
+  RefreshCw,
+  ArrowRightToLine
+} from 'lucide-react';
+import { BUILTIN_STATIONS, getCountryFlag } from '../data/builtinStations';
+import { fetchVerifiedStationsByGenre, isHttpsUrl } from '../services/radioApi';
+import { useRadio } from '../context/RadioContext';
+import { Station } from '../types';
+import { GenreIcon } from './GenreIcon';
+
+import cardRockImg from '../assets/images/card_rock_vibes_1795785327885.jpg';
+import cardChillImg from '../assets/images/card_chill_zone_1795785329864.jpg';
+import cardElectronicImg from '../assets/images/card_electronic_dreams_1795785330282.jpg';
+import cardJazzImg from '../assets/images/card_jazz_lounge_1795785330353.jpg';
+import cardSynthwaveImg from '../assets/images/card_neon_synthwave_1795788234288.jpg';
+import cardLofiImg from '../assets/images/card_lofi_beats_1795788235248.jpg';
+import cardAmbientImg from '../assets/images/card_ambient_space_1795788236110.jpg';
+import cardHouseImg from '../assets/images/card_deep_house_1795788237105.jpg';
+import cardTechnoImg from '../assets/images/card_techno_pulse_1795788236467.jpg';
+import cardPopImg from '../assets/images/card_pop_hits_1795788237347.jpg';
+import cardClassicalImg from '../assets/images/card_classic_symphony_1795788237693.jpg';
+import cardBluesImg from '../assets/images/card_midnight_blues_1795788238093.jpg';
+import cardFunkImg from '../assets/images/card_funk_groove_1795788238938.jpg';
+import cardReggaeImg from '../assets/images/card_reggae_sun_1795788238380.jpg';
+import cardHiphopImg from '../assets/images/card_hiphop_flow_1795788239770.jpg';
+import cardIndieImg from '../assets/images/card_indie_waves_1795788307523.jpg';
+import cardRetroImg from '../assets/images/card_retro_gold_1795788240120.jpg';
+import cardMetalImg from '../assets/images/card_heavy_metal_1795788241024.jpg';
+
+interface FeaturedStationsProps {
+  onSeeAll: () => void;
+}
+
+interface FeaturedStyleConfig {
+  id: string;
+  tag: string;
+  label: string;
+  subGenre: string;
+  image: string;
+  fallbackGradient: string;
+  fallbackRegex: RegExp;
+}
+
+const STYLE_POOL: FeaturedStyleConfig[] = [
+  {
+    id: 'featured-rock',
+    tag: 'rock',
+    label: 'Rock Vibes',
+    subGenre: 'Рок',
+    image: cardRockImg,
+    fallbackGradient: 'from-indigo-900 via-blue-950 to-slate-950',
+    fallbackRegex: /(rock|рок|инди|альтернатива)/i
+  },
+  {
+    id: 'featured-chill',
+    tag: 'chillout',
+    label: 'Chill Zone',
+    subGenre: 'Чиллаут',
+    image: cardChillImg,
+    fallbackGradient: 'from-amber-900/80 via-rose-950 to-slate-950',
+    fallbackRegex: /(эмбиент|чиллаут|лаунж|даунтемпо|lo-fi)/i
+  },
+  {
+    id: 'featured-electronic',
+    tag: 'electronic',
+    label: 'Electronic Dreams',
+    subGenre: 'Электроника',
+    image: cardElectronicImg,
+    fallbackGradient: 'from-cyan-900 via-fuchsia-950 to-slate-950',
+    fallbackRegex: /(электроника|синтвейв|idm|ретровейв)/i
+  },
+  {
+    id: 'featured-jazz',
+    tag: 'jazz',
+    label: 'Jazz Lounge',
+    subGenre: 'Джаз',
+    image: cardJazzImg,
+    fallbackGradient: 'from-amber-950 via-stone-900 to-slate-950',
+    fallbackRegex: /(джаз|блюз|свинг|лаунж|соул)/i
+  },
+  {
+    id: 'featured-synthwave',
+    tag: 'synthwave',
+    label: 'Neon Synthwave',
+    subGenre: 'Синтвейв',
+    image: cardSynthwaveImg,
+    fallbackGradient: 'from-fuchsia-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(синтвейв|ретровейв|darksynth|электроника)/i
+  },
+  {
+    id: 'featured-lofi',
+    tag: 'lofi',
+    label: 'Lo-Fi Beats',
+    subGenre: 'Lo-Fi',
+    image: cardLofiImg,
+    fallbackGradient: 'from-indigo-950 via-purple-950 to-slate-950',
+    fallbackRegex: /(lo-fi|чиллаут|эмбиент|даунтемпо)/i
+  },
+  {
+    id: 'featured-ambient',
+    tag: 'ambient',
+    label: 'Ambient Space',
+    subGenre: 'Эмбиент',
+    image: cardAmbientImg,
+    fallbackGradient: 'from-teal-950 via-slate-900 to-slate-950',
+    fallbackRegex: /(эмбиент|спейс|для сна|дрон)/i
+  },
+  {
+    id: 'featured-house',
+    tag: 'house',
+    label: 'Deep House',
+    subGenre: 'Хаус',
+    image: cardHouseImg,
+    fallbackGradient: 'from-sky-950 via-blue-950 to-slate-950',
+    fallbackRegex: /(электроника|idm|синтвейв)/i
+  },
+  {
+    id: 'featured-techno',
+    tag: 'techno',
+    label: 'Techno Pulse',
+    subGenre: 'Техно',
+    image: cardTechnoImg,
+    fallbackGradient: 'from-slate-900 via-cyan-950 to-black',
+    fallbackRegex: /(электроника|idm|darksynth)/i
+  },
+  {
+    id: 'featured-pop',
+    tag: 'pop',
+    label: 'Pop Hits',
+    subGenre: 'Поп-хиты',
+    image: cardPopImg,
+    fallbackGradient: 'from-rose-950 via-indigo-950 to-slate-950',
+    fallbackRegex: /(инди|эклектика|рок)/i
+  },
+  {
+    id: 'featured-classical',
+    tag: 'classical',
+    label: 'Classic Symphony',
+    subGenre: 'Классика',
+    image: cardClassicalImg,
+    fallbackGradient: 'from-amber-950 via-slate-900 to-black',
+    fallbackRegex: /(классика|симфони|опера|акустика)/i
+  },
+  {
+    id: 'featured-blues',
+    tag: 'blues',
+    label: 'Midnight Blues',
+    subGenre: 'Блюз',
+    image: cardBluesImg,
+    fallbackGradient: 'from-blue-950 via-slate-950 to-black',
+    fallbackRegex: /(блюз|джаз|соул)/i
+  },
+  {
+    id: 'featured-funk',
+    tag: 'funk',
+    label: 'Funk & Groove',
+    subGenre: 'Фанк',
+    image: cardFunkImg,
+    fallbackGradient: 'from-purple-950 via-amber-950 to-slate-950',
+    fallbackRegex: /(джаз|соул|даунтемпо|лаунж)/i
+  },
+  {
+    id: 'featured-reggae',
+    tag: 'reggae',
+    label: 'Reggae Sun',
+    subGenre: 'Регги',
+    image: cardReggaeImg,
+    fallbackGradient: 'from-emerald-950 via-amber-950 to-slate-950',
+    fallbackRegex: /(лаунж|чиллаут|мировая)/i
+  },
+  {
+    id: 'featured-hiphop',
+    tag: 'hip hop',
+    label: 'Hip-Hop Flow',
+    subGenre: 'Хип-хоп',
+    image: cardHiphopImg,
+    fallbackGradient: 'from-rose-950 via-slate-950 to-black',
+    fallbackRegex: /(чилл-хоп|битс|lo-fi)/i
+  },
+  {
+    id: 'featured-indie',
+    tag: 'indie',
+    label: 'Indie Waves',
+    subGenre: 'Инди',
+    image: cardIndieImg,
+    fallbackGradient: 'from-teal-950 via-indigo-950 to-slate-950',
+    fallbackRegex: /(инди|альтернатива|рок)/i
+  },
+  {
+    id: 'featured-oldies',
+    tag: 'oldies',
+    label: 'Retro Gold',
+    subGenre: 'Ретро',
+    image: cardRetroImg,
+    fallbackGradient: 'from-stone-900 via-amber-950 to-slate-950',
+    fallbackRegex: /(60s|70s|80s|классический рок)/i
+  },
+  {
+    id: 'featured-metal',
+    tag: 'metal',
+    label: 'Heavy Metal',
+    subGenre: 'Метал',
+    image: cardMetalImg,
+    fallbackGradient: 'from-red-950 via-zinc-950 to-black',
+    fallbackRegex: /(рок|пост-панк|darksynth)/i
+  }
+];
+
+const STYLES_ORDER_STORAGE_KEY = 'float_featured_styles_order_v2';
+
+function getFallbackStations(style: FeaturedStyleConfig): Station[] {
+  const httpsBuiltins = BUILTIN_STATIONS.filter(s => isHttpsUrl(s.url));
+  const matched = httpsBuiltins.filter(s => style.fallbackRegex.test(s.genre));
+  if (matched.length >= 4) {
+    return matched.slice(0, TARGET_STATIONS_PER_STYLE);
+  }
+  const rest = httpsBuiltins.filter(s => !matched.includes(s));
+  return [...matched, ...rest].slice(0, Math.min(6, httpsBuiltins.length));
+}
+
+function getNormalizedCountryCode(code?: string): string | null {
+  if (!code) return null;
+  const upper = code.trim().toUpperCase();
+  const mapped = upper === 'UK' ? 'GB' : upper;
+  if (!/^[A-Z]{2}$/.test(mapped)) return null;
+  return mapped.toLowerCase();
+}
+
+function loadInitialStyleOrder(): FeaturedStyleConfig[] {
+  try {
+    const raw = localStorage.getItem(STYLES_ORDER_STORAGE_KEY);
+    if (raw) {
+      const ids = JSON.parse(raw) as string[];
+      if (Array.isArray(ids) && ids.length > 0) {
+        const resolved = ids
+          .map(id => STYLE_POOL.find(s => s.id === id))
+          .filter((s): s is FeaturedStyleConfig => Boolean(s));
+        // Append any missing styles from STYLE_POOL so all 18 are always present
+        const present = new Set(resolved.map(s => s.id));
+        const missing = STYLE_POOL.filter(s => !present.has(s.id));
+        return [...resolved, ...missing];
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return [...STYLE_POOL];
+}
+
+interface StyleDiagnosticsState {
+  stations: Station[];
+  isChecking: boolean;
+  testedCount: number;
+  completed: boolean;
+  nextOffset: number;
+}
+
+const TARGET_STATIONS_PER_STYLE = 10;
+
+// Module-level cache so switching views preserves order & verified stations
+let styleOrderCache: FeaturedStyleConfig[] | null = null;
+const styleDiagnosticsCache = new Map<string, StyleDiagnosticsState>();
+
+export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) => {
+  const {
+    currentStation,
+    status,
+    playStation,
+    setActiveQueue,
+    showToast,
+    toggleFavorite,
+    isFavorite
+  } = useRadio();
+
+  const [orderedStyles, setOrderedStyles] = useState<FeaturedStyleConfig[]>(() => {
+    if (!styleOrderCache) {
+      styleOrderCache = loadInitialStyleOrder();
+    }
+    return styleOrderCache;
+  });
+
+  const [styleStates, setStyleStates] = useState<Record<string, StyleDiagnosticsState>>(() => {
+    const initial: Record<string, StyleDiagnosticsState> = {};
+    const list = styleOrderCache || loadInitialStyleOrder();
+    for (const item of list) {
+      const cached = styleDiagnosticsCache.get(item.id);
+      if (cached) {
+        initial[item.id] = cached;
+      }
+    }
+    return initial;
+  });
+
+  const [expandedStyleId, setExpandedStyleId] = useState<string | null>(null);
+  const [isGrabbing, setIsGrabbing] = useState(false);
+
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+  const controllersRef = useRef<Map<string, AbortController>>(new Map());
+  const startedStylesRef = useRef<Set<string>>(new Set(styleDiagnosticsCache.keys()));
+
+  // Mouse drag-to-scroll state
+  const dragStateRef = useRef<{
+    isDown: boolean;
+    startX: number;
+    scrollLeft: number;
+    didDrag: boolean;
+  }>({
+    isDown: false,
+    startX: 0,
+    scrollLeft: 0,
+    didDrag: false
+  });
+
+  const runDiagnosticsForStyle = useCallback(
+    (
+      style: FeaturedStyleConfig,
+      opts?: { startOffset?: number; excludeUrls?: string[]; isRefresh?: boolean }
+    ) => {
+      startedStylesRef.current.add(style.id);
+
+      const existingCtrl = controllersRef.current.get(style.id);
+      if (existingCtrl) {
+        existingCtrl.abort();
+      }
+      const controller = new AbortController();
+      controllersRef.current.set(style.id, controller);
+
+      const fallbackCandidates = getFallbackStations(style);
+
+      const updateState = (next: StyleDiagnosticsState) => {
+        styleDiagnosticsCache.set(style.id, next);
+        setStyleStates(prev => ({
+          ...prev,
+          [style.id]: next
+        }));
+      };
+
+      const existingStations = styleDiagnosticsCache.get(style.id)?.stations;
+      updateState({
+        stations:
+          existingStations && existingStations.length > 0
+            ? existingStations
+            : fallbackCandidates,
+        isChecking: true,
+        testedCount: 0,
+        completed: false,
+        nextOffset: opts?.startOffset || 0
+      });
+
+      fetchVerifiedStationsByGenre(
+        style.tag,
+        TARGET_STATIONS_PER_STYLE,
+        fallbackCandidates,
+        (verified, testedCount, nextOffset) => {
+          if (controller.signal.aborted) return;
+          if (verified.length === 0) return;
+          updateState({
+            stations: verified,
+            isChecking: verified.length < TARGET_STATIONS_PER_STYLE,
+            testedCount,
+            completed: verified.length >= TARGET_STATIONS_PER_STYLE,
+            nextOffset
+          });
+        },
+        controller.signal,
+        {
+          startOffset: opts?.startOffset || 0,
+          excludeUrls: opts?.excludeUrls || []
+        }
+      )
+        .then(res => {
+          if (controller.signal.aborted) return;
+          const resolved =
+            res.stations.length > 0
+              ? res.stations
+              : fallbackCandidates.slice(0, TARGET_STATIONS_PER_STYLE);
+          updateState({
+            stations: resolved,
+            isChecking: false,
+            testedCount: Math.max(
+              resolved.length,
+              styleDiagnosticsCache.get(style.id)?.testedCount || 0
+            ),
+            completed: true,
+            nextOffset: res.nextOffset
+          });
+          if (opts?.isRefresh) {
+            showToast(`Список «${style.label}» обновлён (${resolved.length} станций)`);
+          }
+        })
+        .catch(() => {
+          if (controller.signal.aborted) return;
+          const fallback = fallbackCandidates.slice(0, TARGET_STATIONS_PER_STYLE);
+          updateState({
+            stations: fallback,
+            isChecking: false,
+            testedCount: fallback.length,
+            completed: true,
+            nextOffset: 0
+          });
+        });
+    },
+    [showToast]
+  );
+
+  // Sync order to cache + localStorage
+  useEffect(() => {
+    styleOrderCache = orderedStyles;
+    try {
+      localStorage.setItem(STYLES_ORDER_STORAGE_KEY, JSON.stringify(orderedStyles.map(s => s.id)));
+    } catch {
+      // ignore
+    }
+  }, [orderedStyles]);
+
+  // Stagger verification across all 18 styles so no card stays at 0/10
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    orderedStyles.forEach((style, idx) => {
+      if (!startedStylesRef.current.has(style.id)) {
+        const waveDelay = idx < 4 ? idx * 180 : 900 + Math.floor((idx - 4) / 2) * 750;
+        const timer = setTimeout(() => {
+          if (!styleDiagnosticsCache.get(style.id)) {
+            runDiagnosticsForStyle(style);
+          }
+        }, waveDelay);
+        timers.push(timer);
+      }
+    });
+    return () => {
+      timers.forEach(clearTimeout);
+    };
+  }, [orderedStyles, runDiagnosticsForStyle]);
+
+  useEffect(() => {
+    const rootEl = carouselRef.current;
+    if (!rootEl || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const styleId = (entry.target as HTMLElement).dataset.styleId;
+          if (!styleId || startedStylesRef.current.has(styleId)) return;
+
+          const styleObj = STYLE_POOL.find(s => s.id === styleId);
+          if (styleObj) {
+            runDiagnosticsForStyle(styleObj);
+          }
+        });
+      },
+      {
+        root: rootEl,
+        threshold: 0.25
+      }
+    );
+
+    cardRefs.current.forEach(el => {
+      observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [orderedStyles, runDiagnosticsForStyle]);
+
+  // Global mouse drag handlers for smooth horizontal carousel grabbing
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!dragStateRef.current.isDown || !carouselRef.current) return;
+      const dx = e.clientX - dragStateRef.current.startX;
+      if (Math.abs(dx) > 6) {
+        dragStateRef.current.didDrag = true;
+      }
+      carouselRef.current.scrollLeft = dragStateRef.current.scrollLeft - dx;
+    };
+
+    const handleMouseUp = () => {
+      if (!dragStateRef.current.isDown) return;
+      dragStateRef.current.isDown = false;
+      setIsGrabbing(false);
+      // Clear didDrag flag right after click phase finishes
+      setTimeout(() => {
+        dragStateRef.current.didDrag = false;
+      }, 60);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseup', handleMouseUp);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, []);
+
+  const handleCarouselMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Only primary mouse button; let buttons handle their own clicks directly
+    if (e.button !== 0 || !carouselRef.current) return;
+    if ((e.target as HTMLElement).closest('button')) return;
+
+    dragStateRef.current = {
+      isDown: true,
+      startX: e.clientX,
+      scrollLeft: carouselRef.current.scrollLeft,
+      didDrag: false
+    };
+    setIsGrabbing(true);
+  };
+
+  const handleStyleCardClick = (style: FeaturedStyleConfig) => {
+    // Ignore click if user was dragging the carousel
+    if (dragStateRef.current.didDrag) return;
+
+    // Ensure diagnostics run if user jumped straight to an unverified card
+    if (!startedStylesRef.current.has(style.id)) {
+      runDiagnosticsForStyle(style);
+    }
+
+    const state = styleStates[style.id];
+    const fallbackCandidates = getFallbackStations(style);
+    const verifiedList =
+      state?.stations && state.stations.length > 0 ? state.stations : fallbackCandidates;
+
+    if (verifiedList.length === 0) return;
+
+    setActiveQueue(verifiedList);
+
+    const activeFromStyle = currentStation
+      ? verifiedList.find(s => s.url === currentStation.url)
+      : undefined;
+
+    if (activeFromStyle) {
+      playStation(activeFromStyle);
+    } else {
+      playStation(verifiedList[0]);
+    }
+  };
+
+  const handleToggleStationList = (style: FeaturedStyleConfig, e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!startedStylesRef.current.has(style.id)) {
+      runDiagnosticsForStyle(style);
+    }
+    setExpandedStyleId(prev => (prev === style.id ? null : style.id));
+  };
+
+  // Refresh button: loads next batch of 10 stream-verified stations for this style
+  const handleRefreshStyleStations = (style: FeaturedStyleConfig, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const state = styleStates[style.id];
+    const currentUrls = (state?.stations || []).map(s => s.url);
+    const nextOffset = state?.nextOffset || currentUrls.length || 10;
+
+    runDiagnosticsForStyle(style, {
+      startOffset: nextOffset,
+      excludeUrls: currentUrls,
+      isRefresh: true
+    });
+  };
+
+  // Move style to the end of the 18-genre pool
+  const handleMoveStyleToEnd = (style: FeaturedStyleConfig, e: React.MouseEvent) => {
+    e.stopPropagation();
+
+    setOrderedStyles(prev => {
+      const rest = prev.filter(item => item.id !== style.id);
+      return [...rest, style];
+    });
+
+    showToast(`Стиль «${style.label}» перемещён в конец списка`);
+  };
+
+  const expandedStyle = expandedStyleId
+    ? orderedStyles.find(s => s.id === expandedStyleId) || null
+    : null;
+  const expandedState: StyleDiagnosticsState | null = expandedStyle
+    ? styleStates[expandedStyle.id] || {
+        stations: getFallbackStations(expandedStyle),
+        isChecking: false,
+        testedCount: 0,
+        completed: true,
+        nextOffset: 0
+      }
+    : null;
+
+  return (
+    <section aria-label="Рекомендуемые станции" className="px-3 sm:px-6 pt-3 sm:pt-4 pb-1">
+      <div className="flex items-center justify-between gap-3 mb-2.5 sm:mb-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <Star className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-amber-400 fill-amber-400 shrink-0" />
+          <h2 className="text-sm sm:text-base font-bold tracking-tight text-[var(--text)] truncate">
+            Рекомендуемые станции
+          </h2>
+          <span className="hidden sm:inline text-[11px] font-mono text-[var(--dim)]">
+            ({orderedStyles.length} стилей)
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={onSeeAll}
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline shrink-0 cursor-pointer"
+        >
+          <span>Смотреть все</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      {/* 18-Genre Draggable Horizontal Carousel (single unique set) */}
+      <div
+        ref={carouselRef}
+        onMouseDown={handleCarouselMouseDown}
+        className={`flex overflow-x-auto gap-3 sm:gap-3.5 pb-1.5 no-scrollbar select-none ${
+          isGrabbing ? 'cursor-grabbing' : 'cursor-grab'
+        }`}
+      >
+        {orderedStyles.map(style => {
+          const state = styleStates[style.id];
+          const fallbackStations = getFallbackStations(style);
+          const verifiedStations = (
+            state?.stations && state.stations.length > 0 ? state.stations : fallbackStations
+          ).filter(s => isHttpsUrl(s.url));
+          const isChecking = state ? state.isChecking : false;
+          const count = verifiedStations.length;
+
+          const activeFromStyle = currentStation
+            ? verifiedStations.some(s => s.url === currentStation.url)
+            : false;
+
+          const isPlaying = activeFromStyle && status === 'playing';
+          const isLoading = activeFromStyle && status === 'loading';
+          const isExpanded = expandedStyleId === style.id;
+
+          return (
+            <div
+              key={style.id}
+              data-style-id={style.id}
+              ref={el => {
+                if (el) cardRefs.current.set(style.id, el);
+                else cardRefs.current.delete(style.id);
+              }}
+              onClick={() => handleStyleCardClick(style)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleStyleCardClick(style);
+                }
+              }}
+              title={
+                isPlaying
+                  ? `Нажмите, чтобы поставить на паузу: ${style.label}`
+                  : `Включить стиль «${style.label}» (перетаскивайте ленту мышкой)`
+              }
+              className={`relative w-[240px] sm:w-[258px] lg:w-[calc(25%-10.5px)] lg:min-w-[235px] shrink-0 h-[142px] sm:h-[154px] rounded-2xl overflow-hidden group border transition-all duration-200 bg-gradient-to-br ${style.fallbackGradient} ${
+                activeFromStyle
+                  ? 'border-[var(--primary)] shadow-[0_0_24px_var(--primary-glow)] ring-1 ring-[var(--primary)]/40'
+                  : isExpanded
+                  ? 'border-[var(--primary-line)]'
+                  : 'border-[var(--line)] hover:border-[var(--primary)]/60 shadow-md'
+              }`}
+            >
+              {/* Individual genre artwork (draggable={false} so mouse drag scrolls carousel cleanly) */}
+              <img
+                src={style.image}
+                alt={style.label}
+                draggable={false}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 pointer-events-none"
+                onError={e => {
+                  (e.target as HTMLElement).style.display = 'none';
+                }}
+              />
+
+              {/* Bottom dark contrast gradient */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#040914]/95 via-[#040914]/45 to-black/25 pointer-events-none" />
+
+              {/* Top row: Live status / Style icon (left) + Button & Action stack (right) */}
+              <div className="absolute top-2.5 inset-x-3 flex items-start justify-between gap-2">
+                {isPlaying ? (
+                  <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase text-[#14F1D9] pt-0.5">
+                    <span className="w-2 h-2 rounded-full bg-[#14F1D9] shadow-[0_0_8px_#14F1D9] animate-pulse" />
+                    <span>LIVE</span>
+                  </div>
+                ) : (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/90 drop-shadow pt-0.5">
+                    <GenreIcon genre={style.tag} className="w-4 h-4 text-[#14F1D9]" />
+                  </span>
+                )}
+
+                {/* Right control column: 10/10 button on top + Refresh & Move-to-end buttons underneath */}
+                <div className="flex flex-col items-end gap-1">
+                  <button
+                    type="button"
+                    onClick={e => handleToggleStationList(style, e)}
+                    className={`h-6 px-2 rounded-full text-[10px] font-bold backdrop-blur-md border transition-all flex items-center gap-1 cursor-pointer ${
+                      isExpanded
+                        ? 'bg-[#14F1D9] text-[#041218] border-[#14F1D9]'
+                        : 'bg-black/55 hover:bg-black/80 text-white/95 border-white/20'
+                    }`}
+                    title={`Показать проверенный список станций (${count})`}
+                  >
+                    {isChecking ? (
+                      <Loader2 className="w-3 h-3 animate-spin text-[#14F1D9]" />
+                    ) : (
+                      <CheckCircle2
+                        className={`w-3 h-3 ${isExpanded ? 'text-[#041218]' : 'text-[#14F1D9]'}`}
+                      />
+                    )}
+                    <span className="font-mono tabular-nums">
+                      {`${count}/${TARGET_STATIONS_PER_STYLE}`}
+                    </span>
+                    {isExpanded ? (
+                      <ChevronUp className="w-3 h-3" />
+                    ) : (
+                      <ChevronDown className="w-3 h-3" />
+                    )}
+                  </button>
+
+                  {/* Sub-buttons under the main button: Refresh next 10 stations + Move style to end of pool */}
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={e => handleRefreshStyleStations(style, e)}
+                      disabled={isChecking}
+                      className="h-5 px-1.5 rounded-full bg-black/55 hover:bg-[#14F1D9] text-white/90 hover:text-[#041218] border border-white/20 hover:border-[#14F1D9] backdrop-blur-md flex items-center gap-1 text-[9.5px] font-semibold transition-all cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                      title="Обновить список из подгруженных станций на очередные 10"
+                      aria-label={`Обновить станции стиля ${style.label}`}
+                    >
+                      <RefreshCw className={`w-2.5 h-2.5 ${isChecking ? 'animate-spin' : ''}`} />
+                      <span>Ещё</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={e => handleMoveStyleToEnd(style, e)}
+                      className="w-5 h-5 rounded-full bg-black/55 hover:bg-[#14F1D9] text-white/90 hover:text-[#041218] border border-white/20 hover:border-[#14F1D9] backdrop-blur-md flex items-center justify-center transition-all cursor-pointer"
+                      title="Переместить данный стиль музыки в конец пула из 18 жанров"
+                      aria-label={`Переместить стиль ${style.label} в конец списка`}
+                    >
+                      <ArrowRightToLine className="w-2.5 h-2.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom card metadata & play trigger */}
+              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5 flex items-end justify-between gap-2.5">
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-bold text-white truncate leading-tight">
+                    {style.label}
+                  </div>
+                  <div className="text-[11px] text-slate-300/90 truncate mt-0.5 flex items-center gap-1.5">
+                    <span className="truncate">{style.subGenre}</span>
+                    <span className="opacity-50">·</span>
+                    <span className="truncate font-mono text-[10.5px] text-[#14F1D9]/90">
+                      {isChecking
+                        ? `проверка ${count}/${TARGET_STATIONS_PER_STYLE}`
+                        : `${count} станций`}
+                    </span>
+                  </div>
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-all backdrop-blur-md border ${
+                    isPlaying
+                      ? 'bg-[#14F1D9] text-[#041218] border-[#14F1D9] shadow-[0_0_16px_rgba(20,241,217,0.55)]'
+                      : 'bg-black/45 text-white border-white/25 group-hover:bg-[#14F1D9] group-hover:text-[#041218] group-hover:border-[#14F1D9]'
+                  }`}
+                >
+                  {isLoading ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : isPlaying ? (
+                    <Pause className="w-4 h-4 fill-current" />
+                  ) : (
+                    <Play className="w-4 h-4 fill-current translate-x-[1px]" />
+                  )}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Expandable Drawer showing the 10 Stream-Verified Stations for Selected Style */}
+      {expandedStyle && expandedState && (
+        <div className="mt-3 rounded-2xl bg-[var(--surface)]/95 border border-[var(--primary-line)] shadow-[var(--shadow)] p-3 sm:p-4 animate-fade-in">
+          <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[var(--line)]">
+            <div className="flex items-center gap-2 min-w-0">
+              <GenreIcon genre={expandedStyle.tag} className="w-4 h-4 text-[var(--primary)] shrink-0" />
+              <span className="text-xs sm:text-sm font-bold text-[var(--text)] truncate">
+                {expandedStyle.label} — проверенные потоки ({expandedState.stations.length}/10)
+              </span>
+              {expandedState.isChecking && (
+                <span className="inline-flex items-center gap-1 text-[11px] text-[var(--primary)] font-medium shrink-0">
+                  <Loader2 className="w-3 h-3 animate-spin" />
+                  <span className="hidden sm:inline">проверка потока...</span>
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={e => handleRefreshStyleStations(expandedStyle, e)}
+                disabled={expandedState.isChecking}
+                className="h-7 px-2.5 rounded-full bg-[var(--surface2)] hover:bg-[var(--primary)] text-[var(--text)] hover:text-[var(--primary-ink)] border border-[var(--line)] text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-60"
+                title="Загрузить очередные 10 станций этого стиля"
+              >
+                <RefreshCw className={`w-3 h-3 ${expandedState.isChecking ? 'animate-spin' : ''}`} />
+                <span className="hidden sm:inline">Обновить список</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setExpandedStyleId(null)}
+                className="w-7 h-7 rounded-full flex items-center justify-center text-[var(--dim)] hover:text-[var(--text)] hover:bg-[var(--surface2)] transition-colors cursor-pointer"
+                aria-label="Скрыть список стиля"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-2">
+            {expandedState.stations.map((st, idx) => {
+              const isStActive = currentStation?.url === st.url;
+              const isStPlaying = isStActive && status === 'playing';
+              const isStLoading = isStActive && status === 'loading';
+              const isFav = isFavorite(st);
+              const flagCode = getNormalizedCountryCode(st.country);
+              const countryLabel = st.countryName || st.country || '';
+
+              return (
+                <div
+                  role="button"
+                  tabIndex={0}
+                  key={st.id || st.url}
+                  onClick={() => {
+                    setActiveQueue(expandedState.stations);
+                    playStation(st);
+                  }}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveQueue(expandedState.stations);
+                      playStation(st);
+                    }
+                  }}
+                  className={`relative overflow-hidden flex items-center gap-2 px-2.5 py-2 rounded-xl border text-left transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
+                    isStActive
+                      ? 'bg-[var(--primary-soft)] border-[var(--primary)] text-[var(--text)] shadow-sm'
+                      : 'bg-[var(--surface2)]/70 hover:bg-[var(--surface2)] border-[var(--line)] hover:border-[var(--primary-line)]'
+                  }`}
+                >
+                  {/* Subtle full-height translucent country flag watermark */}
+                  {flagCode && (
+                    <div
+                      aria-hidden="true"
+                      className="flex items-center justify-center pointer-events-none absolute inset-y-0 left-1/2 w-1/4 overflow-hidden select-none z-0"
+                    >
+                      <img
+                        src={`https://flagcdn.com/w320/${flagCode}.png`}
+                        alt=""
+                        loading="lazy"
+                        draggable={false}
+                        referrerPolicy="no-referrer"
+                        className={`station-flag-mask h-full w-auto max-w-full object-contain transition-opacity duration-300 saturate-[0.85] contrast-[1.05] ${
+                          isStActive
+                            ? 'opacity-[0.36] group-hover:opacity-[0.44]'
+                            : 'opacity-[0.28] group-hover:opacity-[0.38]'
+                        }`}
+                        onError={e => {
+                          const parent = e.currentTarget.parentElement;
+                          if (parent) parent.style.display = 'none';
+                        }}
+                      />
+                    </div>
+                  )}
+
+                  <span
+                    className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-[10px] font-mono font-bold transition-colors ${
+                      isStPlaying
+                        ? 'bg-[var(--primary)] text-[var(--primary-ink)]'
+                        : 'bg-[var(--surface3)] text-[var(--dim)] group-hover:bg-[var(--primary)] group-hover:text-[var(--primary-ink)]'
+                    }`}
+                  >
+                    {isStLoading ? (
+                      <Loader2 className="w-3 h-3 animate-spin" />
+                    ) : isStPlaying ? (
+                      <Pause className="w-3 h-3 fill-current" />
+                    ) : (
+                      <Play className="w-3 h-3 fill-current translate-x-[0.5px] hidden group-hover:block" />
+                    )}
+                    {!isStLoading && !isStPlaying && (
+                      <span className="group-hover:hidden">{String(idx + 1).padStart(2, '0')}</span>
+                    )}
+                  </span>
+
+                  <div className="relative z-10 min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span
+                        className={`text-xs font-semibold truncate ${
+                          isStActive ? 'text-[var(--primary)]' : 'text-[var(--text)]'
+                        }`}
+                      >
+                        {st.name}
+                      </span>
+                      {flagCode ? (
+                        <img
+                          src={`https://flagcdn.com/w40/${flagCode}.png`}
+                          alt={countryLabel || flagCode.toUpperCase()}
+                          title={countryLabel || flagCode.toUpperCase()}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          className="w-4 h-3 rounded-[2px] object-cover border border-white/15 shadow-xs shrink-0"
+                          onError={e => {
+                            (e.currentTarget as HTMLElement).style.display = 'none';
+                          }}
+                        />
+                      ) : st.country ? (
+                        <span className="text-[11px] shrink-0" title={countryLabel}>
+                          {getCountryFlag(st.country)}
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="text-[10px] text-[var(--dim)] truncate flex items-center gap-1 mt-0.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title="Поток подтверждён" />
+                      <span className="font-mono tabular-nums">
+                        {st.bitrate > 0 ? `${st.bitrate} kbps` : 'Поток OK'}
+                      </span>
+                      {countryLabel && (
+                        <>
+                          <span className="opacity-45">·</span>
+                          <span className="truncate">{countryLabel}</span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Add / Remove Favorite Button */}
+                  <button
+                    type="button"
+                    onClick={e => {
+                      e.stopPropagation();
+                      toggleFavorite(st);
+                    }}
+                    onKeyDown={e => {
+                      e.stopPropagation();
+                    }}
+                    className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
+                      isFav
+                        ? 'text-amber-400 hover:text-amber-300 bg-amber-400/15'
+                        : 'text-[var(--dim)] hover:text-[var(--text)] opacity-60 group-hover:opacity-100 hover:bg-[var(--surface3)]'
+                    }`}
+                    title={isFav ? 'Удалить из избранного' : 'Добавить в избранное'}
+                    aria-label={isFav ? 'Удалить из избранного' : 'Добавить в избранное'}
+                  >
+                    <Star className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};

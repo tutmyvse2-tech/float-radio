@@ -1,0 +1,824 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { RadioProvider, useRadio } from './context/RadioContext';
+import { Header } from './components/Header';
+import { SearchAndFilters } from './components/SearchAndFilters';
+import { FeaturedStations } from './components/FeaturedStations';
+import { StationList, StationStreamStatus } from './components/StationList';
+import { BottomPlayerBar } from './components/BottomPlayerBar';
+import { PlayerPanel } from './components/PlayerPanel';
+import { FloatingBubble } from './components/FloatingBubble';
+import { CustomStationModal } from './components/CustomStationModal';
+import { ExtensionModal } from './components/ExtensionModal';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import {
+  fetchCountries,
+  fetchTopGenres,
+  searchStations,
+  verifyStationsProgressive,
+  probeAudioStreamCached,
+  isHttpsUrl
+} from './services/radioApi';
+import { BUILTIN_STATIONS, getTagRussianLabel } from './data/builtinStations';
+import { CountryItem, GenreItem, SourceTab, Station, ActiveView } from './types';
+import { ExternalLink, Radio, UploadCloud } from 'lucide-react';
+
+const RadioAppInner: React.FC = () => {
+  const {
+    favorites,
+    history,
+    m3uStations,
+    customStations,
+    setActiveQueue,
+    isDetached,
+    pipWindow,
+    restorePictureInPicture,
+    toastMessage,
+    importM3UText,
+    togglePlay,
+    nextStation,
+    prevStation,
+    setVolume,
+    volume,
+    toggleMute,
+    isCollapsedToBubble,
+    setIsCollapsedToBubble
+  } = useRadio();
+
+  const [activeView, setActiveView] = useState<ActiveView>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'stations' : 'both'
+  );
+
+  const [countries, setCountries] = useState<CountryItem[]>([]);
+  const [genres, setGenres] = useState<GenreItem[]>([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState<CountryItem | null>(null);
+  const [selectedGenre, setSelectedGenre] = useState('');
+  const [sourceTab, setSourceTab] = useState<SourceTab>('all');
+
+  const [remoteStations, setRemoteStations] = useState<Station[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasMore, setHasMore] = useState(true);
+  const [offset, setOffset] = useState(0);
+  const [initialLoaded, setInitialLoaded] = useState(false);
+  const [streamStatuses, setStreamStatuses] = useState<Record<string, StationStreamStatus>>({});
+  const [isVerifyingCatalog, setIsVerifyingCatalog] = useState(false);
+  const [isVerifyingSaved, setIsVerifyingSaved] = useState(false);
+
+  const streamStatusesRef = useRef<Record<string, StationStreamStatus>>({});
+  streamStatusesRef.current = streamStatuses;
+  const requestIdRef = useRef(0);
+  const catalogAbortRef = useRef<AbortController | null>(null);
+  const skipNextAllEffectRef = useRef(false);
+  const lastVerifiedTabRef = useRef<SourceTab>('all');
+  const hasMountedSearchEffectRef = useRef(false);
+  const refreshCycleRef = useRef(0);
+  const savedVerifyRunIdRef = useRef(0);
+  const catalogHeadingRef = useRef<HTMLDivElement | null>(null);
+
+  const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
+  const [isExtensionModalOpen, setIsExtensionModalOpen] = useState(false);
+  const [isDraggingFile, setIsDraggingFile] = useState(false);
+
+  // Load countries and top genres on mount
+  useEffect(() => {
+    fetchCountries().then(setCountries).catch(() => {});
+    fetchTopGenres().then(setGenres).catch(() => {});
+  }, []);
+
+  // Cleanup active catalog probe on unmount
+  useEffect(() => {
+    return () => {
+      catalogAbortRef.current?.abort();
+    };
+  }, []);
+
+  const getBuiltinFallbackStations = useCallback(
+    (q?: string, cc?: string, tag?: string): Station[] => {
+      const httpsBuiltins = BUILTIN_STATIONS.filter(s => isHttpsUrl(s.url));
+      const qLower = (q || '').toLowerCase().trim();
+      const tagLower = (tag || '').toLowerCase().trim();
+      const tagRuLower = tagLower ? getTagRussianLabel(tagLower).toLowerCase() : '';
+
+      if (!qLower && !cc && !tagLower) {
+        return httpsBuiltins;
+      }
+
+      return httpsBuiltins.filter(s => {
+        const hayName = s.name.toLowerCase();
+        const hayGenre = s.genre.toLowerCase();
+        const hayCountry = `${s.country} ${s.countryName}`.toLowerCase();
+        const matchesQuery =
+          !qLower || hayName.includes(qLower) || hayGenre.includes(qLower) || hayCountry.includes(qLower);
+        const matchesCountry = !cc || s.country.toUpperCase() === cc.toUpperCase();
+        const matchesGenre =
+          !tagLower || hayGenre.includes(tagLower) || (tagRuLower && hayGenre.includes(tagRuLower));
+        return matchesQuery && matchesCountry && matchesGenre;
+      });
+    },
+    []
+  );
+
+  // Fetch HTTPS stations from Radio Browser API with immediate display, background stream verification, and built-in fallback
+  const loadApiStations = useCallback(
+    async (
+      reset = false,
+      overrideParams?: {
+        q?: string;
+        country?: string | null;
+        genre?: string;
+        offset?: number;
+        order?: 'clickcount' | 'votes' | 'bitrate' | 'name';
+      }
+    ) => {
+      const q = overrideParams?.q !== undefined ? overrideParams.q : searchQuery;
+      const cc =
+        overrideParams?.country !== undefined
+          ? (overrideParams.country || undefined)
+          : (selectedCountry?.code || undefined);
+      const tag =
+        overrideParams?.genre !== undefined
+          ? (overrideParams.genre || undefined)
+          : (selectedGenre || undefined);
+
+      catalogAbortRef.current?.abort();
+      const controller = new AbortController();
+      catalogAbortRef.current = controller;
+
+      const currentReqId = ++requestIdRef.current;
+      const currentOffset =
+        overrideParams?.offset !== undefined ? overrideParams.offset : reset ? 0 : offset;
+      const orderMode = overrideParams?.order || 'clickcount';
+
+      setIsLoading(true);
+      setIsVerifyingCatalog(false);
+      if (reset) {
+        setOffset(currentOffset);
+        setRemoteStations([]);
+      }
+
+      const mergeUniqueHttps = (base: Station[], incoming: Station[]): Station[] => {
+        const seen = new Set(base.map(s => s.url));
+        const next = [...base];
+        for (const st of incoming) {
+          if (!isHttpsUrl(st.url) || seen.has(st.url)) continue;
+          seen.add(st.url);
+          next.push(st);
+        }
+        return next;
+      };
+
+      const markChecking = (items: Station[]) => {
+        setStreamStatuses(prev => {
+          const next = { ...prev };
+          let changed = false;
+          for (const st of items) {
+            if (isHttpsUrl(st.url) && !next[st.url]) {
+              next[st.url] = 'checking';
+              changed = true;
+            }
+          }
+          return changed ? next : prev;
+        });
+      };
+
+      try {
+        const pageSize = 60;
+        let activeOffset = currentOffset;
+        let results = await searchStations({
+          name: q || undefined,
+          countrycode: cc || undefined,
+          tag: tag || undefined,
+          offset: activeOffset,
+          limit: pageSize,
+          order: orderMode
+        });
+
+        // If a refresh offset went past available results for a narrow filter, wrap back to 0
+        if (results.length === 0 && activeOffset > 0 && !controller.signal.aborted) {
+          activeOffset = 0;
+          results = await searchStations({
+            name: q || undefined,
+            countrycode: cc || undefined,
+            tag: tag || undefined,
+            offset: 0,
+            limit: pageSize,
+            order: orderMode
+          });
+        }
+
+        if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
+
+        results = results.filter(s => isHttpsUrl(s.url));
+        const nextOffset = activeOffset + results.length;
+        const moreAvailable = results.length >= pageSize;
+
+        if (results.length > 0) {
+          setRemoteStations(prev => (reset ? mergeUniqueHttps([], results) : mergeUniqueHttps(prev, results)));
+          markChecking(results);
+          setHasMore(moreAvailable);
+          setOffset(nextOffset);
+          setIsLoading(false);
+          setInitialLoaded(true);
+          setIsVerifyingCatalog(true);
+
+          const { verified, statusMap } = await verifyStationsProgressive(results, {
+            concurrency: 6,
+            timeoutMs: 4500,
+            signal: controller.signal,
+            onVerifiedBatch: (_verifiedSoFar, batchStatuses) => {
+              if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
+              setStreamStatuses(prev => ({ ...prev, ...batchStatuses }));
+            }
+          });
+
+          if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
+
+          setStreamStatuses(prev => ({ ...prev, ...statusMap }));
+          // Keep verified stations prioritized; only hide confirmed offline stations when enough working streams remain
+          if (verified.length >= 10) {
+            const verifiedUrlSet = new Set(verified.map(s => s.url));
+            setRemoteStations(prev => {
+              const filtered = prev.filter(s => statusMap[s.url] !== 'offline' || verifiedUrlSet.has(s.url));
+              return filtered.length > 0 ? filtered : prev;
+            });
+          } else if (reset && verified.length === 0) {
+            // If browser audio probing blocked/timed out on all API streams, prepend curated built-in HTTPS stations
+            const fallback = getBuiltinFallbackStations(q, cc, tag);
+            if (fallback.length > 0) {
+              setRemoteStations(prev => mergeUniqueHttps(fallback, prev));
+            }
+          }
+          setIsVerifyingCatalog(false);
+        } else {
+          // API returned 0 results: use curated built-in HTTPS fallback stations
+          const fallback = reset ? getBuiltinFallbackStations(q, cc, tag) : [];
+          if (reset) {
+            setRemoteStations(fallback);
+            markChecking(fallback);
+          }
+          setHasMore(false);
+          setOffset(0);
+          setIsLoading(false);
+          setInitialLoaded(true);
+
+          if (fallback.length > 0) {
+            setIsVerifyingCatalog(true);
+            await verifyStationsProgressive(fallback, {
+              concurrency: 6,
+              timeoutMs: 4500,
+              signal: controller.signal,
+              onVerifiedBatch: (_verifiedSoFar, batchStatuses) => {
+                if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
+                setStreamStatuses(prev => ({ ...prev, ...batchStatuses }));
+              }
+            });
+            if (!controller.signal.aborted && currentReqId === requestIdRef.current) {
+              setIsVerifyingCatalog(false);
+            }
+          }
+        }
+      } catch {
+        if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
+        setHasMore(false);
+        setIsLoading(false);
+        setInitialLoaded(true);
+
+        if (reset) {
+          const fallbackCandidates = getBuiltinFallbackStations(q, cc, tag);
+          setRemoteStations(fallbackCandidates);
+          markChecking(fallbackCandidates);
+
+          if (fallbackCandidates.length > 0) {
+            setIsVerifyingCatalog(true);
+            await verifyStationsProgressive(fallbackCandidates, {
+              concurrency: 6,
+              timeoutMs: 4500,
+              signal: controller.signal,
+              onVerifiedBatch: (_verifiedSoFar, batchStatuses) => {
+                if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
+                setStreamStatuses(prev => ({ ...prev, ...batchStatuses }));
+              }
+            });
+            if (!controller.signal.aborted && currentReqId === requestIdRef.current) {
+              setIsVerifyingCatalog(false);
+            }
+          }
+        }
+      } finally {
+        if (currentReqId === requestIdRef.current) {
+          setIsLoading(false);
+          setInitialLoaded(true);
+          setIsVerifyingCatalog(false);
+        }
+      }
+    },
+    [offset, searchQuery, selectedCountry?.code, selectedGenre, getBuiltinFallbackStations]
+  );
+
+  // User selects country: immediately reassemble station list
+  const handleSelectCountry = useCallback(
+    (c: CountryItem | null) => {
+      setSelectedCountry(c);
+      if (sourceTab !== 'all') {
+        skipNextAllEffectRef.current = true;
+      }
+      setSourceTab('all');
+      loadApiStations(true, { country: c?.code || null });
+    },
+    [loadApiStations, sourceTab]
+  );
+
+  // User selects genre: immediately reassemble station list
+  const handleSelectGenre = useCallback(
+    (genre: string) => {
+      setSelectedGenre(genre);
+      if (sourceTab !== 'all') {
+        skipNextAllEffectRef.current = true;
+      }
+      setSourceTab('all');
+      loadApiStations(true, { genre });
+    },
+    [loadApiStations, sourceTab]
+  );
+
+  // Trigger catalog search on mount and whenever searchQuery / sourceTab='all' changes
+  useEffect(() => {
+    if (sourceTab !== 'all') {
+      catalogAbortRef.current?.abort();
+      return;
+    }
+
+    if (skipNextAllEffectRef.current) {
+      skipNextAllEffectRef.current = false;
+      return;
+    }
+
+    const delay = hasMountedSearchEffectRef.current ? 300 : 0;
+    hasMountedSearchEffectRef.current = true;
+
+    const timer = setTimeout(() => {
+      loadApiStations(true);
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [searchQuery, sourceTab]);
+
+  // Handle active stations list based on current active tab (strictly HTTPS streams only)
+  const displayStations = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+
+    if (sourceTab === 'favorites') {
+      return favorites.filter(s => {
+        if (!isHttpsUrl(s.url)) return false;
+        const matchesQuery = !q || s.name.toLowerCase().includes(q) || s.genre.toLowerCase().includes(q);
+        const matchesCountry = !selectedCountry || s.country === selectedCountry.code;
+        const matchesGenre = !selectedGenre || s.genre.toLowerCase().includes(selectedGenre.toLowerCase());
+        return matchesQuery && matchesCountry && matchesGenre;
+      });
+    }
+
+    if (sourceTab === 'history') {
+      return history.filter(s => {
+        if (!isHttpsUrl(s.url)) return false;
+        const matchesQuery = !q || s.name.toLowerCase().includes(q) || s.genre.toLowerCase().includes(q);
+        return matchesQuery;
+      });
+    }
+
+    if (sourceTab === 'm3u') {
+      return m3uStations.filter(s => {
+        if (!isHttpsUrl(s.url)) return false;
+        const matchesQuery = !q || s.name.toLowerCase().includes(q) || s.genre.toLowerCase().includes(q);
+        return matchesQuery;
+      });
+    }
+
+    if (sourceTab === 'custom') {
+      return customStations.filter(s => {
+        if (!isHttpsUrl(s.url)) return false;
+        const matchesQuery = !q || s.name.toLowerCase().includes(q);
+        return matchesQuery;
+      });
+    }
+
+    const httpsRemote = remoteStations.filter(s => isHttpsUrl(s.url));
+    if (httpsRemote.length > 0) {
+      return httpsRemote;
+    }
+
+    if (isLoading || !initialLoaded) {
+      return [];
+    }
+
+    if (!q && !selectedCountry && !selectedGenre) {
+      return BUILTIN_STATIONS.filter(s => isHttpsUrl(s.url));
+    }
+
+    return [];
+  }, [
+    sourceTab,
+    favorites,
+    history,
+    m3uStations,
+    customStations,
+    remoteStations,
+    isLoading,
+    initialLoaded,
+    searchQuery,
+    selectedCountry,
+    selectedGenre
+  ]);
+
+  // Whenever opening any saved list ("Избранное", "История", M3U, Свои), verify every station's stream
+  useEffect(() => {
+    const tabChanged = lastVerifiedTabRef.current !== sourceTab;
+    lastVerifiedTabRef.current = sourceTab;
+
+    if (sourceTab === 'all') {
+      setIsVerifyingSaved(false);
+      return;
+    }
+
+    const sourceList =
+      sourceTab === 'favorites'
+        ? favorites
+        : sourceTab === 'history'
+        ? history
+        : sourceTab === 'm3u'
+        ? m3uStations
+        : customStations;
+
+    if (sourceList.length === 0) {
+      setIsVerifyingSaved(false);
+      return;
+    }
+
+    let cancelled = false;
+    const uniqueUrls = Array.from(new Set(sourceList.map(s => s.url).filter(Boolean)));
+    const forceRecheck = tabChanged;
+
+    setStreamStatuses(prev => {
+      const next = { ...prev };
+      let changed = false;
+      for (const url of uniqueUrls) {
+        if (forceRecheck || !next[url]) {
+          next[url] = 'checking';
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+
+    const runVerification = async () => {
+      setIsVerifyingSaved(true);
+      const concurrency = 6;
+      const urlsToCheck = forceRecheck
+        ? uniqueUrls
+        : uniqueUrls.filter(url => !streamStatusesRef.current[url]);
+
+      for (let i = 0; i < urlsToCheck.length; i += concurrency) {
+        if (cancelled) return;
+        const batch = urlsToCheck.slice(i, i + concurrency);
+        await Promise.all(
+          batch.map(async url => {
+            const ok = await probeAudioStreamCached(url, 4000, forceRecheck);
+            if (cancelled) return;
+            setStreamStatuses(prev => ({
+              ...prev,
+              [url]: ok ? 'ok' : 'offline'
+            }));
+          })
+        );
+      }
+      if (!cancelled) {
+        setIsVerifyingSaved(false);
+      }
+    };
+
+    runVerification();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [sourceTab, favorites, history, m3uStations, customStations]);
+
+  // Explicit refresh button handler for both global catalog and saved lists
+  const handleRefreshStations = useCallback(async () => {
+    if (sourceTab === 'all') {
+      refreshCycleRef.current += 1;
+      const cycle = refreshCycleRef.current;
+      const orders: Array<'clickcount' | 'votes' | 'bitrate'> = ['clickcount', 'votes', 'bitrate'];
+      const nextOrder = orders[cycle % orders.length];
+      const nextOffset = cycle % 3 === 0 ? ((Math.floor(cycle / 3) * 30) % 120) : 0;
+      await loadApiStations(true, { offset: nextOffset, order: nextOrder });
+      return;
+    }
+
+    const sourceList =
+      sourceTab === 'favorites'
+        ? favorites
+        : sourceTab === 'history'
+        ? history
+        : sourceTab === 'm3u'
+        ? m3uStations
+        : customStations;
+
+    if (sourceList.length === 0) return;
+
+    const runId = ++savedVerifyRunIdRef.current;
+    const uniqueUrls = Array.from(new Set(sourceList.map(s => s.url).filter(Boolean)));
+
+    setStreamStatuses(prev => {
+      const next = { ...prev };
+      for (const url of uniqueUrls) {
+        next[url] = 'checking';
+      }
+      return next;
+    });
+
+    setIsVerifyingSaved(true);
+    const concurrency = 6;
+    for (let i = 0; i < uniqueUrls.length; i += concurrency) {
+      if (runId !== savedVerifyRunIdRef.current) return;
+      const batch = uniqueUrls.slice(i, i + concurrency);
+      await Promise.all(
+        batch.map(async url => {
+          const ok = await probeAudioStreamCached(url, 4000, true);
+          if (runId !== savedVerifyRunIdRef.current) return;
+          setStreamStatuses(prev => ({
+            ...prev,
+            [url]: ok ? 'ok' : 'offline'
+          }));
+        })
+      );
+    }
+    if (runId === savedVerifyRunIdRef.current) {
+      setIsVerifyingSaved(false);
+    }
+  }, [sourceTab, loadApiStations, favorites, history, m3uStations, customStations]);
+
+  // Keep active queue in sync for prev/next controls
+  useEffect(() => {
+    if (displayStations.length > 0) {
+      setActiveQueue(displayStations);
+    }
+  }, [displayStations, setActiveQueue]);
+
+  // Global Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === 'ArrowRight') {
+        nextStation();
+      } else if (e.key === 'ArrowLeft') {
+        prevStation();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setVolume(volume + 0.05);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setVolume(volume - 0.05);
+      } else if (e.key === 'm' || e.key === 'M' || e.key === 'ь') {
+        toggleMute();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [togglePlay, nextStation, prevStation, setVolume, volume, toggleMute]);
+
+  // Drag & drop M3U files anywhere on the app
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDraggingFile(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    if (e.relatedTarget === null) {
+      setIsDraggingFile(false);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDraggingFile(false);
+
+    const file = e.dataTransfer.files?.[0];
+    if (file && (file.name.endsWith('.m3u') || file.name.endsWith('.m3u8') || file.type.includes('mpegurl') || file.type.includes('text'))) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const text = ev.target?.result as string;
+        if (text) {
+          importM3UText(text, file.name);
+          setSourceTab('m3u');
+        }
+      };
+      reader.readAsText(file);
+    }
+  };
+
+  const getListTitle = () => {
+    if (sourceTab === 'favorites') return 'Избранные радиостанции';
+    if (sourceTab === 'history') return 'Недавно прослушанные';
+    if (sourceTab === 'm3u') return 'Список M3U';
+    if (sourceTab === 'custom') return 'Пользовательские потоки';
+    if (selectedCountry && selectedGenre) return `${selectedCountry.nameRu} · ${getTagRussianLabel(selectedGenre)}`;
+    if (selectedCountry) return `Станции: ${selectedCountry.nameRu}`;
+    if (selectedGenre) return `Жанр: ${getTagRussianLabel(selectedGenre)}`;
+    if (searchQuery) return `Результаты поиска "${searchQuery}"`;
+    return 'Популярный мировой эфир';
+  };
+
+  const handleToggleExpandPlayer = () => {
+    setIsCollapsedToBubble(false);
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      setActiveView(prev => (prev === 'player' ? 'stations' : 'player'));
+    } else {
+      setActiveView(prev => (prev === 'both' ? 'stations' : 'both'));
+    }
+  };
+
+  const showFeaturedStrip =
+    sourceTab === 'all' && !searchQuery.trim() && !selectedCountry && !selectedGenre;
+
+  return (
+    <div
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+      className="flex flex-col h-screen w-screen overflow-hidden bg-[var(--bg)] ocean-canvas text-[var(--text)] select-none"
+    >
+      {/* Top Header */}
+      <Header
+        onOpenCustomStationModal={() => setIsCustomModalOpen(true)}
+        onOpenExtensionModal={() => setIsExtensionModalOpen(true)}
+        activeView={activeView}
+        onViewChange={setActiveView}
+      />
+
+      {/* Main Content Workspace */}
+      <main className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden relative">
+        {/* Left/Primary Scrollable Column: Hero, Filters, Featured Cards, Station Catalog */}
+        <section
+          className={`min-w-0 min-h-0 flex-col md:h-full overflow-y-auto overflow-x-hidden station-scroll-container ${
+            activeView === 'player' ? 'hidden' : 'flex flex-1'
+          }`}
+        >
+          <SearchAndFilters
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            onSearchSubmit={() => {
+              if (sourceTab === 'all') {
+                loadApiStations(true);
+              }
+              catalogHeadingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            selectedCountry={selectedCountry}
+            onSelectCountry={handleSelectCountry}
+            countries={countries}
+            selectedGenre={selectedGenre}
+            onSelectGenre={handleSelectGenre}
+            genres={genres}
+            sourceTab={sourceTab}
+            onSelectSourceTab={setSourceTab}
+            favoritesCount={favorites.length}
+            historyCount={history.length}
+            m3uCount={m3uStations.length}
+            customCount={customStations.length}
+          />
+
+          {showFeaturedStrip && (
+            <FeaturedStations
+              onSeeAll={() => {
+                catalogHeadingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            />
+          )}
+
+          <StationList
+            stations={displayStations}
+            isLoading={isLoading && sourceTab === 'all'}
+            hasMore={hasMore && sourceTab === 'all'}
+            onLoadMore={() => loadApiStations(false)}
+            onRefresh={handleRefreshStations}
+            isRefreshing={(isLoading || isVerifyingCatalog) && sourceTab === 'all' ? isLoading : isVerifyingSaved}
+            listTitle={getListTitle()}
+            headingRef={catalogHeadingRef}
+            streamStatuses={streamStatuses}
+            isVerifyingStreams={((isLoading || isVerifyingCatalog) && sourceTab === 'all') || isVerifyingSaved}
+          />
+        </section>
+
+        {/* Right/Full Column: Expandable Player Panel */}
+        <aside
+          className={`min-w-0 min-h-0 flex-col border-t md:border-t-0 border-[var(--line)] shadow-xl md:shadow-none z-20 overflow-hidden ${
+            isCollapsedToBubble ? 'hidden' : activeView === 'stations' ? 'hidden' : 'flex'
+          } ${
+            activeView === 'player'
+              ? 'flex-1 w-full h-full'
+              : 'w-full h-[50%] md:h-full md:w-[340px] lg:w-[380px] shrink-0'
+          }`}
+        >
+          {isDetached ? (
+            <div className="flex-1 flex flex-col items-center justify-center p-8 text-center gap-3 bg-[var(--surface)]">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)] flex items-center justify-center">
+                <ExternalLink className="w-6 h-6 stroke-[2.5]" />
+              </div>
+              <h3 className="text-base font-bold text-[var(--text)]">Плеер в отдельном окне</h3>
+              <p className="text-xs text-[var(--dim)] max-w-xs leading-relaxed">
+                Плавающее окно поверх всех приложений и вкладок браузера. Вы можете закрыть его или вернуть плеер на страницу.
+              </p>
+              <button
+                type="button"
+                onClick={restorePictureInPicture}
+                className="mt-2 h-9 px-4 text-xs font-semibold rounded-full bg-[var(--primary)] text-[var(--primary-ink)] shadow-md shadow-[var(--primary-glow)] hover:brightness-105 transition-all cursor-pointer"
+              >
+                Вернуть плеер сюда
+              </button>
+            </div>
+          ) : (
+            <PlayerPanel
+              onBackToStations={() => setActiveView('stations')}
+              isFullView={activeView === 'player'}
+            />
+          )}
+        </aside>
+      </main>
+
+      {/* Bottom Docked Glass Mini-Player Bar (shown when browsing stations and not collapsed to bubble) */}
+      {activeView !== 'player' && !isCollapsedToBubble && (
+        <BottomPlayerBar
+          activeView={activeView}
+          onToggleExpand={handleToggleExpandPlayer}
+        />
+      )}
+
+      {/* Floating draggable Bubble */}
+      <FloatingBubble />
+
+      {/* Custom Station Modal */}
+      <CustomStationModal
+        isOpen={isCustomModalOpen}
+        onClose={() => setIsCustomModalOpen(false)}
+      />
+
+      {/* Browser Extension Modal */}
+      <ExtensionModal
+        isOpen={isExtensionModalOpen}
+        onClose={() => setIsExtensionModalOpen(false)}
+      />
+
+      {/* Drag & Drop Overlay */}
+      {isDraggingFile && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center gap-3 pointer-events-none animate-fade-in text-center p-6">
+          <div className="w-16 h-16 rounded-2xl bg-[var(--primary)] text-[var(--primary-ink)] flex items-center justify-center shadow-xl shadow-[var(--primary-glow)]">
+            <UploadCloud className="w-8 h-8" />
+          </div>
+          <p className="text-lg font-bold text-white">Отпустите .m3u / .m3u8 файл</p>
+          <p className="text-xs text-white/70 max-w-sm">
+            Плейлист автоматически распарсится и добавится в ваш список радиостанций
+          </p>
+        </div>
+      )}
+
+      {/* Floating Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[var(--surface)] text-[var(--text)] border border-[var(--primary-line)] shadow-2xl text-xs font-semibold max-w-md text-center pointer-events-none animate-fade-in flex items-center gap-2">
+          <Radio className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {/* Render Player in Document PiP window when detached */}
+      {pipWindow && pipWindow.document && pipWindow.document.body && createPortal(
+        <div className="h-full w-full flex flex-col bg-[var(--surface)] text-[var(--text)] overflow-hidden">
+          <PlayerPanel
+            isFullView={true}
+            onBackToStations={restorePictureInPicture}
+          />
+        </div>,
+        pipWindow.document.body
+      )}
+    </div>
+  );
+};
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <RadioProvider>
+        <RadioAppInner />
+      </RadioProvider>
+    </ErrorBoundary>
+  );
+}

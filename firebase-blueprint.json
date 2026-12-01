@@ -1,0 +1,337 @@
+{
+  "entities": {
+    "TrackLike": {
+      "title": "TrackLike",
+      "description": "A user's like on a detected radio track with station and temporal context for analytics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the user who liked the track.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackKey": {
+          "type": "string",
+          "description": "Deterministic normalized identifier for the artist and title.",
+          "minLength": 4,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "artist": {
+          "type": "string",
+          "description": "Detected track artist name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "title": {
+          "type": "string",
+          "description": "Detected track title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "rawTrack": {
+          "type": "string",
+          "description": "Original raw ICY stream metadata string.",
+          "minLength": 1,
+          "maxLength": 360
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Radio station identifier where the track was heard.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "stationName": {
+          "type": "string",
+          "description": "Radio station display name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "stationGenre": {
+          "type": "string",
+          "description": "Station genre tags.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "stationCountry": {
+          "type": "string",
+          "description": "ISO country code of the radio station.",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "stationBitrate": {
+          "type": "integer",
+          "description": "Stream bitrate in kbps."
+        },
+        "hourOfDay": {
+          "type": "integer",
+          "description": "Local hour of day (0-23) when liked."
+        },
+        "dayOfWeek": {
+          "type": "integer",
+          "description": "Day of week (0-6) when liked."
+        },
+        "likedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the like was recorded."
+        }
+      },
+      "required": [
+        "userId",
+        "trackKey",
+        "artist",
+        "title",
+        "rawTrack",
+        "stationId",
+        "stationName",
+        "stationGenre",
+        "stationCountry",
+        "stationBitrate",
+        "hourOfDay",
+        "dayOfWeek",
+        "likedAt"
+      ]
+    },
+    "TrackAggregate": {
+      "title": "TrackAggregate",
+      "description": "Aggregated non-PII track popularity and metadata record for song charts and rankings.",
+      "type": "object",
+      "properties": {
+        "trackKey": {
+          "type": "string",
+          "description": "Deterministic normalized identifier for the artist and title.",
+          "minLength": 4,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "artist": {
+          "type": "string",
+          "description": "Detected track artist name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "title": {
+          "type": "string",
+          "description": "Detected track title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Total number of verified user likes for this track."
+        },
+        "lastStationName": {
+          "type": "string",
+          "description": "Most recent radio station name playing this track.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "lastGenre": {
+          "type": "string",
+          "description": "Most recent genre tag associated with this track.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "lastCountry": {
+          "type": "string",
+          "description": "Most recent country code associated with this track.",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the track first entered the catalog."
+        },
+        "lastLikedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest like."
+        }
+      },
+      "required": [
+        "trackKey",
+        "artist",
+        "title",
+        "likesCount",
+        "lastStationName",
+        "lastGenre",
+        "lastCountry",
+        "createdAt",
+        "lastLikedAt"
+      ]
+    },
+    "StationLike": {
+      "title": "StationLike",
+      "description": "A user's like on a radio station (tracked separately from song likes) for station ratings and analytics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the user who liked the station.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "stationKey": {
+          "type": "string",
+          "description": "Deterministic normalized identifier derived from the station stream URL.",
+          "minLength": 4,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "stationId": {
+          "type": "string",
+          "description": "Radio station identifier.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "stationName": {
+          "type": "string",
+          "description": "Radio station display name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "stationUrl": {
+          "type": "string",
+          "description": "Stream URL of the radio station.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "stationGenre": {
+          "type": "string",
+          "description": "Station genre tags.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "stationCountry": {
+          "type": "string",
+          "description": "ISO country code of the radio station.",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "stationBitrate": {
+          "type": "integer",
+          "description": "Stream bitrate in kbps."
+        },
+        "hourOfDay": {
+          "type": "integer",
+          "description": "Local hour of day (0-23) when liked."
+        },
+        "dayOfWeek": {
+          "type": "integer",
+          "description": "Day of week (0-6) when liked."
+        },
+        "likedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the station like was recorded."
+        }
+      },
+      "required": [
+        "userId",
+        "stationKey",
+        "stationId",
+        "stationName",
+        "stationUrl",
+        "stationGenre",
+        "stationCountry",
+        "stationBitrate",
+        "hourOfDay",
+        "dayOfWeek",
+        "likedAt"
+      ]
+    },
+    "StationAggregate": {
+      "title": "StationAggregate",
+      "description": "Aggregated non-PII radio station popularity record separate from track likes.",
+      "type": "object",
+      "properties": {
+        "stationKey": {
+          "type": "string",
+          "description": "Deterministic normalized identifier for the station.",
+          "minLength": 4,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "stationName": {
+          "type": "string",
+          "description": "Radio station display name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "stationUrl": {
+          "type": "string",
+          "description": "Stream URL of the radio station.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "stationGenre": {
+          "type": "string",
+          "description": "Station genre tags.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "stationCountry": {
+          "type": "string",
+          "description": "ISO country code of the station.",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Total number of verified user likes for this station."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the station first received a like."
+        },
+        "lastLikedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest station like."
+        }
+      },
+      "required": [
+        "stationKey",
+        "stationName",
+        "stationUrl",
+        "stationGenre",
+        "stationCountry",
+        "likesCount",
+        "createdAt",
+        "lastLikedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/trackLikes/{likeId}": {
+      "schema": {
+        "$ref": "#/entities/TrackLike"
+      },
+      "description": "Per-user track like events storing artist, title, station metadata, and time context for song analytics."
+    },
+    "/tracks/{trackKey}": {
+      "schema": {
+        "$ref": "#/entities/TrackAggregate"
+      },
+      "description": "Aggregated non-PII track popularity statistics used for song rankings and live like counts."
+    },
+    "/stationLikes/{likeId}": {
+      "schema": {
+        "$ref": "#/entities/StationLike"
+      },
+      "description": "Per-user radio station like events stored separately from song likes."
+    },
+    "/stations/{stationKey}": {
+      "schema": {
+        "$ref": "#/entities/StationAggregate"
+      },
+      "description": "Aggregated non-PII radio station popularity statistics separate from song likes."
+    }
+  }
+}

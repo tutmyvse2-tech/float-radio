@@ -1,0 +1,6 @@
+{
+  "name": "Float Radio — Интернет-радио плавающим окном",
+  "description": "Быстрое и удобное интернет-радио: тысячи радиостанций мира, поиск по странам и жанрам, свой M3U, определение трека и плавающее окно поверх экрана.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

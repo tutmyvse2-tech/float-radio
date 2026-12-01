@@ -1,0 +1,269 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Primitives ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEntityKey(key) {
+      return key is string && key.size() >= 4 && key.size() <= 80 && key.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // --- Validation Blueprints: Tracks ---
+    function isValidTrackLike(data) {
+      return data.keys().hasAll([
+          'userId', 'trackKey', 'artist', 'title', 'rawTrack',
+          'stationId', 'stationName', 'stationGenre', 'stationCountry',
+          'stationBitrate', 'hourOfDay', 'dayOfWeek', 'likedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'trackKey', 'artist', 'title', 'rawTrack',
+          'stationId', 'stationName', 'stationGenre', 'stationCountry',
+          'stationBitrate', 'hourOfDay', 'dayOfWeek', 'likedAt'
+        ])
+        && data.userId is string && data.userId == request.auth.uid && isValidId(data.userId)
+        && isValidEntityKey(data.trackKey)
+        && data.artist is string && data.artist.size() >= 1 && data.artist.size() <= 160
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.rawTrack is string && data.rawTrack.size() >= 1 && data.rawTrack.size() <= 360
+        && data.stationId is string && data.stationId.size() >= 1 && data.stationId.size() <= 128
+        && data.stationName is string && data.stationName.size() >= 1 && data.stationName.size() <= 160
+        && data.stationGenre is string && data.stationGenre.size() <= 160
+        && data.stationCountry is string && data.stationCountry.size() <= 16
+        && data.stationBitrate is int && data.stationBitrate >= 0 && data.stationBitrate <= 10000
+        && data.hourOfDay is int && data.hourOfDay >= 0 && data.hourOfDay <= 23
+        && data.dayOfWeek is int && data.dayOfWeek >= 0 && data.dayOfWeek <= 6
+        && data.likedAt == request.time;
+    }
+
+    function isValidTrackAggregate(data) {
+      return data.keys().hasAll([
+          'trackKey', 'artist', 'title', 'likesCount',
+          'lastStationName', 'lastGenre', 'lastCountry',
+          'createdAt', 'lastLikedAt'
+        ])
+        && data.keys().hasOnly([
+          'trackKey', 'artist', 'title', 'likesCount',
+          'lastStationName', 'lastGenre', 'lastCountry',
+          'createdAt', 'lastLikedAt'
+        ])
+        && isValidEntityKey(data.trackKey)
+        && data.artist is string && data.artist.size() >= 1 && data.artist.size() <= 160
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.likesCount is int && data.likesCount >= 0 && data.likesCount <= 100000000
+        && data.lastStationName is string && data.lastStationName.size() >= 1 && data.lastStationName.size() <= 160
+        && data.lastGenre is string && data.lastGenre.size() <= 160
+        && data.lastCountry is string && data.lastCountry.size() <= 16
+        && data.createdAt is timestamp
+        && data.lastLikedAt is timestamp;
+    }
+
+    // --- Validation Blueprints: Stations ---
+    function isValidStationLike(data) {
+      return data.keys().hasAll([
+          'userId', 'stationKey', 'stationId', 'stationName', 'stationUrl',
+          'stationGenre', 'stationCountry', 'stationBitrate',
+          'hourOfDay', 'dayOfWeek', 'likedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'stationKey', 'stationId', 'stationName', 'stationUrl',
+          'stationGenre', 'stationCountry', 'stationBitrate',
+          'hourOfDay', 'dayOfWeek', 'likedAt'
+        ])
+        && data.userId is string && data.userId == request.auth.uid && isValidId(data.userId)
+        && isValidEntityKey(data.stationKey)
+        && data.stationId is string && data.stationId.size() >= 1 && data.stationId.size() <= 128
+        && data.stationName is string && data.stationName.size() >= 1 && data.stationName.size() <= 160
+        && data.stationUrl is string && data.stationUrl.size() >= 1 && data.stationUrl.size() <= 500
+        && data.stationGenre is string && data.stationGenre.size() <= 160
+        && data.stationCountry is string && data.stationCountry.size() <= 16
+        && data.stationBitrate is int && data.stationBitrate >= 0 && data.stationBitrate <= 10000
+        && data.hourOfDay is int && data.hourOfDay >= 0 && data.hourOfDay <= 23
+        && data.dayOfWeek is int && data.dayOfWeek >= 0 && data.dayOfWeek <= 6
+        && data.likedAt == request.time;
+    }
+
+    function isValidStationAggregate(data) {
+      return data.keys().hasAll([
+          'stationKey', 'stationName', 'stationUrl', 'stationGenre',
+          'stationCountry', 'likesCount', 'createdAt', 'lastLikedAt'
+        ])
+        && data.keys().hasOnly([
+          'stationKey', 'stationName', 'stationUrl', 'stationGenre',
+          'stationCountry', 'likesCount', 'createdAt', 'lastLikedAt'
+        ])
+        && isValidEntityKey(data.stationKey)
+        && data.stationName is string && data.stationName.size() >= 1 && data.stationName.size() <= 160
+        && data.stationUrl is string && data.stationUrl.size() >= 1 && data.stationUrl.size() <= 500
+        && data.stationGenre is string && data.stationGenre.size() <= 160
+        && data.stationCountry is string && data.stationCountry.size() <= 16
+        && data.likesCount is int && data.likesCount >= 0 && data.likesCount <= 100000000
+        && data.createdAt is timestamp
+        && data.lastLikedAt is timestamp;
+    }
+
+    // --- Collection: trackLikes/{likeId} ---
+    match /trackLikes/{likeId} {
+      allow get: if isSignedIn()
+        && isValidId(likeId)
+        && (
+          resource == null
+            ? likeId.matches('^' + request.auth.uid + '_[a-zA-Z0-9_\\-]+$')
+            : existing().userId == request.auth.uid
+        );
+
+      allow list: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(likeId)
+        && isValidTrackLike(incoming())
+        && likeId == (request.auth.uid + '_' + incoming().trackKey)
+        && existsAfter(/databases/$(database)/documents/tracks/$(incoming().trackKey));
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(likeId)
+        && existing().userId == request.auth.uid
+        && exists(/databases/$(database)/documents/tracks/$(existing().trackKey))
+        && getAfter(/databases/$(database)/documents/tracks/$(existing().trackKey)).data.likesCount
+           == get(/databases/$(database)/documents/tracks/$(existing().trackKey)).data.likesCount - 1;
+    }
+
+    // --- Collection: tracks/{trackKey} ---
+    match /tracks/{trackKey} {
+      allow get: if isValidEntityKey(trackKey);
+
+      allow list: if resource.data.likesCount is int && resource.data.likesCount >= 0;
+
+      allow create: if isVerifiedUser()
+        && isValidEntityKey(trackKey)
+        && isValidTrackAggregate(incoming())
+        && incoming().trackKey == trackKey
+        && incoming().likesCount == 1
+        && incoming().createdAt == request.time
+        && incoming().lastLikedAt == request.time
+        && !exists(/databases/$(database)/documents/trackLikes/$(request.auth.uid + '_' + trackKey))
+        && existsAfter(/databases/$(database)/documents/trackLikes/$(request.auth.uid + '_' + trackKey));
+
+      allow update: if isVerifiedUser()
+        && isValidEntityKey(trackKey)
+        && isValidTrackAggregate(incoming())
+        && incoming().trackKey == existing().trackKey
+        && incoming().createdAt == existing().createdAt
+        && incoming().lastLikedAt == request.time
+        && (
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'likesCount', 'artist', 'title', 'lastStationName', 'lastGenre', 'lastCountry', 'lastLikedAt'
+            ])
+            && incoming().likesCount == existing().likesCount + 1
+            && !exists(/databases/$(database)/documents/trackLikes/$(request.auth.uid + '_' + trackKey))
+            && existsAfter(/databases/$(database)/documents/trackLikes/$(request.auth.uid + '_' + trackKey))
+          ) || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'lastLikedAt'])
+            && incoming().likesCount == existing().likesCount - 1
+            && incoming().likesCount >= 0
+            && exists(/databases/$(database)/documents/trackLikes/$(request.auth.uid + '_' + trackKey))
+            && !existsAfter(/databases/$(database)/documents/trackLikes/$(request.auth.uid + '_' + trackKey))
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // --- Collection: stationLikes/{likeId} ---
+    match /stationLikes/{likeId} {
+      allow get: if isSignedIn()
+        && isValidId(likeId)
+        && (
+          resource == null
+            ? likeId.matches('^' + request.auth.uid + '_[a-zA-Z0-9_\\-]+$')
+            : existing().userId == request.auth.uid
+        );
+
+      allow list: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(likeId)
+        && isValidStationLike(incoming())
+        && likeId == (request.auth.uid + '_' + incoming().stationKey)
+        && existsAfter(/databases/$(database)/documents/stations/$(incoming().stationKey));
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(likeId)
+        && existing().userId == request.auth.uid
+        && exists(/databases/$(database)/documents/stations/$(existing().stationKey))
+        && getAfter(/databases/$(database)/documents/stations/$(existing().stationKey)).data.likesCount
+           == get(/databases/$(database)/documents/stations/$(existing().stationKey)).data.likesCount - 1;
+    }
+
+    // --- Collection: stations/{stationKey} ---
+    match /stations/{stationKey} {
+      allow get: if isValidEntityKey(stationKey);
+
+      allow list: if resource.data.likesCount is int && resource.data.likesCount >= 0;
+
+      allow create: if isVerifiedUser()
+        && isValidEntityKey(stationKey)
+        && isValidStationAggregate(incoming())
+        && incoming().stationKey == stationKey
+        && incoming().likesCount == 1
+        && incoming().createdAt == request.time
+        && incoming().lastLikedAt == request.time
+        && !exists(/databases/$(database)/documents/stationLikes/$(request.auth.uid + '_' + stationKey))
+        && existsAfter(/databases/$(database)/documents/stationLikes/$(request.auth.uid + '_' + stationKey));
+
+      allow update: if isVerifiedUser()
+        && isValidEntityKey(stationKey)
+        && isValidStationAggregate(incoming())
+        && incoming().stationKey == existing().stationKey
+        && incoming().createdAt == existing().createdAt
+        && incoming().lastLikedAt == request.time
+        && (
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'likesCount', 'stationName', 'stationUrl', 'stationGenre', 'stationCountry', 'lastLikedAt'
+            ])
+            && incoming().likesCount == existing().likesCount + 1
+            && !exists(/databases/$(database)/documents/stationLikes/$(request.auth.uid + '_' + stationKey))
+            && existsAfter(/databases/$(database)/documents/stationLikes/$(request.auth.uid + '_' + stationKey))
+          ) || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'lastLikedAt'])
+            && incoming().likesCount == existing().likesCount - 1
+            && incoming().likesCount >= 0
+            && exists(/databases/$(database)/documents/stationLikes/$(request.auth.uid + '_' + stationKey))
+            && !existsAfter(/databases/$(database)/documents/stationLikes/$(request.auth.uid + '_' + stationKey))
+          )
+        );
+
+      allow delete: if false;
+    }
+  }
+}

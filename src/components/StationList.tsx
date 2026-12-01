@@ -1,0 +1,331 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useRef, useEffect } from 'react';
+import { Star, Loader2, Signal, Play, Pause, Radio, RefreshCw } from 'lucide-react';
+import { Station } from '../types';
+import { useRadio } from '../context/RadioContext';
+import { getCountryFlag } from '../data/builtinStations';
+
+export type StationStreamStatus = 'checking' | 'ok' | 'offline';
+
+interface StationListProps {
+  stations: Station[];
+  isLoading: boolean;
+  hasMore: boolean;
+  onLoadMore: () => void;
+  onRefresh?: () => void;
+  isRefreshing?: boolean;
+  listTitle: string;
+  headingRef?: React.RefObject<HTMLDivElement | null>;
+  streamStatuses?: Record<string, StationStreamStatus>;
+  isVerifyingStreams?: boolean;
+}
+
+function getNormalizedCountryCode(code?: string): string | null {
+  if (!code) return null;
+  const upper = code.trim().toUpperCase();
+  const mapped = upper === 'UK' ? 'GB' : upper;
+  if (!/^[A-Z]{2}$/.test(mapped)) return null;
+  return mapped.toLowerCase();
+}
+
+const StreamOfflineIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M16.24 7.76a6 6 0 0 1 0 8.48" />
+    <path d="M7.76 16.24a6 6 0 0 1 0-8.48" />
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    <path d="M4.93 19.07a10 10 0 0 1 0-14.14" />
+    <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+    <line x1="3" y1="3" x2="21" y2="21" />
+  </svg>
+);
+
+export const StationList: React.FC<StationListProps> = ({
+  stations,
+  isLoading,
+  hasMore,
+  onLoadMore,
+  onRefresh,
+  isRefreshing = false,
+  listTitle,
+  headingRef,
+  streamStatuses,
+  isVerifyingStreams = false
+}) => {
+  const { currentStation, status, playStation, toggleFavorite, isFavorite } = useRadio();
+  const activeStationRef = useRef<HTMLDivElement | null>(null);
+  const isInitialMountRef = useRef(true);
+
+  // Scroll active station into view on explicit station change (skip initial mount so Hero stays visible)
+  useEffect(() => {
+    if (isInitialMountRef.current) {
+      isInitialMountRef.current = false;
+      return;
+    }
+    if (activeStationRef.current) {
+      activeStationRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest'
+      });
+    }
+  }, [currentStation?.id]);
+
+  return (
+    <div className="flex flex-col px-3 sm:px-6 pt-3 pb-6">
+      {/* Catalog Section Header */}
+      <div
+        ref={headingRef}
+        className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[var(--line)]"
+      >
+        <div className="flex items-center gap-2 min-w-0">
+          <Radio className="w-4 h-4 text-[var(--primary)] shrink-0" />
+          <h3 className="text-sm sm:text-base font-bold tracking-tight text-[var(--text)] truncate">
+            {listTitle}
+          </h3>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {isVerifyingStreams && stations.length > 0 && (
+            <Loader2
+              className="w-3.5 h-3.5 animate-spin text-[var(--primary)]"
+              aria-label="Проверка потоков"
+            />
+          )}
+          <span className="text-xs font-mono tabular-nums text-[var(--dim)]">
+            {stations.length}{' '}
+            {stations.length === 1 ? 'станция' : stations.length > 1 && stations.length < 5 ? 'станции' : 'станций'}
+          </span>
+          {onRefresh && (
+            <button
+              type="button"
+              onClick={onRefresh}
+              disabled={isRefreshing}
+              className="h-7 px-2.5 rounded-full bg-[var(--surface2)] hover:bg-[var(--primary)] text-[var(--dim)] hover:text-[var(--primary-ink)] border border-[var(--line)] hover:border-[var(--primary)] flex items-center gap-1.5 text-[11px] font-semibold transition-all cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+              title="Обновить список станций"
+              aria-label="Обновить список станций"
+            >
+              <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
+              <span>Обновить</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Station Cards Grid / List */}
+      {stations.length === 0 && !isLoading ? (
+        <div className="py-14 text-center flex flex-col items-center justify-center text-[var(--dim)] gap-2 rounded-2xl bg-[var(--surface)]/50 border border-[var(--line)]">
+          <Signal className="w-10 h-10 opacity-30 stroke-[1.5]" />
+          <p className="text-sm font-semibold text-[var(--text)]">Станции не найдены</p>
+          <p className="text-xs max-w-sm px-4">
+            Попробуйте изменить запрос, выбрать другой жанр или страну, либо переключите вкладку источника.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+          {stations.map(st => {
+            const isActive = currentStation?.url === st.url;
+            const isFav = isFavorite(st);
+            const isStationPlaying = isActive && status === 'playing';
+            const isStationLoading = isActive && status === 'loading';
+            const isStationPaused = isActive && status === 'paused';
+            const streamStatus = streamStatuses?.[st.url];
+            const flagCode = getNormalizedCountryCode(st.country);
+
+            return (
+              <div
+                key={st.id || st.url}
+                ref={isActive ? activeStationRef : null}
+                onClick={() => playStation(st)}
+                title={
+                  streamStatus === 'offline'
+                    ? `${st.name} — поток вещания не обнаружен`
+                    : isStationPlaying
+                    ? `Нажмите, чтобы остановить: ${st.name}`
+                    : isStationPaused
+                    ? `Нажмите, чтобы возобновить: ${st.name}`
+                    : `Воспроизвести: ${st.name}`
+                }
+                className={`group relative overflow-hidden flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl cursor-pointer transition-all border ${
+                  isActive
+                    ? 'bg-[var(--surface2)]/95 border-[var(--primary-line)] shadow-[0_0_20px_var(--primary-glow)]'
+                    : 'bg-[var(--surface)]/65 hover:bg-[var(--surface2)]/75 border-[var(--line)] hover:border-[var(--primary)]/35'
+                }`}
+              >
+                {/* Desktop-only translucent country flag in the 3rd quarter (50%-75%) of the card */}
+                {flagCode && (
+                  <div
+                    aria-hidden="true"
+                    className="hidden md:flex items-center justify-center pointer-events-none absolute inset-y-0 left-1/2 w-1/4 overflow-hidden select-none z-0"
+                  >
+                    <img
+                      src={`https://flagcdn.com/w320/${flagCode}.png`}
+                      alt=""
+                      loading="lazy"
+                      draggable={false}
+                      referrerPolicy="no-referrer"
+                      className={`station-flag-mask h-full w-auto max-w-full object-contain transition-opacity duration-300 saturate-[0.8] contrast-[1.06] ${
+                        isActive
+                          ? 'opacity-[0.40] group-hover:opacity-[0.48]'
+                          : 'opacity-[0.34] group-hover:opacity-[0.42]'
+                      }`}
+                      onError={e => {
+                        const parent = e.currentTarget.parentElement;
+                        if (parent) parent.style.display = 'none';
+                      }}
+                    />
+                  </div>
+                )}
+
+                {/* Station Avatar / Art */}
+                <div className="relative z-10 w-11 h-11 rounded-xl bg-[var(--surface2)] overflow-hidden shrink-0 flex items-center justify-center font-bold text-sm text-[var(--dim)] border border-[var(--line)]">
+                  {st.favicon ? (
+                    <img
+                      src={st.favicon}
+                      alt={st.name}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                      onError={e => {
+                        (e.target as HTMLElement).style.display = 'none';
+                      }}
+                    />
+                  ) : (
+                    <span>{st.name.charAt(0).toUpperCase()}</span>
+                  )}
+
+                  {/* Playing animated equalizer overlay + hover Pause icon */}
+                  {isStationPlaying && (
+                    <div className="absolute inset-0 bg-black/45 backdrop-blur-[1px] flex items-center justify-center">
+                      <div className="absolute inset-x-0 bottom-1 flex items-end justify-center gap-0.5 pb-0.5 group-hover:opacity-0 transition-opacity">
+                        <div className="w-1 bg-[var(--primary)] rounded-full animate-eq-1" />
+                        <div className="w-1 bg-[var(--primary)] rounded-full animate-eq-2" />
+                        <div className="w-1 bg-[var(--primary)] rounded-full animate-eq-3" />
+                        <div className="w-1 bg-[var(--primary)] rounded-full animate-eq-4" />
+                      </div>
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity text-white">
+                        <Pause className="w-4 h-4 fill-current" />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Loading spinner */}
+                  {isStationLoading && (
+                    <div className="absolute inset-0 bg-black/50 backdrop-blur-[1px] flex items-center justify-center text-[var(--primary)]">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    </div>
+                  )}
+
+                  {/* Paused active overlay: show play icon */}
+                  {isStationPaused && (
+                    <div className="absolute inset-0 bg-black/45 flex items-center justify-center text-white">
+                      <Play className="w-4 h-4 fill-current ml-0.5" />
+                    </div>
+                  )}
+                </div>
+
+                {/* Station Info */}
+                <div className="relative z-10 flex-1 min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className={`text-sm font-bold truncate ${
+                        isActive ? 'text-[var(--primary)]' : 'text-[var(--text)] group-hover:text-[var(--primary)]'
+                      }`}
+                    >
+                      {st.name}
+                    </span>
+                    {st.country && (
+                      <span className="text-xs shrink-0" title={st.countryName || st.country}>
+                        {getCountryFlag(st.country)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-xs text-[var(--dim)] truncate flex items-center gap-1.5 mt-0.5">
+                    <span className="truncate">{st.genre || 'Прямой эфир'}</span>
+                    {streamStatus === 'offline' ? (
+                      <>
+                        <span className="opacity-45">·</span>
+                        <span
+                          className="inline-flex items-center text-rose-400 shrink-0"
+                          title="Поток вещания не обнаружен"
+                          aria-label="Поток вещания не обнаружен"
+                        >
+                          <StreamOfflineIcon className="w-3.5 h-3.5" />
+                        </span>
+                      </>
+                    ) : streamStatus === 'checking' ? (
+                      <>
+                        <span className="opacity-45">·</span>
+                        <span
+                          className="inline-flex items-center gap-1 shrink-0 font-mono text-[11px] tabular-nums"
+                          title="Проверка потока вещания..."
+                        >
+                          <Loader2 className="w-3 h-3 animate-spin text-[var(--primary)]" />
+                          {st.bitrate > 0 && <span className="opacity-70">{st.bitrate} kbps</span>}
+                        </span>
+                      </>
+                    ) : st.bitrate > 0 ? (
+                      <>
+                        <span className="opacity-45">·</span>
+                        <span className="shrink-0 font-mono text-[11px] tabular-nums">
+                          {st.bitrate} kbps
+                        </span>
+                      </>
+                    ) : null}
+                  </div>
+                </div>
+
+                {/* Right Action: Favorite Toggle */}
+                <button
+                  type="button"
+                  onClick={e => {
+                    e.stopPropagation();
+                    toggleFavorite(st);
+                  }}
+                  className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer ${
+                    isFav
+                      ? 'text-amber-400 hover:text-amber-300 bg-amber-400/10'
+                      : 'text-[var(--dim)] hover:text-[var(--text)] opacity-50 group-hover:opacity-100 hover:bg-[var(--surface2)]'
+                  }`}
+                  title={isFav ? 'Удалить из избранного' : 'Добавить в избранное'}
+                  aria-label="В избранное"
+                >
+                  <Star className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Loading Spinner / Load More Button */}
+      {isLoading && (
+        <div className="py-8 flex items-center justify-center gap-2 text-xs text-[var(--dim)]">
+          <Loader2 className="w-4 h-4 animate-spin text-[var(--primary)]" />
+          <span>Проверка потоков и загрузка станций...</span>
+        </div>
+      )}
+
+      {hasMore && !isLoading && (
+        <div className="pt-4 pb-2 flex justify-center">
+          <button
+            type="button"
+            onClick={onLoadMore}
+            className="h-10 px-6 text-xs font-bold rounded-full bg-[var(--surface)] hover:bg-[var(--surface2)] text-[var(--text)] border border-[var(--line)] hover:border-[var(--primary-line)] transition-all shadow-sm active:scale-95 cursor-pointer"
+          >
+            Загрузить ещё станции
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};

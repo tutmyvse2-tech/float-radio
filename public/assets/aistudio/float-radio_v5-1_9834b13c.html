@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#0B0E13">
+<meta name="color-scheme" content="dark light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Float Radio">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="description" content="Интернет-радио плавающим окном: тысячи станций, страны, жанры, свой M3U, авто-название трека, таймер сна">
+<title>Float Radio — интернет-радио плавающим окном</title>
+<style>
+:root {
+  --bg: #0B0E13;
+  --surface: #141922;
+  --surface2: #1C2330;
+  --surface3: #222B3A;
+  --primary: #3DDC97;
+  --primary-ink: #07110C;
+  --primary-soft: rgba(61, 220, 151, 0.14);
+  --primary-line: rgba(61, 220, 151, 0.45);
+  --primary-glow: rgba(61, 220, 151, 0.28);
+  --accent: #7C5CFF;
+  --danger: #FF6B6B;
+  --text: #ECF1F7;
+  --dim: #8C97A8;
+  --line: #28313F;
+  --grad-top: #0F131B;
+  --toast-bg: #1B2430;
+  --bubble-bg: rgba(26, 32, 43, 0.94);
+  --scroll: #2B3543;
+  --focus-bg: #111721;
+  --logo-2: #2BB97E;
+  --star: #F5A524;
+  --radius: 14px;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="light"] {
+  --bg: #F1F4F9;
+  --surface: #FFFFFF;
+  --surface2: #EDF1F7;
+  --surface3: #E1E7F0;
+  --primary: #0E9E63;
+  --primary-ink: #FFFFFF;
+  --primary-soft: rgba(14, 158, 99, 0.12);
+  --primary-line: rgba(14, 158, 99, 0.45);
+  --primary-glow: rgba(14, 158, 99, 0.25);
+  --accent: #6248E8;
+  --danger: #E03E3E;
+  --text: #111823;
+  --dim: #5A6675;
+  --line: #DCE3EC;
+  --grad-top: #FFFFFF;
+  --toast-bg: #FFFFFF;
+  --bubble-bg: rgba(255, 255, 255, 0.95);
+  --scroll: #C3CCD9;
+  --focus-bg: #F8FAFC;
+  --logo-2: #0B8251;
+  --star: #F5A524;
+  --shadow: 0 16px 40px rgba(20, 30, 50, 0.16);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior: none;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Оптимизация для мобильных устройств (iOS iPhone и Android) */
+@media (pointer: coarse) {
+  button, .view-btn, .icon-btn, .chip, .station-row, .tab-pill, .ctrl-btn, .bubble {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* Предотвращает нежелательный зум в iOS Safari при фокусе в поле ввода */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+}
+input {
+  font: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--dim); }
+
+/* ========== ГЛАВНАЯ СТРУКТУРА ========== */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ========== ШАПКА (HEADER) — ВЕРХНЯЯ СТРОКА ========== */
+/* На любом мобильном умещается строго в одну строчку без горизонтального скролла */
+header.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 8px 8px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  z-index: 30;
+}
+@media (min-width: 640px) {
+  header.brand {
+    padding: 10px 18px;
+    gap: 10px;
+  }
+}
+
+.brand-zone {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--logo-2));
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px var(--primary-glow);
+  color: var(--primary-ink);
+}
+@media (min-width: 640px) {
+  .logo { width: 34px; height: 34px; border-radius: 10px; }
+}
+.logo svg { width: 15px; height: 15px; fill: currentColor; }
+@media (min-width: 640px) {
+  .logo svg { width: 18px; height: 18px; }
+}
+
+.brand-text {
+  min-width: 0;
+  overflow: hidden;
+}
+.brand-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+@media (min-width: 640px) {
+  .brand-title { font-size: 15px; }
+}
+.brand-badge {
+  display: none;
+  font-size: 9.5px;
+  font-weight: 600;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+@media (min-width: 768px) {
+  .brand-badge { display: inline-block; }
+}
+.brand-sub {
+  display: none;
+  margin: 1px 0 0;
+  font-size: 11px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .brand-sub { display: block; }
+}
+
+/* Переключатель видов: Станции / Плеер */
+.view-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface2);
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.view-btn {
+  padding: 4px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--dim);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .view-btn { padding: 5px 10px; font-size: 12px; }
+}
+.view-btn:hover { color: var(--text); }
+.view-btn.on {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+.view-btn svg { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
+.pulse-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 1.2s infinite;
+  display: inline-block;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+
+.view-both-btn { display: none; }
+@media (min-width: 900px) {
+  .view-both-btn { display: flex; }
+}
+
+/* Действия справа: M3U, Тема, Скачать HTML, Окно */
+.actions-zone {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .actions-zone { gap: 6px; }
+}
+
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dim);
+  transition: all 0.15s ease;
+  position: relative;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+@media (min-width: 640px) {
+  .icon-btn { width: 32px; height: 32px; border-radius: 8px; }
+}
+.icon-btn:hover { background: var(--surface3); color: var(--text); }
+.icon-btn.on {
+  background: var(--surface3);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.icon-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+.icon-btn.m3u-btn { color: var(--text); }
+.icon-btn.m3u-active {
+  background: var(--primary-soft);
+  border-color: var(--primary-line);
+  color: var(--primary);
+}
+.m3u-badge-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.m3u-label {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 3px;
+}
+@media (min-width: 640px) {
+  .icon-btn.m3u-btn { width: auto; padding: 0 8px; }
+  .m3u-label { display: inline; }
+}
+
+.btn-download-html {
+  color: var(--primary);
+}
+.btn-download-html svg { fill: currentColor; }
+
+.btn-pip {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border: none;
+}
+.btn-pip:hover { filter: brightness(1.08); background: var(--primary); color: var(--primary-ink); }
+.pip-label { display: none; font-size: 11px; font-weight: 600; margin-left: 3px; }
+@media (min-width: 640px) {
+  .btn-pip { width: auto; padding: 0 9px; }
+  .pip-label { display: inline; }
+}
+
+/* Меню */
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 5px;
+  z-index: 100;
+  min-width: 220px;
+  display: none;
+}
+.menu.on { display: block; }
+.menu-title {
+  padding: 6px 10px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text);
+  text-align: left;
+  transition: background 0.12s;
+  text-decoration: none;
+}
+.menu-item:hover { background: var(--surface2); }
+.menu-item.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.menu-item svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+.menu-sep { height: 1px; background: var(--line); margin: 4px; }
+
+/* ========== ТЕЛО ПРИЛОЖЕНИЯ ========== */
+.main-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ЛЕВАЯ КОЛОНКА (КАТАЛОГ СТАНЦИЙ) */
+.left-col {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+}
+
+/* ПРАВАЯ КОЛОНКА (ПЛЕЕР) */
+.right-col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  background: linear-gradient(180deg, var(--grad-top), var(--bg));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 16px max(24px, env(safe-area-inset-bottom));
+  position: relative;
+}
+@media (min-width: 900px) {
+  .right-col {
+    width: 380px;
+    flex-shrink: 0;
+    padding: 18px;
+  }
+}
+
+/* Управление переключением видов на мобильных и десктопах */
+@media (max-width: 899px) {
+  .app.view-stations .left-col { display: flex; width: 100%; }
+  .app.view-stations .right-col { display: none !important; }
+
+  .app.view-player .left-col { display: none !important; }
+  .app.view-player .right-col { display: flex; width: 100%; }
+}
+@media (min-width: 900px) {
+  .app.view-both .left-col { display: flex; }
+  .app.view-both .right-col { display: flex; width: 380px; }
+
+  .app.view-stations .left-col { display: flex; width: 100%; }
+  .app.view-stations .right-col { display: none !important; }
+
+  .app.view-player .left-col { display: none !important; }
+  .app.view-player .right-col { display: flex; flex: 1; width: 100%; }
+}
+
+/* ========== ПОИСК И ФИЛЬТРЫ ========== */
+.search-container {
+  padding: 7px 8px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .search-container { padding: 10px 18px; gap: 8px; }
+}
+
+.search-row-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .search-row-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+}
+
+.input-box {
+  position: relative;
+  width: 100%;
+  height: 35px;
+  border-radius: 9px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 9px;
+  transition: border-color 0.15s, background 0.15s;
+}
+@media (min-width: 640px) {
+  .input-box { height: 37px; border-radius: 10px; padding: 0 10px; }
+}
+.input-box:focus-within {
+  border-color: var(--primary);
+  background: var(--focus-bg);
+}
+.input-box svg.ico {
+  width: 14px;
+  height: 14px;
+  fill: var(--dim);
+  flex-shrink: 0;
+  margin-right: 6px;
+}
+.input-box input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font-size: 13px;
+}
+.input-box input::placeholder { color: var(--dim); font-size: 12.5px; }
+.btn-clear {
+  color: var(--dim);
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 5px;
+  display: none;
+}
+.btn-clear.show { display: block; }
+.btn-clear:hover { color: var(--text); }
+
+/* Ряд стран и жанров: на мобильных строго в одну линию с равной шириной */
+.filters-row-mobile {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .filters-row-mobile {
+    display: contents;
+  }
+}
+
+.filter-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Выпадающие списки */
+.drop-list-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 320px;
+  max-width: 90vw;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  z-index: 120;
+  display: none;
+  overflow: hidden;
+}
+.drop-list-panel.right-align {
+  left: auto;
+  right: 0;
+}
+.drop-list-panel.on { display: block; }
+
+.drop-list-scroll {
+  max-height: min(50vh, 300px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 5px;
+}
+.drop-group-header {
+  color: var(--dim);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 8px 3px;
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 2;
+}
+.drop-group-header.fav-header { color: var(--star); }
+.drop-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.drop-item:hover { background: var(--surface2); }
+.drop-item.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.item-star {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--dim);
+  font-size: 13px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.item-star:hover { background: var(--surface3); color: var(--star); }
+.item-star.on { color: var(--star); }
+.item-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+}
+
+/* Вкладки источников */
+.sources-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sources-row::-webkit-scrollbar { display: none; }
+.tab-pill {
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dim);
+  white-space: nowrap;
+  transition: all 0.12s;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.tab-pill:hover { color: var(--text); }
+.tab-pill.on {
+  background: var(--primary-soft);
+  border-color: var(--primary-line);
+  color: var(--primary);
+}
+
+/* Строка избранных жанров: ТОЛЬКО ДОБАВЛЕННЫЕ В ИЗБРАННЫЕ */
+.chips-row {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .chips-row { padding: 6px 18px; }
+}
+.chips-row::-webkit-scrollbar { display: none; }
+.chip {
+  padding: 3px 8px 3px 9px;
+  border-radius: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--dim);
+  white-space: nowrap;
+  transition: all 0.12s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.chip:hover { color: var(--text); border-color: var(--dim); }
+.chip.on {
+  background: var(--primary-soft);
+  border-color: var(--primary-line);
+  color: var(--primary);
+  font-weight: 600;
+}
+.chip-star { color: var(--star); font-size: 10px; }
+.chip-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--dim);
+  margin-left: 2px;
+  opacity: 0.6;
+}
+.chip-del:hover {
+  opacity: 1;
+  color: var(--danger);
+  background: rgba(255, 107, 107, 0.15);
+}
+
+/* ========== СПИСОК СТАНЦИЙ ========== */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px 5px;
+  color: var(--dim);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .list-header { padding: 9px 18px 5px; }
+}
+
+.stations-list {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 6px 24px;
+  min-height: 0;
+}
+@media (min-width: 640px) {
+  .stations-list { padding: 0 14px 24px; }
+}
+
+.station-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background 0.12s;
+  margin-bottom: 2px;
+}
+.station-row:hover { background: var(--surface); }
+.station-row.on { background: var(--primary-soft); }
+.station-row.on .row-name { color: var(--primary); }
+
+.row-art {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--surface2);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--dim);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+}
+.row-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.row-info {
+  flex: 1;
+  min-width: 0;
+}
+.row-name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row-sub {
+  font-size: 11px;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.row-fav {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  color: var(--dim);
+  font-size: 15px;
+  transition: all 0.15s;
+}
+.row-fav:hover { color: var(--star); background: var(--surface3); }
+.row-fav.on { color: var(--star); }
+
+.row-eq {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 12px;
+  width: 13px;
+}
+.row-eq i {
+  width: 2px;
+  background: var(--primary);
+  border-radius: 2px;
+  height: 30%;
+  animation: bounce 0.9s infinite ease-in-out;
+}
+.row-eq i:nth-child(2) { animation-delay: 0.15s; }
+.row-eq i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bounce { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+
+/* ========== МОБИЛЬНЫЙ МИНИ-ПЛЕЕР ВНИЗУ КАТАЛОГА ========== */
+.mini-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+  transition: background 0.15s;
+}
+@media (min-width: 900px) {
+  .mini-player-bar { display: none !important; }
+}
+.mini-player-bar:hover { background: var(--surface2); }
+.mini-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.mini-art {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--surface2);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dim);
+  flex-shrink: 0;
+}
+.mini-art img { width: 100%; height: 100%; object-fit: cover; }
+.mini-meta { min-width: 0; flex: 1; }
+.mini-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-sub { font-size: 10px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-play-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.mini-play-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* ========== ПАНЕЛЬ ПЛЕЕРА ========== */
+.player-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.p-station {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.p-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: var(--surface2);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--dim);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--line);
+}
+.p-logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.p-info { min-width: 0; flex: 1; }
+.p-name { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-sub { font-size: 11.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+/* Бейджи плеера: LIVE, избранное (ТОЛЬКО ЗВЕЗДОЧКА), таймер */
+.p-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--primary-line);
+}
+.live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 1s infinite;
+}
+
+/* Кнопка в избранном: ТОЛЬКО ЗВЕЗДОЧКА БЕЗ НАДПИСИ */
+.btn-fav-star {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--dim);
+  transition: all 0.15s;
+}
+.btn-fav-star:hover { background: var(--surface3); color: var(--star); }
+.btn-fav-star.on {
+  color: var(--star);
+  background: rgba(245, 165, 36, 0.12);
+  border-color: rgba(245, 165, 36, 0.4);
+}
+.btn-fav-star svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Таймер сна */
+.btn-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--dim);
+  transition: all 0.15s;
+}
+.btn-timer:hover { background: var(--surface3); color: var(--text); }
+.btn-timer.on { background: var(--primary-soft); border-color: var(--primary-line); color: var(--primary); }
+.btn-timer svg { width: 12px; height: 12px; fill: currentColor; }
+
+/* Название текущего трека */
+.p-track-box {
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s;
+  min-width: 0;
+}
+.p-track-box:hover { background: var(--surface3); }
+.p-track-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p-track-box.idle .p-track-text {
+  color: var(--dim);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* Кнопки управления */
+.p-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.ctrl-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--dim);
+  transition: all 0.15s;
+}
+.ctrl-btn:hover { background: var(--surface2); color: var(--text); }
+.ctrl-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.ctrl-play {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-ink);
+  box-shadow: 0 4px 18px var(--primary-glow);
+}
+.ctrl-play:hover { filter: brightness(1.08); background: var(--primary); color: var(--primary-ink); }
+.ctrl-play:active { transform: scale(0.96); }
+.ctrl-play svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* Регулировка громкости */
+.vol-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vol-btn {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: var(--dim);
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+.vol-btn:hover { background: var(--surface2); color: var(--text); }
+.vol-btn svg { width: 15px; height: 15px; fill: currentColor; }
+.vol-slider {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--surface3);
+  outline: none;
+  cursor: pointer;
+}
+.vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+}
+.vol-percent {
+  font-size: 10.5px;
+  color: var(--dim);
+  width: 30px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* РАЗДЕЛ ПОХОЖИЕ СТАНЦИИ */
+.similar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.similar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--dim);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.similar-carousel {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 5px;
+  scrollbar-width: thin;
+}
+.sim-card {
+  flex: 0 0 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  text-align: left;
+}
+.sim-art {
+  width: 88px;
+  height: 60px;
+  border-radius: 9px;
+  background: var(--surface2);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dim);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--line);
+  transition: box-shadow 0.15s;
+}
+.sim-card:hover .sim-art { box-shadow: 0 0 0 2px var(--primary-line); }
+.sim-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sim-title { font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sim-genre { font-size: 9px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Уведомления */
+.toast {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  z-index: 200;
+  display: none;
+  pointer-events: none;
+}
+.toast.show { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* Пузырь */
+.bubble {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  right: max(20px, env(safe-area-inset-right));
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--bubble-bg);
+  border: 2px solid var(--primary-line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: none;
+  place-items: center;
+  cursor: pointer;
+  z-index: 150;
+  backdrop-filter: blur(8px);
+  color: var(--primary);
+}
+.bubble.show { display: grid; }
+.bubble svg { width: 22px; height: 22px; fill: currentColor; }
+</style>
+</head>
+<body>
+
+<div class="app view-stations" id="app">
+  <!-- ВЕРХНЯЯ ШАПКА: Строго в одну строчку без вылезания за экран -->
+  <header class="brand">
+    <div class="brand-zone">
+      <div class="logo">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5-9h10v2H7z"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1 class="brand-title">
+          <span>Float Radio</span>
+          <span class="brand-badge">v5.2</span>
+        </h1>
+        <p class="brand-sub">Каталог радио и плавающий плеер</p>
+      </div>
+    </div>
+
+    <!-- Переключатель видов: Станции / Плеер / Вместе -->
+    <div class="view-switch" id="viewSwitch">
+      <button class="view-btn on" data-view="stations" id="btnViewStations" title="Список станций">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+        <span>Станции</span>
+      </button>
+      <button class="view-btn" data-view="player" id="btnViewPlayer" title="Плеер">
+        <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>
+        <span>Плеер</span>
+        <span class="pulse-dot" id="headerPlayingDot" style="display:none"></span>
+      </button>
+      <button class="view-btn view-both-btn" data-view="both" id="btnViewBoth" title="Оба блока">
+        <svg viewBox="0 0 24 24"><path d="M4 5v14h7V5H4zm9 0v14h7V5h-7z"/></svg>
+        <span>Вместе</span>
+      </button>
+    </div>
+
+    <!-- Действия: Скачать HTML, M3U, Тема, PiP окно -->
+    <div class="actions-zone">
+      <!-- Кнопка Скачать HTML проект -->
+      <a href="/float-radio.html" download="float-radio.html" class="icon-btn btn-download-html" id="btnDownloadHtml" title="Скачать готовый автономный файл HTML" aria-label="Скачать HTML">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+      </a>
+
+      <!-- M3U Меню -->
+      <div style="position:relative">
+        <button class="icon-btn m3u-btn" id="btnM3u" title="Плейлисты M3U">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          <span class="m3u-label">M3U</span>
+          <span class="m3u-badge-dot" id="m3uDot" style="display:none"></span>
+        </button>
+        <div class="menu" id="m3uMenu">
+          <div class="menu-title">Плейлисты M3U</div>
+          <button class="menu-item" id="m3uLoadBtn">
+            <svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+            <span>Загрузить .m3u / .m3u8...</span>
+          </button>
+          <button class="menu-item" id="m3uExportBtn">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            <span>Экспорт избранного (.m3u8)</span>
+          </button>
+          <a href="/float-radio.html" download="float-radio.html" class="menu-item" style="color:var(--primary)">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            <span>Скачать проект (1 HTML файл)</span>
+          </a>
+          <div class="menu-sep"></div>
+          <button class="menu-item" id="m3uClearBtn" style="color:var(--danger)">
+            <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+            <span>Очистить M3U</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Переключатель темы: нажата (тёмная) / отжата (светлая) -->
+      <button class="icon-btn on" id="btnTheme" title="Тёмная тема" aria-pressed="true">
+        <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 01-4.4 2.26 5.4 5.4 0 01-5.4-5.4c0-1.81.9-3.4 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      </button>
+
+      <!-- Document PiP / Вынести в окно -->
+      <button class="icon-btn btn-pip" id="btnPip" title="Вынести плеер в плавающее окно">
+        <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3h-7z"/></svg>
+        <span class="pip-label">В окно</span>
+      </button>
+
+      <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,text/plain" style="display:none">
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЕ ТЕЛО: КАТАЛОГ ИЛИ ПЛЕЕР -->
+  <main class="main-body">
+    <!-- ЛЕВАЯ КОЛОНКА: ПОИСК, ФИЛЬТРЫ И СПИСОК СТАНЦИЙ -->
+    <section class="left-col" id="leftCol">
+      <div class="search-container">
+        <!-- Поиск + Фильтры (Страны и Жанры на мобильном строго в одну строку) -->
+        <div class="search-row-inputs">
+          <!-- Поле поиска: одинаковая ширина с остальными полями -->
+          <div class="input-box">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" id="search" placeholder="Поиск станции, жанра или трека..." autocomplete="off">
+            <button class="btn-clear" id="searchClear">×</button>
+          </div>
+
+          <!-- На мобильном: Страны и Жанры рядом в одну линию -->
+          <div class="filters-row-mobile">
+            <!-- Выбор страны -->
+            <div class="filter-wrap" id="countryWrap">
+              <div class="input-box" id="countryBox">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                <input type="text" id="countrySearch" placeholder="Все страны" autocomplete="off">
+                <button class="btn-clear" id="countryClear">×</button>
+              </div>
+              <div class="drop-list-panel" id="countryDrop">
+                <div class="drop-list-scroll" id="countryList"></div>
+              </div>
+            </div>
+
+            <!-- Выбор жанра -->
+            <div class="filter-wrap" id="genreWrap">
+              <div class="input-box" id="genreBox">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>
+                <input type="text" id="genreSearch" placeholder="Все жанры" autocomplete="off">
+                <button class="btn-clear" id="genreClear">×</button>
+              </div>
+              <div class="drop-list-panel right-align" id="genreDrop">
+                <div class="drop-list-scroll" id="genreList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Вкладки категорий: Все, Избранное, История, M3U -->
+        <div class="sources-row">
+          <button class="tab-pill on" data-tab="all">Все станции</button>
+          <button class="tab-pill" data-tab="fav">Избранное (<span id="favCount">0</span>)</button>
+          <button class="tab-pill" data-tab="history">История</button>
+          <button class="tab-pill" data-tab="m3u">M3U (<span id="m3uCount">0</span>)</button>
+        </div>
+      </div>
+
+      <!-- Строка избранных жанров: ТОЛЬКО ДОБАВЛЕННЫЕ В ИЗБРАННЫЕ (все остальные удалены) -->
+      <div class="chips-row" id="chipsRow"></div>
+
+      <!-- Заголовок списка -->
+      <div class="list-header">
+        <span id="listTitle">Популярные станции</span>
+        <span id="listTotal"></span>
+      </div>
+
+      <!-- Список станций -->
+      <div class="stations-list" id="stationsList"></div>
+
+      <!-- Мобильный мини-плеер внизу: позволяет в 1 тап перейти к экрану плеера -->
+      <div class="mini-player-bar" id="miniPlayerBar" style="display:none">
+        <div class="mini-left" id="miniOpenPlayer">
+          <div class="mini-art" id="miniArt">♪</div>
+          <div class="mini-meta">
+            <div class="mini-title" id="miniTitle">Выберите станцию</div>
+            <div class="mini-sub" id="miniSub">Эфир</div>
+          </div>
+        </div>
+        <button class="mini-play-btn" id="miniPlayBtn">
+          <svg viewBox="0 0 24 24" id="miniPlayIcon"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ПРАВАЯ КОЛОНКА: ПЛЕЕР -->
+    <aside class="right-col" id="rightCol">
+      <div class="player-card">
+        <!-- Станция -->
+        <div class="p-station">
+          <div class="p-logo" id="pLogo">♪</div>
+          <div class="p-info">
+            <div class="p-name" id="pName">Ничего не играет</div>
+            <div class="p-sub" id="pSub">Выберите радиостанцию из каталога</div>
+          </div>
+        </div>
+
+        <!-- Бейджи: LIVE, Избранное (ТОЛЬКО ЗВЕЗДОЧКА), Таймер (без кнопки «Назад») -->
+        <div class="p-badges">
+          <span class="live-pill" id="livePill" style="display:none">
+            <i class="live-dot"></i> LIVE
+          </span>
+
+          <!-- Клавиша избранного: ТОЛЬКО ЗВЕЗДОЧКА БЕЗ НАДПИСИ -->
+          <button class="btn-fav-star" id="btnFav" title="В избранное" aria-label="В избранное">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </button>
+
+          <!-- Таймер сна -->
+          <button class="btn-timer" id="btnTimer" title="Таймер сна">
+            <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.96 8.96 0 002 12c0 4.97 4.03 9 9 9s9-4.03 9-9a8.96 8.96 0 00-3.97-7.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+            <span id="timerLabel">Таймер</span>
+          </button>
+        </div>
+
+        <!-- Название трека -->
+        <div class="p-track-box idle" id="trackBox" title="Кликните, чтобы скопировать">
+          <div class="p-track-text" id="trackText">Название трека появится в эфире</div>
+        </div>
+
+        <!-- Кнопки управления -->
+        <div class="p-controls">
+          <button class="ctrl-btn" id="btnPrev" title="Предыдущая станция">
+            <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6L18 6v12z"/></svg>
+          </button>
+          <button class="ctrl-btn ctrl-play" id="btnPlay" title="Играть / Пауза (Пробел)">
+            <svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="ctrl-btn" id="btnNext" title="Следующая станция">
+            <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+        </div>
+
+        <!-- Регулировка громкости -->
+        <div class="vol-row">
+          <button class="vol-btn" id="btnMute" title="Звук">
+            <svg viewBox="0 0 24 24" id="volIcon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02z"/></svg>
+          </button>
+          <input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="80">
+          <span class="vol-percent" id="volText">80%</span>
+        </div>
+
+        <!-- РАЗДЕЛ ПОХОЖИЕ СТАНЦИИ -->
+        <div class="similar-section" id="similarSection" style="display:none">
+          <div class="similar-head">
+            <span>Похожие радиостанции</span>
+            <span id="simCount">0</span>
+          </div>
+          <div class="similar-carousel" id="similarList"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Плавающий пузырь (для мобильных или фонового режима) -->
+  <div class="bubble" id="bubble" title="Развернуть плеер">
+    <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>
+  </div>
+
+  <!-- Уведомления (Toast) -->
+  <div class="toast" id="toast"></div>
+</div>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+/**
+ * Float Radio — Единый автономный HTML-файл
+ */
+(function() {
+  const BUILTIN_STATIONS = [
+    { name: "Record Deep", url: "https://radiorecord.hostingradio.ru/deep96.aacp", genre: "deep house", country: "RU", countryName: "Россия", favicon: "https://radiorecord.ru/favicon.ico" },
+    { name: "Radio Record", url: "https://radiorecord.hostingradio.ru/rr_main96.aacp", genre: "dance, edm", country: "RU", countryName: "Россия", favicon: "https://radiorecord.ru/favicon.ico" },
+    { name: "Record Chill-Out", url: "https://radiorecord.hostingradio.ru/chil96.aacp", genre: "chillout, ambient", country: "RU", countryName: "Россия", favicon: "https://radiorecord.ru/favicon.ico" },
+    { name: "Европа Плюс", url: "https://ep128.hostingradio.ru:8030/ep128.mp3", genre: "pop, hits", country: "RU", countryName: "Россия", favicon: "https://europaplus.ru/favicon.ico" },
+    { name: "DFM", url: "https://dfm.hostingradio.ru/dfm96.aacp", genre: "dance, pop", country: "RU", countryName: "Россия", favicon: "https://dfm.ru/favicon.ico" },
+    { name: "Radio Monte Carlo", url: "https://montecarlo.hostingradio.ru/montecarlo96.aacp", genre: "lounge, pop", country: "RU", countryName: "Россия", favicon: "https://montecarlo.ru/favicon.ico" },
+    { name: "Maximum", url: "https://maximum.hostingradio.ru/maximum96.aacp", genre: "rock, alternative", country: "RU", countryName: "Россия", favicon: "https://maximum.ru/favicon.ico" },
+    { name: "Relax FM", url: "https://pub0302.101.ru:8443/stream/air/aac/64/200", genre: "relax, chillout", country: "RU", countryName: "Россия", favicon: "https://relax-fm.ru/favicon.ico" },
+    { name: "BBC Radio 1", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one", genre: "top 40, pop", country: "GB", countryName: "Великобритания", favicon: "https://www.bbc.co.uk/favicon.ico" },
+    { name: "KEXP 90.3 FM", url: "https://kexp.streamguys1.com/kexp128.mp3", genre: "indie, alternative", country: "US", countryName: "США", favicon: "https://www.kexp.org/favicon.ico" },
+    { name: "Ibiza Global Radio", url: "https://listens.ibizaglobalradio.com:8024/ibizaglobalradio.mp3", genre: "electronic, house", country: "ES", countryName: "Испания", favicon: "https://ibizaglobalradio.com/favicon.ico" },
+    { name: "SomaFM Groove Salad", url: "https://ice1.somafm.com/groovesalad-128-mp3", genre: "ambient, downtempo", country: "US", countryName: "США", favicon: "https://somafm.com/favicon.ico" },
+    { name: "Radio Swiss Classic", url: "https://stream.srg-ssr.ch/m/rsc_de/mp3_128", genre: "classical", country: "CH", countryName: "Швейцария", favicon: "" },
+    { name: "FIP Radio", url: "https://stream.radiofrance.fr/fip/fip.m3u8?id=radiofrance", genre: "eclectic, jazz", country: "FR", countryName: "Франция", favicon: "" }
+  ];
+
+  const POPULAR_GENRES = ["rock", "pop", "electronic", "deep house", "dance", "ambient", "chillout", "jazz", "classical", "lofi", "hip hop", "reggae", "retro"];
+
+  const POPULAR_COUNTRIES = [
+    { code: "RU", name: "Россия" },
+    { code: "US", name: "США" },
+    { code: "GB", name: "Великобритания" },
+    { code: "DE", name: "Германия" },
+    { code: "FR", name: "Франция" },
+    { code: "IT", name: "Италия" },
+    { code: "ES", name: "Испания" },
+    { code: "CH", name: "Швейцария" },
+    { code: "FI", name: "Финляндия" },
+    { code: "NL", name: "Нидерланды" }
+  ];
+
+  // Состояние приложения: ТОЛЬКО ДОБАВЛЕННЫЕ В ИЗБРАННЫЕ ЖАНРЫ
+  const state = {
+    theme: localStorage.getItem('float_radio_theme') || 'auto',
+    activeView: (window.innerWidth < 900) ? 'stations' : 'both',
+    stations: [...BUILTIN_STATIONS],
+    apiStations: [],
+    favorites: JSON.parse(localStorage.getItem('float_fav_stations') || '[]'),
+    favGenres: (() => {
+      try {
+        const explicit = localStorage.getItem('float_fav_genres_explicit');
+        if (explicit) return JSON.parse(explicit);
+        const legacy = localStorage.getItem('float_fav_genres');
+        if (legacy) {
+          const parsed = JSON.parse(legacy);
+          const legacyDefault = ["rock","pop","electronic","deep house","jazz","ambient"];
+          if (Array.isArray(parsed) && parsed.length === legacyDefault.length && parsed.every((v, i) => v === legacyDefault[i])) {
+            return [];
+          }
+          return Array.isArray(parsed) ? parsed : [];
+        }
+        return [];
+      } catch(e) { return []; }
+    })(),
+    favCountries: JSON.parse(localStorage.getItem('float_fav_countries') || '["RU","US","GB","DE","FR","ES"]'),
+    history: JSON.parse(localStorage.getItem('float_history') || '[]'),
+    m3uStations: JSON.parse(localStorage.getItem('float_m3u_stations') || '[]'),
+    currentStation: null,
+    isPlaying: false,
+    volume: parseFloat(localStorage.getItem('float_volume') || '0.8'),
+    isMuted: false,
+    activeTab: 'all',
+    searchQuery: '',
+    selectedCountry: null,
+    selectedGenre: '',
+    timerTimeout: null,
+    timerMinutes: 0
+  };
+
+  const audio = document.getElementById('audio');
+  audio.volume = state.volume;
+
+  const UI = {
+    app: document.getElementById('app'),
+    viewSwitch: document.getElementById('viewSwitch'),
+    btnViewStations: document.getElementById('btnViewStations'),
+    btnViewPlayer: document.getElementById('btnViewPlayer'),
+    btnViewBoth: document.getElementById('btnViewBoth'),
+    headerPlayingDot: document.getElementById('headerPlayingDot'),
+    btnM3u: document.getElementById('btnM3u'),
+    m3uMenu: document.getElementById('m3uMenu'),
+    m3uDot: document.getElementById('m3uDot'),
+    m3uLoadBtn: document.getElementById('m3uLoadBtn'),
+    m3uExportBtn: document.getElementById('m3uExportBtn'),
+    m3uClearBtn: document.getElementById('m3uClearBtn'),
+    m3uFileInput: document.getElementById('m3uFileInput'),
+    btnTheme: document.getElementById('btnTheme'),
+    themeIcon: document.getElementById('themeIcon'),
+    btnPip: document.getElementById('btnPip'),
+    rightCol: document.getElementById('rightCol'),
+    search: document.getElementById('search'),
+    searchClear: document.getElementById('searchClear'),
+    countryWrap: document.getElementById('countryWrap'),
+    countryBox: document.getElementById('countryBox'),
+    countrySearch: document.getElementById('countrySearch'),
+    countryClear: document.getElementById('countryClear'),
+    countryDrop: document.getElementById('countryDrop'),
+    countryList: document.getElementById('countryList'),
+    genreWrap: document.getElementById('genreWrap'),
+    genreBox: document.getElementById('genreBox'),
+    genreSearch: document.getElementById('genreSearch'),
+    genreClear: document.getElementById('genreClear'),
+    genreDrop: document.getElementById('genreDrop'),
+    genreList: document.getElementById('genreList'),
+    chipsRow: document.getElementById('chipsRow'),
+    listTitle: document.getElementById('listTitle'),
+    listTotal: document.getElementById('listTotal'),
+    stationsList: document.getElementById('stationsList'),
+    miniPlayerBar: document.getElementById('miniPlayerBar'),
+    miniOpenPlayer: document.getElementById('miniOpenPlayer'),
+    miniArt: document.getElementById('miniArt'),
+    miniTitle: document.getElementById('miniTitle'),
+    miniSub: document.getElementById('miniSub'),
+    miniPlayBtn: document.getElementById('miniPlayBtn'),
+    miniPlayIcon: document.getElementById('miniPlayIcon'),
+    pLogo: document.getElementById('pLogo'),
+    pName: document.getElementById('pName'),
+    pSub: document.getElementById('pSub'),
+    livePill: document.getElementById('livePill'),
+    btnFav: document.getElementById('btnFav'),
+    btnTimer: document.getElementById('btnTimer'),
+    timerLabel: document.getElementById('timerLabel'),
+    trackBox: document.getElementById('trackBox'),
+    trackText: document.getElementById('trackText'),
+    btnPrev: document.getElementById('btnPrev'),
+    btnPlay: document.getElementById('btnPlay'),
+    playIcon: document.getElementById('playIcon'),
+    btnNext: document.getElementById('btnNext'),
+    btnMute: document.getElementById('btnMute'),
+    volSlider: document.getElementById('volSlider'),
+    volText: document.getElementById('volText'),
+    similarSection: document.getElementById('similarSection'),
+    similarList: document.getElementById('similarList'),
+    simCount: document.getElementById('simCount'),
+    bubble: document.getElementById('bubble'),
+    toast: document.getElementById('toast'),
+    favCount: document.getElementById('favCount'),
+    m3uCount: document.getElementById('m3uCount')
+  };
+
+  function toast(msg) {
+    UI.toast.textContent = msg;
+    UI.toast.classList.add('show');
+    clearTimeout(UI.toast._timer);
+    UI.toast._timer = setTimeout(() => UI.toast.classList.remove('show'), 2400);
+  }
+
+  const MOON_PATH = 'M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 01-4.4 2.26 5.4 5.4 0 01-5.4-5.4c0-1.81.9-3.4 2.26-4.4C12.92 3.04 12.46 3 12 3z';
+  const SUN_PATH = 'M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z';
+
+  function applyTheme(isDark) {
+    state.theme = isDark ? 'dark' : 'light';
+    localStorage.setItem('float_radio_theme', state.theme);
+    document.documentElement.setAttribute('data-theme', state.theme);
+
+    // Кнопка: нажата (темная тема), отжата - светлая тема, только всплывающая подсказка
+    UI.btnTheme.classList.toggle('on', isDark);
+    UI.btnTheme.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    UI.btnTheme.title = isDark ? 'Тёмная тема' : 'Светлая тема';
+    UI.themeIcon.querySelector('path').setAttribute('d', isDark ? MOON_PATH : SUN_PATH);
+
+    if (window._pipWin && !window._pipWin.closed && window._pipWin.document) {
+      window._pipWin.document.documentElement.setAttribute('data-theme', state.theme);
+    }
+  }
+  applyTheme(state.theme !== 'light');
+
+  UI.btnTheme.addEventListener('click', () => {
+    applyTheme(state.theme !== 'dark');
+  });
+
+  function setView(view) {
+    state.activeView = view;
+    UI.app.classList.remove('view-stations', 'view-player', 'view-both');
+    UI.app.classList.add('view-' + view);
+
+    UI.btnViewStations.classList.toggle('on', view === 'stations');
+    UI.btnViewPlayer.classList.toggle('on', view === 'player');
+    UI.btnViewBoth.classList.toggle('on', view === 'both');
+  }
+  setView(state.activeView);
+
+  UI.btnViewStations.addEventListener('click', () => setView('stations'));
+  UI.btnViewPlayer.addEventListener('click', () => setView('player'));
+  UI.btnViewBoth.addEventListener('click', () => setView('both'));
+  UI.miniOpenPlayer.addEventListener('click', () => setView('player'));
+
+  document.addEventListener('click', (e) => {
+    if (!UI.btnM3u.contains(e.target) && !UI.m3uMenu.contains(e.target)) {
+      UI.m3uMenu.classList.remove('on');
+    }
+    if (!UI.countryWrap.contains(e.target)) {
+      UI.countryDrop.classList.remove('on');
+    }
+    if (!UI.genreWrap.contains(e.target)) {
+      UI.genreDrop.classList.remove('on');
+    }
+  });
+
+  UI.btnM3u.addEventListener('click', (e) => {
+    e.stopPropagation();
+    UI.m3uMenu.classList.toggle('on');
+  });
+
+  // M3U
+  UI.m3uLoadBtn.addEventListener('click', () => {
+    UI.m3uFileInput.click();
+    UI.m3uMenu.classList.remove('on');
+  });
+
+  UI.m3uFileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      parseM3U(ev.target.result);
+      toast('M3U плейлист загружен');
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  function parseM3U(text) {
+    const lines = text.split(/\r?\n/);
+    const result = [];
+    let curName = 'M3U Станция';
+    for (let line of lines) {
+      line = line.trim();
+      if (!line) continue;
+      if (line.startsWith('#EXTINF:')) {
+        const parts = line.split(',');
+        if (parts.length > 1) curName = parts.slice(1).join(',').trim();
+      } else if (line.startsWith('http://') || line.startsWith('https://')) {
+        result.push({
+          name: curName,
+          url: line,
+          genre: 'M3U',
+          country: '',
+          countryName: 'Плейлист',
+          favicon: ''
+        });
+        curName = 'M3U Станция';
+      }
+    }
+    if (result.length > 0) {
+      state.m3uStations = result;
+      localStorage.setItem('float_m3u_stations', JSON.stringify(result));
+      updateCounts();
+      setTab('m3u');
+    }
+  }
+
+  UI.m3uClearBtn.addEventListener('click', () => {
+    state.m3uStations = [];
+    localStorage.removeItem('float_m3u_stations');
+    updateCounts();
+    UI.m3uMenu.classList.remove('on');
+    toast('M3U плейлист очищен');
+    renderStations();
+  });
+
+  UI.m3uExportBtn.addEventListener('click', () => {
+    if (state.favorites.length === 0) {
+      toast('В избранном нет станций');
+      return;
+    }
+    let m3u = '#EXTM3U\n';
+    for (let s of state.favorites) {
+      m3u += `#EXTINF:-1,${s.name}\n${s.url}\n`;
+    }
+    const blob = new Blob([m3u], { type: 'audio/x-mpegurl' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'float-radio-favorites.m3u8';
+    a.click();
+    UI.m3uMenu.classList.remove('on');
+    toast('Плейлист скачан');
+  });
+
+  // Страны
+  UI.countryBox.addEventListener('click', () => {
+    UI.countryDrop.classList.toggle('on');
+    UI.genreDrop.classList.remove('on');
+    renderCountryList();
+  });
+  UI.countrySearch.addEventListener('input', () => {
+    UI.countryDrop.classList.add('on');
+    renderCountryList();
+  });
+  UI.countryClear.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.selectedCountry = null;
+    UI.countrySearch.value = '';
+    UI.countryClear.classList.remove('show');
+    renderCountryList();
+    renderStations();
+  });
+
+  function renderCountryList() {
+    const q = UI.countrySearch.value.trim().toLowerCase();
+    const favs = POPULAR_COUNTRIES.filter(c => state.favCountries.includes(c.code) && (!q || c.name.toLowerCase().includes(q)));
+    const rest = POPULAR_COUNTRIES.filter(c => !state.favCountries.includes(c.code) && (!q || c.name.toLowerCase().includes(q)));
+
+    let html = '';
+    if (favs.length > 0) {
+      html += '<div class="drop-group-header fav-header">★ Избранные страны</div>';
+      favs.forEach(c => {
+        const isSel = state.selectedCountry && state.selectedCountry.code === c.code;
+        html += `<div class="drop-item ${isSel ? 'on' : ''}" data-code="${c.code}">
+          <span class="item-star on" data-star-country="${c.code}">★</span>
+          <span class="item-name">${c.name}</span>
+        </div>`;
+      });
+    }
+    if (rest.length > 0) {
+      html += '<div class="drop-group-header">Все страны</div>';
+      rest.forEach(c => {
+        const isSel = state.selectedCountry && state.selectedCountry.code === c.code;
+        html += `<div class="drop-item ${isSel ? 'on' : ''}" data-code="${c.code}">
+          <span class="item-star" data-star-country="${c.code}">☆</span>
+          <span class="item-name">${c.name}</span>
+        </div>`;
+      });
+    }
+    UI.countryList.innerHTML = html;
+
+    UI.countryList.querySelectorAll('.drop-item').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target.dataset.starCountry) {
+          toggleFavCountry(e.target.dataset.starCountry);
+          return;
+        }
+        const c = POPULAR_COUNTRIES.find(x => x.code === el.dataset.code);
+        state.selectedCountry = c;
+        UI.countrySearch.value = c.name;
+        UI.countryClear.classList.add('show');
+        UI.countryDrop.classList.remove('on');
+        renderStations();
+      });
+    });
+  }
+
+  function toggleFavCountry(code) {
+    if (state.favCountries.includes(code)) {
+      state.favCountries = state.favCountries.filter(x => x !== code);
+    } else {
+      state.favCountries.push(code);
+    }
+    localStorage.setItem('float_fav_countries', JSON.stringify(state.favCountries));
+    renderCountryList();
+  }
+
+  // Жанры
+  UI.genreBox.addEventListener('click', () => {
+    UI.genreDrop.classList.toggle('on');
+    UI.countryDrop.classList.remove('on');
+    renderGenreList();
+  });
+  UI.genreSearch.addEventListener('input', () => {
+    UI.genreDrop.classList.add('on');
+    renderGenreList();
+  });
+  UI.genreClear.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.selectedGenre = '';
+    UI.genreSearch.value = '';
+    UI.genreClear.classList.remove('show');
+    renderGenreList();
+    renderChips();
+    renderStations();
+  });
+
+  function renderGenreList() {
+    const q = UI.genreSearch.value.trim().toLowerCase();
+    const favs = POPULAR_GENRES.filter(g => state.favGenres.includes(g) && (!q || g.toLowerCase().includes(q)));
+    const rest = POPULAR_GENRES.filter(g => !state.favGenres.includes(g) && (!q || g.toLowerCase().includes(q)));
+
+    let html = '';
+    if (favs.length > 0) {
+      html += '<div class="drop-group-header fav-header">★ Избранные жанры</div>';
+      favs.forEach(g => {
+        const isSel = state.selectedGenre === g;
+        html += `<div class="drop-item ${isSel ? 'on' : ''}" data-genre="${g}">
+          <span class="item-star on" data-star-genre="${g}">★</span>
+          <span class="item-name">${g}</span>
+        </div>`;
+      });
+    }
+    if (rest.length > 0) {
+      html += '<div class="drop-group-header">Все жанры каталога</div>';
+      rest.forEach(g => {
+        const isSel = state.selectedGenre === g;
+        html += `<div class="drop-item ${isSel ? 'on' : ''}" data-genre="${g}">
+          <span class="item-star" data-star-genre="${g}">☆</span>
+          <span class="item-name">${g}</span>
+        </div>`;
+      });
+    }
+    UI.genreList.innerHTML = html;
+
+    UI.genreList.querySelectorAll('.drop-item').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target.dataset.starGenre) {
+          toggleFavGenre(e.target.dataset.starGenre);
+          return;
+        }
+        selectGenre(el.dataset.genre);
+        UI.genreDrop.classList.remove('on');
+      });
+    });
+  }
+
+  function toggleFavGenre(g) {
+    if (state.favGenres.includes(g)) {
+      state.favGenres = state.favGenres.filter(x => x !== g);
+      toast(`Жанр "${g}" удалён из избранных`);
+    } else {
+      state.favGenres.push(g);
+      toast(`Жанр "${g}" добавлен в избранные`);
+    }
+    localStorage.setItem('float_fav_genres_explicit', JSON.stringify(state.favGenres));
+    localStorage.setItem('float_fav_genres', JSON.stringify(state.favGenres));
+    renderGenreList();
+    renderChips();
+  }
+
+  function selectGenre(g) {
+    state.selectedGenre = g;
+    UI.genreSearch.value = g;
+    UI.genreClear.classList.toggle('show', !!g);
+    renderChips();
+    renderStations();
+  }
+
+  // Строка избранных жанров: ТОЛЬКО ДОБАВЛЕННЫЕ В ИЗБРАННЫЕ
+  function renderChips() {
+    if (state.favGenres.length === 0) {
+      UI.chipsRow.style.display = 'none';
+      UI.chipsRow.innerHTML = '';
+      return;
+    }
+    UI.chipsRow.style.display = 'flex';
+    let html = '<span style="font-size:10px;font-weight:700;color:var(--star);text-transform:uppercase;letter-spacing:0.05em;margin-right:2px">★ Избранные:</span>';
+    state.favGenres.forEach(g => {
+      const isSel = state.selectedGenre === g;
+      html += `<div class="chip ${isSel ? 'on' : ''}" data-chip="${g}">
+        <span class="chip-star">★</span>
+        <span class="chip-label">${g}</span>
+        <button class="chip-del" data-del-genre="${g}" title="Удалить из избранных">×</button>
+      </div>`;
+    });
+    UI.chipsRow.innerHTML = html;
+    UI.chipsRow.querySelectorAll('.chip').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target.dataset.delGenre) {
+          e.stopPropagation();
+          toggleFavGenre(e.target.dataset.delGenre);
+          return;
+        }
+        const g = el.dataset.chip;
+        if (state.selectedGenre === g) {
+          selectGenre('');
+        } else {
+          selectGenre(g);
+        }
+      });
+    });
+  }
+  renderChips();
+
+  // Поиск
+  UI.search.addEventListener('input', () => {
+    state.searchQuery = UI.search.value.trim().toLowerCase();
+    UI.searchClear.classList.toggle('show', !!state.searchQuery);
+    renderStations();
+  });
+  UI.searchClear.addEventListener('click', () => {
+    state.searchQuery = '';
+    UI.search.value = '';
+    UI.searchClear.classList.remove('show');
+    renderStations();
+  });
+
+  // Вкладки
+  function setTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll('.tab-pill').forEach(btn => {
+      btn.classList.toggle('on', btn.dataset.tab === tab);
+    });
+    renderStations();
+  }
+  document.querySelectorAll('.tab-pill').forEach(btn => {
+    btn.addEventListener('click', () => setTab(btn.dataset.tab));
+  });
+
+  function updateCounts() {
+    UI.favCount.textContent = state.favorites.length;
+    UI.m3uCount.textContent = state.m3uStations.length;
+    UI.m3uDot.style.display = state.m3uStations.length > 0 ? 'block' : 'none';
+  }
+  updateCounts();
+
+  function getFilteredStations() {
+    let list = [];
+    if (state.activeTab === 'fav') list = state.favorites;
+    else if (state.activeTab === 'history') list = state.history;
+    else if (state.activeTab === 'm3u') list = state.m3uStations;
+    else list = state.stations;
+
+    const q = state.searchQuery;
+    const cc = state.selectedCountry ? state.selectedCountry.code : '';
+    const g = state.selectedGenre.toLowerCase();
+
+    return list.filter(s => {
+      if (q && !s.name.toLowerCase().includes(q) && !(s.genre && s.genre.toLowerCase().includes(q))) return false;
+      if (cc && s.country !== cc) return false;
+      if (g && !(s.genre && s.genre.toLowerCase().includes(g))) return false;
+      return true;
+    });
+  }
+
+  function renderStations() {
+    const list = getFilteredStations();
+    UI.listTotal.textContent = `${list.length} станций`;
+
+    if (list.length === 0) {
+      UI.stationsList.innerHTML = '<div style="padding:24px 10px;text-align:center;color:var(--dim);font-size:13px">Ничего не найдено</div>';
+      return;
+    }
+
+    let html = '';
+    list.forEach((s, idx) => {
+      const isCur = state.currentStation && state.currentStation.url === s.url;
+      const isFav = state.favorites.some(f => f.url === s.url);
+      const initial = s.name ? s.name.charAt(0).toUpperCase() : '♪';
+
+      html += `<div class="station-row ${isCur ? 'on' : ''}" data-idx="${idx}">
+        <div class="row-art">
+          ${s.favicon ? `<img src="${s.favicon}" alt="" onerror="this.style.display='none'">` : ''}
+          <span>${initial}</span>
+        </div>
+        <div class="row-info">
+          <div class="row-name">${s.name}</div>
+          <div class="row-sub">${s.genre || s.countryName || 'Прямой эфир'}</div>
+        </div>
+        <div class="row-actions">
+          ${isCur && state.isPlaying ? '<div class="row-eq"><i></i><i></i><i></i></div>' : ''}
+          <button class="row-fav ${isFav ? 'on' : ''}" data-fav-url="${s.url}" title="В избранное">★</button>
+        </div>
+      </div>`;
+    });
+    UI.stationsList.innerHTML = html;
+
+    UI.stationsList.querySelectorAll('.station-row').forEach(row => {
+      row.addEventListener('click', (e) => {
+        if (e.target.dataset.favUrl) {
+          toggleFavoriteByUrl(e.target.dataset.favUrl);
+          return;
+        }
+        const idx = parseInt(row.dataset.idx, 10);
+        playStation(list[idx]);
+      });
+    });
+  }
+  renderStations();
+
+  function playStation(station) {
+    if (!station) return;
+    state.currentStation = station;
+    audio.src = station.url;
+    audio.play().then(() => {
+      state.isPlaying = true;
+      updatePlayUI();
+    }).catch(() => {
+      state.isPlaying = false;
+      updatePlayUI();
+    });
+
+    state.history = [station, ...state.history.filter(h => h.url !== station.url)].slice(0, 50);
+    localStorage.setItem('float_history', JSON.stringify(state.history));
+
+    updateStationUI();
+    renderSimilarStations();
+    renderStations();
+  }
+
+  function togglePlay() {
+    if (!state.currentStation) {
+      const list = getFilteredStations();
+      if (list.length > 0) playStation(list[0]);
+      return;
+    }
+    if (state.isPlaying) {
+      audio.pause();
+      state.isPlaying = false;
+    } else {
+      audio.play().then(() => {
+        state.isPlaying = true;
+      }).catch(() => {});
+    }
+    updatePlayUI();
+    renderStations();
+  }
+
+  function nextStation() {
+    const list = getFilteredStations();
+    if (list.length === 0) return;
+    const curIdx = list.findIndex(s => state.currentStation && s.url === state.currentStation.url);
+    const nextIdx = (curIdx + 1) % list.length;
+    playStation(list[nextIdx]);
+  }
+
+  function prevStation() {
+    const list = getFilteredStations();
+    if (list.length === 0) return;
+    const curIdx = list.findIndex(s => state.currentStation && s.url === state.currentStation.url);
+    const prevIdx = (curIdx - 1 + list.length) % list.length;
+    playStation(list[prevIdx]);
+  }
+
+  function updatePlayUI() {
+    const playSvg = '<path d="M8 5v14l11-7z"/>';
+    const pauseSvg = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+    UI.playIcon.innerHTML = state.isPlaying ? pauseSvg : playSvg;
+    UI.miniPlayIcon.innerHTML = state.isPlaying ? pauseSvg : playSvg;
+    UI.headerPlayingDot.style.display = state.isPlaying ? 'inline-block' : 'none';
+    UI.livePill.style.display = state.isPlaying ? 'inline-flex' : 'none';
+  }
+
+  function updateStationUI() {
+    const s = state.currentStation;
+    if (!s) return;
+    const initial = s.name ? s.name.charAt(0).toUpperCase() : '♪';
+
+    UI.pName.textContent = s.name;
+    UI.pSub.textContent = s.genre || s.countryName || 'Прямой эфир';
+    UI.pLogo.innerHTML = s.favicon ? `<img src="${s.favicon}" alt="" onerror="this.style.display='none'"><span>${initial}</span>` : `<span>${initial}</span>`;
+
+    UI.miniPlayerBar.style.display = 'flex';
+    UI.miniTitle.textContent = s.name;
+    UI.miniSub.textContent = s.genre || 'Прямой эфир';
+    UI.miniArt.innerHTML = s.favicon ? `<img src="${s.favicon}" alt="" onerror="this.style.display='none'">` : initial;
+
+    const isFav = state.favorites.some(f => f.url === s.url);
+    UI.btnFav.classList.toggle('on', isFav);
+
+    UI.trackText.textContent = `${s.name} — Прямой эфир`;
+    UI.trackBox.classList.remove('idle');
+  }
+
+  function toggleFavorite() {
+    if (!state.currentStation) return;
+    toggleFavoriteByUrl(state.currentStation.url);
+  }
+
+  function toggleFavoriteByUrl(url) {
+    const all = [...state.stations, ...state.m3uStations, ...state.history];
+    const station = all.find(s => s.url === url) || state.currentStation;
+    if (!station) return;
+
+    const idx = state.favorites.findIndex(f => f.url === url);
+    if (idx >= 0) {
+      state.favorites.splice(idx, 1);
+      toast('Удалено из избранного');
+    } else {
+      state.favorites.unshift(station);
+      toast('Добавлено в избранное');
+    }
+    localStorage.setItem('float_fav_stations', JSON.stringify(state.favorites));
+    updateCounts();
+    if (state.currentStation && state.currentStation.url === url) {
+      UI.btnFav.classList.toggle('on', idx < 0);
+    }
+    renderStations();
+  }
+
+  UI.btnFav.addEventListener('click', toggleFavorite);
+  UI.btnPlay.addEventListener('click', togglePlay);
+  UI.miniPlayBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePlay();
+  });
+  UI.btnNext.addEventListener('click', nextStation);
+  UI.btnPrev.addEventListener('click', prevStation);
+
+  // Громкость
+  UI.volSlider.addEventListener('input', () => {
+    state.volume = UI.volSlider.value / 100;
+    audio.volume = state.volume;
+    audio.muted = false;
+    state.isMuted = false;
+    UI.volText.textContent = `${UI.volSlider.value}%`;
+    localStorage.setItem('float_volume', state.volume.toString());
+  });
+
+  UI.btnMute.addEventListener('click', () => {
+    state.isMuted = !state.isMuted;
+    audio.muted = state.isMuted;
+    if (state.isMuted) {
+      UI.volText.textContent = '0%';
+      UI.volSlider.value = 0;
+    } else {
+      UI.volSlider.value = Math.round(state.volume * 100);
+      UI.volText.textContent = `${UI.volSlider.value}%`;
+    }
+  });
+
+  // Таймер сна
+  const TIMER_STEPS = [0, 15, 30, 60, 120];
+  let timerStepIdx = 0;
+  UI.btnTimer.addEventListener('click', () => {
+    timerStepIdx = (timerStepIdx + 1) % TIMER_STEPS.length;
+    const mins = TIMER_STEPS[timerStepIdx];
+    clearTimeout(state.timerTimeout);
+    if (mins === 0) {
+      UI.timerLabel.textContent = 'Таймер';
+      UI.btnTimer.classList.remove('on');
+      toast('Таймер сна выключен');
+    } else {
+      UI.timerLabel.textContent = `${mins} мин`;
+      UI.btnTimer.classList.add('on');
+      toast(`Плеер выключится через ${mins} минут`);
+      state.timerTimeout = setTimeout(() => {
+        if (state.isPlaying) {
+          togglePlay();
+          toast('Таймер сна сработал: плеер выключен');
+        }
+        UI.timerLabel.textContent = 'Таймер';
+        UI.btnTimer.classList.remove('on');
+        timerStepIdx = 0;
+      }, mins * 60 * 1000);
+    }
+  });
+
+  // Копирование названия трека
+  UI.trackBox.addEventListener('click', () => {
+    const text = UI.trackText.textContent;
+    if (text && !UI.trackBox.classList.contains('idle')) {
+      navigator.clipboard.writeText(text).then(() => toast('Название скопировано')).catch(() => {});
+    }
+  });
+
+  // Похожие станции
+  function renderSimilarStations() {
+    const cur = state.currentStation;
+    if (!cur) {
+      UI.similarSection.style.display = 'none';
+      return;
+    }
+    const all = [...state.stations, ...state.m3uStations];
+    const similar = all.filter(s => {
+      if (s.url === cur.url) return false;
+      if (cur.genre && s.genre && s.genre.toLowerCase().includes(cur.genre.toLowerCase())) return true;
+      if (cur.country && s.country === cur.country) return true;
+      return false;
+    }).slice(0, 12);
+
+    if (similar.length === 0) {
+      UI.similarSection.style.display = 'none';
+      return;
+    }
+
+    UI.similarSection.style.display = 'flex';
+    UI.simCount.textContent = similar.length;
+
+    let html = '';
+    similar.forEach((s, idx) => {
+      const initial = s.name ? s.name.charAt(0).toUpperCase() : '♪';
+      html += `<div class="sim-card" data-sim-idx="${idx}">
+        <div class="sim-art">
+          ${s.favicon ? `<img src="${s.favicon}" alt="" onerror="this.style.display='none'">` : ''}
+          <span>${initial}</span>
+        </div>
+        <div class="sim-title">${s.name}</div>
+        <div class="sim-genre">${s.genre || s.countryName || ''}</div>
+      </div>`;
+    });
+    UI.similarList.innerHTML = html;
+
+    UI.similarList.querySelectorAll('.sim-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = parseInt(card.dataset.simIdx, 10);
+        playStation(similar[idx]);
+      });
+    });
+  }
+
+  // PiP окно
+  UI.btnPip.addEventListener('click', async () => {
+    if (window.documentPictureInPicture && window.documentPictureInPicture.requestWindow) {
+      try {
+        const pipWin = await window.documentPictureInPicture.requestWindow({
+          width: 380,
+          height: 600
+        });
+
+        // Копируем все стили и шрифты
+        document.querySelectorAll('style, link[rel="stylesheet"]').forEach(node => {
+          pipWin.document.head.appendChild(node.cloneNode(true));
+        });
+
+        pipWin.document.title = 'Float Radio';
+        pipWin.document.documentElement.setAttribute('data-theme', state.theme);
+        pipWin.document.body.style.margin = '0';
+        pipWin.document.body.style.padding = '0';
+        pipWin.document.body.style.background = 'var(--bg)';
+        pipWin.document.body.style.color = 'var(--text)';
+        pipWin.document.body.style.height = '100vh';
+        pipWin.document.body.style.overflow = 'hidden';
+
+        const rightCol = UI.rightCol;
+        const parent = rightCol.parentElement;
+        const nextSib = rightCol.nextSibling;
+
+        // Создаем заглушку на основной странице
+        const placeholder = document.createElement('aside');
+        placeholder.className = 'right-col';
+        placeholder.id = 'pipPlaceholder';
+        placeholder.style.cssText = 'flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px;background:var(--surface);';
+        placeholder.innerHTML = `
+          <div style="width:48px;height:48px;border-radius:14px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;">
+            <svg style="width:24px;height:24px;fill:currentColor" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3h-7z"/></svg>
+          </div>
+          <h3 style="font-size:15px;font-weight:700;margin:0;color:var(--text)">Плеер в плавающем окне</h3>
+          <p style="font-size:12px;color:var(--dim);max-width:260px;line-height:1.4;margin:0;">Плеер активен в отдельном системном окне поверх других программ.</p>
+          <button id="btnRestorePip" style="margin-top:6px;height:36px;padding:0 16px;font-size:12px;font-weight:600;border-radius:10px;background:var(--primary);color:var(--primary-ink);border:none;cursor:pointer;">Вернуть плеер сюда</button>
+        `;
+
+        if (nextSib) parent.insertBefore(placeholder, nextSib);
+        else parent.appendChild(placeholder);
+
+        // Перемещаем живую панель плеера в PiP окно с сохранением всех слушателей
+        rightCol.style.display = 'flex';
+        rightCol.style.width = '100%';
+        rightCol.style.height = '100%';
+        rightCol.style.border = 'none';
+        rightCol.style.boxShadow = 'none';
+        pipWin.document.body.appendChild(rightCol);
+        window._pipWin = pipWin;
+
+        const restore = () => {
+          if (placeholder.parentNode) placeholder.parentNode.removeChild(placeholder);
+          rightCol.style.display = '';
+          rightCol.style.width = '';
+          rightCol.style.height = '';
+          rightCol.style.border = '';
+          rightCol.style.boxShadow = '';
+          if (nextSib) parent.insertBefore(rightCol, nextSib);
+          else parent.appendChild(rightCol);
+          window._pipWin = null;
+        };
+
+        placeholder.querySelector('#btnRestorePip').addEventListener('click', () => {
+          try { pipWin.close(); } catch(e){}
+          restore();
+        });
+
+        pipWin.addEventListener('pagehide', restore);
+        pipWin.addEventListener('unload', restore);
+
+        return;
+      } catch (err) {
+        console.warn('PiP error', err);
+      }
+    }
+    UI.bubble.classList.add('show');
+    toast('Плеер свёрнут в пузырь');
+  });
+
+  UI.bubble.addEventListener('click', () => {
+    UI.bubble.classList.remove('show');
+    setView('player');
+  });
+
+  // Загрузка живого каталога Radio Browser
+  async function fetchLiveStations() {
+    try {
+      const res = await fetch('https://de1.api.radio-browser.info/json/stations/topclick/100');
+      if (res.ok) {
+        const data = await res.json();
+        const mapped = data.map(item => ({
+          name: item.name,
+          url: item.url_resolved || item.url,
+          genre: item.tags ? item.tags.split(',')[0].trim() : '',
+          country: item.countrycode,
+          countryName: item.country,
+          favicon: item.favicon
+        }));
+        const urls = new Set(BUILTIN_STATIONS.map(s => s.url));
+        const newStations = mapped.filter(s => !urls.has(s.url));
+        state.stations = [...BUILTIN_STATIONS, ...newStations];
+        renderStations();
+      }
+    } catch(e) {}
+  }
+  fetchLiveStations();
+
+  // Drag and Drop
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const file = e.dataTransfer.files[0];
+    if (file && (file.name.endsWith('.m3u') || file.name.endsWith('.m3u8') || file.type.includes('mpegurl') || file.type.includes('text'))) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        parseM3U(ev.target.result);
+        toast('Плейлист добавлен');
+      };
+      reader.readAsText(file);
+    }
+  });
+
+  // Горячие клавиши
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      togglePlay();
+    } else if (e.key === 'ArrowRight') {
+      nextStation();
+    } else if (e.key === 'ArrowLeft') {
+      prevStation();
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
