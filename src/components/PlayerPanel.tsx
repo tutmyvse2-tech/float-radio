@@ -55,6 +55,12 @@ import {
   toggleStationLikeInDb,
   StationAggregateRecord
 } from '../services/stationLikesDb';
+import {
+  AiTrackInfoResult,
+  fetchAiRecommendations,
+  fetchAiStationDescription,
+  fetchAiTrackInfo
+} from '../services/aiProxy';
 
 interface PlayerPanelProps {
   onBackToStations?: () => void;
@@ -194,7 +200,9 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
     retryPlayback,
     playStation,
     activeQueue,
-    setActiveQueue
+    setActiveQueue,
+    favorites,
+    history
   } = useRadio();
 
   const { prevName, nextName } = useMemo(() => {
@@ -221,6 +229,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
   const [likingTrack, setLikingTrack] = useState(false);
   const [stationAggregate, setStationAggregate] = useState<StationAggregateRecord | null>(null);
   const [likingStation, setLikingStation] = useState(false);
+  const [stationDescription, setStationDescription] = useState<string | null>(null);
+  const [trackAiInfo, setTrackAiInfo] = useState<AiTrackInfoResult | null>(null);
 
   const sleepMenuRef = useRef<HTMLDivElement>(null);
   const moodCarouselRef = useRef<HTMLDivElement>(null);
@@ -301,6 +311,17 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
           ? orders[(similarTagIndexRef.current + Math.floor(similarOffsetRef.current / 40)) % orders.length]
           : 'clickcount';
 
+        const aiPromise = fetchAiRecommendations(
+          {
+            station: currentStation,
+            track,
+            favorites,
+            history,
+            excludeUrls: Array.from(excludeUrls)
+          },
+          controller.signal
+        );
+
         let list: Station[] = [];
         const startOffset = isRefresh ? similarOffsetRef.current : 0;
 
@@ -333,6 +354,41 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
           }
         } catch {
           // fallback below
+        }
+
+        const aiRecs = await aiPromise;
+        if (controller.signal.aborted) return;
+
+        if (aiRecs) {
+          if (aiRecs.stations.length > 0) {
+            list = [...aiRecs.stations, ...list];
+          }
+          if (aiRecs.tags.length > 0 && list.length < 15) {
+            try {
+              const aiTagBatch = await searchStations({
+                tag: aiRecs.tags[0],
+                limit: 20,
+                offset: 0,
+                order: orderMode
+              });
+              list = [...aiTagBatch, ...list];
+            } catch {
+              // ignore if API fails
+            }
+          }
+          if (aiRecs.queries.length > 0 && list.length < 15) {
+            try {
+              const aiQueryBatch = await searchStations({
+                name: aiRecs.queries[0],
+                limit: 15,
+                offset: 0,
+                order: orderMode
+              });
+              list = [...aiQueryBatch, ...list];
+            } catch {
+              // ignore if API fails
+            }
+          }
         }
 
         // If tag results are scarce or all already seen, pull broader matching stations
@@ -442,7 +498,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
         }
       }
     },
-    [currentStation, showToast]
+    [currentStation, showToast, favorites, history, track]
   );
 
   // Refresh Queue independently: re-verify live streams and rotate upcoming stations
@@ -566,6 +622,38 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
       setStationAggregate(record);
     });
   }, [currentStationKey]);
+
+  // Optional station description via user's AI proxy (degrades silently if unavailable)
+  useEffect(() => {
+    if (!currentStation) {
+      setStationDescription(null);
+      return;
+    }
+    const controller = new AbortController();
+    setStationDescription(null);
+    fetchAiStationDescription(currentStation, controller.signal).then(desc => {
+      if (!controller.signal.aborted && desc) {
+        setStationDescription(desc);
+      }
+    });
+    return () => controller.abort();
+  }, [currentStation?.url]);
+
+  // Optional track info via user's AI proxy (degrades silently if unavailable)
+  useEffect(() => {
+    if (!hasDetectedSong || !track) {
+      setTrackAiInfo(null);
+      return;
+    }
+    const controller = new AbortController();
+    setTrackAiInfo(null);
+    fetchAiTrackInfo(track, currentStation, controller.signal).then(info => {
+      if (!controller.signal.aborted && info) {
+        setTrackAiInfo(info);
+      }
+    });
+    return () => controller.abort();
+  }, [currentTrackKey]);
 
   const handleToggleTrackLike = async () => {
     if (!track || !hasDetectedSong || likingTrack) return;
@@ -987,6 +1075,12 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       </>
                     )}
                   </div>
+
+                  {stationDescription && (
+                    <p className="mt-1.5 text-[11px] text-slate-200/85 leading-relaxed line-clamp-2">
+                      {stationDescription}
+                    </p>
+                  )}
 
                   {/* Quick Action Toolbar: Favorite, Station Like, Sleep Timer, Copy Stream Link */}
                   <div className="flex items-center gap-1.5 mt-3 flex-wrap">
@@ -1533,6 +1627,17 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     ? 'Ожидание названия трека из потока...'
                     : 'Нажмите воспроизведение, чтобы услышать прямой эфир'}
                 </p>
+              )}
+
+              {trackAiInfo && (
+                <div className="text-[11px] text-[var(--dim)] leading-relaxed pt-1 border-t border-[var(--line)]/50">
+                  {trackAiInfo.summary && <p className="line-clamp-3">{trackAiInfo.summary}</p>}
+                  {(trackAiInfo.album || trackAiInfo.year || trackAiInfo.genre) && (
+                    <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[10.5px] font-mono text-[var(--dim)]/85">
+                      {[trackAiInfo.album, trackAiInfo.year, trackAiInfo.genre].filter(Boolean).join(' · ')}
+                    </div>
+                  )}
+                </div>
               )}
 
               {track && (
