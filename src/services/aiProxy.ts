@@ -19,16 +19,49 @@ export interface AiRecommendResult {
   queries: string[];
 }
 
+const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+const TRACK_CACHE_PREFIX = 'float_ai_track_v1:';
+const STATION_CACHE_PREFIX = 'float_ai_station_v1:';
+
 const trackInfoCache = new Map<string, AiTrackInfoResult | null>();
 const stationDescCache = new Map<string, string | null>();
 
-async function postAiProxy<T>(
+function readLocalCache<T>(key: string): T | undefined {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw) as { expiresAt: number; value: T };
+    if (!parsed || typeof parsed.expiresAt !== 'number' || Date.now() > parsed.expiresAt) {
+      localStorage.removeItem(key);
+      return undefined;
+    }
+    return parsed.value;
+  } catch {
+    return undefined;
+  }
+}
+
+function writeLocalCache<T>(key: string, value: T): void {
+  try {
+    localStorage.setItem(
+      key,
+      JSON.stringify({
+        expiresAt: Date.now() + CACHE_TTL_MS,
+        value
+      })
+    );
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+async function postAiProxy(
   endpoint: '/api/ai/track-info' | '/api/ai/describe-station' | '/api/ai/recommend',
   payload: Record<string, unknown>,
   options?: { signal?: AbortSignal; timeoutMs?: number }
-): Promise<T | null> {
+): Promise<Record<string, unknown> | null> {
   const controller = new AbortController();
-  const timeoutMs = options?.timeoutMs ?? 5000;
+  const timeoutMs = options?.timeoutMs ?? 6000;
   const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
 
   const externalSignal = options?.signal;
@@ -57,11 +90,17 @@ async function postAiProxy<T>(
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) return null;
 
-    const data = (await res.json()) as T & { ok?: boolean; error?: unknown; available?: boolean };
-    if (!data || data.available === false || data.ok === false || data.error) {
+    const json = (await res.json()) as Record<string, unknown>;
+    if (!json || json.available === false || json.ok === false || json.error) {
       return null;
     }
-    return data;
+
+    // Support both `{ ok: true, data: { ... } }` (Cloudflare Pages Function) and flat JSON objects
+    const inner = json.data;
+    if (inner && typeof inner === 'object' && !Array.isArray(inner)) {
+      return inner as Record<string, unknown>;
+    }
+    return json;
   } catch {
     return null;
   } finally {
@@ -75,6 +114,9 @@ function extractTextField(obj: Record<string, unknown>, keys: string[]): string 
     const val = obj[key];
     if (typeof val === 'string' && val.trim()) {
       return val.trim();
+    }
+    if (typeof val === 'number' && !Number.isNaN(val)) {
+      return String(val);
     }
   }
   return '';
@@ -94,29 +136,40 @@ export async function fetchAiTrackInfo(
     return trackInfoCache.get(cacheKey) || null;
   }
 
-  const data = await postAiProxy<Record<string, unknown>>(
+  const stored = readLocalCache<AiTrackInfoResult | null>(`${TRACK_CACHE_PREFIX}${cacheKey}`);
+  if (stored !== undefined) {
+    trackInfoCache.set(cacheKey, stored);
+    return stored;
+  }
+
+  const rawTrack = track.raw?.trim() || (artist ? `${artist} - ${title}` : title);
+  const data = await postAiProxy(
     '/api/ai/track-info',
     {
-      artist,
-      title,
-      raw: track.raw,
-      stationName: station?.name || '',
-      genre: station?.genre || ''
+      station: station?.name || '',
+      track: rawTrack
     },
-    { signal, timeoutMs: 5000 }
+    { signal, timeoutMs: 6000 }
   );
 
   if (!data) {
     return null;
   }
 
-  const summary = extractTextField(data, ['summary', 'info', 'description', 'text', 'trackInfo', 'result']);
+  const summary = extractTextField(data, [
+    'description_ru',
+    'summary',
+    'info',
+    'description',
+    'text',
+    'trackInfo',
+    'result'
+  ]);
   const album = extractTextField(data, ['album']);
   const year = extractTextField(data, ['year', 'releaseYear']);
   const genre = extractTextField(data, ['genre', 'style']);
 
   if (!summary && !album && !year && !genre) {
-    trackInfoCache.set(cacheKey, null);
     return null;
   }
 
@@ -127,6 +180,7 @@ export async function fetchAiTrackInfo(
     ...(genre ? { genre } : {})
   };
   trackInfoCache.set(cacheKey, result);
+  writeLocalCache(`${TRACK_CACHE_PREFIX}${cacheKey}`, result);
   return result;
 }
 
@@ -140,28 +194,41 @@ export async function fetchAiStationDescription(
     return stationDescCache.get(cacheKey) || null;
   }
 
-  const data = await postAiProxy<Record<string, unknown>>(
+  const stored = readLocalCache<string | null>(`${STATION_CACHE_PREFIX}${cacheKey}`);
+  if (stored !== undefined) {
+    stationDescCache.set(cacheKey, stored);
+    return stored;
+  }
+
+  const data = await postAiProxy(
     '/api/ai/describe-station',
     {
-      id: station.id,
       name: station.name,
-      genre: station.genre,
-      country: station.countryName || station.country,
-      countryCode: station.country,
-      bitrate: station.bitrate,
-      codec: station.codec,
-      url: station.url
+      tags: station.genre || '',
+      country: station.countryName || station.country || '',
+      language: ''
     },
-    { signal, timeoutMs: 5000 }
+    { signal, timeoutMs: 6000 }
   );
 
   if (!data) {
     return null;
   }
 
-  const description = extractTextField(data, ['description', 'summary', 'info', 'text', 'result']);
+  const description = extractTextField(data, [
+    'description_ru',
+    'short_ru',
+    'description',
+    'summary',
+    'info',
+    'text',
+    'result'
+  ]);
   const resolved = description || null;
-  stationDescCache.set(cacheKey, resolved);
+  if (resolved) {
+    stationDescCache.set(cacheKey, resolved);
+    writeLocalCache(`${STATION_CACHE_PREFIX}${cacheKey}`, resolved);
+  }
   return resolved;
 }
 
@@ -208,35 +275,18 @@ export async function fetchAiRecommendations(
   },
   signal?: AbortSignal
 ): Promise<AiRecommendResult | null> {
-  const data = await postAiProxy<Record<string, unknown>>(
+  const favoritesStr = (params.favorites || [])
+    .slice(0, 8)
+    .map(s => `${s.name}${s.genre ? ` (${s.genre})` : ''}`)
+    .join(', ');
+
+  const data = await postAiProxy(
     '/api/ai/recommend',
     {
-      station: {
-        id: params.station.id,
-        name: params.station.name,
-        genre: params.station.genre,
-        country: params.station.country,
-        countryName: params.station.countryName
-      },
-      track: params.track
-        ? {
-            artist: params.track.artist,
-            title: params.track.title
-          }
-        : null,
-      favorites: (params.favorites || []).slice(0, 8).map(s => ({
-        name: s.name,
-        genre: s.genre,
-        country: s.country
-      })),
-      history: (params.history || []).slice(0, 8).map(s => ({
-        name: s.name,
-        genre: s.genre,
-        country: s.country
-      })),
-      excludeUrls: params.excludeUrls || []
+      mood: params.station.genre || params.station.name || '',
+      favorites: favoritesStr
     },
-    { signal, timeoutMs: 4500 }
+    { signal, timeoutMs: 5000 }
   );
 
   if (!data) return null;
@@ -261,7 +311,7 @@ export async function fetchAiRecommendations(
   const tags = rawTags
     .filter((t): t is string => typeof t === 'string' && Boolean(t.trim()))
     .map(t => t.trim().toLowerCase())
-    .slice(0, 4);
+    .slice(0, 5);
 
   const rawQueries = Array.isArray(data.queries)
     ? data.queries
