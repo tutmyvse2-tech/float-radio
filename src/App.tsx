@@ -25,6 +25,7 @@ import {
   isHttpsUrl
 } from './services/radioApi';
 import { BUILTIN_STATIONS, getTagRussianLabel } from './data/builtinStations';
+import { trackGoal } from './services/analytics';
 import { CountryItem, GenreItem, SourceTab, Station, ActiveView } from './types';
 import { ExternalLink, Radio, UploadCloud } from 'lucide-react';
 
@@ -79,6 +80,7 @@ const RadioAppInner: React.FC = () => {
   const hasMountedSearchEffectRef = useRef(false);
   const refreshCycleRef = useRef(0);
   const savedVerifyRunIdRef = useRef(0);
+  const lastTrackedSearchRef = useRef('');
   const catalogHeadingRef = useRef<HTMLDivElement | null>(null);
 
   const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
@@ -346,6 +348,22 @@ const RadioAppInner: React.FC = () => {
     },
     [loadApiStations, sourceTab]
   );
+
+  // Track search goal with debounce across all tabs
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) {
+      lastTrackedSearchRef.current = '';
+      return;
+    }
+    const timer = setTimeout(() => {
+      if (trimmed !== lastTrackedSearchRef.current) {
+        lastTrackedSearchRef.current = trimmed;
+        trackGoal('search', { query: trimmed });
+      }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   // Trigger catalog search on mount and whenever searchQuery / sourceTab='all' changes
   useEffect(() => {
@@ -678,6 +696,11 @@ const RadioAppInner: React.FC = () => {
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             onSearchSubmit={() => {
+              const trimmed = searchQuery.trim();
+              if (trimmed && trimmed !== lastTrackedSearchRef.current) {
+                lastTrackedSearchRef.current = trimmed;
+                trackGoal('search', { query: trimmed });
+              }
               if (sourceTab === 'all') {
                 loadApiStations(true);
               }

@@ -12,6 +12,7 @@ import { onAuthStateChanged, User } from 'firebase/auth';
 import { auth, signInWithGooglePopup, signOutFirebase } from '../firebase';
 import { subscribeUserLikedTrackKeys } from '../services/trackLikesDb';
 import { subscribeUserLikedStationKeys } from '../services/stationLikesDb';
+import { trackGoal } from '../services/analytics';
 
 interface RadioContextType {
   currentStation: Station | null;
@@ -156,6 +157,8 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const pipWindowRef = useRef<Window | null>(null);
   const retryCountRef = useRef(0);
   const animationFrameRef = useRef<number | null>(null);
+  const favoritesRef = useRef<Station[]>(favorites);
+  favoritesRef.current = favorites;
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -458,6 +461,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         return;
       }
       if (status === 'paused') {
+        trackGoal('play', { station_id: st.id, station_name: st.name });
         setStatus('loading');
         audioRef.current
           .play()
@@ -471,6 +475,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
 
     retryCountRef.current = 0;
+    trackGoal('play', { station_id: st.id, station_name: st.name });
     setCurrentStation(st);
     setTrack(null);
     setStatus('loading');
@@ -514,6 +519,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (!audioRef.current.src || audioRef.current.src !== currentStation.url) {
         playStation(currentStation);
       } else {
+        trackGoal('play', { station_id: currentStation.id, station_name: currentStation.name });
         setStatus('loading');
         audioRef.current
           .play()
@@ -568,6 +574,10 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [favorites]);
 
   const toggleFavorite = useCallback((station: Station) => {
+    const existsInFavs = favoritesRef.current.some(s => s.url === station.url);
+    if (!existsInFavs) {
+      trackGoal('favorite', { station_id: station.id, station_name: station.name });
+    }
     setFavorites(prev => {
       const exists = prev.some(s => s.url === station.url);
       let updated: Station[];

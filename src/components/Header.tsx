@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useRadio } from '../context/RadioContext';
 import { downloadM3U } from '../services/m3uParser';
+import { trackGoal } from '../services/analytics';
 import { ActiveView } from '../types';
 
 interface HeaderProps {
@@ -170,6 +171,7 @@ export const Header: React.FC<HeaderProps> = ({
         title: 'Float Radio',
         url
       });
+      trackGoal('share', { platform: 'native' });
       setShareMenuOpen(false);
     } catch (err) {
       if (err instanceof Error && err.name === 'AbortError') return;
@@ -619,7 +621,10 @@ export const Header: React.FC<HeaderProps> = ({
                 href={`https://t.me/share/url?url=${encodedUrl}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setShareMenuOpen(false)}
+                onClick={() => {
+                  trackGoal('share', { platform: 'telegram' });
+                  setShareMenuOpen(false);
+                }}
                 className="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[var(--text)] hover:bg-[var(--surface2)] transition-colors"
               >
                 <span>Telegram</span>
@@ -629,7 +634,10 @@ export const Header: React.FC<HeaderProps> = ({
                 href={`https://vk.com/share.php?url=${encodedUrl}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setShareMenuOpen(false)}
+                onClick={() => {
+                  trackGoal('share', { platform: 'vk' });
+                  setShareMenuOpen(false);
+                }}
                 className="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[var(--text)] hover:bg-[var(--surface2)] transition-colors"
               >
                 <span>ВКонтакте</span>
@@ -639,7 +647,10 @@ export const Header: React.FC<HeaderProps> = ({
                 href={`https://wa.me/?text=${encodedUrl}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setShareMenuOpen(false)}
+                onClick={() => {
+                  trackGoal('share', { platform: 'whatsapp' });
+                  setShareMenuOpen(false);
+                }}
                 className="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[var(--text)] hover:bg-[var(--surface2)] transition-colors"
               >
                 <span>WhatsApp</span>

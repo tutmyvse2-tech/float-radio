@@ -67,5 +67,6 @@ declare global {
       requestWindow: (options?: { width?: number; height?: number }) => Promise<Window>;
       window?: Window;
     };
+    ym?: (id: number, action: string, ...args: unknown[]) => void;
   }
 }
