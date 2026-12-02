@@ -15,6 +15,7 @@ import {
 import path from "node:path";
 
 const SITE = "https://float-radio.com";
+const DEFAULT_HERO = "/seo-assets/hero-radio.jpg";
 const API_MIRRORS = [
   "https://de1.api.radio-browser.info/json",
   "https://de2.api.radio-browser.info/json",
@@ -1535,7 +1536,7 @@ function renderFaqSection(faqItems) {
   </section>`;
 }
 
-function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml, jsonLdList }) {
+function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml, jsonLdList, ogImage }) {
   const crumbsHtml = breadcrumbs
     .map((b, i) =>
       i === breadcrumbs.length - 1
@@ -1562,13 +1563,13 @@ function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml
     <meta property="og:url" content="${esc(canonical)}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
-    <meta property="og:image" content="${SITE}/og-image-v2.jpg" />
+    <meta property="og:image" content="${esc(ogImage ? (ogImage.startsWith("http") ? ogImage : SITE + ogImage) : `${SITE}/og-image-v2.jpg`)}" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:height" content="520" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
-    <meta name="twitter:image" content="${SITE}/og-image-v2.jpg" />
+    <meta name="twitter:image" content="${esc(ogImage ? (ogImage.startsWith("http") ? ogImage : SITE + ogImage) : `${SITE}/og-image-v2.jpg`)}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -2038,6 +2039,13 @@ async function main() {
     const title = `Радио ${cInfo.genitive} онлайн — слушать бесплатно | Float Radio`;
     const flag = getFlag(cc);
 
+    // Тематическая обложка страны: public/country-covers/{cc}.jpg
+    // Если файла нет — откат на общий hero.
+    const coverPath = `public/country-covers/${cc}.jpg`;
+    const countryCover = existsSync(coverPath)
+      ? `/country-covers/${cc}.jpg`
+      : DEFAULT_HERO;
+
     const neighbors = (COUNTRY_NEIGHBORS[cc] || ["us", "de", "gb", "fr"])
       .filter((n) => n !== cc && countryCodes.includes(n))
       .slice(0, 3);
@@ -2093,9 +2101,10 @@ async function main() {
         eyebrow: `${flag} ${cInfo.nameRu} · Топ-${top10.length} эфира`,
         h1: `Радио ${cInfo.genitive} онлайн`,
         subtitle,
-        image: "/seo-assets/hero-radio.jpg",
+        image: countryCover,
         badges: [`${top10.length} лучших станций`, "Высокий битрейт HTTPS", "Плавающее окно"],
       },
+      ogImage: countryCover === DEFAULT_HERO ? undefined : countryCover,
       mainHtml,
       jsonLdList: [
         {
