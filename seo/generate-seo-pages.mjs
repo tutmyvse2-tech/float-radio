@@ -752,7 +752,7 @@ function getFlag(cc) {
 // Android не рендерятся и превращаются в текст «de», поэтому не используются.
 function flagImg(cc, size = 20) {
   if (!cc || cc.length !== 2 || !/^[A-Za-z]{2}$/.test(cc)) return "";
-  return `<img class="flag-ico" src="/flags/${cc.toLowerCase()}.svg" alt="" width="${size}" height="${size}" loading="lazy" />`;
+  return `<img class="flag-ico" src="/flags/${cc.toLowerCase()}.png" alt="" width="${size}" height="${size}" loading="lazy" />`;
 }
 
 function translateTags(tagsStr, maxItems = 2) {
@@ -1618,7 +1618,7 @@ function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml
           ${hero.image ? `<img class="hero-art" src="${esc(hero.image)}" alt="${esc(hero.h1)}" />` : ""}
           <div class="hero-mask"></div>
           <div class="hero-content">
-            ${hero.eyebrow ? `<div class="eyebrow">${esc(hero.eyebrow)}</div>` : ""}
+            ${hero.eyebrow ? `<div class="eyebrow">${hero.eyebrow}</div>` : ""}
             <h1>${esc(hero.h1)}</h1>
             <p class="subtitle">${esc(hero.subtitle)}</p>
             ${hero.badges ? `<div class="hero-badges">${hero.badges.map((b) => `<span class="hero-badge">${esc(b)}</span>`).join("")}</div>` : ""}
@@ -2113,7 +2113,7 @@ async function main() {
         { name: cInfo.nameRu, path: `/country/${cc}/` },
       ],
       hero: {
-        eyebrow: `${flagImg(cc)} ${cInfo.nameRu} · Топ-${top10.length} эфира`,
+        eyebrow: `${flagImg(cc)} ${esc(cInfo.nameRu)} · Топ-${top10.length} эфира`,
         h1: `Радио ${cInfo.genitive} онлайн`,
         subtitle,
         image: countryCover,
@@ -2342,7 +2342,7 @@ async function main() {
       canonical,
       breadcrumbs,
       hero: {
-        eyebrow: `${flagImg(cc)} ${countryName} · ${bitrateNum} кбит/с HTTPS`,
+        eyebrow: `${flagImg(cc)} ${esc(countryName)} · ${bitrateNum} кбит/с HTTPS`,
         h1: `${displayTitle} — слушать онлайн`,
         subtitle: content.subtitle,
         image: heroImage,
