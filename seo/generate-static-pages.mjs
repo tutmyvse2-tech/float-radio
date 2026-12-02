@@ -302,7 +302,6 @@ const notFoundLd = `<script type="application/ld+json">
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": ${JSON.stringify(NOT_FOUND_TITLE)},
-  "url": "${SITE}/404",
   "inLanguage": "ru",
   "isPartOf": { "@type": "WebSite", "name": "${SITE_NAME}", "url": "${SITE}/" }
 }
@@ -371,7 +370,7 @@ writePage(
   head({
     title: NOT_FOUND_TITLE,
     description: NOT_FOUND_DESC,
-    canonical: `${SITE}/404`,
+    canonical: `${SITE}/404.html`,
     robots: 'noindex',
     extraLd: notFoundLd,
   }) + notFoundBody + footer()
