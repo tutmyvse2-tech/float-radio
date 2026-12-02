@@ -1634,13 +1634,27 @@ function writeOut(relDir, html) {
   writeFileSync(path.join(dir, "index.html"), html, "utf8");
 }
 
+const FORCE_COUNTRIES = [
+  "by",
+  "ec","uy","bo","hn","ke","do","fi","th","jp","lb","ng","dz",
+  "py","ee","al","sk","md","lt","gt","tz","sv","zm","pa","ni",
+  "my","ao","mw","ma","cy"
+];
+
 function getSitemapCountries() {
+  let list = [];
   if (existsSync("public/sitemap.xml")) {
     const xml = readFileSync("public/sitemap.xml", "utf8");
     const matches = [...xml.matchAll(/\/country\/([a-z]{2})</g)].map((m) => m[1]);
-    if (matches.length >= 20) return [...new Set(matches)];
+    if (matches.length >= 20) list = [...new Set(matches)];
   }
-  return Object.keys(texts.countries).slice(0, 50);
+  if (list.length === 0) {
+    list = Object.keys(texts.countries);
+  }
+  for (const cc of FORCE_COUNTRIES) {
+    if (!list.includes(cc)) list.push(cc);
+  }
+  return list;
 }
 
 function detectPrimaryGenre(station) {
@@ -1740,7 +1754,8 @@ function buildStationProseAndFaq(station, primaryGenre, validCountries) {
 // ---------------------------------------------------------------------------
 // Сбор данных из Radio Browser API с сохранением в seo/stations.json
 // ---------------------------------------------------------------------------
-async function collectAllData(countryCodes) {
+async function collectAllData(countryCodes, opts = {}) {
+  const { forceRefresh = false, onlyCountries = null } = opts;
   let cached = null;
   if (existsSync(CACHE_PATH)) {
     try {
@@ -1750,89 +1765,101 @@ async function collectAllData(countryCodes) {
     }
   }
 
-  // 1. Загружаем станции по жанрам
-  const genrePools = {};
-  await runPool(GENRE_SLUGS, 8, async (slug) => {
-    const cfg = GENRE_META[slug];
-    try {
-      const lists = await Promise.all(
-        cfg.apiTags.map((tag) =>
-          apiGet(`/stations/bytag/${encodeURIComponent(tag)}?hidebroken=true&order=votes&reverse=true&limit=40`)
-        )
-      );
-      const merged = lists
-        .flat()
-        .filter((s) => isHttps(s.url_resolved) && hasExactTag(s, cfg.exactTags) && !isSpamStation(s));
-      genrePools[slug] = merged;
-    } catch {
-      genrePools[slug] = cached?.genres?.[slug] || [];
-    }
-  });
-
-  // 2. Загружаем станции по всем 50 странам
-  const countryPools = {};
-  await runPool(countryCodes, 10, async (cc) => {
-    try {
-      const raw = await apiGet(
-        `/stations/bycountrycodeexact/${cc.toUpperCase()}?hidebroken=true&order=votes&reverse=true&limit=45`
-      );
-      countryPools[cc] = raw
-        .filter((s) => isHttps(s.url_resolved) && !isSpamStation(s))
-        .sort((a, b) => (Number(b.bitrate) > 0 ? 1 : 0) - (Number(a.bitrate) > 0 ? 1 : 0) || (b.votes || 0) - (a.votes || 0));
-    } catch {
-      countryPools[cc] = cached?.countries?.[cc] || [];
-    }
-  });
-
-  // 3. Загружаем топ-станций по голосам для топ-100 страниц станций
-  let topVoteRaw = [];
-  try {
-    const [rawVotes, grooveRes] = await Promise.all([
-      apiGet("/stations/topvote/300?hidebroken=true"),
-      apiGet(`/stations/byuuid/${GROOVE_SALAD_UUID}`),
-    ]);
-    topVoteRaw = [...(grooveRes || []), ...(rawVotes || [])];
-  } catch {
-    topVoteRaw = cached?.topVote || [];
+  // 1. Загружаем станции по жанрам (из кэша, если уже сохранены)
+  const genrePools = { ...(cached?.genres || {}) };
+  if (!onlyCountries) {
+    await runPool(GENRE_SLUGS, 8, async (slug) => {
+      if (!forceRefresh && Array.isArray(genrePools[slug]) && genrePools[slug].length > 0) {
+        return;
+      }
+      const cfg = GENRE_META[slug];
+      try {
+        const lists = await Promise.all(
+          cfg.apiTags.map((tag) =>
+            apiGet(`/stations/bytag/${encodeURIComponent(tag)}?hidebroken=true&order=votes&reverse=true&limit=40`)
+          )
+        );
+        const merged = lists
+          .flat()
+          .filter((s) => isHttps(s.url_resolved) && hasExactTag(s, cfg.exactTags) && !isSpamStation(s));
+        genrePools[slug] = merged;
+      } catch {
+        genrePools[slug] = cached?.genres?.[slug] || [];
+      }
+    });
   }
 
-  // Объединяем резервный пул из всех загруженных станций на случай нехватки в topvote
-  const allCollected = [
-    ...topVoteRaw,
-    ...Object.values(genrePools).flat(),
-    ...Object.values(countryPools).flat(),
-  ]
-    .filter((s) => s && isHttps(s.url_resolved) && !isSpamStation(s))
-    .sort((a, b) => Number(b.votes || 0) - Number(a.votes || 0));
+  // 2. Загружаем станции по странам (в пакетном режиме — только указанные, в обычном — недостающие или --refresh)
+  const countryPools = { ...(cached?.countries || {}) };
+  const targetCountryFetch = onlyCountries
+    ? onlyCountries
+    : countryCodes.filter((cc) => forceRefresh || !Array.isArray(countryPools[cc]) || countryPools[cc].length === 0);
 
-  // Гарантируем присутствие эталонной SomaFM Groove Salad первой, затем топ-99 по голосам
-  const grooveStation =
-    allCollected.find((s) => s.stationuuid === GROOVE_SALAD_UUID) || {
-      stationuuid: GROOVE_SALAD_UUID,
-      name: "SomaFM Groove Salad (128k MP3)",
-      url_resolved: "https://ice5.somafm.com/groovesalad-128-mp3",
-      homepage: "https://somafm.com/groovesalad/",
-      language: "english",
-      favicon: "https://somafm.com/img3/groovesalad-400.jpg",
-      tags: "ambient,chillout,downtempo,groove,lounge",
-      countrycode: "US",
-      bitrate: 128,
-      codec: "MP3",
-      votes: 980,
-      clickcount: 4500,
-    };
+  if (targetCountryFetch.length > 0) {
+    await runPool(targetCountryFetch, 5, async (cc) => {
+      try {
+        const raw = await apiGet(
+          `/stations/bycountrycodeexact/${cc.toUpperCase()}?hidebroken=true&order=votes&reverse=true&limit=45`
+        );
+        countryPools[cc] = raw
+          .filter((s) => isHttps(s.url_resolved) && !isSpamStation(s))
+          .sort((a, b) => (Number(b.bitrate) > 0 ? 1 : 0) - (Number(a.bitrate) > 0 ? 1 : 0) || (b.votes || 0) - (a.votes || 0));
+      } catch {
+        countryPools[cc] = cached?.countries?.[cc] || [];
+      }
+    });
+  }
 
-  const top100Stations = dedupeStations([grooveStation, ...allCollected], 100);
+  // 3. Загружаем топ-станций по голосам для топ-100 страниц станций (из кэша, если уже сохранены)
+  let top100Stations = Array.isArray(cached?.topStations) ? cached.topStations : [];
+  if (!onlyCountries && (forceRefresh || top100Stations.length < 50)) {
+    let topVoteRaw = [];
+    try {
+      const [rawVotes, grooveRes] = await Promise.all([
+        apiGet("/stations/topvote/300?hidebroken=true"),
+        apiGet(`/stations/byuuid/${GROOVE_SALAD_UUID}`),
+      ]);
+      topVoteRaw = [...(grooveRes || []), ...(rawVotes || [])];
+    } catch {
+      topVoteRaw = cached?.topVote || [];
+    }
+
+    const allCollected = [
+      ...topVoteRaw,
+      ...Object.values(genrePools).flat(),
+      ...Object.values(countryPools).flat(),
+    ]
+      .filter((s) => s && isHttps(s.url_resolved) && !isSpamStation(s))
+      .sort((a, b) => Number(b.votes || 0) - Number(a.votes || 0));
+
+    const grooveStation =
+      allCollected.find((s) => s.stationuuid === GROOVE_SALAD_UUID) || {
+        stationuuid: GROOVE_SALAD_UUID,
+        name: "SomaFM Groove Salad (128k MP3)",
+        url_resolved: "https://ice5.somafm.com/groovesalad-128-mp3",
+        homepage: "https://somafm.com/groovesalad/",
+        language: "english",
+        favicon: "https://somafm.com/img3/groovesalad-400.jpg",
+        tags: "ambient,chillout,downtempo,groove,lounge",
+        countrycode: "US",
+        bitrate: 128,
+        codec: "MP3",
+        votes: 980,
+        clickcount: 4500,
+      };
+
+    top100Stations = dedupeStations([grooveStation, ...allCollected], 100);
+  }
 
   // Сохраняем компактный кэш в seo/stations.json
   try {
-    const compactGenreCache = {};
+    const compactGenreCache = { ...(cached?.genres || {}) };
     for (const slug of GENRE_SLUGS) {
-      compactGenreCache[slug] = (genrePools[slug] || []).slice(0, 20);
+      if (genrePools[slug]) compactGenreCache[slug] = genrePools[slug].slice(0, 20);
     }
-    const compactCountryCache = {};
-    for (const cc of countryCodes) {
-      compactCountryCache[cc] = (countryPools[cc] || []).slice(0, 20);
+    const compactCountryCache = { ...(cached?.countries || {}) };
+    for (const cc of new Set([...countryCodes, ...(onlyCountries || [])])) {
+      if (countryPools[cc]) compactCountryCache[cc] = countryPools[cc].slice(0, 20);
     }
     writeFileSync(
       CACHE_PATH,
@@ -1855,24 +1882,42 @@ async function collectAllData(countryCodes) {
 // Основная генерация всех страниц
 // ---------------------------------------------------------------------------
 async function main() {
-  const countryCodes = getSitemapCountries();
-  const { genrePools, countryPools, top100Stations } = await collectAllData(countryCodes);
+  const args = process.argv.slice(2);
+  const forceRefresh = args.includes("--refresh");
+  const listCountriesOnly = args.includes("--list-countries");
+  const onlyArg = args.find((a) => a.startsWith("--only-countries="));
+  const onlyCountries = onlyArg
+    ? onlyArg.slice("--only-countries=".length).split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)
+    : null;
 
-  // Очищаем старые папки в public/genre, public/country, public/station, чтобы счётчик в dist был точным (24 / 50 / 100)
-  for (const sub of ["genre", "country", "station"]) {
-    const target = path.join("public", sub);
-    if (existsSync(target)) {
-      for (const entry of readdirSync(target)) {
-        rmSync(path.join(target, entry), { recursive: true, force: true });
+  const countryCodes = getSitemapCountries();
+  if (listCountriesOnly) {
+    console.log(JSON.stringify({ count: countryCodes.length, countryCodes }));
+    return;
+  }
+
+  const { genrePools, countryPools, top100Stations } = await collectAllData(countryCodes, {
+    forceRefresh,
+    onlyCountries,
+  });
+
+  if (!onlyCountries) {
+    // Очищаем старые папки в public/genre, public/country, public/station только при полной пересборке
+    for (const sub of ["genre", "country", "station"]) {
+      const target = path.join("public", sub);
+      if (existsSync(target)) {
+        for (const entry of readdirSync(target)) {
+          rmSync(path.join(target, entry), { recursive: true, force: true });
+        }
+      } else {
+        mkdirSync(target, { recursive: true });
       }
-    } else {
-      mkdirSync(target, { recursive: true });
     }
   }
 
-  // 1. Генерируем 24 страницы жанров
+  // 1. Генерируем 24 страницы жанров (пропускаем в режиме --only-countries)
   let genreCount = 0;
-  for (const slug of GENRE_SLUGS) {
+  for (const slug of (onlyCountries ? [] : GENRE_SLUGS)) {
     const gInfo = texts.genres[slug];
     const cfg = GENRE_META[slug];
     const curated = CURATED_BY_GENRE[slug] || [];
@@ -1949,10 +1994,13 @@ async function main() {
     genreCount++;
   }
 
-  // 2. Генерируем 50 страниц стран
+  // 2. Генерируем страницы стран
   let countryCount = 0;
+  const zeroStationCountries = [];
+  const batchCountryStats = [];
   const ruRegionNames = new Intl.DisplayNames(["ru"], { type: "region" });
-  for (const cc of countryCodes) {
+  const targetCountriesToRender = onlyCountries || countryCodes;
+  for (const cc of targetCountriesToRender) {
     let cInfo = texts.countries[cc];
     if (!cInfo) {
       const displayRu = ruRegionNames.of(cc.toUpperCase()) || cc.toUpperCase();
@@ -1984,6 +2032,8 @@ async function main() {
 
     const pool = countryPools[cc] || [];
     const top10 = dedupeStations(pool, 10);
+    if (top10.length === 0) zeroStationCountries.push(cc);
+    batchCountryStats.push(`${cc}:${top10.length}`);
     const canonical = `${SITE}/country/${cc}`;
     const title = `Радио ${cInfo.genitive} онлайн — слушать бесплатно | Float Radio`;
     const flag = getFlag(cc);
@@ -2071,6 +2121,14 @@ async function main() {
 
     writeOut(path.join("country", cc), html);
     countryCount++;
+  }
+
+  if (zeroStationCountries.length > 0) {
+    console.warn(`Countries with 0 stations: ${zeroStationCountries.join(", ")}`);
+  }
+  if (onlyCountries) {
+    console.log(`Batch generated countries (${countryCount}): ${batchCountryStats.join(", ")}`);
+    return;
   }
 
   // 3. Генерируем 100 страниц популярных станций (по голосам, только HTTPS)

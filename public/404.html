@@ -14,13 +14,13 @@
 <meta property="og:url" content="https://float-radio.com/404.html" />
 <meta property="og:title" content="Страница не найдена — Float Radio" />
 <meta property="og:description" content="Такой страницы нет. Найдите радиостанцию по названию, жанру или стране — или вернитесь в плеер Float Radio." />
-<meta property="og:image" content="https://float-radio.com/og-image.jpg" />
+<meta property="og:image" content="https://float-radio.com/og-image-v2.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Страница не найдена — Float Radio" />
 <meta name="twitter:description" content="Такой страницы нет. Найдите радиостанцию по названию, жанру или стране — или вернитесь в плеер Float Radio." />
-<meta name="twitter:image" content="https://float-radio.com/og-image.jpg" />
+<meta name="twitter:image" content="https://float-radio.com/og-image-v2.jpg" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -79,6 +79,19 @@ footer.site{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);f
 footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
 footer.site a{color:var(--muted)}
 footer.site a:hover{color:var(--accent)}
+/* «Как это работает» + скриншот */
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:6px 0 4px}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;
+  background:rgba(0,229,204,.12);color:var(--accent);font-weight:800;font-size:15px;margin-bottom:12px}
+.step h3{margin:0 0 6px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+figure.shot{margin:26px 0 0}
+figure.shot img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
+figure.shot figcaption{color:var(--muted);font-size:13px;margin-top:10px;text-align:center}
+/* hero-картинка на /about/ */
+.hero-img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);margin:6px 0 26px;box-shadow:0 24px 60px -30px rgba(0,229,204,.35)}
+@media(max-width:640px){.hero-img{border-radius:12px}}
 /* поиск на 404 */
 .search{display:flex;gap:10px;margin:8px 0 4px;flex-wrap:wrap}
 .search input{flex:1 1 260px;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:16px;font-family:inherit}
@@ -123,16 +136,20 @@ footer.site a:hover{color:var(--accent)}
 
   <h2>Популярные страны</h2>
   <div class="grid g4">
+    <a class="chip" href="/country/by/">Беларусь</a>
     <a class="chip" href="/country/ru/">Россия</a>
     <a class="chip" href="/country/de/">Германия</a>
     <a class="chip" href="/country/us/">США</a>
     <a class="chip" href="/country/fr/">Франция</a>
     <a class="chip" href="/country/gb/">Великобритания</a>
-    <a class="chip" href="/country/by/">Беларусь</a>
     <a class="chip" href="/country/ua/">Украина</a>
     <a class="chip" href="/country/pl/">Польша</a>
     <a class="chip" href="/country/it/">Италия</a>
     <a class="chip" href="/country/es/">Испания</a>
+    <a class="chip" href="/country/jp/">Япония</a>
+    <a class="chip" href="/country/fi/">Финляндия</a>
+    <a class="chip" href="/country/ec/">Эквадор</a>
+    <a class="chip" href="/country/ma/">Марокко</a>
   </div>
 
   <h2>Полезное</h2>

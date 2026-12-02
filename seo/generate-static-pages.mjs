@@ -366,16 +366,20 @@ const notFoundBody = `
 
   <h2>Популярные страны</h2>
   <div class="grid g4">
+    <a class="chip" href="/country/by/">Беларусь</a>
     <a class="chip" href="/country/ru/">Россия</a>
     <a class="chip" href="/country/de/">Германия</a>
     <a class="chip" href="/country/us/">США</a>
     <a class="chip" href="/country/fr/">Франция</a>
     <a class="chip" href="/country/gb/">Великобритания</a>
-    <a class="chip" href="/country/by/">Беларусь</a>
     <a class="chip" href="/country/ua/">Украина</a>
     <a class="chip" href="/country/pl/">Польша</a>
     <a class="chip" href="/country/it/">Италия</a>
     <a class="chip" href="/country/es/">Испания</a>
+    <a class="chip" href="/country/jp/">Япония</a>
+    <a class="chip" href="/country/fi/">Финляндия</a>
+    <a class="chip" href="/country/ec/">Эквадор</a>
+    <a class="chip" href="/country/ma/">Марокко</a>
   </div>
 
   <h2>Полезное</h2>

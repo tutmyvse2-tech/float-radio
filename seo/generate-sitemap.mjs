@@ -4,13 +4,25 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 
 const SITE = "https://float-radio.com";
-const API = "https://de1.api.radio-browser.info/json";
+const API_MIRRORS = [
+  "https://de1.api.radio-browser.info/json",
+  "https://de2.api.radio-browser.info/json",
+  "https://all.api.radio-browser.info/json",
+];
 const UA = { "User-Agent": "FloatRadio-sitemap/1.0 (contact: admin@float-radio.com)" };
 
 async function get(path) {
-  const r = await fetch(API + path, { headers: UA });
-  if (!r.ok) throw new Error(`${path}: ${r.status}`);
-  return r.json();
+  let lastErr;
+  for (const base of API_MIRRORS) {
+    try {
+      const r = await fetch(base + path, { headers: UA, signal: AbortSignal.timeout(10000) });
+      if (r.ok) return await r.json();
+      lastErr = new Error(`${base}${path}: ${r.status}`);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error(`Failed ${path}`);
 }
 
 const GENRES = [
@@ -37,9 +49,25 @@ const [allCountries, topClick, topVote] = await Promise.all([
   get(`/stations/topvote/500?hidebroken=true`),
 ]);
 
+const FORCE_COUNTRIES = [
+  // Беларусь
+  "by",
+  // Новые страны (отобраны по реальному HTTPS-каталогу)
+  "ec","uy","bo","hn","ke","do","fi","th","jp","lb","ng","dz",
+  "py","ee","al","sk","md","lt","gt","tz","sv","zm","pa","ni",
+  "my","ao","mw","ma","cy"
+];
+
 for (const c of allCountries) {
   if (c.iso_3166_1 && c.stationcount > 20) {
     push(`${SITE}/country/${c.iso_3166_1.toLowerCase()}`, 0.7, "weekly");
+  }
+}
+
+// Страны ниже порога, но с рабочим HTTPS-каталогом
+for (const cc of FORCE_COUNTRIES) {
+  if (!urls.some((u) => u.loc === `${SITE}/country/${cc}`)) {
+    push(`${SITE}/country/${cc}`, 0.7, "weekly");
   }
 }
 
