@@ -27,8 +27,7 @@ const push = (loc, priority = 0.5, changefreq = "weekly") =>
   urls.push({ loc, priority, changefreq, lastmod: new Date().toISOString().slice(0, 10) });
 
 push(`${SITE}/`, 1.0, "daily");
-push(`${SITE}/about`, 0.3, "monthly");
-push(`${SITE}/m3u`, 0.4, "monthly");
+push(`${SITE}/about/`, 0.3, "monthly");
 
 for (const g of GENRES) push(`${SITE}/genre/${encodeURIComponent(g)}`, 0.8, "daily");
 
