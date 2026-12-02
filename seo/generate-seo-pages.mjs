@@ -1,10 +1,17 @@
-// Генератор эталонных SEO-страниц для float-radio.com (3 эталонные страницы)
+// Генератор SEO-страниц для float-radio.com по утверждённому эталонному шаблону:
+// - 24 жанра: public/genre/{slug}/index.html
+// - 50 стран из sitemap: public/country/{code}/index.html
+// - Топ-100 станций по голосам (только HTTPS): public/station/{slug}-{id8}/index.html
 // Запуск: node seo/generate-seo-pages.mjs
-// Обновляет ТОЛЬКО:
-//   1. public/genre/jazz/index.html
-//   2. public/country/de/index.html
-//   3. public/station/somafm-groove-salad-128k-mp3-960cf833/index.html
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from "node:fs";
+import {
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+  copyFileSync,
+  existsSync,
+  rmSync,
+  readdirSync,
+} from "node:fs";
 import path from "node:path";
 
 const SITE = "https://float-radio.com";
@@ -14,23 +21,38 @@ const API_MIRRORS = [
   "https://all.api.radio-browser.info/json",
 ];
 const UA = { "User-Agent": "FloatRadio-SEO/1.0 (contact: admin@float-radio.com)" };
+const CACHE_PATH = "seo/stations.json";
+const GROOVE_SALAD_UUID = "960cf833-0601-11e8-ae97-52543be04c81";
 
 const texts = JSON.parse(readFileSync("seo/texts.json", "utf8"));
 
-// Копируем нужные изображения из src/assets/images в public/seo-assets/ для статических HTML
+// Копируем все нужные изображения жанров и hero из src/assets/images в public/seo-assets/
 const ASSET_COPIES = {
   "hero-radio.jpg": "src/assets/images/hero_radio_listener_1795785327290.jpg",
-  "card-jazz.jpg": "src/assets/images/card_jazz_lounge_1795785330353.jpg",
-  "card-electronic.jpg": "src/assets/images/card_electronic_dreams_1795785330282.jpg",
-  "card-chillout.jpg": "src/assets/images/card_chill_zone_1795785329864.jpg",
-  "card-ambient.jpg": "src/assets/images/card_ambient_space_1795788236110.jpg",
-  "card-blues.jpg": "src/assets/images/card_midnight_blues_1795788238093.jpg",
-  "card-soul.jpg": "src/assets/images/card_funk_groove_1795788238938.jpg",
   "card-rock.jpg": "src/assets/images/card_rock_vibes_1795785327885.jpg",
   "card-pop.jpg": "src/assets/images/card_pop_hits_1795788237347.jpg",
+  "card-jazz.jpg": "src/assets/images/card_jazz_lounge_1795785330353.jpg",
+  "card-electronic.jpg": "src/assets/images/card_electronic_dreams_1795785330282.jpg",
   "card-house.jpg": "src/assets/images/card_deep_house_1795788237105.jpg",
-  "card-classical.jpg": "src/assets/images/card_classic_symphony_1795788237693.jpg",
+  "card-techno.jpg": "src/assets/images/card_techno_pulse_1795788236467.jpg",
   "card-lofi.jpg": "src/assets/images/card_lofi_beats_1795788235248.jpg",
+  "card-chillout.jpg": "src/assets/images/card_chill_zone_1795785329864.jpg",
+  "card-ambient.jpg": "src/assets/images/card_ambient_space_1795788236110.jpg",
+  "card-classical.jpg": "src/assets/images/card_classic_symphony_1795788237693.jpg",
+  "card-blues.jpg": "src/assets/images/card_midnight_blues_1795788238093.jpg",
+  "card-funk.jpg": "src/assets/images/card_funk_groove_1795788238938.jpg",
+  "card-reggae.jpg": "src/assets/images/card_reggae_sun_1795788238380.jpg",
+  "card-hip-hop.jpg": "src/assets/images/card_hiphop_flow_1795788239770.jpg",
+  "card-indie.jpg": "src/assets/images/card_indie_waves_1795788307523.jpg",
+  "card-metal.jpg": "src/assets/images/card_heavy_metal_1795788241024.jpg",
+  "card-synthwave.jpg": "src/assets/images/card_neon_synthwave_1795788234288.jpg",
+  "card-oldies.jpg": "src/assets/images/card_retro_gold_1795788240120.jpg",
+  "card-dance.jpg": "src/assets/images/mood_aurora_vivid_1795991944793.jpg",
+  "card-trance.jpg": "src/assets/images/mood_ocean_luminous_1795991944387.jpg",
+  "card-drum-and-bass.jpg": "src/assets/images/mood_sonic_wave_bright_1795991946117.jpg",
+  "card-soul.jpg": "src/assets/images/mood_night_chill_bright_1795991945269.jpg",
+  "card-country.jpg": "src/assets/images/mood_sunset_glow_1795991946893.jpg",
+  "card-latin.jpg": "src/assets/images/mood_sunset_glow_1795991946893.jpg",
 };
 
 mkdirSync("public/seo-assets", { recursive: true });
@@ -41,14 +63,564 @@ for (const [destName, srcPath] of Object.entries(ASSET_COPIES)) {
 }
 
 const TAG_RU = {
-  "rock": "Рок", "classic rock": "Классический рок", "alternative rock": "Альт-рок", "indie rock": "Инди-рок",
-  "pop": "Поп", "jazz": "Джаз", "smooth jazz": "Смус-джаз", "smoothjazz": "Смус-джаз", "swing": "Свинг",
-  "big band": "Биг-бэнд", "instrumental": "Инструментал", "electronic": "Электроника", "electro": "Электро",
-  "dance": "Танцевальная", "house": "Хаус", "techno": "Техно", "trance": "Транс", "chillout": "Чилаут",
-  "ambient": "Эмбиент", "downtempo": "Даунтемпо", "lounge": "Лаунж", "groove": "Грув", "sleep": "Для сна",
-  "oldies": "Ретро", "70s": "70-е", "80s": "80-е", "90s": "90-е", "news": "Новости", "culture": "Культура",
-  "classical": "Классика", "blues": "Блюз", "soul": "Соул", "funk": "Фанк", "easy listening": "Лёгкая музыка",
-  "hits": "Хиты", "variety": "Разное", "space": "Спейс", "chill": "Чилл", "psybient": "Псайбиент",
+  "rock": "Рок",
+  "classic rock": "Классический рок",
+  "alternative rock": "Альт-рок",
+  "alternative": "Альтернатива",
+  "indie rock": "Инди-рок",
+  "indie": "Инди",
+  "pop": "Поп",
+  "jazz": "Джаз",
+  "smooth jazz": "Смус-джаз",
+  "smoothjazz": "Смус-джаз",
+  "swing": "Свинг",
+  "big band": "Биг-бэнд",
+  "instrumental": "Инструментал",
+  "electronic": "Электроника",
+  "electronica": "Электроника",
+  "electro": "Электро",
+  "dance": "Танцевальная",
+  "house": "Хаус",
+  "deep house": "Дип-хаус",
+  "tech house": "Тек-хаус",
+  "techno": "Техно",
+  "minimal": "Минимал",
+  "trance": "Транс",
+  "psytrance": "Псайтранс",
+  "chillout": "Чилаут",
+  "chill": "Чилл",
+  "ambient": "Эмбиент",
+  "downtempo": "Даунтемпо",
+  "lounge": "Лаунж",
+  "lofi": "Lo-Fi",
+  "lo-fi": "Lo-Fi",
+  "groove": "Грув",
+  "sleep": "Для сна",
+  "oldies": "Ретро",
+  "60s": "60-е",
+  "70s": "70-е",
+  "80s": "80-е",
+  "90s": "90-е",
+  "news": "Новости",
+  "talk": "Разговорное",
+  "culture": "Культура",
+  "classical": "Классика",
+  "symphony": "Симфония",
+  "opera": "Опера",
+  "blues": "Блюз",
+  "soul": "Соул",
+  "rnb": "R&B",
+  "funk": "Фанк",
+  "disco": "Диско",
+  "reggae": "Регги",
+  "dub": "Даб",
+  "hip-hop": "Хип-хоп",
+  "hiphop": "Хип-хоп",
+  "rap": "Рэп",
+  "metal": "Метал",
+  "heavy metal": "Хеви-метал",
+  "hard rock": "Хард-рок",
+  "synthwave": "Синтвейв",
+  "retrowave": "Ретровейв",
+  "drum and bass": "Драм-н-бейс",
+  "dnb": "DnB",
+  "jungle": "Джангл",
+  "country": "Кантри",
+  "americana": "Американа",
+  "folk": "Фолк",
+  "latin": "Латина",
+  "salsa": "Сальса",
+  "bachata": "Бачата",
+  "easy listening": "Лёгкая музыка",
+  "hits": "Хиты",
+  "variety": "Разное",
+  "space": "Спейс",
+  "psybient": "Псайбиент",
+};
+
+const GENRE_META = {
+  "rock": {
+    img: "/seo-assets/card-rock.jpg",
+    apiTags: ["rock", "classic rock"],
+    exactTags: ["rock", "classic rock", "hard rock", "alternative rock", "indie rock", "punk rock", "progressive rock", "soft rock"],
+    subtitle: "Классический рок, альтернатива, хард-рок и живые гитарные сеты в круглосуточном эфире.",
+    relatedGenres: ["metal", "indie", "blues"],
+    relatedCountries: ["us", "gb", "de"],
+  },
+  "pop": {
+    img: "/seo-assets/card-pop.jpg",
+    apiTags: ["pop", "top 40"],
+    exactTags: ["pop", "europop", "synthpop", "dance pop", "adult contemporary", "top 40", "hits"],
+    subtitle: "Мировые чарты, новинки поп-сцены, европейский мейнстрим и проверенные радиохиты.",
+    relatedGenres: ["dance", "electronic", "oldies"],
+    relatedCountries: ["us", "gb", "fr"],
+  },
+  "jazz": {
+    img: "/seo-assets/card-jazz.jpg",
+    apiTags: ["jazz", "smooth jazz"],
+    exactTags: ["jazz", "smooth jazz", "smoothjazz", "vocal jazz", "acid jazz", "swing", "bebop"],
+    subtitle: "Свинг, смус-джаз, бибоп, босса-нова и живые импровизации из США, Швейцарии и Франции в прямом эфире.",
+    relatedGenres: ["blues", "soul", "chillout"],
+    relatedCountries: ["ch", "us", "fr"],
+  },
+  "electronic": {
+    img: "/seo-assets/card-electronic.jpg",
+    apiTags: ["electronic", "electronica"],
+    exactTags: ["electronic", "electronica", "electro", "idm", "edm", "breakbeat", "downtempo"],
+    subtitle: "IDM, брейкбит, электро и авторские сеты независимых электронных радиостанций мира.",
+    relatedGenres: ["house", "techno", "synthwave"],
+    relatedCountries: ["de", "fr", "nl"],
+  },
+  "house": {
+    img: "/seo-assets/card-house.jpg",
+    apiTags: ["house", "deep house"],
+    exactTags: ["house", "deep house", "tech house", "progressive house", "electro house", "soulful house", "funky house"],
+    subtitle: "Дип-хаус, тек-хаус, соулфул-хаус и нон-стоп клубные диджейские сеты без пауз.",
+    relatedGenres: ["techno", "electronic", "dance"],
+    relatedCountries: ["de", "gb", "nl"],
+  },
+  "techno": {
+    img: "/seo-assets/card-techno.jpg",
+    apiTags: ["techno", "minimal"],
+    exactTags: ["techno", "minimal techno", "detroit techno", "industrial techno", "melodic techno", "acid techno", "minimal"],
+    subtitle: "Берлинское и детройтское техно, минимал и гипнотические рейв-потоки высокого битрейта.",
+    relatedGenres: ["house", "trance", "electronic"],
+    relatedCountries: ["de", "nl", "be"],
+  },
+  "lofi": {
+    img: "/seo-assets/card-lofi.jpg",
+    apiTags: ["lofi", "lo-fi"],
+    exactTags: ["lofi", "lo-fi", "lofi hiphop", "lofi hip-hop", "chillhop", "study", "beats"],
+    subtitle: "Тёплый виниловый треск, чиллхоп и мягкие инструментальные биты для учёбы, кодинга и отдыха.",
+    relatedGenres: ["chillout", "ambient", "hip-hop"],
+    relatedCountries: ["us", "fr", "de"],
+  },
+  "chillout": {
+    img: "/seo-assets/card-chillout.jpg",
+    apiTags: ["chillout", "chill", "lounge"],
+    exactTags: ["chillout", "chill", "chill out", "lounge", "downtempo", "easy listening"],
+    subtitle: "Спокойный лаунж, даунтемпо и мелодичный чилаут без лишнего шума и суеты.",
+    relatedGenres: ["ambient", "lofi", "jazz"],
+    relatedCountries: ["us", "de", "ch"],
+  },
+  "ambient": {
+    img: "/seo-assets/card-ambient.jpg",
+    apiTags: ["ambient", "space"],
+    exactTags: ["ambient", "dark ambient", "space", "drone", "psybient", "sleep", "meditation", "new age"],
+    subtitle: "Космические звуковые ландшафты, дрон, спейс-эмбиент и атмосферные полотна для фокуса и сна.",
+    relatedGenres: ["chillout", "lofi", "classical"],
+    relatedCountries: ["us", "de", "gb"],
+  },
+  "classical": {
+    img: "/seo-assets/card-classical.jpg",
+    apiTags: ["classical", "symphony"],
+    exactTags: ["classical", "classical music", "symphony", "opera", "baroque", "chamber", "piano"],
+    subtitle: "Симфонические оркестры, камерная классика, опера и барокко в чистом студийном звучании.",
+    relatedGenres: ["jazz", "ambient", "oldies"],
+    relatedCountries: ["ch", "at", "de"],
+  },
+  "blues": {
+    img: "/seo-assets/card-blues.jpg",
+    apiTags: ["blues"],
+    exactTags: ["blues", "electric blues", "chicago blues", "delta blues", "blues rock", "rhythm and blues"],
+    subtitle: "Чикагский блюз, гитарная классика, соул-блюз и редкие записи легенд жанра.",
+    relatedGenres: ["jazz", "rock", "soul"],
+    relatedCountries: ["us", "gb", "ca"],
+  },
+  "funk": {
+    img: "/seo-assets/card-funk.jpg",
+    apiTags: ["funk"],
+    exactTags: ["funk", "funky", "nu-funk", "p-funk", "boogie", "disco funk"],
+    subtitle: "Живой грув, духовые секции, слэп-бас и классика танцевального фанка 70-х и наших дней.",
+    relatedGenres: ["soul", "jazz", "hip-hop"],
+    relatedCountries: ["us", "fr", "gb"],
+  },
+  "reggae": {
+    img: "/seo-assets/card-reggae.jpg",
+    apiTags: ["reggae", "dub"],
+    exactTags: ["reggae", "roots reggae", "dub", "dancehall", "ska", "lovers rock"],
+    subtitle: "Рутс-регги, гипнотический даб, ска и солнечные карибские ритмы круглый год.",
+    relatedGenres: ["funk", "soul", "latin"],
+    relatedCountries: ["gb", "fr", "us"],
+  },
+  "hip-hop": {
+    img: "/seo-assets/card-hip-hop.jpg",
+    apiTags: ["hip-hop", "hiphop", "rap"],
+    exactTags: ["hip-hop", "hiphop", "hip hop", "rap", "old school rap", "boom bap", "trap"],
+    subtitle: "Олдскул бум-бэп, фристайлы, свежий западный и европейский рэп и урбан-миксы.",
+    relatedGenres: ["lofi", "soul", "funk"],
+    relatedCountries: ["us", "fr", "gb"],
+  },
+  "indie": {
+    img: "/seo-assets/card-indie.jpg",
+    apiTags: ["indie", "indie rock"],
+    exactTags: ["indie", "indie rock", "indie pop", "alternative", "shoegaze", "post-punk", "college radio"],
+    subtitle: "Независимые студенческие и авторские радиостанции с гитарным инди, дрим-попом и новинками.",
+    relatedGenres: ["rock", "electronic", "lofi"],
+    relatedCountries: ["us", "gb", "fr"],
+  },
+  "metal": {
+    img: "/seo-assets/card-metal.jpg",
+    apiTags: ["metal", "heavy metal"],
+    exactTags: ["metal", "heavy metal", "thrash metal", "death metal", "black metal", "power metal", "symphonic metal", "progressive metal"],
+    subtitle: "Хеви-метал, трэш, пауэр, дум и экстремальная тяжёлая сцена без компромиссов.",
+    relatedGenres: ["rock", "indie", "punk".replace("punk", "synthwave")],
+    relatedCountries: ["de", "se", "us"],
+  },
+  "synthwave": {
+    img: "/seo-assets/card-synthwave.jpg",
+    apiTags: ["synthwave", "retrowave"],
+    exactTags: ["synthwave", "retrowave", "outrun", "darksynth", "chillwave", "vaporwave", "80s"],
+    subtitle: "Неоновые синтезаторы 80-х, аутран, дарксинт и саундтреки ночного киберпанка.",
+    relatedGenres: ["electronic", "oldies", "techno"],
+    relatedCountries: ["fi".replace("fi", "us"), "se", "de"],
+  },
+  "oldies": {
+    img: "/seo-assets/card-oldies.jpg",
+    apiTags: ["oldies", "80s", "70s"],
+    exactTags: ["oldies", "50s", "60s", "70s", "80s", "classic hits", "golden oldies", "retro"],
+    subtitle: "Золотые хиты 60-х, 70-х и 80-х, диско, соул и классика поп-музыки прошлых десятилетий.",
+    relatedGenres: ["pop", "rock", "soul"],
+    relatedCountries: ["us", "gb", "de"],
+  },
+  "dance": {
+    img: "/seo-assets/card-dance.jpg",
+    apiTags: ["dance", "eurodance"],
+    exactTags: ["dance", "eurodance", "edm", "club", "club dance", "dance pop"],
+    subtitle: "Танцевальные чарты, евродэнс, клубные ремиксы и энергичные сеты для вечеринки и тренировок.",
+    relatedGenres: ["house", "trance", "pop"],
+    relatedCountries: ["de", "nl", "ro"],
+  },
+  "trance": {
+    img: "/seo-assets/card-trance.jpg",
+    apiTags: ["trance", "psytrance"],
+    exactTags: ["trance", "uplifting trance", "progressive trance", "psytrance", "vocal trance", "goa"],
+    subtitle: "Аплифтинг-транс, прогрессив, вокал-транс и многочасовые диджейские радиошоу.",
+    relatedGenres: ["techno", "dance", "house"],
+    relatedCountries: ["nl", "de", "gb"],
+  },
+  "drum and bass": {
+    img: "/seo-assets/card-drum-and-bass.jpg",
+    apiTags: ["drum and bass", "dnb"],
+    exactTags: ["drum and bass", "drum & bass", "dnb", "liquid funk", "jungle", "neurofunk", "bass"],
+    subtitle: "Ликвид-фанк, джангл, нейрофанк и скоростные ломаные ритмы 170+ BPM в прямом эфире.",
+    relatedGenres: ["electronic", "techno", "dub".replace("dub", "house")],
+    relatedCountries: ["gb", "nl", "ru"],
+  },
+  "soul": {
+    img: "/seo-assets/card-soul.jpg",
+    apiTags: ["soul", "rnb"],
+    exactTags: ["soul", "neo soul", "motown", "rnb", "r&b", "classic soul", "northern soul"],
+    subtitle: "Мотаун, нео-соул, тёплый R&B и душевные вокальные партии от классиков и новых голосов.",
+    relatedGenres: ["funk", "jazz", "blues"],
+    relatedCountries: ["us", "gb", "fr"],
+  },
+  "country": {
+    img: "/seo-assets/card-country.jpg",
+    apiTags: ["country", "americana"],
+    exactTags: ["country", "classic country", "americana", "bluegrass", "folk", "alt-country"],
+    subtitle: "Классическое и современное кантри, американа, блюграсс и акустические баллады из Нэшвилла и Техаса.",
+    relatedGenres: ["blues", "rock", "oldies"],
+    relatedCountries: ["us", "ca", "au"],
+  },
+  "latin": {
+    img: "/seo-assets/card-latin.jpg",
+    apiTags: ["latin", "salsa"],
+    exactTags: ["latin", "salsa", "bachata", "reggaeton", "latin pop", "merengue", "cumbia", "bossa nova"],
+    subtitle: "Сальса, бачата, кумбия, реггетон и зажигательные мелодии Латинской Америки и Испании.",
+    relatedGenres: ["reggae", "pop", "dance"],
+    relatedCountries: ["es", "mx", "co"],
+  },
+};
+
+const GENRE_SLUGS = Object.keys(GENRE_META);
+
+const CURATED_BY_GENRE = {
+  rock: [
+    {
+      stationuuid: "kexp-seattle",
+      name: "KEXP 90.3 FM Seattle",
+      url_resolved: "https://kexp-mp3-128.streamguys1.com/kexp128.mp3",
+      favicon: "",
+      tags: "indie,alternative,rock,live",
+      countrycode: "US",
+      bitrate: 128,
+      codec: "MP3",
+    },
+    {
+      stationuuid: "fip-rock",
+      name: "FIP Rock",
+      url_resolved: "https://icecast.radiofrance.fr/fiprock-midfi.mp3",
+      favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
+      tags: "rock,post-punk,alternative",
+      countrycode: "FR",
+      bitrate: 128,
+      codec: "MP3",
+    },
+    {
+      stationuuid: "radioparadise-rock",
+      name: "Radio Paradise (Rock Mix)",
+      url_resolved: "https://stream.radioparadise.com/rock-320",
+      favicon: "https://radioparadise.com/graphics/rp_logo_300.png",
+      tags: "classic rock,indie rock",
+      countrycode: "US",
+      bitrate: 320,
+      codec: "MP3",
+    },
+  ],
+  pop: [
+    {
+      stationuuid: "swiss-pop",
+      name: "Radio Swiss Pop",
+      url_resolved: "https://stream.srg-ssr.ch/m/rsp/mp3_128",
+      favicon: "https://www.radioswisspop.ch/static/img/meta/rsp_social_share_1200x630.png",
+      tags: "pop,hits,easy listening",
+      countrycode: "CH",
+      bitrate: 128,
+      codec: "MP3",
+    },
+  ],
+  jazz: [
+    {
+      stationuuid: "766a0b33-3936-458b-ab92-db8500dccaf9",
+      name: "Radio Swiss Jazz",
+      url_resolved: "https://stream.srg-ssr.ch/m/rsj/mp3_128",
+      favicon: "https://www.radioswissjazz.ch/static/img/meta/rsj_social_share_1200x630.png",
+      tags: "jazz,swing,blues,soul",
+      countrycode: "CH",
+      bitrate: 128,
+      codec: "MP3",
+    },
+    {
+      stationuuid: "fip-jazz",
+      name: "FIP Jazz",
+      url_resolved: "https://icecast.radiofrance.fr/fipjazz-midfi.mp3",
+      favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
+      tags: "jazz,fusion,bebop",
+      countrycode: "FR",
+      bitrate: 128,
+      codec: "MP3",
+    },
+    {
+      stationuuid: "0eb3dbcf-05f7-480e-83f4-7718102a4820",
+      name: "SmoothJazz.com Global",
+      url_resolved: "https://smoothjazz.cdnstream1.com/2585_128.mp3",
+      favicon: "https://www.smoothjazz.com/sites/default/files/theme/sj-circle-logo.png",
+      tags: "smooth jazz,jazz",
+      countrycode: "US",
+      bitrate: 128,
+      codec: "MP3",
+    },
+    {
+      stationuuid: "960c7c81-0601-11e8-ae97-52543be04c81",
+      name: "SomaFM Secret Agent",
+      url_resolved: "https://ice5.somafm.com/secretagent-128-mp3",
+      favicon: "https://somafm.com/img3/secretagent-400.jpg",
+      tags: "jazz,lounge,downtempo",
+      countrycode: "US",
+      bitrate: 128,
+      codec: "MP3",
+    },
+  ],
+  electronic: [
+    {
+      stationuuid: "fip-electro",
+      name: "FIP Electro",
+      url_resolved: "https://icecast.radiofrance.fr/fipelectro-midfi.mp3",
+      favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
+      tags: "electronic,house,techno,idm",
+      countrycode: "FR",
+      bitrate: 128,
+      codec: "MP3",
+    },
+    {
+      stationuuid: "somafm-defcon",
+      name: "SomaFM DEF CON Radio",
+      url_resolved: "https://ice5.somafm.com/defcon-128-mp3",
+      favicon: "https://somafm.com/img3/defcon-400.png",
+      tags: "electronic,idm",
+      countrycode: "US",
+      bitrate: 128,
+      codec: "MP3",
+    },
+  ],
+  chillout: [
+    {
+      stationuuid: GROOVE_SALAD_UUID,
+      name: "SomaFM Groove Salad",
+      url_resolved: "https://ice5.somafm.com/groovesalad-128-mp3",
+      favicon: "https://somafm.com/img3/groovesalad-400.jpg",
+      tags: "chillout,ambient,downtempo",
+      countrycode: "US",
+      bitrate: 128,
+      codec: "MP3",
+    },
+    {
+      stationuuid: "radioparadise-mellow",
+      name: "Radio Paradise (Mellow Mix)",
+      url_resolved: "https://stream.radioparadise.com/mellow-320",
+      favicon: "https://radioparadise.com/graphics/rp_logo_300.png",
+      tags: "chillout,ambient,easy listening",
+      countrycode: "US",
+      bitrate: 320,
+      codec: "MP3",
+    },
+  ],
+  ambient: [
+    {
+      stationuuid: "960e3746-0601-11e8-ae97-52543be04c81",
+      name: "SomaFM Drone Zone",
+      url_resolved: "https://ice5.somafm.com/dronezone-128-mp3",
+      favicon: "https://somafm.com/img3/dronezone-400.jpg",
+      tags: "ambient,space",
+      countrycode: "US",
+      bitrate: 128,
+      codec: "MP3",
+    },
+    {
+      stationuuid: "ambient-sleeping-pill",
+      name: "Ambient Sleeping Pill",
+      url_resolved: "https://radio.stereoscenic.com/asp-h",
+      favicon: "",
+      tags: "ambient,sleep,downtempo",
+      countrycode: "US",
+      bitrate: 256,
+      codec: "MP3",
+    },
+    {
+      stationuuid: GROOVE_SALAD_UUID,
+      name: "SomaFM Groove Salad",
+      url_resolved: "https://ice5.somafm.com/groovesalad-128-mp3",
+      favicon: "https://somafm.com/img3/groovesalad-400.jpg",
+      tags: "ambient,chillout,downtempo",
+      countrycode: "US",
+      bitrate: 128,
+      codec: "MP3",
+    },
+  ],
+  classical: [
+    {
+      stationuuid: "swiss-classic",
+      name: "Radio Swiss Classic",
+      url_resolved: "https://stream.srg-ssr.ch/m/rsc_de/mp3_128",
+      favicon: "https://www.radioswissclassic.ch/static/img/meta/rsc_social_share_1200x630.png",
+      tags: "classical,symphony,opera",
+      countrycode: "CH",
+      bitrate: 128,
+      codec: "MP3",
+    },
+  ],
+  funk: [
+    {
+      stationuuid: "fip-groove",
+      name: "FIP Groove",
+      url_resolved: "https://icecast.radiofrance.fr/fipgroove-midfi.mp3",
+      favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
+      tags: "funk,soul,groove",
+      countrycode: "FR",
+      bitrate: 128,
+      codec: "MP3",
+    },
+  ],
+  soul: [
+    {
+      stationuuid: "fip-groove",
+      name: "FIP Groove",
+      url_resolved: "https://icecast.radiofrance.fr/fipgroove-midfi.mp3",
+      favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
+      tags: "soul,funk,groove",
+      countrycode: "FR",
+      bitrate: 128,
+      codec: "MP3",
+    },
+  ],
+  reggae: [
+    {
+      stationuuid: "fip-reggae",
+      name: "FIP Reggae",
+      url_resolved: "https://icecast.radiofrance.fr/fipreggae-midfi.mp3",
+      favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
+      tags: "reggae,dub",
+      countrycode: "FR",
+      bitrate: 128,
+      codec: "MP3",
+    },
+  ],
+  indie: [
+    {
+      stationuuid: "kexp-seattle",
+      name: "KEXP 90.3 FM Seattle",
+      url_resolved: "https://kexp-mp3-128.streamguys1.com/kexp128.mp3",
+      favicon: "",
+      tags: "indie,alternative,rock",
+      countrycode: "US",
+      bitrate: 128,
+      codec: "MP3",
+    },
+    {
+      stationuuid: "somafm-indiepop",
+      name: "SomaFM Indie Pop Rocks!",
+      url_resolved: "https://ice5.somafm.com/indiepop-128-mp3",
+      favicon: "https://somafm.com/img/indiepop120.png",
+      tags: "indie rock,alternative",
+      countrycode: "US",
+      bitrate: 128,
+      codec: "MP3",
+    },
+  ],
+  synthwave: [
+    {
+      stationuuid: "nightride-fm",
+      name: "Nightride FM Synthwave",
+      url_resolved: "https://stream.nightride.fm/nightride.mp3",
+      favicon: "https://nightride.fm/assets/img/logo.png",
+      tags: "synthwave,retrowave,darksynth",
+      countrycode: "US",
+      bitrate: 128,
+      codec: "MP3",
+    },
+  ],
+};
+
+// Соседи для стран (только из топ-50 стран sitemap, чтобы не было битых ссылок)
+const COUNTRY_NEIGHBORS = {
+  us: ["ca", "gb", "mx"],
+  de: ["ch", "at", "fr"],
+  fr: ["be", "ch", "gb"],
+  ru: ["ua", "lv", "de"],
+  gb: ["ie", "us", "fr"],
+  es: ["pt", "fr", "mx"],
+  it: ["fr", "ch", "at"],
+  ch: ["de", "fr", "it"],
+  at: ["de", "ch", "cz"],
+  nl: ["be", "de", "gb"],
+  be: ["nl", "fr", "de"],
+  pl: ["de", "cz", "ua"],
+  cz: ["pl", "de", "at"],
+  ua: ["pl", "ro", "ru"],
+  br: ["ar", "pt", "co"],
+  ar: ["cl", "br", "pe"],
+  mx: ["us", "co", "es"],
+  ca: ["us", "gb", "fr"],
+  au: ["nz", "gb", "us"],
+  nz: ["au", "gb", "us"],
+  se: ["no", "dk", "de"],
+  no: ["se", "dk", "gb"],
+  dk: ["se", "no", "de"],
+};
+
+const COUNTRY_TOP_GENRES = {
+  de: ["electronic", "rock", "classical"],
+  fr: ["jazz", "electronic", "pop"],
+  us: ["rock", "jazz", "hip-hop"],
+  gb: ["indie", "drum and bass", "rock"],
+  ru: ["pop", "rock", "dance"],
+  ch: ["jazz", "classical", "pop"],
+  nl: ["trance", "house", "dance"],
+  br: ["latin", "pop", "chillout"],
+  es: ["latin", "pop", "dance"],
+  mx: ["latin", "rock", "pop"],
+  at: ["classical", "pop", "rock"],
 };
 
 const esc = (s) =>
@@ -62,24 +634,17 @@ const esc = (s) =>
 const escJson = (obj) =>
   JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
 
-const isHttps = (u) => typeof u === "string" && /^https:\/\//i.test(u.trim());
+const slugify = (s) =>
+  String(s)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 60) || "station";
 
-async function apiGet(endpoint, timeoutMs = 6000) {
-  let lastErr;
-  for (const base of API_MIRRORS) {
-    try {
-      const res = await fetch(base + endpoint, {
-        headers: UA,
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-      if (res.ok) return await res.json();
-      lastErr = new Error(`${base}${endpoint}: ${res.status}`);
-    } catch (err) {
-      lastErr = err;
-    }
-  }
-  throw lastErr || new Error(`Failed ${endpoint}`);
-}
+const stationSlugFor = (s) => `${slugify(s.name)}-${s.stationuuid.slice(0, 8)}`;
+
+const isHttps = (u) => typeof u === "string" && /^https:\/\//i.test(u.trim());
 
 function getFlag(cc) {
   if (!cc || cc.length !== 2 || !/^[A-Za-z]{2}$/.test(cc)) return "📻";
@@ -95,7 +660,7 @@ function translateTags(tagsStr) {
   const out = [];
   for (const t of list) {
     if (/^\d{4}$/.test(t) || t === "hd" || t === "walm" || t === "srg ssr" || t === "public service") continue;
-    const label = TAG_RU[t] || (t.length <= 20 ? t.charAt(0).toUpperCase() + t.slice(1) : "");
+    const label = TAG_RU[t] || (t.length <= 18 && /^[a-z0-9\s&-]+$/i.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : "");
     if (label && !out.includes(label)) out.push(label);
     if (out.length >= 2) break;
   }
@@ -160,91 +725,36 @@ function dedupeStations(list, limit = 10) {
   return out;
 }
 
-const CURATED_JAZZ_FALLBACK = [
-  {
-    stationuuid: "766a0b33-3936-458b-ab92-db8500dccaf9",
-    name: "Radio Swiss Jazz",
-    url_resolved: "https://stream.srg-ssr.ch/m/rsj/mp3_128",
-    favicon: "https://www.radioswissjazz.ch/static/img/meta/rsj_social_share_1200x630.png",
-    tags: "jazz,swing,blues,soul",
-    countrycode: "CH",
-    bitrate: 128,
-    codec: "MP3",
-  },
-  {
-    stationuuid: "fip-jazz",
-    name: "FIP Jazz",
-    url_resolved: "https://icecast.radiofrance.fr/fipjazz-midfi.mp3",
-    favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
-    tags: "jazz,fusion,bop",
-    countrycode: "FR",
-    bitrate: 128,
-    codec: "MP3",
-  },
-  {
-    stationuuid: "0eb3dbcf-05f7-480e-83f4-7718102a4820",
-    name: "SmoothJazz.com Global",
-    url_resolved: "https://smoothjazz.cdnstream1.com/2585_128.mp3",
-    favicon: "https://www.smoothjazz.com/favicon.ico",
-    tags: "smooth jazz,jazz",
-    countrycode: "US",
-    bitrate: 128,
-    codec: "MP3",
-  },
-  {
-    stationuuid: "960c7c81-0601-11e8-ae97-52543be04c81",
-    name: "SomaFM Secret Agent",
-    url_resolved: "https://ice5.somafm.com/secretagent-128-mp3",
-    favicon: "https://somafm.com/img3/secretagent-400.jpg",
-    tags: "jazz,lounge,downtempo",
-    countrycode: "US",
-    bitrate: 128,
-    codec: "MP3",
-  },
-];
+async function apiGet(endpoint, timeoutMs = 6000) {
+  let lastErr;
+  for (const base of API_MIRRORS) {
+    try {
+      const res = await fetch(base + endpoint, {
+        headers: UA,
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (res.ok) return await res.json();
+      lastErr = new Error(`${base}${endpoint}: ${res.status}`);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error(`Failed ${endpoint}`);
+}
 
-const CURATED_AMBIENT_FALLBACK = [
-  {
-    stationuuid: "960cf833-0601-11e8-ae97-52543be04c81",
-    name: "SomaFM Groove Salad",
-    url_resolved: "https://ice5.somafm.com/groovesalad-128-mp3",
-    favicon: "https://somafm.com/img3/groovesalad-400.jpg",
-    tags: "ambient,chillout,downtempo",
-    countrycode: "US",
-    bitrate: 128,
-    codec: "MP3",
-  },
-  {
-    stationuuid: "960e3746-0601-11e8-ae97-52543be04c81",
-    name: "SomaFM Drone Zone",
-    url_resolved: "https://ice5.somafm.com/dronezone-128-mp3",
-    favicon: "https://somafm.com/img3/dronezone-400.jpg",
-    tags: "ambient,space",
-    countrycode: "US",
-    bitrate: 128,
-    codec: "MP3",
-  },
-  {
-    stationuuid: "ambient-sleeping-pill",
-    name: "Ambient Sleeping Pill",
-    url_resolved: "https://radio.stereoscenic.com/asp-h",
-    favicon: "",
-    tags: "ambient,sleep,downtempo",
-    countrycode: "US",
-    bitrate: 256,
-    codec: "MP3",
-  },
-  {
-    stationuuid: "radioparadise-mellow",
-    name: "Radio Paradise (Mellow Mix)",
-    url_resolved: "https://stream.radioparadise.com/mellow-320",
-    favicon: "https://radioparadise.com/graphics/rp_logo_300.png",
-    tags: "chillout,ambient,eclectic",
-    countrycode: "US",
-    bitrate: 320,
-    codec: "MP3",
-  },
-];
+async function runPool(items, concurrency, fn) {
+  const results = new Array(items.length);
+  let idx = 0;
+  async function worker() {
+    while (true) {
+      const current = idx++;
+      if (current >= items.length) break;
+      results[current] = await fn(items[current], current);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => worker()));
+  return results;
+}
 
 const SHARED_CSS = `
   :root {
@@ -284,7 +794,6 @@ const SHARED_CSS = `
   }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; width: 100%; }
 
-  /* Header matching main SPA */
   header.topbar {
     position: sticky;
     top: 0;
@@ -342,7 +851,6 @@ const SHARED_CSS = `
 
   main { flex: 1; padding: 22px 0 54px; }
 
-  /* Breadcrumbs */
   .breadcrumbs {
     display: flex;
     flex-wrap: wrap;
@@ -357,7 +865,6 @@ const SHARED_CSS = `
   .breadcrumbs .sep { opacity: 0.45; }
   .breadcrumbs .cur { color: var(--text); font-weight: 600; }
 
-  /* Hero Card with background artwork */
   .hero-card {
     position: relative;
     overflow: hidden;
@@ -475,7 +982,6 @@ const SHARED_CSS = `
   }
   .btn-secondary:hover { border-color: var(--primary-line); color: var(--primary); text-decoration: none; }
 
-  /* Station Cards Grid */
   .section-head {
     display: flex;
     align-items: baseline;
@@ -621,7 +1127,6 @@ const SHARED_CSS = `
   }
   .btn-card-play:hover { text-decoration: none; filter: brightness(1.08); }
 
-  /* Content Blocks */
   section.block {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -638,7 +1143,6 @@ const SHARED_CSS = `
   }
   .prose p:last-child { margin-bottom: 0; }
 
-  /* FAQ */
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
     border: 1px solid var(--line);
@@ -649,7 +1153,6 @@ const SHARED_CSS = `
   .faq-q { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #FFFFFF; }
   .faq-a { margin: 0; font-size: 14px; color: #CBD5E1; line-height: 1.62; }
 
-  /* Bottom Internal Links */
   .genre-cards-3 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -748,8 +1251,15 @@ function renderStationCardsGrid(stations, stationLinkMap = {}) {
         const cc = (s.countrycode || "").toLowerCase();
         const countryRu = texts.countries[cc]?.nameRu || s.country || "Мир";
         const tags = translateTags(s.tags);
-        const bitrateLabel = Number(s.bitrate) > 0 ? `${s.bitrate} kbps · ${(s.codec || "MP3").toUpperCase()}` : `${(s.codec || "MP3").toUpperCase()} · HTTPS`;
-        const initials = displayTitle.replace(/[^A-Za-zА-Яа-я0-9]/g, "").slice(0, 2).toUpperCase() || "FM";
+        const bitrateLabel =
+          Number(s.bitrate) > 0
+            ? `${s.bitrate} kbps · ${(s.codec || "MP3").toUpperCase()}`
+            : `${(s.codec || "MP3").toUpperCase()} · HTTPS`;
+        const initials =
+          displayTitle
+            .replace(/[^A-Za-zА-Яа-я0-9]/g, "")
+            .slice(0, 2)
+            .toUpperCase() || "FM";
         const fav = isHttps(s.favicon) ? s.favicon.trim() : "";
         const logoHtml = fav
           ? `<img class="st-logo" src="${esc(fav)}" alt="${esc(displayTitle)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">${esc(initials)}</div>`
@@ -780,21 +1290,36 @@ function renderStationCardsGrid(stations, stationLinkMap = {}) {
   </div>`;
 }
 
-function renderGenreCards3(genreItems) {
+function renderGenreCards3(genreSlugs) {
   return `<div class="genre-cards-3">
-    ${genreItems
-      .map(
-        (g) => `<a class="g-card" href="/genre/${encodeURIComponent(g.slug)}/">
-      <img src="${esc(g.img)}" alt="${esc(g.label)}" loading="lazy" />
+    ${genreSlugs
+      .map((slug) => {
+        const gInfo = texts.genres[slug];
+        const meta = GENRE_META[slug];
+        if (!gInfo || !meta) return "";
+        return `<a class="g-card" href="/genre/${encodeURIComponent(slug)}/">
+      <img src="${esc(meta.img)}" alt="${esc(gInfo.label)}" loading="lazy" />
       <div class="g-card-mask"></div>
       <div class="g-card-body">
-        <span class="g-card-title">${esc(g.label)}</span>
+        <span class="g-card-title">${esc(gInfo.label)}</span>
         <span class="g-card-sub">Слушать онлайн →</span>
       </div>
-    </a>`
-      )
+    </a>`;
+      })
+      .filter(Boolean)
       .join("\n    ")}
   </div>`;
+}
+
+function renderCountryLinksRow(countryCodes) {
+  return `<div class="links-row">
+        ${countryCodes
+          .map((cc) => {
+            const label = texts.countries[cc]?.nameRu || cc.toUpperCase();
+            return `<a class="country-link" href="/country/${encodeURIComponent(cc)}/">${getFlag(cc)} ${esc(label)}</a>`;
+          })
+          .join("\n        ")}
+      </div>`;
 }
 
 function renderFaqSection(faqItems) {
@@ -912,229 +1437,181 @@ function writeOut(relDir, html) {
   writeFileSync(path.join(dir, "index.html"), html, "utf8");
 }
 
-// ---------------------------------------------------------------------------
-// 1. Эталон Жанра: public/genre/jazz/index.html
-// ---------------------------------------------------------------------------
-async function buildJazzReference() {
-  const gInfo = texts.genres.jazz;
-  let jazzCandidates = [];
-  try {
-    const [byJazz, bySmooth] = await Promise.all([
-      apiGet("/stations/bytag/jazz?hidebroken=true&order=votes&reverse=true&limit=40"),
-      apiGet("/stations/bytag/smooth%20jazz?hidebroken=true&order=votes&reverse=true&limit=20"),
-    ]);
-    const combined = [...byJazz, ...bySmooth].filter(
-      (s) =>
-        isHttps(s.url_resolved) &&
-        hasExactTag(s, ["jazz", "smooth jazz", "smoothjazz", "vocal jazz", "acid jazz"]) &&
-        !isSpamStation(s)
-    );
-    jazzCandidates = combined;
-  } catch {
-    jazzCandidates = [];
+function getSitemapCountries() {
+  if (existsSync("public/sitemap.xml")) {
+    const xml = readFileSync("public/sitemap.xml", "utf8");
+    const matches = [...xml.matchAll(/\/country\/([a-z]{2})</g)].map((m) => m[1]);
+    if (matches.length >= 20) return [...new Set(matches)];
+  }
+  return Object.keys(texts.countries).slice(0, 50);
+}
+
+function detectPrimaryGenre(station) {
+  const rawTags = String(station.tags || "")
+    .toLowerCase()
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+  for (const slug of GENRE_SLUGS) {
+    const cfg = GENRE_META[slug];
+    if (rawTags.some((t) => cfg.exactTags.includes(t))) {
+      return slug;
+    }
+  }
+  for (const slug of GENRE_SLUGS) {
+    if (rawTags.some((t) => t.includes(slug))) return slug;
+  }
+  return null;
+}
+
+function cleanCountryProseParagraphs(paragraphs) {
+  return paragraphs.map((p) =>
+    p.replace("В таблице ниже представлены самые популярные станции страны", "Выше собраны самые популярные станции страны")
+  );
+}
+
+function buildStationProseAndFaq(station, primaryGenre, validCountries) {
+  if (station.stationuuid === GROOVE_SALAD_UUID) {
+    return {
+      title: "SomaFM Groove Salad — слушать онлайн | Float Radio",
+      description:
+        "Слушайте SomaFM Groove Salad онлайн бесплатно в прямом эфире: эмбиент, даунтемпо и чилаут 128 кбит/с без рекламы в плавающем плеере Float Radio.",
+      subtitle: "Легендарная калифорнийская волна эмбиента, даунтемпо и чилаута в прямом HTTPS-эфире.",
+      prose: [
+        "SomaFM Groove Salad — одна из самых знаменитых и любимых некоммерческих интернет-радиостанций мира, вещающая из Сан-Франциско с 2000 года. В её круглосуточном эфире органично сплетаются мягкие эмбиент-грувы, даунтемпо, атмосферный трип-хоп и утончённый чилаут без коммерческой рекламы и навязчивых голосовых вставок.",
+        "Музыкальную программу вручную курирует основатель SomaFM Расти Ходж: каждый трек выверен по динамике, чтобы сохранять уютный и сбалансированный темп. Станция стала культовым саундтреком для программирования, дизайна, чтения, вечернего отдыха и спокойных ночных поездок по городу.",
+        "На Float Radio поток SomaFM Groove Salad работает по защищённому протоколу HTTPS в стабильном качестве 128 кбит/с (MP3) с мгновенным отображением названия текущего трека и исполнителя. Нажмите кнопку «Слушать онлайн» выше, чтобы запустить эфир в плеере или закрепить его в компактном плавающем окне поверх любых открытых приложений и вкладок.",
+      ],
+      faq: [
+        {
+          q: "Какая музыка играет на SomaFM Groove Salad?",
+          a: "В ротации звучит гармоничный микс из даунтемпо, эмбиента, мягкого электро-грува и чилаута, идеально подходящий для концентрации и релаксации.",
+        },
+        {
+          q: "Есть ли реклама на SomaFM Groove Salad?",
+          a: "Нет, это независимая слушательская радиостанция без коммерческих рекламных блоков — в эфире звучит почти непрерывный музыкальный поток.",
+        },
+        {
+          q: "Как открыть SomaFM Groove Salad в плавающем окне поверх экрана?",
+          a: "Нажмите кнопку «Слушать онлайн», а затем в шапке веб-плеера Float Radio выберите режим «В окно» или «Пузырь».",
+        },
+      ],
+    };
   }
 
-  // Объединяем с проверенными джаз-станциями (Radio Swiss Jazz, FIP Jazz, SmoothJazz.com, SomaFM Secret Agent)
-  const merged = dedupeStations([...CURATED_JAZZ_FALLBACK.slice(0, 2), ...jazzCandidates, ...CURATED_JAZZ_FALLBACK], 10);
-  const canonical = `${SITE}/genre/jazz`;
-  const title = "Джаз-радио онлайн — слушать бесплатно | Float Radio";
+  const displayTitle = cleanStationTitle(station.name);
+  const cc = (station.countrycode || "").toLowerCase();
+  const cInfo = texts.countries[cc];
+  const countryName = cInfo?.nameRu || station.country || "Мир";
+  const countryGen = cInfo?.genitive || countryName;
+  const gInfo = primaryGenre ? texts.genres[primaryGenre] : null;
+  const tagsRu = translateTags(station.tags);
+  const tagsPhrase = tagsRu.length > 0 ? tagsRu.join(", ").toLowerCase() : gInfo ? gInfo.label.toLowerCase() : "разнообразная музыка и авторские программы";
+  const bitrateNum = Number(station.bitrate) > 0 ? Number(station.bitrate) : 128;
+  const codecUpper = (station.codec || "MP3").toUpperCase();
+  const hasCountryPage = validCountries.includes(cc);
+  const votesCount = Number(station.votes) > 0 ? Number(station.votes) : null;
 
-  const mainHtml = `
-    <div class="section-head">
-      <h2>Топ-10 джазовых станций</h2>
-      <span class="section-hint">Проверенные HTTPS-потоки · Клик запускает плеер</span>
-    </div>
-    ${renderStationCardsGrid(merged)}
+  const title = `${displayTitle} — слушать онлайн | Float Radio`;
+  const description = `Слушайте ${displayTitle} (${countryName}) онлайн бесплатно: ${tagsPhrase}, ${bitrateNum} кбит/с ${codecUpper} через HTTPS без рекламы и регистрации в Float Radio.`;
+  const subtitle = gInfo
+    ? `Популярная радиостанция (${countryName}) в направлении ${gInfo.label.toLowerCase()} в прямом HTTPS-эфире.`
+    : `Популярная радиостанция из ${countryGen} в прямом круглосуточном HTTPS-эфире.`;
 
-    <section class="block prose">
-      <h2>О джазовом радио</h2>
-      ${gInfo.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n      ")}
-    </section>
+  const p1 = `${displayTitle} — одна из самых востребованных онлайн-радиостанций из ${countryGen}, объединяющая тысячи постоянных слушателей по всему миру${votesCount ? ` и входящая в мировой топ по пользовательскому рейтингу (${votesCount.toLocaleString("ru-RU")} голосов)` : ""}. В круглосуточной программе канала преобладают направления: ${tagsPhrase}, отобранные музыкальными редакторами в живом ритме эфира.`;
+  const p2 = `Аудиопоток ${displayTitle} транслируется через защищённый протокол HTTPS в формате ${codecUpper} со скоростью ${bitrateNum} кбит/с. Благодаря этому трансляция мгновенно запускается прямо в окне браузера на компьютере, планшете и смартфоне без установки сторонних приложений, flash-плагинов и утомительной регистрации.`;
+  const p3 = `В веб-плеере Float Radio во время прослушивания ${displayTitle} доступны автоматическое отображение названия текущего трека (при поддержке метаданных со стороны вещателя), живой визуализатор звуковой волны, таймер сна и добавление канала в персональное избранное. Вы также можете переключиться в режим плавающего мини-окна поверх рабочих вкладок${hasCountryPage ? ` или открыть подборку других популярных станций ${countryGen}` : ""}.`;
 
-    ${renderFaqSection(gInfo.faq)}
-
-    <section class="block">
-      <h2>Другие жанры</h2>
-      ${renderGenreCards3([
-        { slug: "blues", label: "Блюз", img: "/seo-assets/card-blues.jpg" },
-        { slug: "soul", label: "Соул", img: "/seo-assets/card-soul.jpg" },
-        { slug: "chillout", label: "Чилаут", img: "/seo-assets/card-chillout.jpg" },
-      ])}
-      <p class="links-sub">Радио по странам</p>
-      <div class="links-row">
-        <a class="country-link" href="/country/ch/">🇨🇭 Швейцария</a>
-        <a class="country-link" href="/country/us/">🇺🇸 США</a>
-        <a class="country-link" href="/country/fr/">🇫🇷 Франция</a>
-      </div>
-    </section>
-  `;
-
-  const html = renderPage({
-    title,
-    description: gInfo.description,
-    canonical,
-    breadcrumbs: [
-      { name: "Главная", path: "/" },
-      { name: "Жанры", path: "/#genres" },
-      { name: "Джаз", path: "/genre/jazz/" },
-    ],
-    hero: {
-      eyebrow: "Жанр · Джаз",
-      h1: "Джаз-радио онлайн",
-      subtitle: "Свинг, смус-джаз, бибоп, босса-нова и живые импровизации из США, Швейцарии и Франции в прямом эфире.",
-      image: "/seo-assets/card-jazz.jpg",
-      badges: ["10 проверенных станций", "128–320 кбит/с HTTPS", "Без регистрации"],
+  const faq = [
+    {
+      q: `Что звучит в эфире радиостанции ${displayTitle}?`,
+      a: `Основную часть программы ${displayTitle} составляют подборки в стиле ${tagsPhrase}, выходящие в прямом круглосуточном эфире${hasCountryPage ? ` из ${countryGen}` : ""}.`,
     },
-    mainHtml,
-    jsonLdList: [
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Главная", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Жанры", item: `${SITE}/#genres` },
-          { "@type": "ListItem", position: 3, name: "Джаз", item: canonical },
-        ],
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: gInfo.faq.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-    ],
-  });
+    {
+      q: `В каком качестве работает поток ${displayTitle}?`,
+      a: `На Float Radio используется проверенный HTTPS-поток ${codecUpper} со стабильным битрейтом ${bitrateNum} кбит/с, который уверенно воспроизводится в любом современном браузере.`,
+    },
+    {
+      q: `Как запустить ${displayTitle} в фоновом или плавающем режиме?`,
+      a: `Нажмите кнопку «Слушать онлайн» на этой странице — откроется плеер Float Radio, где одним кликом можно включить компактный режим «В окно» или «Пузырь».`,
+    },
+  ];
 
-  writeOut("genre/jazz", html);
-  console.log(`Ref 1/3: public/genre/jazz/index.html (${merged.length} stations)`);
+  return { title, description, subtitle, prose: [p1, p2, p3], faq };
 }
 
 // ---------------------------------------------------------------------------
-// 2. Эталон Страны: public/country/de/index.html
+// Сбор данных из Radio Browser API с сохранением в seo/stations.json
 // ---------------------------------------------------------------------------
-async function buildGermanyReference() {
-  const cInfo = texts.countries.de;
-  let deCandidates = [];
-  try {
-    const raw = await apiGet("/stations/bycountrycodeexact/DE?hidebroken=true&order=votes&reverse=true&limit=45");
-    deCandidates = raw
-      .filter((s) => isHttps(s.url_resolved) && !isSpamStation(s))
-      .sort((a, b) => (Number(b.bitrate) > 0 ? 1 : 0) - (Number(a.bitrate) > 0 ? 1 : 0));
-  } catch {
-    deCandidates = [];
+async function collectAllData(countryCodes) {
+  let cached = null;
+  if (existsSync(CACHE_PATH)) {
+    try {
+      cached = JSON.parse(readFileSync(CACHE_PATH, "utf8"));
+    } catch {
+      cached = null;
+    }
   }
 
-  const top10 = dedupeStations(deCandidates, 10);
-  const canonical = `${SITE}/country/de`;
-  const title = "Радио Германии онлайн — слушать бесплатно | Float Radio";
-
-  const mainHtml = `
-    <div class="section-head">
-      <h2>Топ-10 радиостанций Германии</h2>
-      <span class="section-hint">Лучшие FM и онлайн-потоки Германии по HTTPS</span>
-    </div>
-    ${renderStationCardsGrid(top10)}
-
-    <section class="block prose">
-      <h2>Радиовещание Германии</h2>
-      ${cInfo.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n      ")}
-    </section>
-
-    ${renderFaqSection(cInfo.faq)}
-
-    <section class="block">
-      <h2>Популярные жанры</h2>
-      ${renderGenreCards3([
-        { slug: "electronic", label: "Электроника", img: "/seo-assets/card-electronic.jpg" },
-        { slug: "rock", label: "Рок", img: "/seo-assets/card-rock.jpg" },
-        { slug: "classical", label: "Классика", img: "/seo-assets/card-classical.jpg" },
-      ])}
-      <p class="links-sub">Соседние страны</p>
-      <div class="links-row">
-        <a class="country-link" href="/country/ch/">🇨🇭 Швейцария</a>
-        <a class="country-link" href="/country/at/">🇦🇹 Австрия</a>
-        <a class="country-link" href="/country/fr/">🇫🇷 Франция</a>
-      </div>
-    </section>
-  `;
-
-  const html = renderPage({
-    title,
-    description: cInfo.description,
-    canonical,
-    breadcrumbs: [
-      { name: "Главная", path: "/" },
-      { name: "Страны", path: "/#countries" },
-      { name: "Германия", path: "/country/de/" },
-    ],
-    hero: {
-      eyebrow: "🇩🇪 Германия · Топ-10 эфира",
-      h1: "Радио Германии онлайн",
-      subtitle: "Общенациональные каналы SWR3 и Deutschlandfunk, немецкий рок, классика и берлинская электроника в прямом эфире.",
-      image: "/seo-assets/hero-radio.jpg",
-      badges: ["10 лучших станций ФРГ", "Высокий битрейт HTTPS", "Плавающее окно"],
-    },
-    mainHtml,
-    jsonLdList: [
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Главная", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Страны", item: `${SITE}/#countries` },
-          { "@type": "ListItem", position: 3, name: "Германия", item: canonical },
-        ],
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: cInfo.faq.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-    ],
+  // 1. Загружаем станции по жанрам
+  const genrePools = {};
+  await runPool(GENRE_SLUGS, 8, async (slug) => {
+    const cfg = GENRE_META[slug];
+    try {
+      const lists = await Promise.all(
+        cfg.apiTags.map((tag) =>
+          apiGet(`/stations/bytag/${encodeURIComponent(tag)}?hidebroken=true&order=votes&reverse=true&limit=40`)
+        )
+      );
+      const merged = lists
+        .flat()
+        .filter((s) => isHttps(s.url_resolved) && hasExactTag(s, cfg.exactTags) && !isSpamStation(s));
+      genrePools[slug] = merged;
+    } catch {
+      genrePools[slug] = cached?.genres?.[slug] || [];
+    }
   });
 
-  writeOut("country/de", html);
-  console.log(`Ref 2/3: public/country/de/index.html (${top10.length} stations)`);
-}
+  // 2. Загружаем станции по всем 50 странам
+  const countryPools = {};
+  await runPool(countryCodes, 10, async (cc) => {
+    try {
+      const raw = await apiGet(
+        `/stations/bycountrycodeexact/${cc.toUpperCase()}?hidebroken=true&order=votes&reverse=true&limit=45`
+      );
+      countryPools[cc] = raw
+        .filter((s) => isHttps(s.url_resolved) && !isSpamStation(s))
+        .sort((a, b) => (Number(b.bitrate) > 0 ? 1 : 0) - (Number(a.bitrate) > 0 ? 1 : 0) || (b.votes || 0) - (a.votes || 0));
+    } catch {
+      countryPools[cc] = cached?.countries?.[cc] || [];
+    }
+  });
 
-// ---------------------------------------------------------------------------
-// 3. Эталон Станции: public/station/somafm-groove-salad-128k-mp3-960cf833/index.html
-// ---------------------------------------------------------------------------
-async function buildStationReference() {
-  const STATION_UUID = "960cf833-0601-11e8-ae97-52543be04c81";
-  const STATION_SLUG = "somafm-groove-salad-128k-mp3-960cf833";
-
-  let station = null;
-  let relatedPool = [];
+  // 3. Загружаем топ-станций по голосам для топ-100 страниц станций
+  let topVoteRaw = [];
   try {
-    const [byUuid, byAmbient, byChill] = await Promise.all([
-      apiGet(`/stations/byuuid/${STATION_UUID}`),
-      apiGet("/stations/bytag/ambient?hidebroken=true&order=votes&reverse=true&limit=25"),
-      apiGet("/stations/bytag/chillout?hidebroken=true&order=votes&reverse=true&limit=25"),
+    const [rawVotes, grooveRes] = await Promise.all([
+      apiGet("/stations/topvote/300?hidebroken=true"),
+      apiGet(`/stations/byuuid/${GROOVE_SALAD_UUID}`),
     ]);
-    station = byUuid?.[0] || null;
-    relatedPool = [...byAmbient, ...byChill].filter(
-      (s) =>
-        s.stationuuid !== STATION_UUID &&
-        isHttps(s.url_resolved) &&
-        hasExactTag(s, ["ambient", "chillout", "downtempo", "lounge", "groove", "chill"]) &&
-        !isSpamStation(s)
-    );
+    topVoteRaw = [...(grooveRes || []), ...(rawVotes || [])];
   } catch {
-    station = null;
-    relatedPool = [];
+    topVoteRaw = cached?.topVote || [];
   }
 
-  if (!station) {
-    station = {
-      stationuuid: STATION_UUID,
+  // Объединяем резервный пул из всех загруженных станций на случай нехватки в topvote
+  const allCollected = [
+    ...topVoteRaw,
+    ...Object.values(genrePools).flat(),
+    ...Object.values(countryPools).flat(),
+  ]
+    .filter((s) => s && isHttps(s.url_resolved) && !isSpamStation(s))
+    .sort((a, b) => Number(b.votes || 0) - Number(a.votes || 0));
+
+  // Гарантируем присутствие эталонной SomaFM Groove Salad первой, затем топ-99 по голосам
+  const grooveStation =
+    allCollected.find((s) => s.stationuuid === GROOVE_SALAD_UUID) || {
+      stationuuid: GROOVE_SALAD_UUID,
       name: "SomaFM Groove Salad (128k MP3)",
       url_resolved: "https://ice5.somafm.com/groovesalad-128-mp3",
       homepage: "https://somafm.com/groovesalad/",
@@ -1146,128 +1623,403 @@ async function buildStationReference() {
       votes: 980,
       clickcount: 4500,
     };
+
+  const top100Stations = dedupeStations([grooveStation, ...allCollected], 100);
+
+  // Сохраняем компактный кэш в seo/stations.json
+  try {
+    const compactGenreCache = {};
+    for (const slug of GENRE_SLUGS) {
+      compactGenreCache[slug] = (genrePools[slug] || []).slice(0, 20);
+    }
+    const compactCountryCache = {};
+    for (const cc of countryCodes) {
+      compactCountryCache[cc] = (countryPools[cc] || []).slice(0, 20);
+    }
+    writeFileSync(
+      CACHE_PATH,
+      JSON.stringify({
+        updatedAt: new Date().toISOString(),
+        genres: compactGenreCache,
+        countries: compactCountryCache,
+        topStations: top100Stations,
+      }),
+      "utf8"
+    );
+  } catch (err) {
+    console.warn("Warn: failed to write cache", err.message);
   }
 
-  const relatedTop10 = dedupeStations([...CURATED_AMBIENT_FALLBACK.slice(1), ...relatedPool], 10);
-  const canonical = `${SITE}/station/${STATION_SLUG}`;
-  const title = "SomaFM Groove Salad — слушать онлайн | Float Radio";
-  const description =
-    "Слушайте SomaFM Groove Salad онлайн бесплатно в прямом эфире: эмбиент, даунтемпо и чилаут 128 кбит/с без рекламы в плавающем плеере Float Radio.";
+  return { genrePools, countryPools, top100Stations };
+}
 
-  const stationProse = [
-    "SomaFM Groove Salad — одна из самых знаменитых и любимых некоммерческих интернет-радиостанций мира, вещающая из Сан-Франциско с 2000 года. В её круглосуточном эфире органично сплетаются мягкие эмбиент-грувы, даунтемпо, атмосферный трип-хоп и утончённый чилаут без коммерческой рекламы и навязчивых голосовых вставок.",
-    "Музыкальную программу вручную курирует основатель SomaFM Расти Ходж: каждый трек выверен по динамике, чтобы сохранять уютный и сбалансированный темп. Станция стала культовым саундтреком для программирования, дизайна, чтения, вечернего отдыха и спокойных ночных поездок по городу.",
-    "На Float Radio поток SomaFM Groove Salad работает по защищённому протоколу HTTPS в стабильном качестве 128 кбит/с (MP3) с мгновенным отображением названия текущего трека и исполнителя. Нажмите кнопку «Слушать онлайн» выше, чтобы запустить эфир в плеере или закрепить его в компактном плавающем окне поверх любых открытых приложений и вкладок."
-  ];
+// ---------------------------------------------------------------------------
+// Основная генерация всех страниц
+// ---------------------------------------------------------------------------
+async function main() {
+  const countryCodes = getSitemapCountries();
+  const { genrePools, countryPools, top100Stations } = await collectAllData(countryCodes);
 
-  const stationFaq = [
-    {
-      q: "Какая музыка играет на SomaFM Groove Salad?",
-      a: "В ротации звучит гармоничный микс из даунтемпо, эмбиента, мягкого электро-грува и чилаута, идеально подходящий для концентрации и релаксации.",
-    },
-    {
-      q: "Есть ли реклама на SomaFM Groove Salad?",
-      a: "Нет, это независимая слушательская радиостанция без коммерческих рекламных блоков — в эфире звучит почти непрерывный музыкальный поток.",
-    },
-    {
-      q: "Как открыть SomaFM Groove Salad в плавающем окне поверх экрана?",
-      a: "Нажмите кнопку «Слушать онлайн», а затем в шапке веб-плеера Float Radio выберите режим «В окно» или «Пузырь».",
-    },
-  ];
+  // Карта внутренних ссылок на 100 сгенерированных страниц станций
+  const stationLinkMap = {};
+  for (const s of top100Stations) {
+    stationLinkMap[s.stationuuid] = `/station/${stationSlugFor(s)}/`;
+  }
 
-  const mainHtml = `
+  // Очищаем старые папки в public/genre, public/country, public/station, чтобы счётчик в dist был точным (24 / 50 / 100)
+  for (const sub of ["genre", "country", "station"]) {
+    const target = path.join("public", sub);
+    if (existsSync(target)) {
+      for (const entry of readdirSync(target)) {
+        rmSync(path.join(target, entry), { recursive: true, force: true });
+      }
+    } else {
+      mkdirSync(target, { recursive: true });
+    }
+  }
+
+  // 1. Генерируем 24 страницы жанров
+  let genreCount = 0;
+  for (const slug of GENRE_SLUGS) {
+    const gInfo = texts.genres[slug];
+    const cfg = GENRE_META[slug];
+    const curated = CURATED_BY_GENRE[slug] || [];
+    const candidates = genrePools[slug] || [];
+    const top10 = dedupeStations([...curated.slice(0, 2), ...candidates, ...curated], 10);
+
+    const canonical = `${SITE}/genre/${encodeURIComponent(slug)}`;
+    const title = `${gInfo.title} — слушать бесплатно | Float Radio`;
+    const relatedCountries = cfg.relatedCountries.filter((c) => countryCodes.includes(c));
+    const finalCountries = relatedCountries.length === 3 ? relatedCountries : countryCodes.slice(0, 3);
+
+    const mainHtml = `
+    <div class="section-head">
+      <h2>Топ-10 станций · ${esc(gInfo.label)}</h2>
+      <span class="section-hint">Проверенные HTTPS-потоки · Клик запускает плеер</span>
+    </div>
+    ${renderStationCardsGrid(top10, stationLinkMap)}
+
     <section class="block prose">
-      <h2>О радиостанции SomaFM Groove Salad</h2>
-      ${stationProse.map((p) => `<p>${esc(p)}</p>`).join("\n      ")}
+      <h2>О жанре «${esc(gInfo.label)}»</h2>
+      ${gInfo.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n      ")}
     </section>
 
-    <div class="section-head">
-      <h2>Похожие станции (Эмбиент и Чилаут)</h2>
-      <span class="section-hint">Топ-10 проверенных волн в том же настроении</span>
-    </div>
-    ${renderStationCardsGrid(relatedTop10)}
-
-    ${renderFaqSection(stationFaq)}
+    ${renderFaqSection(gInfo.faq)}
 
     <section class="block">
-      <h2>Другие жанры и страны</h2>
-      ${renderGenreCards3([
-        { slug: "ambient", label: "Эмбиент", img: "/seo-assets/card-ambient.jpg" },
-        { slug: "chillout", label: "Чилаут", img: "/seo-assets/card-chillout.jpg" },
-        { slug: "lofi", label: "Lo-Fi", img: "/seo-assets/card-lofi.jpg" },
-      ])}
+      <h2>Другие жанры</h2>
+      ${renderGenreCards3(cfg.relatedGenres)}
       <p class="links-sub">Радио по странам</p>
-      <div class="links-row">
-        <a class="country-link" href="/country/us/">🇺🇸 США</a>
-        <a class="country-link" href="/country/de/">🇩🇪 Германия</a>
-        <a class="country-link" href="/country/fr/">🇫🇷 Франция</a>
-      </div>
+      ${renderCountryLinksRow(finalCountries)}
     </section>
   `;
 
-  const html = renderPage({
-    title,
-    description,
-    canonical,
-    breadcrumbs: [
-      { name: "Главная", path: "/" },
-      { name: "Чилаут", path: "/genre/chillout/" },
-      { name: "SomaFM Groove Salad", path: `/station/${STATION_SLUG}/` },
-    ],
-    hero: {
-      eyebrow: "🇺🇸 США · Без рекламы",
-      h1: "SomaFM Groove Salad — слушать онлайн",
-      subtitle: "Легендарная калифорнийская волна эмбиента, даунтемпо и чилаута в прямом HTTPS-эфире.",
-      image: "/seo-assets/card-chillout.jpg",
-      badges: ["MP3 · 128 кбит/с HTTPS", "Эмбиент · Чилаут · Даунтемпо", "ICY метаданные трека"],
-      actionsHtml: `<div class="hero-actions">
-        <a class="btn-play-hero" href="/?play=${encodeURIComponent(STATION_UUID)}">▶ Слушать онлайн</a>
-        <a class="btn-secondary" href="/genre/chillout/">Жанр: Чилаут</a>
-        <a class="btn-secondary" href="/country/us/">🇺🇸 Радио США</a>
-      </div>`,
-    },
-    mainHtml,
-    jsonLdList: [
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Главная", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Чилаут", item: `${SITE}/genre/chillout` },
-          { "@type": "ListItem", position: 3, name: "SomaFM Groove Salad", item: canonical },
-        ],
+    const html = renderPage({
+      title,
+      description: gInfo.description,
+      canonical,
+      breadcrumbs: [
+        { name: "Главная", path: "/" },
+        { name: "Жанры", path: "/#genres" },
+        { name: gInfo.label, path: `/genre/${encodeURIComponent(slug)}/` },
+      ],
+      hero: {
+        eyebrow: `Жанр · ${gInfo.label}`,
+        h1: gInfo.title,
+        subtitle: cfg.subtitle,
+        image: cfg.img,
+        badges: [`${top10.length} проверенных станций`, "128–320 кбит/с HTTPS", "Без регистрации"],
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "RadioStation",
-        name: "SomaFM Groove Salad",
-        url: canonical,
-        genre: "Ambient, Chillout, Downtempo",
-        areaServed: "США",
-        sameAs: "https://somafm.com/groovesalad/",
-        potentialAction: {
-          "@type": "ListenAction",
-          target: `${SITE}/?play=${STATION_UUID}`,
+      mainHtml,
+      jsonLdList: [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Главная", item: `${SITE}/` },
+            { "@type": "ListItem", position: 2, name: "Жанры", item: `${SITE}/#genres` },
+            { "@type": "ListItem", position: 3, name: gInfo.label, item: canonical },
+          ],
         },
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: stationFaq.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-    ],
-  });
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: gInfo.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ],
+    });
 
-  writeOut(path.join("station", STATION_SLUG), html);
-  console.log(`Ref 3/3: public/station/${STATION_SLUG}/index.html (${relatedTop10.length} related)`);
+    writeOut(path.join("genre", slug), html);
+    genreCount++;
+  }
+
+  // 2. Генерируем 50 страниц стран
+  let countryCount = 0;
+  const ruRegionNames = new Intl.DisplayNames(["ru"], { type: "region" });
+  for (const cc of countryCodes) {
+    let cInfo = texts.countries[cc];
+    if (!cInfo) {
+      const displayRu = ruRegionNames.of(cc.toUpperCase()) || cc.toUpperCase();
+      cInfo = {
+        nameRu: displayRu,
+        genitive: displayRu,
+        description: `Радио ${displayRu} онлайн бесплатно: популярные музыкальные и новостные FM-станции по HTTPS на Float Radio.`,
+        paragraphs: [
+          `В этом разделе собраны популярные онлайн-радиостанции страны ${displayRu} с надёжным HTTPS-вещанием, доступные бесплатно из любой точки мира.`,
+          `В эфире звучат национальные хиты, классика и современная поп-музыка, рок, джаз, локальный фолк и актуальные новостные выпуски. Ведущие станции транслируются круглосуточно с высоким битрейтом без навязчивой настройки.`,
+          `Включайте радио ${displayRu} в браузере на компьютере или смартфоне одним кликом: добавляйте волны в избранное, отслеживайте названия треков и закрепляйте плеер Float Radio в плавающем окне.`
+        ],
+        faq: [
+          {
+            q: `Какие радиостанции ${displayRu} доступны онлайн?`,
+            a: `На странице собраны самые популярные HTTPS-потоки страны ${displayRu} с музыкальными, культурными и информационными программами.`,
+          },
+          {
+            q: "Нужно ли устанавливать приложение для прослушивания?",
+            a: "Нет, все трансляции воспроизводятся прямо в браузере без регистрации и установки дополнительных программ.",
+          },
+          {
+            q: "Как открыть станцию в плавающем окне?",
+            a: "Нажмите кнопку «Слушать» на карточке станции, затем выберите режим «В окно» или «Пузырь» в плеере Float Radio.",
+          },
+        ],
+      };
+    }
+
+    const pool = countryPools[cc] || [];
+    const top10 = dedupeStations(pool, 10);
+    const canonical = `${SITE}/country/${cc}`;
+    const title = `Радио ${cInfo.genitive} онлайн — слушать бесплатно | Float Radio`;
+    const flag = getFlag(cc);
+
+    const neighbors = (COUNTRY_NEIGHBORS[cc] || ["us", "de", "gb", "fr"])
+      .filter((n) => n !== cc && countryCodes.includes(n))
+      .slice(0, 3);
+    while (neighbors.length < 3) {
+      const fallbackCc = countryCodes.find((x) => x !== cc && !neighbors.includes(x));
+      if (!fallbackCc) break;
+      neighbors.push(fallbackCc);
+    }
+
+    const topGenres = COUNTRY_TOP_GENRES[cc] || ["pop", "rock", "electronic"];
+    const stationPreviewNames = top10
+      .slice(0, 3)
+      .map((s) => cleanStationTitle(s.name))
+      .join(", ");
+    const subtitle = stationPreviewNames
+      ? `Ведущие радиостанции ${cInfo.genitive}, включая ${stationPreviewNames}, в прямом HTTPS-эфире без рекламы.`
+      : `Лучшие FM и онлайн-радиостанции ${cInfo.genitive} в прямом эфире на Float Radio.`;
+
+    const paragraphs = cleanCountryProseParagraphs(cInfo.paragraphs);
+
+    const mainHtml = `
+    <div class="section-head">
+      <h2>Топ-${top10.length} радиостанций ${esc(cInfo.genitive)}</h2>
+      <span class="section-hint">Лучшие FM и онлайн-потоки ${esc(cInfo.genitive)} по HTTPS</span>
+    </div>
+    ${renderStationCardsGrid(top10, stationLinkMap)}
+
+    <section class="block prose">
+      <h2>Радиовещание ${esc(cInfo.genitive)}</h2>
+      ${paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n      ")}
+    </section>
+
+    ${renderFaqSection(cInfo.faq)}
+
+    <section class="block">
+      <h2>Популярные жанры</h2>
+      ${renderGenreCards3(topGenres)}
+      <p class="links-sub">Другие страны</p>
+      ${renderCountryLinksRow(neighbors)}
+    </section>
+  `;
+
+    const html = renderPage({
+      title,
+      description: cInfo.description,
+      canonical,
+      breadcrumbs: [
+        { name: "Главная", path: "/" },
+        { name: "Страны", path: "/#countries" },
+        { name: cInfo.nameRu, path: `/country/${cc}/` },
+      ],
+      hero: {
+        eyebrow: `${flag} ${cInfo.nameRu} · Топ-${top10.length} эфира`,
+        h1: `Радио ${cInfo.genitive} онлайн`,
+        subtitle,
+        image: "/seo-assets/hero-radio.jpg",
+        badges: [`${top10.length} лучших станций`, "Высокий битрейт HTTPS", "Плавающее окно"],
+      },
+      mainHtml,
+      jsonLdList: [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Главная", item: `${SITE}/` },
+            { "@type": "ListItem", position: 2, name: "Страны", item: `${SITE}/#countries` },
+            { "@type": "ListItem", position: 3, name: cInfo.nameRu, item: canonical },
+          ],
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: cInfo.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ],
+    });
+
+    writeOut(path.join("country", cc), html);
+    countryCount++;
+  }
+
+  // 3. Генерируем 100 страниц популярных станций (по голосам, только HTTPS)
+  let stationCount = 0;
+  for (const station of top100Stations) {
+    const slug = stationSlugFor(station);
+    const displayTitle = cleanStationTitle(station.name);
+    const cc = (station.countrycode || "").toLowerCase();
+    const cInfo = texts.countries[cc];
+    const countryName = cInfo?.nameRu || station.country || "Мир";
+    const countryGen = cInfo?.genitive || countryName;
+    const flag = getFlag(cc);
+    const hasCountryPage = countryCodes.includes(cc);
+
+    const primaryGenre = detectPrimaryGenre(station);
+    const gInfo = primaryGenre ? texts.genres[primaryGenre] : null;
+    const gMeta = primaryGenre ? GENRE_META[primaryGenre] : null;
+    const heroImage = gMeta?.img || "/seo-assets/hero-radio.jpg";
+
+    const content = buildStationProseAndFaq(station, primaryGenre, countryCodes);
+    const canonical = `${SITE}/station/${slug}`;
+
+    // Подбираем 10 похожих станций из уже загруженных пулов (по жанру или стране)
+    const rawPool = [
+      ...(primaryGenre ? genrePools[primaryGenre] || [] : []),
+      ...(hasCountryPage ? countryPools[cc] || [] : []),
+      ...top100Stations,
+    ].filter((s) => s.stationuuid !== station.stationuuid);
+    const relatedTop10 = dedupeStations(rawPool, 10);
+
+    const bitrateNum = Number(station.bitrate) > 0 ? Number(station.bitrate) : 128;
+    const codecUpper = (station.codec || "MP3").toUpperCase();
+    const tagsRu = translateTags(station.tags);
+    const tagsBadge = tagsRu.length > 0 ? tagsRu.join(" · ") : gInfo?.label || "Прямой эфир";
+
+    const relatedGenres3 = gMeta ? gMeta.relatedGenres : ["chillout", "pop", "rock"];
+    const bottomCountries3 = [
+      ...(hasCountryPage ? [cc] : []),
+      ...countryCodes.filter((x) => x !== cc),
+    ].slice(0, 3);
+
+    const actionsHtml = `<div class="hero-actions">
+        <a class="btn-play-hero" href="/?play=${encodeURIComponent(station.stationuuid)}">▶ Слушать онлайн</a>
+        ${gInfo ? `<a class="btn-secondary" href="/genre/${encodeURIComponent(primaryGenre)}/">Жанр: ${esc(gInfo.label)}</a>` : ""}
+        ${hasCountryPage ? `<a class="btn-secondary" href="/country/${encodeURIComponent(cc)}/">${flag} Радио ${esc(countryGen)}</a>` : ""}
+      </div>`;
+
+    const mainHtml = `
+    <section class="block prose">
+      <h2>О радиостанции ${esc(displayTitle)}</h2>
+      ${content.prose.map((p) => `<p>${esc(p)}</p>`).join("\n      ")}
+    </section>
+
+    <div class="section-head">
+      <h2>Похожие радиостанции${gInfo ? ` (${esc(gInfo.label)})` : ""}</h2>
+      <span class="section-hint">Топ-10 проверенных HTTPS-волн в похожем настроении</span>
+    </div>
+    ${renderStationCardsGrid(relatedTop10, stationLinkMap)}
+
+    ${renderFaqSection(content.faq)}
+
+    <section class="block">
+      <h2>Другие жанры и страны</h2>
+      ${renderGenreCards3(relatedGenres3)}
+      <p class="links-sub">Радио по странам</p>
+      ${renderCountryLinksRow(bottomCountries3)}
+    </section>
+  `;
+
+    const breadcrumbs = [
+      { name: "Главная", path: "/" },
+      gInfo
+        ? { name: gInfo.label, path: `/genre/${encodeURIComponent(primaryGenre)}/` }
+        : hasCountryPage
+          ? { name: countryName, path: `/country/${cc}/` }
+          : { name: "Станции", path: "/#stations" },
+      { name: displayTitle, path: `/station/${slug}/` },
+    ];
+
+    const breadcrumbLd = [
+      { "@type": "ListItem", position: 1, name: "Главная", item: `${SITE}/` },
+      gInfo
+        ? { "@type": "ListItem", position: 2, name: gInfo.label, item: `${SITE}/genre/${encodeURIComponent(primaryGenre)}` }
+        : hasCountryPage
+          ? { "@type": "ListItem", position: 2, name: countryName, item: `${SITE}/country/${cc}` }
+          : { "@type": "ListItem", position: 2, name: "Станции", item: `${SITE}/` },
+      { "@type": "ListItem", position: 3, name: displayTitle, item: canonical },
+    ];
+
+    const radioStationLd = {
+      "@context": "https://schema.org",
+      "@type": "RadioStation",
+      name: displayTitle,
+      url: canonical,
+      genre: tagsRu.join(", ") || gInfo?.label || "Radio",
+      areaServed: countryName,
+      ...(isHttps(station.homepage) ? { sameAs: station.homepage } : {}),
+      potentialAction: {
+        "@type": "ListenAction",
+        target: `${SITE}/?play=${station.stationuuid}`,
+      },
+    };
+
+    const html = renderPage({
+      title: content.title,
+      description: content.description,
+      canonical,
+      breadcrumbs,
+      hero: {
+        eyebrow: `${flag} ${countryName} · ${bitrateNum} кбит/с HTTPS`,
+        h1: `${displayTitle} — слушать онлайн`,
+        subtitle: content.subtitle,
+        image: heroImage,
+        badges: [`${codecUpper} · ${bitrateNum} кбит/с HTTPS`, tagsBadge, "Плавающее окно"],
+        actionsHtml,
+      },
+      mainHtml,
+      jsonLdList: [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: breadcrumbLd,
+        },
+        radioStationLd,
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: content.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ],
+    });
+
+    writeOut(path.join("station", slug), html);
+    stationCount++;
+  }
+
+  console.log(`Generated SEO pages: genres=${genreCount}, countries=${countryCount}, stations=${stationCount}`);
 }
 
-await Promise.all([
-  buildJazzReference(),
-  buildGermanyReference(),
-  buildStationReference(),
-]);
+await main();
