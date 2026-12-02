@@ -127,6 +127,16 @@ footer.site{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);f
 footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
 footer.site a{color:var(--muted)}
 footer.site a:hover{color:var(--accent)}
+/* «Как это работает» + скриншот */
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:6px 0 4px}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;
+  background:rgba(0,229,204,.12);color:var(--accent);font-weight:800;font-size:15px;margin-bottom:12px}
+.step h3{margin:0 0 6px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+figure.shot{margin:26px 0 0}
+figure.shot img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
+figure.shot figcaption{color:var(--muted);font-size:13px;margin-top:10px;text-align:center}
 /* hero-картинка на /about/ */
 .hero-img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);margin:6px 0 26px;box-shadow:0 24px 60px -30px rgba(0,229,204,.35)}
 @media(max-width:640px){.hero-img{border-radius:12px}}
@@ -181,6 +191,31 @@ footer.site a:hover{color:var(--accent)}
       <p>Плавающий мини-плеер прямо на любой странице — без переключения вкладок.</p>
     </div>
   </div>
+
+  <h2>Как это работает</h2>
+  <div class="steps">
+    <div class="step">
+      <span class="num">1</span>
+      <h3>Выберите станцию</h3>
+      <p>Найдите её по названию, жанру или стране — или откройте готовую подборку: <a href="/genre/jazz/">джаз</a>, <a href="/genre/rock/">рок</a>, <a href="/country/ru/">радио России</a>.</p>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <h3>Нажмите «Слушать»</h3>
+      <p>Эфир запустится сразу в браузере: без регистрации, без установки приложения и без ожидания загрузки.</p>
+    </div>
+    <div class="step">
+      <span class="num">3</span>
+      <h3>Сверните в плавающее окно</h3>
+      <p>Плеер останется поверх других программ, а избранное и история сохранятся — вернётесь и продолжите с того же места.</p>
+    </div>
+  </div>
+
+  <figure class="shot">
+    <img src="/screenshot-player.jpg" width="1448" height="888" loading="lazy" decoding="async"
+         alt="Интерфейс Float Radio: поиск станций, рекомендованные станции, мировой эфир и панель плеера с LED-спектром" />
+    <figcaption>Так выглядит Float Radio: поиск и фильтры, рекомендованные станции, популярный мировой эфир и панель плеера с LED-спектром.</figcaption>
+  </figure>
 
   <h2>Откуда берутся радиостанции</h2>
   <p>Float Radio не создаёт собственный каталог и не хранит аудио. Список станций приходит из открытых источников:</p>
