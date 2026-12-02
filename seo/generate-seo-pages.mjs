@@ -924,17 +924,12 @@ const SHARED_CSS = `
   }
   .brand:hover { text-decoration: none; }
   .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    background: var(--surface2);
-    border: 1px solid var(--line);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    flex: none;
   }
-  .brand-mark img { width:24px; height:24px; display:block; object-fit:contain; }
+  .brand-mark img { width:44px; height:44px; display:block; object-fit:contain; }
   .brand-accent { color: var(--primary); }
   .btn-open {
     display: inline-flex;
@@ -1599,7 +1594,7 @@ function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml
         <div class="wrap topbar-inner">
           <a class="brand" href="/">
             <span class="brand-mark" aria-hidden="true">
-              <img src="/brand-mark.png" alt="" width="24" height="24" />
+              <img src="/logo-44.png" srcset="/logo-44@2x.png 2x, /logo-44@3x.png 3x" alt="" width="44" height="44" />
             </span>
             <span>Float <span class="brand-accent">Radio</span></span>
           </a>
