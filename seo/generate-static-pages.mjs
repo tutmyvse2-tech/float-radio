@@ -61,13 +61,13 @@ ${robots === 'noindex' ? '<meta name="robots" content="noindex, follow" />' : '<
 <meta property="og:url" content="${canonical}" />
 <meta property="og:title" content="${title}" />
 <meta property="og:description" content="${description}" />
-<meta property="og:image" content="${SITE}/og-image.jpg" />
+<meta property="og:image" content="${SITE}/og-image-v2.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${title}" />
 <meta name="twitter:description" content="${description}" />
-<meta name="twitter:image" content="${SITE}/og-image.jpg" />
+<meta name="twitter:image" content="${SITE}/og-image-v2.jpg" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
