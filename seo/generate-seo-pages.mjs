@@ -934,6 +934,7 @@ const SHARED_CSS = `
     justify-content: center;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   }
+  .brand-mark img { width:24px; height:24px; display:block; object-fit:contain; }
   .brand-accent { color: var(--primary); }
   .btn-open {
     display: inline-flex;
@@ -1598,10 +1599,7 @@ function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml
         <div class="wrap topbar-inner">
           <a class="brand" href="/">
             <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 36 24" fill="none" width="22" height="15">
-                <path d="M2 15C6.5 15 8.5 7 14 7C19.5 7 21.5 17 27 17C30.2 17 32.5 14.5 34 12" stroke="#00E5CC" stroke-width="2.8" stroke-linecap="round"/>
-                <path d="M2 10.5C6.5 10.5 9.5 4 15.5 4C21.5 4 23.5 13 29 13C31.5 13 33 11.5 34 10" stroke="#38BDF8" stroke-opacity="0.82" stroke-width="2" stroke-linecap="round"/>
-              </svg>
+              <img src="/brand-mark.png" alt="" width="24" height="24" />
             </span>
             <span>Float <span class="brand-accent">Radio</span></span>
           </a>

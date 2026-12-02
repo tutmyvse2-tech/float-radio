@@ -217,33 +217,14 @@ export const Header: React.FC<HeaderProps> = ({
         title="Float Radio — На главную"
       >
         <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[var(--surface2)]/80 border border-[var(--line)] flex items-center justify-center shrink-0 group-hover:border-[var(--primary-line)] transition-colors shadow-sm">
-          <svg
-            viewBox="0 0 36 24"
-            fill="none"
-            className="w-4 h-3 sm:w-6 sm:h-4"
+          <img
+            src="/brand-mark.png"
+            alt=""
+            width={24}
+            height={24}
+            className="w-4 h-4 sm:w-6 sm:h-6 object-contain"
             aria-hidden="true"
-          >
-            <path
-              d="M2 15C6.5 15 8.5 7 14 7C19.5 7 21.5 17 27 17C30.2 17 32.5 14.5 34 12"
-              stroke="var(--primary)"
-              strokeWidth="2.8"
-              strokeLinecap="round"
-            />
-            <path
-              d="M2 10.5C6.5 10.5 9.5 4 15.5 4C21.5 4 23.5 13 29 13C31.5 13 33 11.5 34 10"
-              stroke="#38BDF8"
-              strokeOpacity="0.8"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <path
-              d="M3 19C8 19 10.5 12 16 12C21.5 12 24 20 30 20C32 20 33.2 19 34 18"
-              stroke="var(--primary)"
-              strokeOpacity="0.45"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-          </svg>
+          />
         </div>
 
         <span className="text-xs sm:text-lg font-extrabold tracking-tight leading-none truncate whitespace-nowrap">

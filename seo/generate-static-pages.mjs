@@ -88,7 +88,7 @@ header.site{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);backgrou
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:#fff;letter-spacing:-.02em}
 .logo:hover{text-decoration:none}
-.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.logo .logo-mark{width:26px;height:26px;display:block;object-fit:contain;flex:none}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:.18s}
 .btn-primary{background:var(--accent);color:#04121A}
 .btn-primary:hover{filter:brightness(1.1);text-decoration:none}
@@ -142,7 +142,7 @@ figure.shot figcaption{color:var(--muted);font-size:13px;margin-top:10px;text-al
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/"><span class="dot"></span>Float Radio</a>
+    <a class="logo" href="/"><img class="logo-mark" src="/brand-mark.png" alt="" width="26" height="26" />Float Radio</a>
     <a class="btn btn-primary" href="/">Открыть плеер</a>
   </div>
 </header>
