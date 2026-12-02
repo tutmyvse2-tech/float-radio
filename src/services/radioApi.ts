@@ -124,6 +124,46 @@ export async function searchStations(options: SearchStationParams): Promise<Stat
   return stations;
 }
 
+export async function fetchStationByUuid(stationuuid: string): Promise<Station | null> {
+  const cleanUuid = stationuuid.trim();
+  if (!cleanUuid) return null;
+
+  const raw = await fetchFromMirrors<RawStation[]>(
+    `/json/stations/byuuid/${encodeURIComponent(cleanUuid)}`
+  );
+  const s = raw?.[0];
+  if (!s) return null;
+
+  const resolved = s.url_resolved?.trim() || '';
+  const primary = s.url?.trim() || '';
+  const streamUrl = isHttpsUrl(resolved) ? resolved : isHttpsUrl(primary) ? primary : '';
+  if (!streamUrl) return null;
+
+  const countryCode = (s.countrycode || '').toUpperCase();
+  const countryRu = RU_NAME[s.country || ''] || (countryCode ? CC_EN[countryCode] : '');
+  const faviconUrl = s.favicon?.trim() || '';
+
+  return {
+    id: s.stationuuid || cleanUuid,
+    name: s.name ? s.name.trim() : 'Радиостанция',
+    url: streamUrl,
+    genre: (s.tags || '')
+      .split(',')
+      .map(t => t.trim())
+      .filter(Boolean)
+      .slice(0, 3)
+      .map(getTagRussianLabel)
+      .join(', '),
+    country: countryCode,
+    countryName: countryRu || s.country || '',
+    favicon: isHttpsUrl(faviconUrl) ? faviconUrl : '',
+    bitrate: Number(s.bitrate) || 0,
+    codec: s.codec || 'MP3',
+    listeners: s.clickcount || 0,
+    votes: s.votes || 0
+  };
+}
+
 export async function fetchCountries(): Promise<CountryItem[]> {
   interface RawCountry {
     name: string;

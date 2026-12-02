@@ -20,6 +20,7 @@ import {
   fetchCountries,
   fetchTopGenres,
   searchStations,
+  fetchStationByUuid,
   verifyStationsProgressive,
   probeAudioStreamCached,
   isHttpsUrl
@@ -48,7 +49,8 @@ const RadioAppInner: React.FC = () => {
     volume,
     toggleMute,
     isCollapsedToBubble,
-    setIsCollapsedToBubble
+    setIsCollapsedToBubble,
+    playStation
   } = useRadio();
 
   const [activeView, setActiveView] = useState<ActiveView>(() =>
@@ -92,6 +94,36 @@ const RadioAppInner: React.FC = () => {
     fetchCountries().then(setCountries).catch(() => {});
     fetchTopGenres().then(setGenres).catch(() => {});
   }, []);
+
+  // Support /?play={stationuuid} deep links from SEO landing pages
+  const playHandledRef = useRef(false);
+  useEffect(() => {
+    if (playHandledRef.current || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const playUuid = params.get('play')?.trim();
+    if (!playUuid) return;
+
+    playHandledRef.current = true;
+    const builtinMatch = BUILTIN_STATIONS.find(
+      s => s.id === playUuid && isHttpsUrl(s.url)
+    );
+    if (builtinMatch) {
+      playStation(builtinMatch);
+      window.history.replaceState({}, '', window.location.pathname || '/');
+      return;
+    }
+
+    fetchStationByUuid(playUuid)
+      .then(st => {
+        if (st && isHttpsUrl(st.url)) {
+          playStation(st);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        window.history.replaceState({}, '', window.location.pathname || '/');
+      });
+  }, [playStation]);
 
   // Cleanup active catalog probe on unmount
   useEffect(() => {
