@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%3Fid%3DOIP._kBBu0jkxW7vsBMbUIlxpwHaJA%26pid%3DApi&amp;f=1" alt="CBC Radio 1 Toronto" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">CB</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">CBC Radio 1 Toronto</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/cbc-radio-1-toronto-147a830e/">CBC Radio 1 Toronto</a></h3>
+                  <a class="st-ext-link" href="https://www.cbc.ca/listen/live-radio" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт CBC Radio 1 Toronto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇦 Канада</div>
               </div>
             </div>
@@ -571,7 +672,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://ici.radio-canada.ca/favicon.ico" alt="ICI Radio-Canada Première Montréal" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">IC</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">ICI Radio-Canada Première Montréal</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/ici-radio-canada-premi-re-montr-al-cc527ea6/">ICI Radio-Canada Première Montréal</a></h3>
+                  <a class="st-ext-link" href="https://ici.radio-canada.ca/premiere" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт ICI Radio-Canada Première Montréal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇦 Канада</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">70</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">70 80 90 Vibrazioni Rock Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/70-80-90-vibrazioni-rock-radio-d60869db/">70 80 90 Vibrazioni Rock Radio</a></h3>
+                  <a class="st-ext-link" href="https://radiosuitenetwork.torontocast.stream/vibrazioni-rock-radio/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 70 80 90 Vibrazioni Rock Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇦 Канада</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">NA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Nature Radio Rain</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/nature-radio-rain-95277bca/">Nature Radio Rain</a></h3>
+                  <a class="st-ext-link" href="https://radiosuitenetwork.torontocast.stream/nature-radio-rain/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Nature Radio Rain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇦 Канада</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://ici.radio-canada.ca/favicon.ico" alt="00-Radio Canada Montreal" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">00</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">00-Radio Canada Montreal</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/00-radio-canada-montreal-8c957443/">00-Radio Canada Montreal</a></h3>
+                  <a class="st-ext-link" href="https://ici.radio-canada.ca/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 00-Radio Canada Montreal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇦 Канада</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.grittyrockradio.com/apple-touch-icon.png" alt="Gritty Rock Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">GR</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Gritty Rock Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/gritty-rock-radio-69cdf0f5/">Gritty Rock Radio</a></h3>
+                  <a class="st-ext-link" href="https://www.grittyrockradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Gritty Rock Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇦 Канада</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">70</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">70 80 90 ITALIA D&#39;AUTORE</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/70-80-90-italia-d-autore-410f7868/">70 80 90 ITALIA D&#39;AUTORE</a></h3>
+                  <a class="st-ext-link" href="https://radiosuitenetwork.torontocast.stream/70-80-90-italia-dautore/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 70 80 90 ITALIA D&#39;AUTORE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇦 Канада</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://i0.wp.com/decayfm.com/wp-content/uploads/2018/12/cropped-512-1.jpg?fit=180%2c180&amp;#038;ssl=1" alt="DKFM Shoegaze Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">DK</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">DKFM Shoegaze Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/dkfm-shoegaze-radio-7c84ac30/">DKFM Shoegaze Radio</a></h3>
+                  <a class="st-ext-link" href="https://decayfm.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт DKFM Shoegaze Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇦 Канада</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">IN</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Indie88</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/indie88-80e56153/">Indie88</a></h3>
+                  <a class="st-ext-link" href="https://indie88.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Indie88"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇦 Канада</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://d1ujqdpfgkvqfi.cloudfront.net/favicon-generator/htdocs/favicons/2024-10-25/f83dbfeda4fbcf3399eb5afd0949c4b1.ico.png" alt="100% ACID JAZZ" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">10</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">100% ACID JAZZ</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/100-acid-jazz-34a15ee8/">100% ACID JAZZ</a></h3>
+                  <a class="st-ext-link" href="https://radiosuitenetwork.torontocast.stream/100-acid-jazz/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 100% ACID JAZZ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇦 Канада</div>
               </div>
             </div>

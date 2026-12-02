@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.radioswissclassic.ch/static/img/meta/rsc_social_share_1200x630.png" alt="Radio Swiss Classic" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio Swiss Classic</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-swiss-classic-eea19a83/">Radio Swiss Classic</a></h3>
+                  <a class="st-ext-link" href="https://www.radioswissclassic.ch/de" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio Swiss Classic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇭 Швейцария</div>
               </div>
             </div>
@@ -564,14 +665,17 @@
               <span class="tag-bitrate">128 kbps · MP3</span>
             </div>
           </div>
-          <a class="btn-card-play" href="/?play=swiss-classic">▶ Слушать</a>
+          <a class="btn-card-play" href="/?play=eea19a83-97f4-4601-a943-ea12a379840c">▶ Слушать</a>
         </article>
     <article class="st-card">
           <div>
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://icecast.walmradio.com:8443/walm.jpg" alt="WALM 2 HD" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">WA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/walm-2-hd-64bb1467/">WALM 2 HD</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/walm-2-hd-64bb1467/">WALM 2 HD</a></h3>
+                  <a class="st-ext-link" href="https://walmradio.com/walm2" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт WALM 2 HD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://drive.google.com/file/d/14pqOm4XzVJvRZa9oV3Iq9GeTPlIVhxdV/view?usp=drivesdk" alt="RadioSimorgh Authentic Iranian music" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/radiosimorgh-authentic-iranian-music-a1fbace9/">RadioSimorgh Authentic Iranian music</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radiosimorgh-authentic-iranian-music-a1fbace9/">RadioSimorgh Authentic Iranian music</a></h3>
+                  <a class="st-ext-link" href="https://is.gd/y3vO00" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт RadioSimorgh Authentic Iranian music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇮🇷 Islamic Republic Of Iran</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">MA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/ma-hit-radio-maroc-b019fb4e/">MA:-Hit Radio Maroc</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/ma-hit-radio-maroc-b019fb4e/">MA:-Hit Radio Maroc</a></h3>
+                  <a class="st-ext-link" href="https://stream.zeno.fm/une3a02mb" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт MA:-Hit Radio Maroc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇦 Morocco</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://i.pinimg.com/564x/3a/a1/a1/3aa1a107c9434ca52b42b2dd0ffc896f.jpg" alt="إذاعة القرآن الكريم" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">إذاعة القرآن الكريم</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-0e39d9f4/">إذاعة القرآن الكريم</a></h3>
+                  
+                </div>
                 <div class="st-country">🇪🇬 Egypt</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">FA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Fayroz</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/fayroz-e8d4a75f/">Fayroz</a></h3>
+                  <a class="st-ext-link" href="https://radio.ma.co/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Fayroz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇦 Morocco</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">FM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">تراتيل</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-a9bee505/">تراتيل</a></h3>
+                  
+                </div>
                 <div class="st-country">🇹🇳 Tunisia</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://klassikradio.de/img/ms-mediumtile.png" alt="Klassik Radio - Live" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">KL</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Klassik Radio - Live</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/klassik-radio-live-ffd351fe/">Klassik Radio - Live</a></h3>
+                  <a class="st-ext-link" href="https://klassikradio.de/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Klassik Radio - Live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://mp3quran.net/img/logo2.png" alt=". القارئ محمد أيوب" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">. القارئ محمد أيوب</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-d3434153/">. القارئ محمد أيوب</a></h3>
+                  <a class="st-ext-link" href="https://mp3quran.net/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт . القارئ محمد أيوب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇮🇶 Iraq</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">FM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">القارئ علي الحذيفي رواية قالون</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-8a753c11/">القارئ علي الحذيفي رواية قالون</a></h3>
+                  
+                </div>
                 <div class="st-country">🇸🇦 Saudi Arabia</div>
               </div>
             </div>

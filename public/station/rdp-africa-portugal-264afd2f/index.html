@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://float-radio.com/"},{"@type":"ListItem","position":2,"name":"Португалия","item":"https://float-radio.com/country/pt"},{"@type":"ListItem","position":3,"name":"RDP Africa (Portugal)","item":"https://float-radio.com/station/rdp-africa-portugal-264afd2f"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioStation","name":"RDP Africa (Portugal)","url":"https://float-radio.com/station/rdp-africa-portugal-264afd2f","genre":"Africa, Antena 1","areaServed":"Португалия","sameAs":"https://www.rtp.pt/play/direto/rdpafrica","potentialAction":{"@type":"ListenAction","target":"https://float-radio.com/?play=264afd2f-8aa2-40c1-a5c5-b4ef1627e7be"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioStation","name":"RDP Africa (Portugal)","url":"https://float-radio.com/station/rdp-africa-portugal-264afd2f","genre":"Africa, Antena 1, Portugal, Portuguese, Rdp, Rdp africa","areaServed":"Португалия","sameAs":"https://www.rtp.pt/play/direto/rdpafrica","potentialAction":{"@type":"ListenAction","target":"https://float-radio.com/?play=264afd2f-8aa2-40c1-a5c5-b4ef1627e7be"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что звучит в эфире радиостанции RDP Africa (Portugal)?","acceptedAnswer":{"@type":"Answer","text":"Основную часть программы RDP Africa (Portugal) составляют подборки в стиле africa, antena 1, выходящие в прямом круглосуточном эфире из Португалии."}},{"@type":"Question","name":"В каком качестве работает поток RDP Africa (Portugal)?","acceptedAnswer":{"@type":"Answer","text":"На Float Radio используется проверенный HTTPS-поток AAC со стабильным битрейтом 170 кбит/с, который уверенно воспроизводится в любом современном браузере."}},{"@type":"Question","name":"Как запустить RDP Africa (Portugal) в фоновом или плавающем режиме?","acceptedAnswer":{"@type":"Answer","text":"Нажмите кнопку «Слушать онлайн» на этой странице — откроется плеер Float Radio, где одним кликом можно включить компактный режим «В окно» или «Пузырь»."}}]}</script>
     <style>
   :root {
@@ -332,8 +332,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -345,6 +353,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -411,6 +438,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -557,6 +655,41 @@
       <p>В веб-плеере Float Radio во время прослушивания RDP Africa (Portugal) доступны автоматическое отображение названия текущего трека (при поддержке метаданных со стороны вещателя), живой визуализатор звуковой волны, таймер сна и добавление канала в персональное избранное. Вы также можете переключиться в режим плавающего мини-окна поверх рабочих вкладок или открыть подборку других популярных станций Португалии.</p>
     </section>
 
+    <section class="block">
+      <h2>Характеристики станции</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <div class="spec-label">Страна</div>
+          <div class="spec-val"><a href="/country/pt/">🇵🇹 Португалия</a></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Язык</div>
+          <div class="spec-val">Португальский</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Теги</div>
+          <div class="spec-val">Africa, Antena 1, Portugal, Portuguese, Rdp, Rdp africa</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Битрейт</div>
+          <div class="spec-val">170 кбит/с</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Кодек</div>
+          <div class="spec-val">AAC</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block contacts-block">
+      <h2>Официальный сайт и контакты</h2>
+      <div class="contacts-inner">
+        <a class="btn-site" href="https://www.rtp.pt/play/direto/rdpafrica" target="_blank" rel="noopener">Перейти на сайт станции <span aria-hidden="true">↗</span></a><span class="site-host">rtp.pt</span>
+        
+        
+      </div>
+    </section>
+
     <div class="section-head">
       <h2>Похожие радиостанции</h2>
       <span class="section-hint">Топ-10 проверенных HTTPS-волн в похожем настроении</span>
@@ -567,7 +700,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://rfmsite-images.azureedge.net/icons/touch-icon-iphone-retina.png" alt="RFM" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RF</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/rfm-856155ee/">RFM</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/rfm-856155ee/">RFM</a></h3>
+                  <a class="st-ext-link" href="https://rfm.sapo.pt/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт RFM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇵🇹 Португалия</div>
               </div>
             </div>
@@ -583,7 +719,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://static2.mytuner.mobi/media/tvos_radios/drkZNBUn6W.png" alt="Rádio Comercial" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RD</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Rádio Comercial</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/r-dio-comercial-2b501db4/">Rádio Comercial</a></h3>
+                  <a class="st-ext-link" href="https://radiocomercial.pt/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Rádio Comercial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇵🇹 Португалия</div>
               </div>
             </div>
@@ -599,7 +738,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio Fado de Coimbra</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-fado-de-coimbra-4694a5fd/">Radio Fado de Coimbra</a></h3>
+                  <a class="st-ext-link" href="https://www.radiofadodecoimbra.pt/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio Fado de Coimbra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇵🇹 Португалия</div>
               </div>
             </div>
@@ -615,7 +757,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.celsoazevedo.com/files/2024/tsf.png" alt="TSF Rádio Notícias" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">TS</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">TSF Rádio Notícias</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/tsf-r-dio-not-cias-cc461784/">TSF Rádio Notícias</a></h3>
+                  <a class="st-ext-link" href="https://www.tsf.pt/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт TSF Rádio Notícias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇵🇹 Португалия</div>
               </div>
             </div>
@@ -631,7 +776,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.celsoazevedo.com/files/2022/11/rdp-internacional.png" alt="RDP Internacional (Portugal)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RD</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">RDP Internacional (Portugal)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/rdp-internacional-portugal-91200ce0/">RDP Internacional (Portugal)</a></h3>
+                  <a class="st-ext-link" href="https://www.rtp.pt/play/direto/rdpinternacional" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт RDP Internacional (Portugal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇵🇹 Португалия</div>
               </div>
             </div>
@@ -647,7 +795,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://golo.fm/favicon.ico" alt="GoloFM" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">GO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">GoloFM</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/golofm-7b56337d/">GoloFM</a></h3>
+                  <a class="st-ext-link" href="https://golo.fm/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт GoloFM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇵🇹 Португалия</div>
               </div>
             </div>
@@ -663,7 +814,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">M8</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">M80 Rádio – Ballads</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/m80-r-dio-ballads-a08d74ca/">M80 Rádio – Ballads</a></h3>
+                  <a class="st-ext-link" href="https://m80.iol.pt/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт M80 Rádio – Ballads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇵🇹 Португалия</div>
               </div>
             </div>
@@ -679,7 +833,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://bauermedia.pt/favicon.ico" alt="Smooth Jazz Portugal" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Smooth Jazz Portugal</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/smooth-jazz-portugal-ece826dd/">Smooth Jazz Portugal</a></h3>
+                  <a class="st-ext-link" href="https://bauermedia.pt/smoothfm/smooth-jazz" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Smooth Jazz Portugal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇵🇹 Португалия</div>
               </div>
             </div>
@@ -695,7 +852,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">M8</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">M80 Rádio – Portugal</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/m80-r-dio-portugal-ae8f651c/">M80 Rádio – Portugal</a></h3>
+                  <a class="st-ext-link" href="https://m80.iol.pt/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт M80 Rádio – Portugal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇵🇹 Португалия</div>
               </div>
             </div>
@@ -711,7 +871,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">JO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">jovembsk</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/jovembsk-6c1ef496/">jovembsk</a></h3>
+                  
+                </div>
                 <div class="st-country">🇵🇹 Португалия</div>
               </div>
             </div>

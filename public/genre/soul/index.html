@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png" alt="FIP Groove" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">FIP Groove</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/fip-groove-10bf9244/">FIP Groove</a></h3>
+                  <a class="st-ext-link" href="https://www.radiofrance.fr/fip/radio-groove" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт FIP Groove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇫🇷 Франция</div>
               </div>
             </div>
@@ -564,14 +665,17 @@
               <span class="tag-bitrate">128 kbps · MP3</span>
             </div>
           </div>
-          <a class="btn-card-play" href="/?play=fip-groove">▶ Слушать</a>
+          <a class="btn-card-play" href="/?play=10bf9244-527b-4086-b2cc-87e5b20ae360">▶ Слушать</a>
         </article>
     <article class="st-card">
           <div>
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">UG</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Uganda DJs</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/uganda-djs-b455fce7/">Uganda DJs</a></h3>
+                  <a class="st-ext-link" href="http://ugandadjs.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Uganda DJs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇬 Уганда</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">AL</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Alternative Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/alternative-radio-97d830f4/">Alternative Radio</a></h3>
+                  <a class="st-ext-link" href="http://alternativeradio.over-blog.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Alternative Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇫🇷 Франция</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.0nradio.com/logos/0n-60s_600x600.jpg" alt="- 0 N - 60s on Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">0N</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">- 0 N - 60s on Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/0-n-60s-on-radio-f9533da3/">- 0 N - 60s on Radio</a></h3>
+                  <a class="st-ext-link" href="http://www.0nradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт - 0 N - 60s on Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">FU</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">FUNKY RADIO - Only Funk Music (60&#39;s &amp; 70&#39;s)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/funky-radio-only-funk-music-60-s-70-s-439fafd7/">FUNKY RADIO - Only Funk Music (60&#39;s &amp; 70&#39;s)</a></h3>
+                  <a class="st-ext-link" href="https://funky.radio/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт FUNKY RADIO - Only Funk Music (60&#39;s &amp; 70&#39;s)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">10</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">.100 Hip hop and RNB FM</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/100-hip-hop-and-rnb-fm-7eb9e8ed/">.100 Hip hop and RNB FM</a></h3>
+                  <a class="st-ext-link" href="https://ice64.securenetsystems.net/LFTM" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт .100 Hip hop and RNB FM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">18</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">181.FM - Soul</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/181-fm-soul-96191df4/">181.FM - Soul</a></h3>
+                  <a class="st-ext-link" href="http://www.181.fm/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 181.FM - Soul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://somafm.com/img3/7soul-400.jpg" alt="SomaFM Seven Inch Soul (128k MP3)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">SomaFM Seven Inch Soul (128k MP3)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/somafm-seven-inch-soul-128k-mp3-9612102b/">SomaFM Seven Inch Soul (128k MP3)</a></h3>
+                  <a class="st-ext-link" href="https://somafm.com/7soul/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SomaFM Seven Inch Soul (128k MP3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.0nradio.com/logos/0n-disco_600x600.jpg" alt="- 0 N - Disco on Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">0N</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">- 0 N - Disco on Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/0-n-disco-on-radio-d6d00207/">- 0 N - Disco on Radio</a></h3>
+                  <a class="st-ext-link" href="http://www.0nradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт - 0 N - Disco on Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">CO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">COOLFM Funky&amp;Soul</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/coolfm-funky-soul-b0082c76/">COOLFM Funky&amp;Soul</a></h3>
+                  <a class="st-ext-link" href="https://coolfm.hu/radio/digitalis-radiok/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт COOLFM Funky&amp;Soul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇭🇺 Венгрия</div>
               </div>
             </div>

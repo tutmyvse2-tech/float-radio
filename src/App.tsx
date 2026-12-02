@@ -95,34 +95,62 @@ const RadioAppInner: React.FC = () => {
     fetchTopGenres().then(setGenres).catch(() => {});
   }, []);
 
-  // Support /?play={stationuuid} deep links from SEO landing pages
+  // Support /?play={stationuuid} deep links and /station/{slug}-{id8} SPA fallback
   const playHandledRef = useRef(false);
   useEffect(() => {
     if (playHandledRef.current || typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const playUuid = params.get('play')?.trim();
-    if (!playUuid) return;
 
-    playHandledRef.current = true;
-    const builtinMatch = BUILTIN_STATIONS.find(
-      s => s.id === playUuid && isHttpsUrl(s.url)
-    );
-    if (builtinMatch) {
-      playStation(builtinMatch);
-      window.history.replaceState({}, '', window.location.pathname || '/');
+    if (playUuid) {
+      playHandledRef.current = true;
+      const builtinMatch = BUILTIN_STATIONS.find(
+        s => (s.id === playUuid || s.stationuuid === playUuid) && isHttpsUrl(s.url)
+      );
+      if (builtinMatch) {
+        playStation(builtinMatch);
+        window.history.replaceState({}, '', '/');
+        return;
+      }
+
+      fetchStationByUuid(playUuid)
+        .then(st => {
+          if (st && isHttpsUrl(st.url)) {
+            playStation(st);
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          window.history.replaceState({}, '', '/');
+        });
       return;
     }
 
-    fetchStationByUuid(playUuid)
-      .then(st => {
-        if (st && isHttpsUrl(st.url)) {
-          playStation(st);
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        window.history.replaceState({}, '', window.location.pathname || '/');
-      });
+    // Fallback when navigating to a /station/{slug}-{id8} page not pre-rendered statically
+    const stationPathMatch = window.location.pathname.match(/^\/station\/(.+)-([0-9a-f]{8})\/?$/i);
+    if (stationPathMatch) {
+      playHandledRef.current = true;
+      const slugWords = stationPathMatch[1].replace(/-/g, ' ').trim();
+      const id8 = stationPathMatch[2].toLowerCase();
+      const builtinByPrefix = BUILTIN_STATIONS.find(
+        s => ((s.stationuuid || s.id).toLowerCase().startsWith(id8)) && isHttpsUrl(s.url)
+      );
+      if (builtinByPrefix) {
+        playStation(builtinByPrefix);
+        return;
+      }
+      if (slugWords) {
+        searchStations({ name: slugWords.split(/\s+/).slice(0, 3).join(' '), limit: 20 })
+          .then(found => {
+            const match =
+              found.find(s => (s.stationuuid || s.id).toLowerCase().startsWith(id8)) || found[0];
+            if (match && isHttpsUrl(match.url)) {
+              playStation(match);
+            }
+          })
+          .catch(() => {});
+      }
+    }
   }, [playStation]);
 
   // Cleanup active catalog probe on unmount

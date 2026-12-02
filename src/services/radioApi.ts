@@ -67,6 +67,7 @@ interface RawStation {
   tags?: string;
   countrycode?: string;
   country?: string;
+  language?: string;
   bitrate?: number;
   codec?: string;
   votes?: number;
@@ -102,8 +103,11 @@ export async function searchStations(options: SearchStationParams): Promise<Stat
 
     stations.push({
       id: s.stationuuid || `station-${Math.random().toString(36).slice(2, 9)}`,
+      stationuuid: s.stationuuid || undefined,
       name: s.name ? s.name.trim() : 'Радиостанция',
       url: streamUrl,
+      homepage: s.homepage?.trim() || undefined,
+      language: s.language?.trim() || undefined,
       genre: (s.tags || '')
         .split(',')
         .map(t => t.trim())
@@ -145,8 +149,11 @@ export async function fetchStationByUuid(stationuuid: string): Promise<Station |
 
   return {
     id: s.stationuuid || cleanUuid,
+    stationuuid: s.stationuuid || cleanUuid,
     name: s.name ? s.name.trim() : 'Радиостанция',
     url: streamUrl,
+    homepage: s.homepage?.trim() || undefined,
+    language: s.language?.trim() || undefined,
     genre: (s.tags || '')
       .split(',')
       .map(t => t.trim())

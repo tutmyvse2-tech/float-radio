@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://tubestatic.orf.at/mojo/1_3/storyserver//tube/fm4/images/touch-icon-iphone-retina.png" alt="FM4 | ORF" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">FM4 | ORF</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/fm4-orf-206f93c5/">FM4 | ORF</a></h3>
+                  <a class="st-ext-link" href="https://fm4.orf.at/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт FM4 | ORF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇹 Австрия</div>
               </div>
             </div>
@@ -571,7 +672,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://tubestatic.orf.at/mojo/1_3/storyserver//tube/common/images/apple-icons/oe3.png" alt="ORF Hitradio Ö3 | HQ" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">OR</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">ORF Hitradio Ö3 | HQ</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/orf-hitradio-3-hq-e723f7f8/">ORF Hitradio Ö3 | HQ</a></h3>
+                  <a class="st-ext-link" href="http://oe3.orf.at/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт ORF Hitradio Ö3 | HQ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇹 Австрия</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.lounge.fm/wp-content/uploads/2014/06/loungefm_logo_colour2-300x300.jpg" alt="Lounge.FM - 100% Austria" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">LO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Lounge.FM - 100% Austria</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/lounge-fm-100-austria-282facce/">Lounge.FM - 100% Austria</a></h3>
+                  <a class="st-ext-link" href="https://www.lounge.fm/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Lounge.FM - 100% Austria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇹 Австрия</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://u1-radio.at/wp-content/uploads/2022/03/u1_favicon512x512-150x150.png" alt="Radio U1 Tirol" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio U1 Tirol</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-u1-tirol-c64828ba/">Radio U1 Tirol</a></h3>
+                  <a class="st-ext-link" href="https://www.u1-radio.at/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio U1 Tirol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇹 Австрия</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://orfodon.org/system/accounts/avatars/111/374/623/444/743/699/original/3022673107e835ba.png" alt="Radio Vorarlberg" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio Vorarlberg</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-vorarlberg-0d37b24b/">Radio Vorarlberg</a></h3>
+                  <a class="st-ext-link" href="https://vorarlberg.orf.at/player/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio Vorarlberg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇹 Австрия</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.eurodance.at/images/logo.png" alt="Eurodance-X-Press" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">EU</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Eurodance-X-Press</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/eurodance-x-press-e58e609b/">Eurodance-X-Press</a></h3>
+                  <a class="st-ext-link" href="https://www.eurodance.at/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Eurodance-X-Press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇹 Австрия</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">MO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Mountain Reggae Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/mountain-reggae-radio-c1ca7ee1/">Mountain Reggae Radio</a></h3>
+                  <a class="st-ext-link" href="https://www.mountainreggae-radio.at/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Mountain Reggae Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇹 Австрия</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://arabella.at/static/base/img/apple-touch-icon.a3ce28a2756f.png" alt="Arabella Austropop" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">AR</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Arabella Austropop</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/arabella-austropop-bbd3a015/">Arabella Austropop</a></h3>
+                  <a class="st-ext-link" href="https://arabella.at/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Arabella Austropop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇹 Австрия</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://arabella.at/static/base/img/apple-touch-icon.a3ce28a2756f.png" alt="Arabella Golden oldies" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">AR</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Arabella Golden oldies</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/arabella-golden-oldies-2ce5de5b/">Arabella Golden oldies</a></h3>
+                  <a class="st-ext-link" href="https://arabella.at/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Arabella Golden oldies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇹 Австрия</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7GNifevkmpegEQspaFGFI-sV6_k3ZQczflw&amp;usqp=CAU" alt="Arabella Relax" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">AR</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Arabella Relax</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/arabella-relax-649018d6/">Arabella Relax</a></h3>
+                  <a class="st-ext-link" href="https://app.arabella.at/assets/channels/image/relax-list.png" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Arabella Relax"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇹 Австрия</div>
               </div>
             </div>

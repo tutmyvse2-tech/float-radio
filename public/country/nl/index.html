@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.intenseradio.net/wp-content/uploads/2023/09/intense-radio-vierkant-4d-2026.jpg" alt="Intense Radio - We love Dance 256K" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">IN</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/intense-radio-we-love-dance-256k-af6f51b1/">Intense Radio - We love Dance 256K</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/intense-radio-we-love-dance-256k-af6f51b1/">Intense Radio - We love Dance 256K</a></h3>
+                  <a class="st-ext-link" href="https://www.intenseradio.net/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Intense Radio - We love Dance 256K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇱 Нидерланды</div>
               </div>
             </div>
@@ -571,7 +672,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.skyradio.nl/favicon.ico" alt="Sky Radio Hits" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SK</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Sky Radio Hits</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/sky-radio-hits-af809e4a/">Sky Radio Hits</a></h3>
+                  <a class="st-ext-link" href="https://www.skyradio.nl/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Sky Radio Hits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇱 Нидерланды</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">SJ</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Sjeffm</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/sjeffm-076ad46a/">Sjeffm</a></h3>
+                  <a class="st-ext-link" href="https://sjeffm.jouwweb.nl/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Sjeffm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇱 Нидерланды</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.skyradio.nl/favicon.ico" alt="Sky Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SK</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Sky Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/sky-radio-b20de429/">Sky Radio</a></h3>
+                  <a class="st-ext-link" href="https://www.skyradio.nl/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Sky Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇱 Нидерланды</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">PI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Pinguin Blues</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/pinguin-blues-074f6537/">Pinguin Blues</a></h3>
+                  <a class="st-ext-link" href="https://pinguinradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Pinguin Blues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇱 Нидерланды</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">GO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Golden Oldies Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/golden-oldies-radio-d7648a44/">Golden Oldies Radio</a></h3>
+                  
+                </div>
                 <div class="st-country">🇳🇱 Нидерланды</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.pureloungeradio.com/images/Pureloungeradio-achtergrond.jpg" alt="Pure Lounge Radio FLAC" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">PU</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Pure Lounge Radio FLAC</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/pure-lounge-radio-flac-3c5d6806/">Pure Lounge Radio FLAC</a></h3>
+                  <a class="st-ext-link" href="https://www.pureloungeradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Pure Lounge Radio FLAC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇱 Нидерланды</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://en.slowradio.com/img/favicons/apple-touch-icon.png" alt="Slow Radio Gold" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SL</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Slow Radio Gold</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/slow-radio-gold-f345ae46/">Slow Radio Gold</a></h3>
+                  <a class="st-ext-link" href="https://en.slowradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Slow Radio Gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇱 Нидерланды</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://perfectmoods.nl/favicon.ico" alt="PerfectMoods – 24/7 Quality Lounge" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">PE</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">PerfectMoods – 24/7 Quality Lounge</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/perfectmoods-24-7-quality-lounge-bbae7603/">PerfectMoods – 24/7 Quality Lounge</a></h3>
+                  <a class="st-ext-link" href="https://perfectmoods.nl/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт PerfectMoods – 24/7 Quality Lounge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇱 Нидерланды</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">SO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">SoulRadio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/soulradio-e7b856e2/">SoulRadio</a></h3>
+                  <a class="st-ext-link" href="http://www.soulradio.nl/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SoulRadio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇱 Нидерланды</div>
               </div>
             </div>

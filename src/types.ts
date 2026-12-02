@@ -5,8 +5,11 @@
 
 export interface Station {
   id: string;
+  stationuuid?: string;
   name: string;
   url: string;
+  homepage?: string;
+  language?: string;
   genre: string;
   country: string;
   countryName: string;

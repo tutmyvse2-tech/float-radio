@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://float-radio.com/"},{"@type":"ListItem","position":2,"name":"Джаз","item":"https://float-radio.com/genre/jazz"},{"@type":"ListItem","position":3,"name":"Classic Vinyl HD","item":"https://float-radio.com/station/classic-vinyl-hd-d1a54d2e"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioStation","name":"Classic Vinyl HD","url":"https://float-radio.com/station/classic-vinyl-hd-d1a54d2e","genre":"Beautiful music, Биг-бэнд","areaServed":"США","sameAs":"https://walmradio.com/classic","potentialAction":{"@type":"ListenAction","target":"https://float-radio.com/?play=d1a54d2e-623e-4970-ab11-35f7b56c5ec3"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioStation","name":"Classic Vinyl HD","url":"https://float-radio.com/station/classic-vinyl-hd-d1a54d2e","genre":"Beautiful music, Биг-бэнд, Classic hits, Crooners, Easy, Лёгкая музыка","areaServed":"США","sameAs":"https://walmradio.com/classic","potentialAction":{"@type":"ListenAction","target":"https://float-radio.com/?play=d1a54d2e-623e-4970-ab11-35f7b56c5ec3"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что звучит в эфире радиостанции Classic Vinyl HD?","acceptedAnswer":{"@type":"Answer","text":"Основную часть программы Classic Vinyl HD составляют подборки в стиле beautiful music, биг-бэнд, выходящие в прямом круглосуточном эфире из США."}},{"@type":"Question","name":"В каком качестве работает поток Classic Vinyl HD?","acceptedAnswer":{"@type":"Answer","text":"На Float Radio используется проверенный HTTPS-поток MP3 со стабильным битрейтом 320 кбит/с, который уверенно воспроизводится в любом современном браузере."}},{"@type":"Question","name":"Как запустить Classic Vinyl HD в фоновом или плавающем режиме?","acceptedAnswer":{"@type":"Answer","text":"Нажмите кнопку «Слушать онлайн» на этой странице — откроется плеер Float Radio, где одним кликом можно включить компактный режим «В окно» или «Пузырь»."}}]}</script>
     <style>
   :root {
@@ -332,8 +332,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -345,6 +353,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -411,6 +438,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -552,9 +650,44 @@
         
     <section class="block prose">
       <h2>О радиостанции Classic Vinyl HD</h2>
-      <p>Classic Vinyl HD — одна из самых востребованных онлайн-радиостанций из США, объединяющая тысячи постоянных слушателей по всему миру и входящая в мировой топ по пользовательскому рейтингу (314 059 голосов). В круглосуточной программе канала преобладают направления: beautiful music, биг-бэнд, отобранные музыкальными редакторами в живом ритме эфира.</p>
+      <p>Classic Vinyl HD — одна из самых востребованных онлайн-радиостанций из США, объединяющая тысячи постоянных слушателей по всему миру и входящая в мировой топ по пользовательскому рейтингу (314 062 голосов). В круглосуточной программе канала преобладают направления: beautiful music, биг-бэнд, отобранные музыкальными редакторами в живом ритме эфира.</p>
       <p>Аудиопоток Classic Vinyl HD транслируется через защищённый протокол HTTPS в формате MP3 со скоростью 320 кбит/с. Благодаря этому трансляция мгновенно запускается прямо в окне браузера на компьютере, планшете и смартфоне без установки сторонних приложений, flash-плагинов и утомительной регистрации.</p>
       <p>В веб-плеере Float Radio во время прослушивания Classic Vinyl HD доступны автоматическое отображение названия текущего трека (при поддержке метаданных со стороны вещателя), живой визуализатор звуковой волны, таймер сна и добавление канала в персональное избранное. Вы также можете переключиться в режим плавающего мини-окна поверх рабочих вкладок или открыть подборку других популярных станций США.</p>
+    </section>
+
+    <section class="block">
+      <h2>Характеристики станции</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <div class="spec-label">Страна</div>
+          <div class="spec-val"><a href="/country/us/">🇺🇸 США</a></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Язык</div>
+          <div class="spec-val">Английский</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Теги</div>
+          <div class="spec-val">Beautiful music, Биг-бэнд, Classic hits, Crooners, Easy, Лёгкая музыка</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Битрейт</div>
+          <div class="spec-val">320 кбит/с</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Кодек</div>
+          <div class="spec-val">MP3</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block contacts-block">
+      <h2>Официальный сайт и контакты</h2>
+      <div class="contacts-inner">
+        <a class="btn-site" href="https://walmradio.com/classic" target="_blank" rel="noopener">Перейти на сайт станции <span aria-hidden="true">↗</span></a><span class="site-host">walmradio.com</span>
+        
+        
+      </div>
     </section>
 
     <div class="section-head">
@@ -565,25 +698,12 @@
     <article class="st-card">
           <div>
             <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://icecast.walmradio.com:8443/classic.jpg" alt="Classic Vinyl HD Opus" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">CL</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">Classic Vinyl HD Opus</h3>
-                <div class="st-country">🇺🇸 США</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Beautiful music</span><span class="tag-pill">Биг-бэнд</span>
-              <span class="tag-bitrate">192 kbps · OGG</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=6ce8da92-859f-4f96-a5e4-503c1ddfbfbf">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://somafm.com/img3/secretagent-400.jpg" alt="SomaFM Secret Agent (128k MP3)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/somafm-secret-agent-128k-mp3-960c7c81/">SomaFM Secret Agent (128k MP3)</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/somafm-secret-agent-128k-mp3-960c7c81/">SomaFM Secret Agent (128k MP3)</a></h3>
+                  <a class="st-ext-link" href="https://somafm.com/secretagent/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SomaFM Secret Agent (128k MP3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -597,130 +717,173 @@
     <article class="st-card">
           <div>
             <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://www.smoothjazz.com/sites/default/files/theme/sj-circle-logo.png" alt="SmoothJazz.com 128k mp3" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SM</div></div>
+              <div class="st-logo-wrap"><img class="st-logo" src="https://somafm.com/img3/groovesalad-400.jpg" alt="SomaFM Groove Salad (128k MP3)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">SmoothJazz.com 128k mp3</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/somafm-groove-salad-128k-mp3-960cf833/">SomaFM Groove Salad (128k MP3)</a></h3>
+                  <a class="st-ext-link" href="https://somafm.com/groovesalad/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SomaFM Groove Salad (128k MP3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
             <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Monterey</span><span class="tag-pill">Смус-джаз</span>
+              <span class="tag-pill">Эмбиент</span><span class="tag-pill">Чилаут</span>
               <span class="tag-bitrate">128 kbps · MP3</span>
             </div>
           </div>
-          <a class="btn-card-play" href="/?play=0eb3dbcf-05f7-480e-83f4-7718102a4820">▶ Слушать</a>
+          <a class="btn-card-play" href="/?play=960cf833-0601-11e8-ae97-52543be04c81">▶ Слушать</a>
         </article>
     <article class="st-card">
           <div>
             <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://radiojazzfm.ru/favicons/apple-touch-icon.png" alt="Instrumental Jazz" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">IN</div></div>
+              <div class="st-logo-wrap"><img class="st-logo" src="https://icecast.walmradio.com:8443/walm.jpg" alt="WALM 2 HD" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">WA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Instrumental Jazz</h3>
-                <div class="st-country">🇷🇺 Россия</div>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/walm-2-hd-64bb1467/">WALM 2 HD</a></h3>
+                  <a class="st-ext-link" href="https://walmradio.com/walm2" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт WALM 2 HD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
             <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Инструментал</span><span class="tag-pill">Джаз</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=518d02e0-9301-4358-bf25-4ed57372fd2d">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://www.0nradio.com/logos/0n-smooth-jazz_600x600.jpg" alt="- 0 N - Smooth Jazz on Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">0N</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">- 0 N - Smooth Jazz on Radio</h3>
-                <div class="st-country">🇩🇪 Германия</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Чилаут</span><span class="tag-pill">Лёгкая музыка</span>
-              <span class="tag-bitrate">64 kbps · AAC+</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=389011a1-3a96-11e9-9b4e-52543be04c81">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://www.vip-radios.fm/favicon.ico" alt="Smooth Jazz Lounge" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SM</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">Smooth Jazz Lounge</h3>
-                <div class="st-country">🇧🇷 Бразилия</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Джаз</span><span class="tag-pill">Смус-джаз</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=ef07dbb2-1176-4b09-bb87-9e841300c3cf">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><div class="st-fallback">AL</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">Alternative Radio</h3>
-                <div class="st-country">🇫🇷 Франция</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Электро</span><span class="tag-pill">Фолк</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=97d830f4-c35f-11e9-8502-52543be04c81">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><div class="st-fallback">EA</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">Easy FM</h3>
-                <div class="st-country">🇱🇹 Lithuania</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Классический рок</span><span class="tag-pill">Джаз</span>
-              <span class="tag-bitrate">256 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=38129622-6899-11ea-9d09-52543be04c81">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><div class="st-fallback">JA</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">Jazzradio.fr Jazz &amp; Classique</h3>
-                <div class="st-country">🇫🇷 Франция</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Classic</span><span class="tag-pill">Джаз</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=c5bc6ba3-5adf-4bb6-8982-82d53a682799">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><div class="st-fallback">SM</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">SmoothJazz.com.pl 320k MP3</h3>
-                <div class="st-country">🇵🇱 Польша</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Джаз</span><span class="tag-pill">Смус-джаз</span>
+              <span class="tag-pill">Choral</span><span class="tag-pill">Christian</span>
               <span class="tag-bitrate">320 kbps · MP3</span>
             </div>
           </div>
-          <a class="btn-card-play" href="/?play=53241c38-4a74-4beb-9514-1033913d1ede">▶ Слушать</a>
+          <a class="btn-card-play" href="/?play=64bb1467-2585-4454-a96f-34cfbc864d41">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://somafm.com/img3/u80s-400.png" alt="SomaFM Underground 80s (128k MP3)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SO</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/somafm-underground-80s-128k-mp3-9614b5e5/">SomaFM Underground 80s (128k MP3)</a></h3>
+                  <a class="st-ext-link" href="https://somafm.com/u80s/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SomaFM Underground 80s (128k MP3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇺🇸 США</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">80-е</span><span class="tag-pill">New wave</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=9614b5e5-0601-11e8-ae97-52543be04c81">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://somafm.com/img3/spacestation-400.png" alt="SomaFM Space Station Soma (128k AAC)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SO</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/somafm-space-station-soma-128k-aac-960d3f6f/">SomaFM Space Station Soma (128k AAC)</a></h3>
+                  <a class="st-ext-link" href="https://somafm.com/spacestation/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SomaFM Space Station Soma (128k AAC)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇺🇸 США</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Эмбиент</span><span class="tag-pill">Электроника</span>
+              <span class="tag-bitrate">128 kbps · AAC</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=960d3f6f-0601-11e8-ae97-52543be04c81">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://somafm.com/img3/poptron-400.png" alt="SomaFM PopTron (128k MP3)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SO</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/somafm-poptron-128k-mp3-960e0117/">SomaFM PopTron (128k MP3)</a></h3>
+                  <a class="st-ext-link" href="https://somafm.com/poptron/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SomaFM PopTron (128k MP3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇺🇸 США</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Electropop</span><span class="tag-pill">Инди</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=960e0117-0601-11e8-ae97-52543be04c81">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://icecast.walmradio.com:8443/otr.jpg" alt="WALM - Old Time Radio Opus" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">WA</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/walm-old-time-radio-opus-64b357e7/">WALM - Old Time Radio Opus</a></h3>
+                  <a class="st-ext-link" href="https://walmradio.com/otr" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт WALM - Old Time Radio Opus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇺🇸 США</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">78</span><span class="tag-pill">78-rpm</span>
+              <span class="tag-bitrate">32 kbps · OGG</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=64b357e7-d9e9-4cb6-99b5-4cb6cef785cc">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://somafm.com/img3/indiepop-400.jpg" alt="SomaFM Indie Pop Rocks! (128k AAC)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SO</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/somafm-indie-pop-rocks-128k-aac-96394224/">SomaFM Indie Pop Rocks! (128k AAC)</a></h3>
+                  <a class="st-ext-link" href="https://somafm.com/indiepop/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SomaFM Indie Pop Rocks! (128k AAC)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇺🇸 США</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Инди</span><span class="tag-pill">Indie pop</span>
+              <span class="tag-bitrate">128 kbps · AAC</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=96394224-0601-11e8-ae97-52543be04c81">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://somafm.com/img3/seventies400.jpg" alt="SomaFM Left Coast 70s (320k MP3)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SO</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/somafm-left-coast-70s-320k-mp3-961e37ee/">SomaFM Left Coast 70s (320k MP3)</a></h3>
+                  <a class="st-ext-link" href="https://somafm.com/seventies/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SomaFM Left Coast 70s (320k MP3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇺🇸 США</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Лёгкая музыка</span><span class="tag-pill">Mellow album rock</span>
+              <span class="tag-bitrate">320 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=961e37ee-0601-11e8-ae97-52543be04c81">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://cdn-elements.radiostreamlive.com/v1/images/favicon.ico" alt="Miami Beach Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">MI</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/miami-beach-radio-cd477c35/">Miami Beach Radio</a></h3>
+                  <a class="st-ext-link" href="https://www.miamibeachradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Miami Beach Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇺🇸 США</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Хиты</span><span class="tag-pill">Ocean drive</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=cd477c35-d625-11e8-a54a-52543be04c81">▶ Слушать</a>
         </article>
   </div>
 

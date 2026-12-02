@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/radyo-iran-1e0dcee9/">Radyo Şiran</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radyo-iran-1e0dcee9/">Radyo Şiran</a></h3>
+                  <a class="st-ext-link" href="https://live.radyositesihazir.com/8078/stream" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radyo Şiran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇹🇷 Турция</div>
               </div>
             </div>
@@ -571,7 +672,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radyo Fenomen</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radyo-fenomen-b3e6320b/">Radyo Fenomen</a></h3>
+                  <a class="st-ext-link" href="https://www.radyofenomen.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radyo Fenomen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇹🇷 Турция</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.damarturkfm.com/favicon.ico" alt="DamarTurk FM" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">DA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">DamarTurk FM</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/damarturk-fm-1ca0c477/">DamarTurk FM</a></h3>
+                  <a class="st-ext-link" href="https://www.damarturkfm.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт DamarTurk FM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇹🇷 Турция</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">JO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">JOY TÜRK TURKEY</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/joy-t-rk-turkey-2a372113/">JOY TÜRK TURKEY</a></h3>
+                  <a class="st-ext-link" href="https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_SC?/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт JOY TÜRK TURKEY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇹🇷 Турция</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">SU</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">SUPER FM 2 TURKEY</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/super-fm-2-turkey-6f54c6a5/">SUPER FM 2 TURKEY</a></h3>
+                  <a class="st-ext-link" href="https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER2_SC?/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SUPER FM 2 TURKEY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇹🇷 Турция</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.alemfm.com/assets/img/alemfm-apple-touch-icon.png" alt="Alem Fm" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">AL</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Alem Fm</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/alem-fm-a96f83d1/">Alem Fm</a></h3>
+                  <a class="st-ext-link" href="https://www.alemfm.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Alem Fm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇹🇷 Турция</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">HO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">HOUSELAND TURKEY</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/houseland-turkey-fbe7634c/">HOUSELAND TURKEY</a></h3>
+                  <a class="st-ext-link" href="https://moondigitaledge.radyotvonline.net/houseland/playlist.m3u8" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт HOUSELAND TURKEY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇹🇷 Турция</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">ME</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Metro fm turkey</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/metro-fm-turkey-f17523b9/">Metro fm turkey</a></h3>
+                  <a class="st-ext-link" href="https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM_SC?" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Metro fm turkey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇹🇷 Турция</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">PO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">POWER TÜRK DANS TÜRKİYE</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/power-t-rk-dans-t-rki-ye-8a38c064/">POWER TÜRK DANS TÜRKİYE</a></h3>
+                  <a class="st-ext-link" href="https://listen.powerapp.com.tr/powerturkdans/abr/powerturkdans/128/playlist.m3u8" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт POWER TÜRK DANS TÜRKİYE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇹🇷 Турция</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radyo Turkuvaz</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radyo-turkuvaz-7046d480/">Radyo Turkuvaz</a></h3>
+                  <a class="st-ext-link" href="https://trkvz-radyolar.ercdn.net/radyoturkuvaz/playlist.m3u8" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radyo Turkuvaz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇹🇷 Турция</div>
               </div>
             </div>

@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">KE</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">KEXP 90.3 FM Seattle</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/kexp-90-3-fm-seattle-399ca326/">KEXP 90.3 FM Seattle</a></h3>
+                  <a class="st-ext-link" href="https://www.kexp.org/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт KEXP 90.3 FM Seattle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -564,14 +665,17 @@
               <span class="tag-bitrate">128 kbps · MP3</span>
             </div>
           </div>
-          <a class="btn-card-play" href="/?play=kexp-seattle">▶ Слушать</a>
+          <a class="btn-card-play" href="/?play=399ca326-0f67-4015-a51b-d7ba2bd4ebbe">▶ Слушать</a>
         </article>
     <article class="st-card">
           <div>
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://somafm.com/img/indiepop120.png" alt="SomaFM Indie Pop Rocks!" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">SomaFM Indie Pop Rocks!</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/somafm-indie-pop-rocks-96394224/">SomaFM Indie Pop Rocks!</a></h3>
+                  <a class="st-ext-link" href="https://somafm.com/indiepop/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SomaFM Indie Pop Rocks!"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -580,14 +684,17 @@
               <span class="tag-bitrate">128 kbps · MP3</span>
             </div>
           </div>
-          <a class="btn-card-play" href="/?play=somafm-indiepop">▶ Слушать</a>
+          <a class="btn-card-play" href="/?play=96394224-0601-11e8-ae97-52543be04c81">▶ Слушать</a>
         </article>
     <article class="st-card">
           <div>
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://somafm.com/img3/poptron-400.png" alt="SomaFM PopTron (128k MP3)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/somafm-poptron-128k-mp3-960e0117/">SomaFM PopTron (128k MP3)</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/somafm-poptron-128k-mp3-960e0117/">SomaFM PopTron (128k MP3)</a></h3>
+                  <a class="st-ext-link" href="https://somafm.com/poptron/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SomaFM PopTron (128k MP3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://cdn-profiles.tunein.com/s159857/images/logod.png" alt="TMM 1" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">TM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/tmm-1-9619e7d7/">TMM 1</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/tmm-1-9619e7d7/">TMM 1</a></h3>
+                  <a class="st-ext-link" href="https://www.themusicmachine.co.uk/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт TMM 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇬🇧 Великобритания</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.best-of-rock.fm/favicons/apple-touch-icon.png" alt="Best Of Rock.FM Alternative Rock" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">BE</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/best-of-rock-fm-alternative-rock-ca2d0aa2/">Best Of Rock.FM Alternative Rock</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/best-of-rock-fm-alternative-rock-ca2d0aa2/">Best Of Rock.FM Alternative Rock</a></h3>
+                  <a class="st-ext-link" href="https://www.best-of-rock.fm/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Best Of Rock.FM Alternative Rock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.0nradio.com/logos/0n-indie_600x600.jpg" alt="- 0 N - Indie on Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">0N</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">- 0 N - Indie on Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/0-n-indie-on-radio-51895bd4/">- 0 N - Indie on Radio</a></h3>
+                  <a class="st-ext-link" href="http://www.0nradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт - 0 N - Indie on Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.byte.fm/static/favicon/favicon-96x96.png?v=2023.10.27.3186-f0a9d83" alt="ByteFM (192k)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">BY</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">ByteFM (192k)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/bytefm-192k-efcd88c5/">ByteFM (192k)</a></h3>
+                  <a class="st-ext-link" href="https://www.byte.fm/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт ByteFM (192k)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.80sforever.radio/favicon.ico" alt="80s Forever - We Keep The 80s Alive" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">80</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">80s Forever - We Keep The 80s Alive</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/80s-forever-we-keep-the-80s-alive-32fed468/">80s Forever - We Keep The 80s Alive</a></h3>
+                  <a class="st-ext-link" href="https://www.80sforever.radio/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 80s Forever - We Keep The 80s Alive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇭 Швейцария</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">TH</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">The Independent FM</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/the-independent-fm-a722ad53/">The Independent FM</a></h3>
+                  <a class="st-ext-link" href="https://www.radioking.com/radio/the-independent-fm-1" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт The Independent FM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">OX</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Oxygen Indie</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/oxygen-indie-08e9cef4/">Oxygen Indie</a></h3>
+                  <a class="st-ext-link" href="https://oxygenmusic.hu/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Oxygen Indie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇭🇺 Венгрия</div>
               </div>
             </div>

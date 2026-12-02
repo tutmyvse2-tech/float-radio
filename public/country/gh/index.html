@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://i.ytimg.com/vi/kgunluvspta/0.jpg" alt="ChinaGhana Fm" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">CH</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">ChinaGhana Fm</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/chinaghana-fm-7648efa5/">ChinaGhana Fm</a></h3>
+                  <a class="st-ext-link" href="https://www.chinaghana.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт ChinaGhana Fm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇬🇭 Гана</div>
               </div>
             </div>
@@ -571,7 +672,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.despitemedia.com/images/peacefmonline1.png" alt="Peace FM" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">PE</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Peace FM</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/peace-fm-ce8350cc/">Peace FM</a></h3>
+                  <a class="st-ext-link" href="https://www.peacefmonline.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Peace FM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇬🇭 Гана</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://cdn-profiles.tunein.com/s7540/images/logog.png?t=152102" alt="Joy Fm" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">JO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Joy Fm</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/joy-fm-215dbb51/">Joy Fm</a></h3>
+                  <a class="st-ext-link" href="https://www.myjoyonline.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Joy Fm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇬🇭 Гана</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://cdn.webrad.io/images/logos/radio-com-gh/adom-fm.png" alt="Adom Fm" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">AD</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Adom Fm</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/adom-fm-437db9b6/">Adom Fm</a></h3>
+                  <a class="st-ext-link" href="https://www.adomonline.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Adom Fm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇬🇭 Гана</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://images.zeno.fm/J9zlvs39NtrNy2ITEPVm2XUPNrio4r7u5QhCOtXDJcI/rs:fill:288:288/g:ce:0:0/aHR0cHM6Ly9wcm94eS56ZW5vLmZtL2NvbnRlbnQvc3RhdGlvbnMvMGJjY2RkZjUtMmI4Zi00MTFlLThiMDgtYzc4ZmQxNjk5ZGE1L2ltYWdlLz91PTE2NjQ3NzU5ODAwMDA.webp" alt="SHATTA Movement" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SH</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">SHATTA Movement</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/shatta-movement-300c0117/">SHATTA Movement</a></h3>
+                  <a class="st-ext-link" href="https://radio.modernghana.com/station/shattamovementradio" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт SHATTA Movement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇬🇭 Гана</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://zeno.fm/_ipx/_/https://images.zeno.fm/ZJi8coXweWDKG7VUcdAJu3KuHmsSVONFWitoowmeeV4/rs:fill:2048:512/g:ce:0:0/aHR0cHM6Ly9wcm94eS56ZW5vLmZtL2NvbnRlbnQvc3RhdGlvbnMvMDhiYjljMDQtZjNjOS00NjY3LTk0YzQtYjgwNTU5OGJkNmYzL21pY3Jvc2l0ZS9iYWNrZ3JvdW5kX2ltYWdlLz91PTE3NDcwNjk2NDgwMDA.webp" alt="HANA RADIO - Ghana" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">HA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">HANA RADIO - Ghana</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/hana-radio-ghana-db6792db/">HANA RADIO - Ghana</a></h3>
+                  <a class="st-ext-link" href="https://zeno.fm/radio/hana-radio-1utb/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт HANA RADIO - Ghana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇬🇭 Гана</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://citinewsroom.com/wp-content/uploads/2019/08/cnr_logo_web.png" alt="Citi FM" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">CI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Citi FM</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/citi-fm-1f066f01/">Citi FM</a></h3>
+                  <a class="st-ext-link" href="https://citinewsroom.com/livestream/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Citi FM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇬🇭 Гана</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvvDQVvTFoGoa6mS_YzCiR6X_1wKA7SaTEuQ&amp;usqp=CAU" alt="Asempa Fm" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">AS</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Asempa Fm</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/asempa-fm-68dd5238/">Asempa Fm</a></h3>
+                  <a class="st-ext-link" href="https://www.myjoyonline.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Asempa Fm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇬🇭 Гана</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://cdn.onlineradiobox.com/img/logo/2/7042.v2.png" alt="Ghana Music Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">GH</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Ghana Music Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/ghana-music-radio-11dbb0a3/">Ghana Music Radio</a></h3>
+                  <a class="st-ext-link" href="http://www.ghanamusicradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Ghana Music Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇬🇭 Гана</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://cdn-profiles.tunein.com/s110138/images/logoq.jpg?t=158204" alt="Angel FM" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">AN</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Angel FM</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/angel-fm-c23388c0/">Angel FM</a></h3>
+                  <a class="st-ext-link" href="https://angelfmonlinegh.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Angel FM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇬🇭 Гана</div>
               </div>
             </div>

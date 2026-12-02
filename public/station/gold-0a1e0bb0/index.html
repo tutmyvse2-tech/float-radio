@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://float-radio.com/"},{"@type":"ListItem","position":2,"name":"Ретро","item":"https://float-radio.com/genre/oldies"},{"@type":"ListItem","position":3,"name":"Gold","item":"https://float-radio.com/station/gold-0a1e0bb0"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioStation","name":"Gold","url":"https://float-radio.com/station/gold-0a1e0bb0","genre":"Classic hits, National","areaServed":"Великобритания","sameAs":"https://www.mygoldmusic.co.uk/","potentialAction":{"@type":"ListenAction","target":"https://float-radio.com/?play=0a1e0bb0-dc37-11e9-a8ba-52543be04c81"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioStation","name":"Gold","url":"https://float-radio.com/station/gold-0a1e0bb0","genre":"Classic hits, National, Ретро, Public radio, Разное","areaServed":"Великобритания","sameAs":"https://www.mygoldmusic.co.uk/","potentialAction":{"@type":"ListenAction","target":"https://float-radio.com/?play=0a1e0bb0-dc37-11e9-a8ba-52543be04c81"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что звучит в эфире радиостанции Gold?","acceptedAnswer":{"@type":"Answer","text":"Основную часть программы Gold составляют подборки в стиле classic hits, national, выходящие в прямом круглосуточном эфире из Великобритании."}},{"@type":"Question","name":"В каком качестве работает поток Gold?","acceptedAnswer":{"@type":"Answer","text":"На Float Radio используется проверенный HTTPS-поток MP3 со стабильным битрейтом 128 кбит/с, который уверенно воспроизводится в любом современном браузере."}},{"@type":"Question","name":"Как запустить Gold в фоновом или плавающем режиме?","acceptedAnswer":{"@type":"Answer","text":"Нажмите кнопку «Слушать онлайн» на этой странице — откроется плеер Float Radio, где одним кликом можно включить компактный режим «В окно» или «Пузырь»."}}]}</script>
     <style>
   :root {
@@ -332,8 +332,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -345,6 +353,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -411,6 +438,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -552,9 +650,44 @@
         
     <section class="block prose">
       <h2>О радиостанции Gold</h2>
-      <p>Gold — одна из самых востребованных онлайн-радиостанций из Великобритании, объединяющая тысячи постоянных слушателей по всему миру и входящая в мировой топ по пользовательскому рейтингу (19 414 голосов). В круглосуточной программе канала преобладают направления: classic hits, national, отобранные музыкальными редакторами в живом ритме эфира.</p>
+      <p>Gold — одна из самых востребованных онлайн-радиостанций из Великобритании, объединяющая тысячи постоянных слушателей по всему миру и входящая в мировой топ по пользовательскому рейтингу (19 415 голосов). В круглосуточной программе канала преобладают направления: classic hits, national, отобранные музыкальными редакторами в живом ритме эфира.</p>
       <p>Аудиопоток Gold транслируется через защищённый протокол HTTPS в формате MP3 со скоростью 128 кбит/с. Благодаря этому трансляция мгновенно запускается прямо в окне браузера на компьютере, планшете и смартфоне без установки сторонних приложений, flash-плагинов и утомительной регистрации.</p>
       <p>В веб-плеере Float Radio во время прослушивания Gold доступны автоматическое отображение названия текущего трека (при поддержке метаданных со стороны вещателя), живой визуализатор звуковой волны, таймер сна и добавление канала в персональное избранное. Вы также можете переключиться в режим плавающего мини-окна поверх рабочих вкладок или открыть подборку других популярных станций Великобритании.</p>
+    </section>
+
+    <section class="block">
+      <h2>Характеристики станции</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <div class="spec-label">Страна</div>
+          <div class="spec-val"><a href="/country/gb/">🇬🇧 Великобритания</a></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Язык</div>
+          <div class="spec-val">Английский</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Теги</div>
+          <div class="spec-val">Classic hits, National, Ретро, Public radio, Разное</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Битрейт</div>
+          <div class="spec-val">128 кбит/с</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Кодек</div>
+          <div class="spec-val">MP3</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block contacts-block">
+      <h2>Официальный сайт и контакты</h2>
+      <div class="contacts-inner">
+        <a class="btn-site" href="https://www.mygoldmusic.co.uk/" target="_blank" rel="noopener">Перейти на сайт станции <span aria-hidden="true">↗</span></a><span class="site-host">mygoldmusic.co.uk</span>
+        
+        
+      </div>
     </section>
 
     <div class="section-head">
@@ -565,9 +698,164 @@
     <article class="st-card">
           <div>
             <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://zeno.fm/static/icons/apple-icon-120x120.png" alt="Goldy Mukesh" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">GO</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/goldy-mukesh-24b4b919/">Goldy Mukesh</a></h3>
+                  <a class="st-ext-link" href="https://zeno.fm/goldy-mukesh/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Goldy Mukesh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇮🇳 Индия</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Bollywood</span><span class="tag-pill">Hindu</span>
+              <span class="tag-bitrate">112 kbps · AAC</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=24b4b919-ea81-4e48-8682-ba0fdf9e3a46">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://www.heart.co.uk/assets_v4r/heart/img/favicon-196x196.png" alt="Heart 80s" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">HE</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/heart-80s-c4077677/">Heart 80s</a></h3>
+                  <a class="st-ext-link" href="https://www.heart.co.uk/80s" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Heart 80s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇬🇧 Великобритания</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">80-е</span><span class="tag-pill">National</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=c4077677-dc2f-11e9-a8ba-52543be04c81">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://cdn-profiles.tunein.com/s159857/images/logod.png" alt="TMM 1" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">TM</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/tmm-1-9619e7d7/">TMM 1</a></h3>
+                  <a class="st-ext-link" href="https://www.themusicmachine.co.uk/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт TMM 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇬🇧 Великобритания</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Альтернатива</span><span class="tag-pill">Альт-рок</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=9619e7d7-0601-11e8-ae97-52543be04c81">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://rmp.files.bbci.co.uk/rmp-shared-assets/1.4.0/img/network-logos/national/bbc_world_service_colour.svg" alt="BBC World Service" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">BB</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/bbc-world-service-598c4d0e/">BBC World Service</a></h3>
+                  <a class="st-ext-link" href="https://www.bbc.co.uk/sounds/play/live:bbc_world_service" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт BBC World Service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇬🇧 Великобритания</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Bbc</span>
+              <span class="tag-bitrate">56 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=598c4d0e-6b06-43fb-bff4-717c591213a9">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://www.smoothradio.com/assets_v4r/smooth/img/favicon-196x196.png" alt="Smooth Chill" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">SM</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/smooth-chill-478fd7f4/">Smooth Chill</a></h3>
+                  <a class="st-ext-link" href="https://www.smoothradio.com/chill/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Smooth Chill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇬🇧 Великобритания</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Чилаут</span><span class="tag-pill">National</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=478fd7f4-dc36-11e9-a8ba-52543be04c81">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://www.heart.co.uk/assets_v4r/heart/img/favicon-196x196.png" alt="Heart Dance" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">HE</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/heart-dance-fa76f16f/">Heart Dance</a></h3>
+                  <a class="st-ext-link" href="https://www.heart.co.uk/dance" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Heart Dance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇬🇧 Великобритания</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Танцевальная</span><span class="tag-pill">National</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=fa76f16f-dc31-11e9-a8ba-52543be04c81">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://www.heart.co.uk/assets_v4r/heart/img/favicon-196x196.png" alt="Heart 90s" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">HE</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/heart-90s-52bb00fe/">Heart 90s</a></h3>
+                  <a class="st-ext-link" href="https://www.heart.co.uk/90s" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Heart 90s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇬🇧 Великобритания</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">90-е</span><span class="tag-pill">National</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=52bb00fe-dc31-11e9-a8ba-52543be04c81">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://cdn-profiles.tunein.com/s155539/images/logod.png" alt="TMM 2" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">TM</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/tmm-2-9619e894/">TMM 2</a></h3>
+                  <a class="st-ext-link" href="https://www.themusicmachine.co.uk/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт TMM 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇬🇧 Великобритания</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Альтернатива</span><span class="tag-pill">Хип-хоп</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=9619e894-0601-11e8-ae97-52543be04c81">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://icecast.walmradio.com:8443/classic.jpg" alt="Classic Vinyl HD" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">CL</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/classic-vinyl-hd-d1a54d2e/">Classic Vinyl HD</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/classic-vinyl-hd-d1a54d2e/">Classic Vinyl HD</a></h3>
+                  <a class="st-ext-link" href="https://walmradio.com/classic" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Classic Vinyl HD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -583,7 +871,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://armisa.it/assets/favicon/android-chrome-512x512.png" alt="Radio Armisa" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/radio-armisa-b1201e74/">Radio Armisa</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-armisa-b1201e74/">Radio Armisa</a></h3>
+                  <a class="st-ext-link" href="https://armisa.it/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio Armisa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇮🇹 Италия</div>
               </div>
             </div>
@@ -593,134 +884,6 @@
             </div>
           </div>
           <a class="btn-card-play" href="/?play=b1201e74-2979-44d8-866e-02f74347a8d0">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://www.0nradio.com/logos/0n-70s_600x600.jpg" alt="- 0 N - 70s on Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">0N</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/0-n-70s-on-radio-6cddaca1/">- 0 N - 70s on Radio</a></h3>
-                <div class="st-country">🇩🇪 Германия</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">70er</span><span class="tag-pill">70-е</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=6cddaca1-f2c1-11e8-a471-52543be04c81">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://zeno.fm/static/icons/apple-icon-120x120.png" alt="Goldy Mukesh" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">GO</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/goldy-mukesh-24b4b919/">Goldy Mukesh</a></h3>
-                <div class="st-country">🇮🇳 Индия</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Bollywood</span><span class="tag-pill">Hindu</span>
-              <span class="tag-bitrate">112 kbps · AAC</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=24b4b919-ea81-4e48-8682-ba0fdf9e3a46">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://www.0nradio.com/logos/0n-90s_600x600.jpg" alt="- 0 N - 90s on Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">0N</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">- 0 N - 90s on Radio</h3>
-                <div class="st-country">🇩🇪 Германия</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">90er</span><span class="tag-pill">90-е</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=6217a525-f2c2-11e8-a471-52543be04c81">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://www.0nradio.com/logos/0n-60s_600x600.jpg" alt="- 0 N - 60s on Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">0N</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">- 0 N - 60s on Radio</h3>
-                <div class="st-country">🇩🇪 Германия</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">60er</span><span class="tag-pill">60-е</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=f9533da3-f2c1-11e8-a471-52543be04c81">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://www1.wdr.de/radio/wdr4/wdrvier_logo104~_v-ARDAustauschformat.jpg" alt="WDR4" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">WD</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">WDR4</h3>
-                <div class="st-country">🇩🇪 Германия</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Ретро</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=44ee797f-b7c4-4f94-8853-ce9a9c8731ed">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://www.oldie-antenne.de/logos/oldie-antenne/apple-touch-icon.png" alt="OLDIE ANTENNE" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">OL</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">OLDIE ANTENNE</h3>
-                <div class="st-country">🇩🇪 Германия</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">80-е</span><span class="tag-pill">90-е</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=87906f1e-5f82-4b86-9865-69e8eab8a69a">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><div class="st-fallback">FU</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">FUNKY RADIO - Only Funk Music (60&#39;s &amp; 70&#39;s)</h3>
-                <div class="st-country">🇺🇸 США</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">60-е</span><span class="tag-pill">70-е</span>
-              <span class="tag-bitrate">132 kbps · AAC+</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=439fafd7-b35b-4a6c-b22f-d9e4fbd9dfd4">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://pic.qtfm.cn/2022/0619/20220619063631.jpeg" alt="两广之声音乐台" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">两广之声音乐台</h3>
-                <div class="st-country">🇨🇳 Китай</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Internet radio</span><span class="tag-pill">Ретро</span>
-              <span class="tag-bitrate">MP3 · HTTPS</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=ba8cf3a2-70c7-4567-9d9f-e6d028aecb2a">▶ Слушать</a>
         </article>
   </div>
 

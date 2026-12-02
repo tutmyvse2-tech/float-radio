@@ -332,8 +332,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -345,6 +353,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -411,6 +438,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -557,6 +655,37 @@
       <p>В веб-плеере Float Radio во время прослушивания Комсомольская правда доступны автоматическое отображение названия текущего трека (при поддержке метаданных со стороны вещателя), живой визуализатор звуковой волны, таймер сна и добавление канала в персональное избранное. Вы также можете переключиться в режим плавающего мини-окна поверх рабочих вкладок или открыть подборку других популярных станций России.</p>
     </section>
 
+    <section class="block">
+      <h2>Характеристики станции</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <div class="spec-label">Страна</div>
+          <div class="spec-val"><a href="/country/ru/">🇷🇺 Россия</a></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Язык</div>
+          <div class="spec-val">Русский</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Теги</div>
+          <div class="spec-val">Новости, Разговорное</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Кодек</div>
+          <div class="spec-val">MP3</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block contacts-block">
+      <h2>Официальный сайт и контакты</h2>
+      <div class="contacts-inner">
+        <a class="btn-site" href="https://radiokp.ru/" target="_blank" rel="noopener">Перейти на сайт станции <span aria-hidden="true">↗</span></a><span class="site-host">radiokp.ru</span>
+        
+        
+      </div>
+    </section>
+
     <div class="section-head">
       <h2>Похожие радиостанции</h2>
       <span class="section-hint">Топ-10 проверенных HTTPS-волн в похожем настроении</span>
@@ -567,7 +696,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">РА</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/station-63688c44/">РАДИО ВАНЯ</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-63688c44/">РАДИО ВАНЯ</a></h3>
+                  <a class="st-ext-link" href="http://www.radiovanya.ru/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт РАДИО ВАНЯ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -583,7 +715,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">DF</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/dfm-90-165eab56/">DFM Дискач 90-х</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/dfm-90-165eab56/">DFM Дискач 90-х</a></h3>
+                  <a class="st-ext-link" href="https://dfm.ru/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт DFM Дискач 90-х"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -599,7 +734,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://dfm.ru/uploads/favicon.ico" alt="DFM RUSSIAN DANCE" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">DF</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/dfm-russian-dance-563f5559/">DFM RUSSIAN DANCE</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/dfm-russian-dance-563f5559/">DFM RUSSIAN DANCE</a></h3>
+                  <a class="st-ext-link" href="https://dfm.ru/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт DFM RUSSIAN DANCE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -613,9 +751,31 @@
     <article class="st-card">
           <div>
             <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://cdn.onlineradiobox.com/img/l/8/248.v10.png" alt="Русское Радио" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">РУ</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-033fe547/">Русское Радио</a></h3>
+                  <a class="st-ext-link" href="https://rusradio.ru/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Русское Радио"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇷🇺 Россия</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Pop music</span>
+              <span class="tag-bitrate">AAC · HTTPS</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=033fe547-b71c-4ea0-8274-e6522444629c">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">MI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/mixadance-fm-d847db37/">Mixadance FM</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/mixadance-fm-d847db37/">Mixadance FM</a></h3>
+                  <a class="st-ext-link" href="http://www.mixadance.fm/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Mixadance FM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -631,7 +791,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">ВЕ</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/fm-aac-29a68b7f/">Вести FM (AAC)</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/fm-aac-29a68b7f/">Вести FM (AAC)</a></h3>
+                  <a class="st-ext-link" href="https://radiovesti.ru/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Вести FM (AAC)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -647,7 +810,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://radiojazzfm.ru/favicons/apple-touch-icon.png" alt="Instrumental Jazz" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">IN</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Instrumental Jazz</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/instrumental-jazz-518d02e0/">Instrumental Jazz</a></h3>
+                  <a class="st-ext-link" href="https://radiojazzfm.ru/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Instrumental Jazz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -663,7 +829,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">ЗВ</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Звезда</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-39094c88/">Звезда</a></h3>
+                  <a class="st-ext-link" href="https://radiozvezda.ru/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Звезда"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -679,7 +848,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">РУ</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Русское Радио: Русский Рок</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-442f0ac5/">Русское Радио: Русский Рок</a></h3>
+                  <a class="st-ext-link" href="https://rusradio.ru/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Русское Радио: Русский Рок"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -695,7 +867,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">HI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">HIP HOP RADIO</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/hip-hop-radio-504e3cdf/">HIP HOP RADIO</a></h3>
+                  <a class="st-ext-link" href="http://hiphopradio.ru/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт HIP HOP RADIO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -705,22 +880,6 @@
             </div>
           </div>
           <a class="btn-card-play" href="/?play=504e3cdf-dc53-11e9-a8ba-52543be04c81">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><div class="st-fallback">МА</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">Маруся ФМ</h3>
-                <div class="st-country">🇷🇺 Россия</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=8ec43579-6025-45e1-84ab-a2dd3c3abf44">▶ Слушать</a>
         </article>
   </div>
 

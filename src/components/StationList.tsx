@@ -4,10 +4,11 @@
  */
 
 import React, { useRef, useEffect } from 'react';
-import { Star, Loader2, Signal, Play, Pause, Radio, RefreshCw } from 'lucide-react';
+import { Star, Loader2, Signal, Play, Pause, Radio, RefreshCw, ExternalLink } from 'lucide-react';
 import { Station } from '../types';
 import { useRadio } from '../context/RadioContext';
 import { getCountryFlag } from '../data/builtinStations';
+import { getStationSeoHref, getStationPlayHref, getSafeHomepageUrl } from '../utils/stationSlug';
 
 export type StationStreamStatus = 'checking' | 'ok' | 'offline';
 
@@ -141,6 +142,9 @@ export const StationList: React.FC<StationListProps> = ({
             const isStationPaused = isActive && status === 'paused';
             const streamStatus = streamStatuses?.[st.url];
             const flagCode = getNormalizedCountryCode(st.country);
+            const stationHref = getStationSeoHref(st);
+            const playHref = getStationPlayHref(st);
+            const homepageUrl = getSafeHomepageUrl(st.homepage);
 
             return (
               <div
@@ -235,14 +239,40 @@ export const StationList: React.FC<StationListProps> = ({
 
                 {/* Station Info */}
                 <div className="relative z-10 flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      className={`text-sm font-bold truncate ${
-                        isActive ? 'text-[var(--primary)]' : 'text-[var(--text)] group-hover:text-[var(--primary)]'
-                      }`}
-                    >
-                      {st.name}
-                    </span>
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    {stationHref ? (
+                      <a
+                        href={stationHref}
+                        onClick={e => e.stopPropagation()}
+                        title={`${st.name} — страница станции`}
+                        className={`text-sm font-bold truncate hover:underline ${
+                          isActive ? 'text-[var(--primary)]' : 'text-[var(--text)] group-hover:text-[var(--primary)]'
+                        }`}
+                      >
+                        {st.name}
+                      </a>
+                    ) : (
+                      <span
+                        className={`text-sm font-bold truncate ${
+                          isActive ? 'text-[var(--primary)]' : 'text-[var(--text)] group-hover:text-[var(--primary)]'
+                        }`}
+                      >
+                        {st.name}
+                      </span>
+                    )}
+                    {homepageUrl && (
+                      <a
+                        href={homepageUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={e => e.stopPropagation()}
+                        title="Официальный сайт станции"
+                        aria-label={`Официальный сайт ${st.name}`}
+                        className="text-[var(--dim)] hover:text-[var(--primary)] shrink-0 opacity-65 hover:opacity-100 transition-opacity"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
                     {st.country && (
                       <span className="text-xs shrink-0" title={st.countryName || st.country}>
                         {getCountryFlag(st.country)}
@@ -284,23 +314,46 @@ export const StationList: React.FC<StationListProps> = ({
                   </div>
                 </div>
 
-                {/* Right Action: Favorite Toggle */}
-                <button
-                  type="button"
-                  onClick={e => {
-                    e.stopPropagation();
-                    toggleFavorite(st);
-                  }}
-                  className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer ${
-                    isFav
-                      ? 'text-amber-400 hover:text-amber-300 bg-amber-400/10'
-                      : 'text-[var(--dim)] hover:text-[var(--text)] opacity-50 group-hover:opacity-100 hover:bg-[var(--surface2)]'
-                  }`}
-                  title={isFav ? 'Удалить из избранного' : 'Добавить в избранное'}
-                  aria-label="В избранное"
-                >
-                  <Star className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
-                </button>
+                {/* Right Actions: Play Link + Favorite Toggle */}
+                <div className="relative z-10 flex items-center gap-1 shrink-0">
+                  <a
+                    href={playHref}
+                    onClick={e => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      playStation(st);
+                    }}
+                    title={isStationPlaying ? `Пауза: ${st.name}` : `Слушать: ${st.name}`}
+                    aria-label={isStationPlaying ? `Пауза ${st.name}` : `Слушать ${st.name}`}
+                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                      isActive
+                        ? 'bg-[var(--primary)] text-[var(--primary-ink)] shadow-xs'
+                        : 'text-[var(--dim)] hover:text-[var(--primary-ink)] hover:bg-[var(--primary)] bg-[var(--surface2)]/70'
+                    }`}
+                  >
+                    {isStationPlaying ? (
+                      <Pause className="w-3.5 h-3.5 fill-current" />
+                    ) : (
+                      <Play className="w-3.5 h-3.5 fill-current translate-x-[0.5px]" />
+                    )}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={e => {
+                      e.stopPropagation();
+                      toggleFavorite(st);
+                    }}
+                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                      isFav
+                        ? 'text-amber-400 hover:text-amber-300 bg-amber-400/10'
+                        : 'text-[var(--dim)] hover:text-[var(--text)] opacity-50 group-hover:opacity-100 hover:bg-[var(--surface2)]'
+                    }`}
+                    title={isFav ? 'Удалить из избранного' : 'Добавить в избранное'}
+                    aria-label="В избранное"
+                  >
+                    <Star className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
+                  </button>
+                </div>
               </div>
             );
           })}

@@ -15,13 +15,15 @@ import {
   ChevronUp,
   X,
   RefreshCw,
-  ArrowRightToLine
+  ArrowRightToLine,
+  ExternalLink
 } from 'lucide-react';
 import { BUILTIN_STATIONS, getCountryFlag } from '../data/builtinStations';
 import { fetchVerifiedStationsByGenre, isHttpsUrl } from '../services/radioApi';
 import { useRadio } from '../context/RadioContext';
 import { Station } from '../types';
 import { GenreIcon } from './GenreIcon';
+import { getStationSeoHref, getStationPlayHref, getSafeHomepageUrl } from '../utils/stationSlug';
 
 import cardRockImg from '../assets/images/card_rock_vibes_1795785327885.jpg';
 import cardChillImg from '../assets/images/card_chill_zone_1795785329864.jpg';
@@ -845,24 +847,18 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
               const isFav = isFavorite(st);
               const flagCode = getNormalizedCountryCode(st.country);
               const countryLabel = st.countryName || st.country || '';
+              const stationHref = getStationSeoHref(st);
+              const playHref = getStationPlayHref(st);
+              const homepageUrl = getSafeHomepageUrl(st.homepage);
 
               return (
                 <div
-                  role="button"
-                  tabIndex={0}
                   key={st.id || st.url}
                   onClick={() => {
                     setActiveQueue(expandedState.stations);
                     playStation(st);
                   }}
-                  onKeyDown={e => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActiveQueue(expandedState.stations);
-                      playStation(st);
-                    }
-                  }}
-                  className={`relative overflow-hidden flex items-center gap-2 px-2.5 py-2 rounded-xl border text-left transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
+                  className={`relative overflow-hidden flex items-center gap-2 px-2.5 py-2 rounded-xl border text-left transition-all cursor-pointer group focus-within:ring-2 focus-within:ring-[var(--primary)] ${
                     isStActive
                       ? 'bg-[var(--primary-soft)] border-[var(--primary)] text-[var(--text)] shadow-sm'
                       : 'bg-[var(--surface2)]/70 hover:bg-[var(--surface2)] border-[var(--line)] hover:border-[var(--primary-line)]'
@@ -893,7 +889,16 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                     </div>
                   )}
 
-                  <span
+                  <a
+                    href={playHref}
+                    onClick={e => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setActiveQueue(expandedState.stations);
+                      playStation(st);
+                    }}
+                    title={`Слушать ${st.name}`}
+                    aria-label={`Слушать ${st.name}`}
                     className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-[10px] font-mono font-bold transition-colors ${
                       isStPlaying
                         ? 'bg-[var(--primary)] text-[var(--primary-ink)]'
@@ -910,17 +915,43 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                     {!isStLoading && !isStPlaying && (
                       <span className="group-hover:hidden">{String(idx + 1).padStart(2, '0')}</span>
                     )}
-                  </span>
+                  </a>
 
                   <div className="relative z-10 min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span
-                        className={`text-xs font-semibold truncate ${
-                          isStActive ? 'text-[var(--primary)]' : 'text-[var(--text)]'
-                        }`}
-                      >
-                        {st.name}
-                      </span>
+                      {stationHref ? (
+                        <a
+                          href={stationHref}
+                          onClick={e => e.stopPropagation()}
+                          title={`${st.name} — страница станции`}
+                          className={`text-xs font-semibold truncate hover:underline ${
+                            isStActive ? 'text-[var(--primary)]' : 'text-[var(--text)] hover:text-[var(--primary)]'
+                          }`}
+                        >
+                          {st.name}
+                        </a>
+                      ) : (
+                        <span
+                          className={`text-xs font-semibold truncate ${
+                            isStActive ? 'text-[var(--primary)]' : 'text-[var(--text)]'
+                          }`}
+                        >
+                          {st.name}
+                        </span>
+                      )}
+                      {homepageUrl && (
+                        <a
+                          href={homepageUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={e => e.stopPropagation()}
+                          title="Официальный сайт станции"
+                          aria-label={`Официальный сайт ${st.name}`}
+                          className="text-[var(--dim)] hover:text-[var(--primary)] shrink-0 opacity-65 hover:opacity-100"
+                        >
+                          <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      )}
                       {flagCode ? (
                         <img
                           src={`https://flagcdn.com/w40/${flagCode}.png`}

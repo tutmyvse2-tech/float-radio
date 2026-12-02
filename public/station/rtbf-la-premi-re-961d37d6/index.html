@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://float-radio.com/"},{"@type":"ListItem","position":2,"name":"Бельгия","item":"https://float-radio.com/country/be"},{"@type":"ListItem","position":3,"name":"RTBF La Première","item":"https://float-radio.com/station/rtbf-la-premi-re-961d37d6"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioStation","name":"RTBF La Première","url":"https://float-radio.com/station/rtbf-la-premi-re-961d37d6","genre":"Новости, Rtbf","areaServed":"Бельгия","sameAs":"https://www.rtbf.be/lapremiere/","potentialAction":{"@type":"ListenAction","target":"https://float-radio.com/?play=961d37d6-0601-11e8-ae97-52543be04c81"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioStation","name":"RTBF La Première","url":"https://float-radio.com/station/rtbf-la-premi-re-961d37d6","genre":"Новости, Rtbf, Разное","areaServed":"Бельгия","sameAs":"https://www.rtbf.be/lapremiere/","potentialAction":{"@type":"ListenAction","target":"https://float-radio.com/?play=961d37d6-0601-11e8-ae97-52543be04c81"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что звучит в эфире радиостанции RTBF La Première?","acceptedAnswer":{"@type":"Answer","text":"Основную часть программы RTBF La Première составляют подборки в стиле новости, rtbf, выходящие в прямом круглосуточном эфире из Бельгии."}},{"@type":"Question","name":"В каком качестве работает поток RTBF La Première?","acceptedAnswer":{"@type":"Answer","text":"На Float Radio используется проверенный HTTPS-поток MP3 со стабильным битрейтом 128 кбит/с, который уверенно воспроизводится в любом современном браузере."}},{"@type":"Question","name":"Как запустить RTBF La Première в фоновом или плавающем режиме?","acceptedAnswer":{"@type":"Answer","text":"Нажмите кнопку «Слушать онлайн» на этой странице — откроется плеер Float Radio, где одним кликом можно включить компактный режим «В окно» или «Пузырь»."}}]}</script>
     <style>
   :root {
@@ -332,8 +332,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -345,6 +353,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -411,6 +438,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -557,6 +655,37 @@
       <p>В веб-плеере Float Radio во время прослушивания RTBF La Première доступны автоматическое отображение названия текущего трека (при поддержке метаданных со стороны вещателя), живой визуализатор звуковой волны, таймер сна и добавление канала в персональное избранное. Вы также можете переключиться в режим плавающего мини-окна поверх рабочих вкладок или открыть подборку других популярных станций Бельгии.</p>
     </section>
 
+    <section class="block">
+      <h2>Характеристики станции</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <div class="spec-label">Страна</div>
+          <div class="spec-val"><a href="/country/be/">🇧🇪 Бельгия</a></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Язык</div>
+          <div class="spec-val">Французский</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Теги</div>
+          <div class="spec-val">Новости, Rtbf, Разное</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Кодек</div>
+          <div class="spec-val">MP3</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block contacts-block">
+      <h2>Официальный сайт и контакты</h2>
+      <div class="contacts-inner">
+        <a class="btn-site" href="https://www.rtbf.be/lapremiere/" target="_blank" rel="noopener">Перейти на сайт станции <span aria-hidden="true">↗</span></a><span class="site-host">rtbf.be</span>
+        
+        
+      </div>
+    </section>
+
     <div class="section-head">
       <h2>Похожие радиостанции</h2>
       <span class="section-hint">Топ-10 проверенных HTTPS-волн в похожем настроении</span>
@@ -567,7 +696,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">FU</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Fun Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/fun-radio-960ee5c9/">Fun Radio</a></h3>
+                  <a class="st-ext-link" href="http://funradio.be/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Fun Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇪 Бельгия</div>
               </div>
             </div>
@@ -583,7 +715,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">NO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Nostalgie 80&#39;s</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/nostalgie-80-s-66617a79/">Nostalgie 80&#39;s</a></h3>
+                  <a class="st-ext-link" href="http://www.nostalgie.be/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Nostalgie 80&#39;s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇪 Бельгия</div>
               </div>
             </div>
@@ -599,7 +734,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">NR</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">NRJ België</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/nrj-belgi-32f2eb10/">NRJ België</a></h3>
+                  <a class="st-ext-link" href="https://nl.nrj.be/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт NRJ België"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇪 Бельгия</div>
               </div>
             </div>
@@ -615,7 +753,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://nl.nostalgie.be/icons/icon-144x144.png?v=f2b073e495322d52deec159c8bdcaf20" alt="Nostalgie Vlaanderen" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">NO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Nostalgie Vlaanderen</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/nostalgie-vlaanderen-451491bd/">Nostalgie Vlaanderen</a></h3>
+                  <a class="st-ext-link" href="https://nl.nostalgie.be/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Nostalgie Vlaanderen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇪 Бельгия</div>
               </div>
             </div>
@@ -631,7 +772,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://mynoise.net/apple-touch-icon.png" alt="MyNoise Pure Nature" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">MY</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">MyNoise Pure Nature</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/mynoise-pure-nature-4dad0ae3/">MyNoise Pure Nature</a></h3>
+                  <a class="st-ext-link" href="https://mynoise.net/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт MyNoise Pure Nature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇪 Бельгия</div>
               </div>
             </div>
@@ -647,7 +791,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">TH</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">The Funky Channel</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/the-funky-channel-c13cf7ce/">The Funky Channel</a></h3>
+                  <a class="st-ext-link" href="https://thefunkychannel.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт The Funky Channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇪 Бельгия</div>
               </div>
             </div>
@@ -663,7 +810,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://nl.nostalgie.be/icons/icon-144x144.png?v=afcbc45fada5babe32741403f76fa06c" alt="Nostalgie Extra (What a Feeling)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">NO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Nostalgie Extra (What a Feeling)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/nostalgie-extra-what-a-feeling-2c968248/">Nostalgie Extra (What a Feeling)</a></h3>
+                  <a class="st-ext-link" href="https://nl.nostalgie.be/radio-player/nostalgie-classics-top-2021" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Nostalgie Extra (What a Feeling)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇪 Бельгия</div>
               </div>
             </div>
@@ -679,7 +829,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.willy.radio/favicon.ico" alt="Willy Class X" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">WI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Willy Class X</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/willy-class-x-7bd23fe4/">Willy Class X</a></h3>
+                  <a class="st-ext-link" href="https://www.willy.radio/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Willy Class X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇪 Бельгия</div>
               </div>
             </div>
@@ -695,7 +848,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.static.rtbf.be/rtbf/home/images/ico/favicon-info-32x32.png" alt="RTBF VivaCité Bruxelles" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RT</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">RTBF VivaCité Bruxelles</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/rtbf-vivacit-bruxelles-9638c05b/">RTBF VivaCité Bruxelles</a></h3>
+                  <a class="st-ext-link" href="https://www.rtbf.be/vivacite/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт RTBF VivaCité Bruxelles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇪 Бельгия</div>
               </div>
             </div>
@@ -711,7 +867,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.rtbf.be/favicon.ico" alt="RTBF Classic 21" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RT</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">RTBF Classic 21</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/rtbf-classic-21-961bf014/">RTBF Classic 21</a></h3>
+                  <a class="st-ext-link" href="https://www.rtbf.be/classic21/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт RTBF Classic 21"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇪 Бельгия</div>
               </div>
             </div>

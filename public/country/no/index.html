@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://ddjh0q34m0xak.cloudfront.net/mmo/ncl/488dff43-6567-45ec-bd55-1813ccf861a4.png?w=600&amp;ar=1x1" alt="P5 Nonstop Hits (AAC HQ)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">P5</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">P5 Nonstop Hits (AAC HQ)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/p5-nonstop-hits-aac-hq-f8c657d3/">P5 Nonstop Hits (AAC HQ)</a></h3>
+                  <a class="st-ext-link" href="https://www.lydenavnorge.no/p5-nonstop-hits" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт P5 Nonstop Hits (AAC HQ)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇴 Норвегия</div>
               </div>
             </div>
@@ -571,7 +672,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://ddjh0q34m0xak.cloudfront.net/mmo/ncl/6e2f9c96-a018-424a-b3bf-7be5252d806c.png?w=600&amp;ar=1x1" alt="P4 Norge (AAC HQ)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">P4</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">P4 Norge (AAC HQ)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/p4-norge-aac-hq-8ea65019/">P4 Norge (AAC HQ)</a></h3>
+                  <a class="st-ext-link" href="https://www.p4.no/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт P4 Norge (AAC HQ)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇴 Норвегия</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://ddjh0q34m0xak.cloudfront.net/mmo/ncl/95c6448b-5cb4-4403-baca-686c22ba0c60.jpg?w=600&amp;ar=1x1" alt="P12 Hitmix (MP3 128k)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">P1</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">P12 Hitmix (MP3 128k)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/p12-hitmix-mp3-128k-13201083/">P12 Hitmix (MP3 128k)</a></h3>
+                  <a class="st-ext-link" href="https://www.p12hitmix.no/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт P12 Hitmix (MP3 128k)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇴 Норвегия</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://ddjh0q34m0xak.cloudfront.net/mmo/ncl/f906dad9-93e0-4bbe-a666-45cdf17fa031.png?w=600&amp;ar=1x1" alt="P6 Rock (MP3 128k)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">P6</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">P6 Rock (MP3 128k)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/p6-rock-mp3-128k-1222ca51/">P6 Rock (MP3 128k)</a></h3>
+                  <a class="st-ext-link" href="https://p6.no/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт P6 Rock (MP3 128k)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇴 Норвегия</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://ddjh0q34m0xak.cloudfront.net/mmo/ncl/665b308b-626d-469f-859e-1e7430360c50.png?w=600&amp;ar=1x1" alt="P8 Pop (MP3 128k)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">P8</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">P8 Pop (MP3 128k)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/p8-pop-mp3-128k-76e7b809/">P8 Pop (MP3 128k)</a></h3>
+                  <a class="st-ext-link" href="https://www.p8pop.no/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт P8 Pop (MP3 128k)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇴 Норвегия</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://ddjh0q34m0xak.cloudfront.net/mmo/ncl/547b5770-dc41-4be3-8d30-583e636a9c18.png?w=600&amp;ar=1x1" alt="P10 Country (AAC HQ)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">P1</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">P10 Country (AAC HQ)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/p10-country-aac-hq-66a56e8f/">P10 Country (AAC HQ)</a></h3>
+                  <a class="st-ext-link" href="https://www.lydenavnorge.no/p10" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт P10 Country (AAC HQ)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇴 Норвегия</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://play-lh.googleusercontent.com/fYQvCLhcxO1HUgQ1KCryYUKqMe8Q0O5c5NKAByP_vFj7wchAV-RJh8oWrIKL4581kCA" alt="Radio Rock (NO)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio Rock (NO)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-rock-no-bb38c058/">Radio Rock (NO)</a></h3>
+                  <a class="st-ext-link" href="https://radioplay.no/radio-rock/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio Rock (NO)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇴 Норвегия</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">P2</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">P24-7 Mix</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/p24-7-mix-4a5c183a/">P24-7 Mix</a></h3>
+                  <a class="st-ext-link" href="http://p247mix.no/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт P24-7 Mix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇴 Норвегия</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://ddjh0q34m0xak.cloudfront.net/mmo/ncl/258ff588-4e23-49af-88e1-b0b2afedaa4a.png?w=600&amp;ar=1x1" alt="P9 Retro (MP3 128k)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">P9</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">P9 Retro (MP3 128k)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/p9-retro-mp3-128k-7c300ed2/">P9 Retro (MP3 128k)</a></h3>
+                  <a class="st-ext-link" href="https://www.p9retro.no/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт P9 Retro (MP3 128k)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇴 Норвегия</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://media.bauerradio.com/image/upload/c_crop,g_custom/v1733412560/brand_manager/stations/op6xarklazczsrwxi2ga.png" alt="NRJ Norge" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">NR</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">NRJ Norge</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/nrj-norge-45e331f5/">NRJ Norge</a></h3>
+                  <a class="st-ext-link" href="https://radioplay.no/nrj/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт NRJ Norge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇴 Норвегия</div>
               </div>
             </div>

@@ -338,9 +338,11 @@ const GENRE_SLUGS = Object.keys(GENRE_META);
 const CURATED_BY_GENRE = {
   rock: [
     {
-      stationuuid: "kexp-seattle",
+      stationuuid: "399ca326-0f67-4015-a51b-d7ba2bd4ebbe",
       name: "KEXP 90.3 FM Seattle",
       url_resolved: "https://kexp-mp3-128.streamguys1.com/kexp128.mp3",
+      homepage: "https://www.kexp.org/",
+      language: "english",
       favicon: "",
       tags: "indie,alternative,rock,live",
       countrycode: "US",
@@ -348,31 +350,25 @@ const CURATED_BY_GENRE = {
       codec: "MP3",
     },
     {
-      stationuuid: "fip-rock",
+      stationuuid: "b1e41584-2913-4d7e-bc12-3f2446d44a4a",
       name: "FIP Rock",
       url_resolved: "https://icecast.radiofrance.fr/fiprock-midfi.mp3",
+      homepage: "https://www.radiofrance.fr/fip/radio-rock",
+      language: "french",
       favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
       tags: "rock,post-punk,alternative",
       countrycode: "FR",
       bitrate: 128,
       codec: "MP3",
     },
-    {
-      stationuuid: "radioparadise-rock",
-      name: "Radio Paradise (Rock Mix)",
-      url_resolved: "https://stream.radioparadise.com/rock-320",
-      favicon: "https://radioparadise.com/graphics/rp_logo_300.png",
-      tags: "classic rock,indie rock",
-      countrycode: "US",
-      bitrate: 320,
-      codec: "MP3",
-    },
   ],
   pop: [
     {
-      stationuuid: "swiss-pop",
+      stationuuid: "519d7472-7d51-41d4-8aad-09a8ac03fb89",
       name: "Radio Swiss Pop",
       url_resolved: "https://stream.srg-ssr.ch/m/rsp/mp3_128",
+      homepage: "https://www.radioswisspop.ch/en",
+      language: "",
       favicon: "https://www.radioswisspop.ch/static/img/meta/rsp_social_share_1200x630.png",
       tags: "pop,hits,easy listening",
       countrycode: "CH",
@@ -382,9 +378,11 @@ const CURATED_BY_GENRE = {
   ],
   jazz: [
     {
-      stationuuid: "766a0b33-3936-458b-ab92-db8500dccaf9",
+      stationuuid: "62448837-cbcd-11e8-a54a-52543be04c81",
       name: "Radio Swiss Jazz",
       url_resolved: "https://stream.srg-ssr.ch/m/rsj/mp3_128",
+      homepage: "http://www.swissjazz.ch/",
+      language: "",
       favicon: "https://www.radioswissjazz.ch/static/img/meta/rsj_social_share_1200x630.png",
       tags: "jazz,swing,blues,soul",
       countrycode: "CH",
@@ -392,9 +390,11 @@ const CURATED_BY_GENRE = {
       codec: "MP3",
     },
     {
-      stationuuid: "fip-jazz",
+      stationuuid: "e1048fc7-d40e-4e3c-a72c-962fc31d7b7e",
       name: "FIP Jazz",
       url_resolved: "https://icecast.radiofrance.fr/fipjazz-midfi.mp3",
+      homepage: "https://www.radiofrance.fr/fip/radio-jazz",
+      language: "french",
       favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
       tags: "jazz,fusion,bebop",
       countrycode: "FR",
@@ -405,6 +405,8 @@ const CURATED_BY_GENRE = {
       stationuuid: "0eb3dbcf-05f7-480e-83f4-7718102a4820",
       name: "SmoothJazz.com Global",
       url_resolved: "https://smoothjazz.cdnstream1.com/2585_128.mp3",
+      homepage: "https://www.smoothjazz.com/",
+      language: "english",
       favicon: "https://www.smoothjazz.com/sites/default/files/theme/sj-circle-logo.png",
       tags: "smooth jazz,jazz",
       countrycode: "US",
@@ -415,6 +417,8 @@ const CURATED_BY_GENRE = {
       stationuuid: "960c7c81-0601-11e8-ae97-52543be04c81",
       name: "SomaFM Secret Agent",
       url_resolved: "https://ice5.somafm.com/secretagent-128-mp3",
+      homepage: "https://somafm.com/secretagent/",
+      language: "english",
       favicon: "https://somafm.com/img3/secretagent-400.jpg",
       tags: "jazz,lounge,downtempo",
       countrycode: "US",
@@ -424,9 +428,11 @@ const CURATED_BY_GENRE = {
   ],
   electronic: [
     {
-      stationuuid: "fip-electro",
+      stationuuid: "d2a69af8-4acb-4ca2-b0df-beec312e0135",
       name: "FIP Electro",
       url_resolved: "https://icecast.radiofrance.fr/fipelectro-midfi.mp3",
+      homepage: "https://www.radiofrance.fr/fip/radio-electro",
+      language: "french",
       favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
       tags: "electronic,house,techno,idm",
       countrycode: "FR",
@@ -434,9 +440,11 @@ const CURATED_BY_GENRE = {
       codec: "MP3",
     },
     {
-      stationuuid: "somafm-defcon",
+      stationuuid: "5b59ea80-6ce9-11e8-b15b-52543be04c81",
       name: "SomaFM DEF CON Radio",
       url_resolved: "https://ice5.somafm.com/defcon-128-mp3",
+      homepage: "https://somafm.com/defcon/",
+      language: "english",
       favicon: "https://somafm.com/img3/defcon-400.png",
       tags: "electronic,idm",
       countrycode: "US",
@@ -449,6 +457,8 @@ const CURATED_BY_GENRE = {
       stationuuid: GROOVE_SALAD_UUID,
       name: "SomaFM Groove Salad",
       url_resolved: "https://ice5.somafm.com/groovesalad-128-mp3",
+      homepage: "https://somafm.com/groovesalad/",
+      language: "english",
       favicon: "https://somafm.com/img3/groovesalad-400.jpg",
       tags: "chillout,ambient,downtempo",
       countrycode: "US",
@@ -456,9 +466,11 @@ const CURATED_BY_GENRE = {
       codec: "MP3",
     },
     {
-      stationuuid: "radioparadise-mellow",
-      name: "Radio Paradise (Mellow Mix)",
+      stationuuid: "6d264e68-5179-4e0f-ad2e-fca103afba28",
+      name: "Radio Paradise Mellow Mix",
       url_resolved: "https://stream.radioparadise.com/mellow-320",
+      homepage: "https://radioparadise.com/",
+      language: "english",
       favicon: "https://radioparadise.com/graphics/rp_logo_300.png",
       tags: "chillout,ambient,easy listening",
       countrycode: "US",
@@ -471,6 +483,8 @@ const CURATED_BY_GENRE = {
       stationuuid: "960e3746-0601-11e8-ae97-52543be04c81",
       name: "SomaFM Drone Zone",
       url_resolved: "https://ice5.somafm.com/dronezone-128-mp3",
+      homepage: "https://somafm.com/dronezone/",
+      language: "english",
       favicon: "https://somafm.com/img3/dronezone-400.jpg",
       tags: "ambient,space",
       countrycode: "US",
@@ -478,9 +492,11 @@ const CURATED_BY_GENRE = {
       codec: "MP3",
     },
     {
-      stationuuid: "ambient-sleeping-pill",
+      stationuuid: "5886456b-6ed3-40c8-a2c4-4167793d225b",
       name: "Ambient Sleeping Pill",
       url_resolved: "https://radio.stereoscenic.com/asp-h",
+      homepage: "https://ambientsleepingpill.com/",
+      language: "english",
       favicon: "",
       tags: "ambient,sleep,downtempo",
       countrycode: "US",
@@ -491,6 +507,8 @@ const CURATED_BY_GENRE = {
       stationuuid: GROOVE_SALAD_UUID,
       name: "SomaFM Groove Salad",
       url_resolved: "https://ice5.somafm.com/groovesalad-128-mp3",
+      homepage: "https://somafm.com/groovesalad/",
+      language: "english",
       favicon: "https://somafm.com/img3/groovesalad-400.jpg",
       tags: "ambient,chillout,downtempo",
       countrycode: "US",
@@ -500,9 +518,11 @@ const CURATED_BY_GENRE = {
   ],
   classical: [
     {
-      stationuuid: "swiss-classic",
+      stationuuid: "eea19a83-97f4-4601-a943-ea12a379840c",
       name: "Radio Swiss Classic",
       url_resolved: "https://stream.srg-ssr.ch/m/rsc_de/mp3_128",
+      homepage: "https://www.radioswissclassic.ch/de",
+      language: "",
       favicon: "https://www.radioswissclassic.ch/static/img/meta/rsc_social_share_1200x630.png",
       tags: "classical,symphony,opera",
       countrycode: "CH",
@@ -512,9 +532,11 @@ const CURATED_BY_GENRE = {
   ],
   funk: [
     {
-      stationuuid: "fip-groove",
+      stationuuid: "10bf9244-527b-4086-b2cc-87e5b20ae360",
       name: "FIP Groove",
       url_resolved: "https://icecast.radiofrance.fr/fipgroove-midfi.mp3",
+      homepage: "https://www.radiofrance.fr/fip/radio-groove",
+      language: "french",
       favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
       tags: "funk,soul,groove",
       countrycode: "FR",
@@ -524,9 +546,11 @@ const CURATED_BY_GENRE = {
   ],
   soul: [
     {
-      stationuuid: "fip-groove",
+      stationuuid: "10bf9244-527b-4086-b2cc-87e5b20ae360",
       name: "FIP Groove",
       url_resolved: "https://icecast.radiofrance.fr/fipgroove-midfi.mp3",
+      homepage: "https://www.radiofrance.fr/fip/radio-groove",
+      language: "french",
       favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
       tags: "soul,funk,groove",
       countrycode: "FR",
@@ -536,9 +560,11 @@ const CURATED_BY_GENRE = {
   ],
   reggae: [
     {
-      stationuuid: "fip-reggae",
+      stationuuid: "25bddd56-c877-4dec-b21d-921cd871f612",
       name: "FIP Reggae",
       url_resolved: "https://icecast.radiofrance.fr/fipreggae-midfi.mp3",
+      homepage: "https://www.radiofrance.fr/fip/radio-reggae",
+      language: "french",
       favicon: "https://www.radiofrance.fr/sites/default/files/styles/square_600/public/2022-03/fip-carre.png",
       tags: "reggae,dub",
       countrycode: "FR",
@@ -548,9 +574,11 @@ const CURATED_BY_GENRE = {
   ],
   indie: [
     {
-      stationuuid: "kexp-seattle",
+      stationuuid: "399ca326-0f67-4015-a51b-d7ba2bd4ebbe",
       name: "KEXP 90.3 FM Seattle",
       url_resolved: "https://kexp-mp3-128.streamguys1.com/kexp128.mp3",
+      homepage: "https://www.kexp.org/",
+      language: "english",
       favicon: "",
       tags: "indie,alternative,rock",
       countrycode: "US",
@@ -558,9 +586,11 @@ const CURATED_BY_GENRE = {
       codec: "MP3",
     },
     {
-      stationuuid: "somafm-indiepop",
+      stationuuid: "96394224-0601-11e8-ae97-52543be04c81",
       name: "SomaFM Indie Pop Rocks!",
       url_resolved: "https://ice5.somafm.com/indiepop-128-mp3",
+      homepage: "https://somafm.com/indiepop/",
+      language: "english",
       favicon: "https://somafm.com/img/indiepop120.png",
       tags: "indie rock,alternative",
       countrycode: "US",
@@ -570,9 +600,11 @@ const CURATED_BY_GENRE = {
   ],
   synthwave: [
     {
-      stationuuid: "nightride-fm",
+      stationuuid: "e50b0b40-c0a2-4953-bf77-689890f60ce1",
       name: "Nightride FM Synthwave",
       url_resolved: "https://stream.nightride.fm/nightride.mp3",
+      homepage: "https://nightride.fm/?station=nightride",
+      language: "english",
       favicon: "https://nightride.fm/assets/img/logo.png",
       tags: "synthwave,retrowave,darksynth",
       countrycode: "US",
@@ -646,13 +678,76 @@ const stationSlugFor = (s) => `${slugify(s.name)}-${s.stationuuid.slice(0, 8)}`;
 
 const isHttps = (u) => typeof u === "string" && /^https:\/\//i.test(u.trim());
 
+const isValidHttpUrl = (u) => {
+  if (typeof u !== "string") return false;
+  const trimmed = u.trim();
+  if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(trimmed)) return false;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
+const formatHostname = (u) => {
+  try {
+    return new URL(u).hostname.replace(/^www\./i, "");
+  } catch {
+    return u;
+  }
+};
+
+const LANG_RU = {
+  english: "Английский",
+  german: "Немецкий",
+  french: "Французский",
+  spanish: "Испанский",
+  russian: "Русский",
+  italian: "Итальянский",
+  portuguese: "Португальский",
+  dutch: "Нидерландский",
+  polish: "Польский",
+  ukrainian: "Украинский",
+  czech: "Чешский",
+  swedish: "Шведский",
+  norwegian: "Норвежский",
+  danish: "Датский",
+  finnish: "Финский",
+  japanese: "Японский",
+  korean: "Корейский",
+  chinese: "Китайский",
+  turkish: "Турецкий",
+  arabic: "Арабский",
+  greek: "Греческий",
+  romanian: "Румынский",
+  hungarian: "Венгерский",
+  bulgarian: "Болгарский",
+  serbian: "Сербский",
+  croatian: "Хорватский",
+  slovak: "Словацкий",
+  catalan: "Каталанский",
+  multilingual: "Мультиязычный",
+};
+
+function formatLanguageRu(langStr) {
+  const raw = String(langStr || "").trim();
+  if (!raw) return "";
+  const parts = raw
+    .split(",")
+    .map((p) => p.trim().toLowerCase())
+    .filter(Boolean)
+    .map((p) => LANG_RU[p] || (p.charAt(0).toUpperCase() + p.slice(1)));
+  return [...new Set(parts)].join(", ");
+}
+
 function getFlag(cc) {
   if (!cc || cc.length !== 2 || !/^[A-Za-z]{2}$/.test(cc)) return "📻";
   const u = cc.toUpperCase();
   return String.fromCodePoint(0x1f1e6 + u.charCodeAt(0) - 65, 0x1f1e6 + u.charCodeAt(1) - 65);
 }
 
-function translateTags(tagsStr) {
+function translateTags(tagsStr, maxItems = 2) {
   const list = String(tagsStr || "")
     .split(",")
     .map((t) => t.trim().toLowerCase())
@@ -662,7 +757,7 @@ function translateTags(tagsStr) {
     if (/^\d{4}$/.test(t) || t === "hd" || t === "walm" || t === "srg ssr" || t === "public service") continue;
     const label = TAG_RU[t] || (t.length <= 18 && /^[a-z0-9\s&-]+$/i.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : "");
     if (label && !out.includes(label)) out.push(label);
-    if (out.length >= 2) break;
+    if (out.length >= maxItems) break;
   }
   return out;
 }
@@ -1063,8 +1158,16 @@ const SHARED_CSS = `
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -1076,6 +1179,25 @@ const SHARED_CSS = `
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -1142,6 +1264,77 @@ const SHARED_CSS = `
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -1243,7 +1436,7 @@ const METRIKA_HEAD = `
 
 const METRIKA_BODY = `<noscript><div><img src="https://mc.yandex.ru/watch/114808337" style="position:absolute; left:-9999px;" alt="" /></div></noscript>`;
 
-function renderStationCardsGrid(stations, stationLinkMap = {}) {
+function renderStationCardsGrid(stations) {
   return `<div class="cards-grid">
     ${stations
       .map((s) => {
@@ -1264,17 +1457,21 @@ function renderStationCardsGrid(stations, stationLinkMap = {}) {
         const logoHtml = fav
           ? `<img class="st-logo" src="${esc(fav)}" alt="${esc(displayTitle)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">${esc(initials)}</div>`
           : `<div class="st-fallback">${esc(initials)}</div>`;
-        const pagePath = stationLinkMap[s.stationuuid];
-        const titleHtml = pagePath
-          ? `<a href="${esc(pagePath)}">${esc(displayTitle)}</a>`
-          : esc(displayTitle);
+        const pagePath = `/station/${stationSlugFor(s)}/`;
+        const homepageUrl = isValidHttpUrl(s.homepage) ? s.homepage.trim() : "";
+        const extIconHtml = homepageUrl
+          ? `<a class="st-ext-link" href="${esc(homepageUrl)}" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт ${esc(displayTitle)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>`
+          : "";
 
         return `<article class="st-card">
           <div>
             <div class="st-top">
               <div class="st-logo-wrap">${logoHtml}</div>
               <div class="st-title-col">
-                <h3 class="st-title">${titleHtml}</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="${esc(pagePath)}">${esc(displayTitle)}</a></h3>
+                  ${extIconHtml}
+                </div>
                 <div class="st-country">${getFlag(cc)} ${esc(countryRu)}</div>
               </div>
             </div>
@@ -1615,6 +1812,7 @@ async function collectAllData(countryCodes) {
       name: "SomaFM Groove Salad (128k MP3)",
       url_resolved: "https://ice5.somafm.com/groovesalad-128-mp3",
       homepage: "https://somafm.com/groovesalad/",
+      language: "english",
       favicon: "https://somafm.com/img3/groovesalad-400.jpg",
       tags: "ambient,chillout,downtempo,groove,lounge",
       countrycode: "US",
@@ -1660,12 +1858,6 @@ async function main() {
   const countryCodes = getSitemapCountries();
   const { genrePools, countryPools, top100Stations } = await collectAllData(countryCodes);
 
-  // Карта внутренних ссылок на 100 сгенерированных страниц станций
-  const stationLinkMap = {};
-  for (const s of top100Stations) {
-    stationLinkMap[s.stationuuid] = `/station/${stationSlugFor(s)}/`;
-  }
-
   // Очищаем старые папки в public/genre, public/country, public/station, чтобы счётчик в dist был точным (24 / 50 / 100)
   for (const sub of ["genre", "country", "station"]) {
     const target = path.join("public", sub);
@@ -1697,7 +1889,7 @@ async function main() {
       <h2>Топ-10 станций · ${esc(gInfo.label)}</h2>
       <span class="section-hint">Проверенные HTTPS-потоки · Клик запускает плеер</span>
     </div>
-    ${renderStationCardsGrid(top10, stationLinkMap)}
+    ${renderStationCardsGrid(top10)}
 
     <section class="block prose">
       <h2>О жанре «${esc(gInfo.label)}»</h2>
@@ -1821,7 +2013,7 @@ async function main() {
       <h2>Топ-${top10.length} радиостанций ${esc(cInfo.genitive)}</h2>
       <span class="section-hint">Лучшие FM и онлайн-потоки ${esc(cInfo.genitive)} по HTTPS</span>
     </div>
-    ${renderStationCardsGrid(top10, stationLinkMap)}
+    ${renderStationCardsGrid(top10)}
 
     <section class="block prose">
       <h2>Радиовещание ${esc(cInfo.genitive)}</h2>
@@ -1901,18 +2093,94 @@ async function main() {
     const content = buildStationProseAndFaq(station, primaryGenre, countryCodes);
     const canonical = `${SITE}/station/${slug}`;
 
-    // Подбираем 10 похожих станций из уже загруженных пулов (по жанру или стране)
+    // Подбираем 10 похожих станций: сначала из топ-100 того же жанра/страны (со статическими страницами), затем из пулов
+    const sameGenreTop100 = primaryGenre
+      ? top100Stations.filter((s) => s.stationuuid !== station.stationuuid && detectPrimaryGenre(s) === primaryGenre)
+      : [];
+    const sameCountryTop100 = hasCountryPage
+      ? top100Stations.filter((s) => s.stationuuid !== station.stationuuid && (s.countrycode || "").toLowerCase() === cc)
+      : [];
     const rawPool = [
+      ...sameGenreTop100,
+      ...sameCountryTop100,
       ...(primaryGenre ? genrePools[primaryGenre] || [] : []),
       ...(hasCountryPage ? countryPools[cc] || [] : []),
       ...top100Stations,
     ].filter((s) => s.stationuuid !== station.stationuuid);
     const relatedTop10 = dedupeStations(rawPool, 10);
 
-    const bitrateNum = Number(station.bitrate) > 0 ? Number(station.bitrate) : 128;
-    const codecUpper = (station.codec || "MP3").toUpperCase();
-    const tagsRu = translateTags(station.tags);
-    const tagsBadge = tagsRu.length > 0 ? tagsRu.join(" · ") : gInfo?.label || "Прямой эфир";
+    const bitrateVal = Number(station.bitrate) > 0 ? Number(station.bitrate) : 0;
+    const bitrateNum = bitrateVal > 0 ? bitrateVal : 128;
+    const codecRaw = String(station.codec || "").trim().toUpperCase();
+    const codecUpper = codecRaw || "MP3";
+    const tagsRu = translateTags(station.tags, 6);
+    const tagsBadge = tagsRu.slice(0, 2).join(" · ") || gInfo?.label || "Прямой эфир";
+    const languageRu = formatLanguageRu(station.language);
+
+    const specItems = [];
+    if (countryName) {
+      specItems.push({
+        label: "Страна",
+        html: hasCountryPage
+          ? `<a href="/country/${encodeURIComponent(cc)}/">${flag} ${esc(countryName)}</a>`
+          : `${flag} ${esc(countryName)}`,
+      });
+    }
+    if (languageRu) {
+      specItems.push({ label: "Язык", html: esc(languageRu) });
+    }
+    if (tagsRu.length > 0) {
+      specItems.push({ label: "Теги", html: esc(tagsRu.join(", ")) });
+    }
+    if (bitrateVal > 0) {
+      specItems.push({ label: "Битрейт", html: `${bitrateVal} кбит/с` });
+    }
+    if (codecRaw) {
+      specItems.push({ label: "Кодек", html: esc(codecRaw) });
+    }
+
+    const specsBlockHtml =
+      specItems.length > 0
+        ? `<section class="block">
+      <h2>Характеристики станции</h2>
+      <div class="specs-grid">
+        ${specItems
+          .map(
+            (item) => `<div class="spec-item">
+          <div class="spec-label">${esc(item.label)}</div>
+          <div class="spec-val">${item.html}</div>
+        </div>`
+          )
+          .join("\n        ")}
+      </div>
+    </section>`
+        : "";
+
+    const homepageUrl = isValidHttpUrl(station.homepage) ? station.homepage.trim() : "";
+    const rawEmail =
+      typeof station.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(station.email.trim())
+        ? station.email.trim()
+        : "";
+    const rawPhone =
+      typeof station.phone === "string" && station.phone.trim().length >= 5
+        ? station.phone.trim()
+        : "";
+    const hasContactsBlock = Boolean(homepageUrl || rawEmail || rawPhone);
+
+    const contactsBlockHtml = hasContactsBlock
+      ? `<section class="block contacts-block">
+      <h2>Официальный сайт и контакты</h2>
+      <div class="contacts-inner">
+        ${
+          homepageUrl
+            ? `<a class="btn-site" href="${esc(homepageUrl)}" target="_blank" rel="noopener">Перейти на сайт станции <span aria-hidden="true">↗</span></a><span class="site-host">${esc(formatHostname(homepageUrl))}</span>`
+            : ""
+        }
+        ${rawEmail ? `<div class="contact-row"><span class="contact-label">Email:</span><a href="mailto:${esc(rawEmail)}">${esc(rawEmail)}</a></div>` : ""}
+        ${rawPhone ? `<div class="contact-row"><span class="contact-label">Телефон:</span><span>${esc(rawPhone)}</span></div>` : ""}
+      </div>
+    </section>`
+      : "";
 
     const relatedGenres3 = gMeta ? gMeta.relatedGenres : ["chillout", "pop", "rock"];
     const bottomCountries3 = [
@@ -1932,11 +2200,15 @@ async function main() {
       ${content.prose.map((p) => `<p>${esc(p)}</p>`).join("\n      ")}
     </section>
 
+    ${specsBlockHtml}
+
+    ${contactsBlockHtml}
+
     <div class="section-head">
       <h2>Похожие радиостанции${gInfo ? ` (${esc(gInfo.label)})` : ""}</h2>
       <span class="section-hint">Топ-10 проверенных HTTPS-волн в похожем настроении</span>
     </div>
-    ${renderStationCardsGrid(relatedTop10, stationLinkMap)}
+    ${renderStationCardsGrid(relatedTop10)}
 
     ${renderFaqSection(content.faq)}
 
@@ -1975,7 +2247,7 @@ async function main() {
       url: canonical,
       genre: tagsRu.join(", ") || gInfo?.label || "Radio",
       areaServed: countryName,
-      ...(isHttps(station.homepage) ? { sameAs: station.homepage } : {}),
+      ...(homepageUrl ? { sameAs: homepageUrl } : {}),
       potentialAction: {
         "@type": "ListenAction",
         target: `${SITE}/?play=${station.stationuuid}`,

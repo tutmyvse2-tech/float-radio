@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.intenseradio.net/wp-content/uploads/2023/09/intense-radio-vierkant-4d-2026.jpg" alt="Intense Radio - We love Dance 256K" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">IN</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/intense-radio-we-love-dance-256k-af6f51b1/">Intense Radio - We love Dance 256K</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/intense-radio-we-love-dance-256k-af6f51b1/">Intense Radio - We love Dance 256K</a></h3>
+                  <a class="st-ext-link" href="https://www.intenseradio.net/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Intense Radio - We love Dance 256K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇳🇱 Нидерланды</div>
               </div>
             </div>
@@ -571,7 +672,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.rm.fm/favicon.ico" alt="__TRANCE__ by rautemusik (rm.fm)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">TR</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">__TRANCE__ by rautemusik (rm.fm)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/trance-by-rautemusik-rm-fm-8f1e8acf/">__TRANCE__ by rautemusik (rm.fm)</a></h3>
+                  <a class="st-ext-link" href="https://www.rm.fm/trance" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт __TRANCE__ by rautemusik (rm.fm)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">SU</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">sunshine live - Vocal Trance</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/sunshine-live-vocal-trance-822191e8/">sunshine live - Vocal Trance</a></h3>
+                  <a class="st-ext-link" href="https://www.sunshine-live.de/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт sunshine live - Vocal Trance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.rm.fm/favicon.ico" alt="__CLUB__ by rautemusik (rm.fm)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">CL</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">__CLUB__ by rautemusik (rm.fm)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/club-by-rautemusik-rm-fm-5f7cdd03/">__CLUB__ by rautemusik (rm.fm)</a></h3>
+                  <a class="st-ext-link" href="https://www.rm.fm/club" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт __CLUB__ by rautemusik (rm.fm)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">DF</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">DFM - Vocal Trance</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/dfm-vocal-trance-51b7f8ff/">DFM - Vocal Trance</a></h3>
+                  <a class="st-ext-link" href="https://dfm.ru/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт DFM - Vocal Trance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://s3.amazonaws.com/media.friskyradio.com/favicon.png" alt="Frisky" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FR</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Frisky</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/frisky-a4192629/">Frisky</a></h3>
+                  <a class="st-ext-link" href="https://www.friskyradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Frisky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">TE</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Technolovers VOCAL TRANCE</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/technolovers-vocal-trance-00c4c0c7/">Technolovers VOCAL TRANCE</a></h3>
+                  <a class="st-ext-link" href="https://technolovers.fm/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Technolovers VOCAL TRANCE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://coldstar.online/static/assets/android-chrome-512x512.png" alt="Coldstar Radio (low quality)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">CO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Coldstar Radio (low quality)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/coldstar-radio-low-quality-4fea1367/">Coldstar Radio (low quality)</a></h3>
+                  <a class="st-ext-link" href="https://coldstar.online/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Coldstar Radio (low quality)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇰🇬 Kyrgyzstan</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://doubleclap.dance/wp-content/uploads/2020/05/logo.png" alt="Doubleclap Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">DO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Doubleclap Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/doubleclap-radio-fed9a975/">Doubleclap Radio</a></h3>
+                  <a class="st-ext-link" href="https://doubleclap.dance/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Doubleclap Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇫🇮 Finland</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">GO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Goanight</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/goanight-8dc4bb10/">Goanight</a></h3>
+                  <a class="st-ext-link" href="http://www.goanight.net/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Goanight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">📻 Мир</div>
               </div>
             </div>

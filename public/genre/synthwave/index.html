@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://nightride.fm/assets/img/logo.png" alt="Nightride FM Synthwave" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">NI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Nightride FM Synthwave</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/nightride-fm-synthwave-e50b0b40/">Nightride FM Synthwave</a></h3>
+                  <a class="st-ext-link" href="https://nightride.fm/?station=nightride" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Nightride FM Synthwave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -564,14 +665,17 @@
               <span class="tag-bitrate">128 kbps · MP3</span>
             </div>
           </div>
-          <a class="btn-card-play" href="/?play=nightride-fm">▶ Слушать</a>
+          <a class="btn-card-play" href="/?play=e50b0b40-c0a2-4953-bf77-689890f60ce1">▶ Слушать</a>
         </article>
     <article class="st-card">
           <div>
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">DN</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">DnB&amp;EDM</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/dnb-edm-e2f8a671/">DnB&amp;EDM</a></h3>
+                  <a class="st-ext-link" href="https://edmdnb.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт DnB&amp;EDM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">SY</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Synthradio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/synthradio-96394377/">Synthradio</a></h3>
+                  <a class="st-ext-link" href="http://synth-radio.ru/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Synthradio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">NI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Night Drive Radio – Synthwave &amp; Retrowave</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/night-drive-radio-synthwave-retrowave-9ca5d25c/">Night Drive Radio – Synthwave &amp; Retrowave</a></h3>
+                  <a class="st-ext-link" href="https://a5.asurahosting.com/public/pixelnaturewave" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Night Drive Radio – Synthwave &amp; Retrowave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -617,25 +727,12 @@
     <article class="st-card">
           <div>
             <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://static.wikia.nocookie.net/synthwave/images/5/59/Nightride_FM_Square_Thumbnail.png/revision/latest/scale-to-width-down/400?cb=20210209141038" alt="Nightride FM" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">NI</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">Nightride FM</h3>
-                <div class="st-country">🇩🇪 Германия</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Outrun</span><span class="tag-pill">Ретровейв</span>
-              <span class="tag-bitrate">320 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=e50b0b40-c0a2-4953-bf77-689890f60ce1">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">XR</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">XRaydio 1 – Your Kaleidoscope Of Sounds</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/xraydio-1-your-kaleidoscope-of-sounds-adc3d8e1/">XRaydio 1 – Your Kaleidoscope Of Sounds</a></h3>
+                  <a class="st-ext-link" href="https://xraydio.net/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт XRaydio 1 – Your Kaleidoscope Of Sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇬 Болгария</div>
               </div>
             </div>
@@ -651,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">NI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Nightwave Plaza</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/nightwave-plaza-e35e3676/">Nightwave Plaza</a></h3>
+                  <a class="st-ext-link" href="https://plaza.one/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Nightwave Plaza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇷🇺 Россия</div>
               </div>
             </div>
@@ -667,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://palmerablanca.com/cover.png" alt="Palmera Blanca radio - Daystream" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">PA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Palmera Blanca radio - Daystream</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/palmera-blanca-radio-daystream-465e8c27/">Palmera Blanca radio - Daystream</a></h3>
+                  <a class="st-ext-link" href="https://palmerablanca.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Palmera Blanca radio - Daystream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇰🇿 Kazakhstan</div>
               </div>
             </div>
@@ -683,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio Paweł</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-pawe-6d108262/">Radio Paweł</a></h3>
+                  <a class="st-ext-link" href="https://radiopawel.eu/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio Paweł"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇵🇱 Польша</div>
               </div>
             </div>
@@ -699,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://img1.wsimg.com/isteam/ip/56a4969b-e591-4c57-b68b-f6a75cf900d2/favicon/b01eca07-9bd3-4d52-8a8d-2545d2e6fb7f/3609113f-fde4-4b89-a64f-c8ed971b3ea5.png/:/rs=w:32,h:32,m" alt="High Fi Dream Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">HI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">High Fi Dream Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/high-fi-dream-radio-2f76081c/">High Fi Dream Radio</a></h3>
+                  <a class="st-ext-link" href="https://highfidream.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт High Fi Dream Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -709,6 +818,25 @@
             </div>
           </div>
           <a class="btn-card-play" href="/?play=2f76081c-dbf0-4b40-bb30-63987abe744e">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://magiccity.radio/wp-content/uploads/2025/01/1.png" alt="Magic City Radio WATA-DB" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">MA</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/magic-city-radio-wata-db-c0e1c177/">Magic City Radio WATA-DB</a></h3>
+                  <a class="st-ext-link" href="https://www.magiccity.radio/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Magic City Radio WATA-DB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇺🇸 США</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Chillsynth</span><span class="tag-pill">Spacesynth</span>
+              <span class="tag-bitrate">320 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=c0e1c177-8de3-46e5-8feb-842c996bbcd8">▶ Слушать</a>
         </article>
   </div>
 

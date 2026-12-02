@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/radio-cumbia-90s-8042b312/">Radio Cumbia 90s</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-cumbia-90s-8042b312/">Radio Cumbia 90s</a></h3>
+                  <a class="st-ext-link" href="https://cumbia90.emisora.info/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio Cumbia 90s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇧🇴 Bolivia</div>
               </div>
             </div>
@@ -571,7 +672,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">0N</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">0nlineradio REMIX</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/0nlineradio-remix-a8c1c86e/">0nlineradio REMIX</a></h3>
+                  <a class="st-ext-link" href="https://0nlineradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 0nlineradio REMIX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇪 Германия</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">TO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Top Urbano</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/top-urbano-25bf9ae3/">Top Urbano</a></h3>
+                  <a class="st-ext-link" href="https://latina104.net/top-urbano" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Top Urbano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇴 The Dominican Republic</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://olimpicastereo.com.co/wp-content/uploads/2019/12/Logo_olimpica_stereologo.png" alt="Olímpica Stereo (Medellín) 104.9-FM" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">OL</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Olímpica Stereo (Medellín) 104.9-FM</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/ol-mpica-stereo-medell-n-104-9-fm-cd4f771b/">Olímpica Stereo (Medellín) 104.9-FM</a></h3>
+                  <a class="st-ext-link" href="https://olimpicastereo.com.co/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Olímpica Stereo (Medellín) 104.9-FM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇴 Колумбия</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://latina104.net/wp-content/uploads/2021/06/cropped-latina-104-500x500-1-180x180.jpg" alt="Top Salsa Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">TO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Top Salsa Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/top-salsa-radio-d46cbf35/">Top Salsa Radio</a></h3>
+                  <a class="st-ext-link" href="https://latina104.net/top-salsa-radio/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Top Salsa Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇴 The Dominican Republic</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://static.wordpress.rcnradio.com/elsol/favicon/apple-touch-icon.png" alt="El Sol (Medellín) 107.9 FM" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">EL</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">El Sol (Medellín) 107.9 FM</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/el-sol-medell-n-107-9-fm-60e35568/">El Sol (Medellín) 107.9 FM</a></h3>
+                  <a class="st-ext-link" href="https://elsol.rcnradio.com/?city=Medellin" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт El Sol (Medellín) 107.9 FM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇴 Колумбия</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">Z9</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Z 92 (Miami)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/z-92-miami-92-3-fm-wcmq-fm-spanish-broadcasting-system-miami-1f531ac1/">Z 92 (Miami)</a></h3>
+                  <a class="st-ext-link" href="https://www.lamusica.com/stations/wcmq" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Z 92 (Miami)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇺🇸 США</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://cdn-profiles.tunein.com/s102276/images/logod.png?t=637903326480000000" alt="Tropical 100 Salsa" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">TR</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Tropical 100 Salsa</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/tropical-100-salsa-224004c9/">Tropical 100 Salsa</a></h3>
+                  <a class="st-ext-link" href="https://tropical100.com.do/index.php/salsa" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Tropical 100 Salsa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇩🇴 The Dominican Republic</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio Onda Positiva 94.1 FM</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-onda-positiva-94-1-fm-6509e1cc/">Radio Onda Positiva 94.1 FM</a></h3>
+                  <a class="st-ext-link" href="https://radioondapositiva.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio Onda Positiva 94.1 FM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇪🇨 Эквадор</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://i.imgur.com/rMKkm0b.png" alt="La Salsa Maestra" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">LA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">La Salsa Maestra</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/la-salsa-maestra-d1a97206/">La Salsa Maestra</a></h3>
+                  <a class="st-ext-link" href="https://www.facebook.com/lasalsamaestra/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт La Salsa Maestra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇵🇪 Перу</div>
               </div>
             </div>

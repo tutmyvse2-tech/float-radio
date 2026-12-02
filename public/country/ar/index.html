@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio Rivadavia</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-rivadavia-e085b71b/">Radio Rivadavia</a></h3>
+                  
+                </div>
                 <div class="st-country">🇦🇷 Аргентина</div>
               </div>
             </div>
@@ -571,7 +672,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://fmrockandpop.com/pwa/ios_192x192.png" alt="Rock And Pop FM 95.9 (Rock &amp; Pop) Ciudad de Buenos Aires" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Rock And Pop FM 95.9 (Rock &amp; Pop) Ciudad de Buenos Aires</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/rock-and-pop-fm-95-9-rock-pop-ciudad-de-buenos-aires-bcb3b03a/">Rock And Pop FM 95.9 (Rock &amp; Pop) Ciudad de Buenos Aires</a></h3>
+                  <a class="st-ext-link" href="https://fmrockandpop.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Rock And Pop FM 95.9 (Rock &amp; Pop) Ciudad de Buenos Aires"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇷 Аргентина</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://cloudfront-arc.cienradios.com/radiomitre/favicons/apple-icon-120x120.png" alt="Mitre AM 790. AAC Alta. Ciudad de Buenos Aires" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">MI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Mitre AM 790. AAC Alta. Ciudad de Buenos Aires</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/mitre-am-790-aac-alta-ciudad-de-buenos-aires-f006d4dc/">Mitre AM 790. AAC Alta. Ciudad de Buenos Aires</a></h3>
+                  <a class="st-ext-link" href="https://radiomitre.cienradios.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Mitre AM 790. AAC Alta. Ciudad de Buenos Aires"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇷 Аргентина</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">LA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">La 100 - 99.9 FM - Grupo Clarín - Buenos Aires, Argentina</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/la-100-99-9-fm-grupo-clar-n-buenos-aires-argentina-7b03996e/">La 100 - 99.9 FM - Grupo Clarín - Buenos Aires, Argentina</a></h3>
+                  <a class="st-ext-link" href="https://la100.cienradios.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт La 100 - 99.9 FM - Grupo Clarín - Buenos Aires, Argentina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇷 Аргентина</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">BL</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Blue FM 100.7. Ciudad de Buenos Aires</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/blue-fm-100-7-ciudad-de-buenos-aires-8ddfdc2b/">Blue FM 100.7. Ciudad de Buenos Aires</a></h3>
+                  <a class="st-ext-link" href="https://bluefm.com.ar/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Blue FM 100.7. Ciudad de Buenos Aires"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇷 Аргентина</div>
               </div>
             </div>
@@ -635,13 +748,16 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio Con Vos 89.9</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-con-vos-89-9-ae7694a3/">Radio Con Vos 89.9</a></h3>
+                  <a class="st-ext-link" href="https://www.radioconvos.com.ar/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio Con Vos 89.9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇷 Аргентина</div>
               </div>
             </div>
             <div class="st-tags" style="margin-top:12px;">
               <span class="tag-pill">Новости</span><span class="tag-pill">Поп</span>
-              <span class="tag-bitrate">66 kbps · AAC</span>
+              <span class="tag-bitrate">67 kbps · AAC</span>
             </div>
           </div>
           <a class="btn-card-play" href="/?play=ae7694a3-d499-11e9-a861-52543be04c81">▶ Слушать</a>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio La Red AM 910. Ciudad de Buenos Aires</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-la-red-am-910-ciudad-de-buenos-aires-5440e89d/">Radio La Red AM 910. Ciudad de Buenos Aires</a></h3>
+                  <a class="st-ext-link" href="https://www.lared.am/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio La Red AM 910. Ciudad de Buenos Aires"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇷 Аргентина</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.fmcumbiambera.com/images/icono.png" alt="Fm Cumbiambera" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Fm Cumbiambera</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/fm-cumbiambera-9a12e2fe/">Fm Cumbiambera</a></h3>
+                  <a class="st-ext-link" href="https://www.fmcumbiambera.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Fm Cumbiambera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇷 Аргентина</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio Disney Argentina 94.3. Ciudad de Buenos Aires</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-disney-argentina-94-3-ciudad-de-buenos-aires-a6a965ab/">Radio Disney Argentina 94.3. Ciudad de Buenos Aires</a></h3>
+                  <a class="st-ext-link" href="http://radiodisney.disneylatino.com/argentina" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio Disney Argentina 94.3. Ciudad de Buenos Aires"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇷 Аргентина</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">FU</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">FutuRock</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/futurock-f24927f3/">FutuRock</a></h3>
+                  <a class="st-ext-link" href="https://futurock.live/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт FutuRock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇦🇷 Аргентина</div>
               </div>
             </div>

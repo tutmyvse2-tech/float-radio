@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://float-radio.com/"},{"@type":"ListItem","position":2,"name":"Китай","item":"https://float-radio.com/country/cn"},{"@type":"ListItem","position":3,"name":"CNR-1 中国之声","item":"https://float-radio.com/station/cnr-1-835070cd"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioStation","name":"CNR-1 中国之声","url":"https://float-radio.com/station/cnr-1-835070cd","genre":"Новости","areaServed":"Китай","potentialAction":{"@type":"ListenAction","target":"https://float-radio.com/?play=835070cd-bf45-4e48-88a4-e9f9a0d7dd9e"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"RadioStation","name":"CNR-1 中国之声","url":"https://float-radio.com/station/cnr-1-835070cd","genre":"Новости","areaServed":"Китай","sameAs":"http://www.cnr.cn/","potentialAction":{"@type":"ListenAction","target":"https://float-radio.com/?play=835070cd-bf45-4e48-88a4-e9f9a0d7dd9e"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что звучит в эфире радиостанции CNR-1 中国之声?","acceptedAnswer":{"@type":"Answer","text":"Основную часть программы CNR-1 中国之声 составляют подборки в стиле новости, выходящие в прямом круглосуточном эфире из Китая."}},{"@type":"Question","name":"В каком качестве работает поток CNR-1 中国之声?","acceptedAnswer":{"@type":"Answer","text":"На Float Radio используется проверенный HTTPS-поток MP3 со стабильным битрейтом 128 кбит/с, который уверенно воспроизводится в любом современном браузере."}},{"@type":"Question","name":"Как запустить CNR-1 中国之声 в фоновом или плавающем режиме?","acceptedAnswer":{"@type":"Answer","text":"Нажмите кнопку «Слушать онлайн» на этой странице — откроется плеер Float Radio, где одним кликом можно включить компактный режим «В окно» или «Пузырь»."}}]}</script>
     <style>
   :root {
@@ -332,8 +332,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -345,6 +353,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -411,6 +438,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -557,6 +655,37 @@
       <p>В веб-плеере Float Radio во время прослушивания CNR-1 中国之声 доступны автоматическое отображение названия текущего трека (при поддержке метаданных со стороны вещателя), живой визуализатор звуковой волны, таймер сна и добавление канала в персональное избранное. Вы также можете переключиться в режим плавающего мини-окна поверх рабочих вкладок или открыть подборку других популярных станций Китая.</p>
     </section>
 
+    <section class="block">
+      <h2>Характеристики станции</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <div class="spec-label">Страна</div>
+          <div class="spec-val"><a href="/country/cn/">🇨🇳 Китай</a></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Язык</div>
+          <div class="spec-val">Китайский</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Теги</div>
+          <div class="spec-val">Новости</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Кодек</div>
+          <div class="spec-val">MP3</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block contacts-block">
+      <h2>Официальный сайт и контакты</h2>
+      <div class="contacts-inner">
+        <a class="btn-site" href="http://www.cnr.cn/" target="_blank" rel="noopener">Перейти на сайт станции <span aria-hidden="true">↗</span></a><span class="site-host">cnr.cn</span>
+        
+        
+      </div>
+    </section>
+
     <div class="section-head">
       <h2>Похожие радиостанции</h2>
       <span class="section-hint">Топ-10 проверенных HTTPS-волн в похожем настроении</span>
@@ -565,57 +694,12 @@
     <article class="st-card">
           <div>
             <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://zeno.fm/favicon.ico" alt="雨声轻音乐" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">雨声轻音乐</h3>
-                <div class="st-country">🇨🇳 Китай</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Эмбиент</span><span class="tag-pill">Инструментал</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=72fa86ec-a990-43d6-98f8-ecc6236ea61e">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">FM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">德云社相声合集</h3>
-                <div class="st-country">🇨🇳 Китай</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Crosstalk</span><span class="tag-pill">Entertainment</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=0ab8efd5-9110-4fc0-a961-f397d00ea93f">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><img class="st-logo" src="https://zeno.fm/favicon.ico" alt="雨声" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title">雨声</h3>
-                <div class="st-country">🇨🇳 Китай</div>
-              </div>
-            </div>
-            <div class="st-tags" style="margin-top:12px;">
-              <span class="tag-pill">Эмбиент</span><span class="tag-pill">Relax</span>
-              <span class="tag-bitrate">128 kbps · MP3</span>
-            </div>
-          </div>
-          <a class="btn-card-play" href="/?play=a5bffcf2-3924-40a7-998a-221011fb0a20">▶ Слушать</a>
-        </article>
-    <article class="st-card">
-          <div>
-            <div class="st-top">
-              <div class="st-logo-wrap"><div class="st-fallback">FM</div></div>
-              <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/station-24711f7f/">怀集音乐之声</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-24711f7f/">怀集音乐之声</a></h3>
+                  <a class="st-ext-link" href="http://www.hj0758.cn/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 怀集音乐之声"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇳 Китай</div>
               </div>
             </div>
@@ -631,7 +715,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://pic.qtfm.cn/sso/48/1678171152584_a6BwhQSVz.png" alt="国际新闻" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title"><a href="/station/station-ab0cc7f6/">国际新闻</a></h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-ab0cc7f6/">国际新闻</a></h3>
+                  <a class="st-ext-link" href="http://www.ajmide.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 国际新闻"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇳 Китай</div>
               </div>
             </div>
@@ -645,9 +732,69 @@
     <article class="st-card">
           <div>
             <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://zeno.fm/favicon.ico" alt="雨声轻音乐" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-72fa86ec/">雨声轻音乐</a></h3>
+                  <a class="st-ext-link" href="https://zeno.fm/radio/rain-songs/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 雨声轻音乐"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇨🇳 Китай</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Эмбиент</span><span class="tag-pill">Инструментал</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=72fa86ec-a990-43d6-98f8-ecc6236ea61e">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><div class="st-fallback">FM</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-0ab8efd5/">德云社相声合集</a></h3>
+                  <a class="st-ext-link" href="https://zeno.fm/radio/de-yun-she-xiang-sheng-he-ji/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 德云社相声合集"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇨🇳 Китай</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Crosstalk</span><span class="tag-pill">Entertainment</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=0ab8efd5-9110-4fc0-a961-f397d00ea93f">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
+              <div class="st-logo-wrap"><img class="st-logo" src="https://zeno.fm/favicon.ico" alt="雨声" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
+              <div class="st-title-col">
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-a5bffcf2/">雨声</a></h3>
+                  <a class="st-ext-link" href="https://zeno.fm/radio/rain-sounds/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 雨声"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <div class="st-country">🇨🇳 Китай</div>
+              </div>
+            </div>
+            <div class="st-tags" style="margin-top:12px;">
+              <span class="tag-pill">Эмбиент</span><span class="tag-pill">Relax</span>
+              <span class="tag-bitrate">128 kbps · MP3</span>
+            </div>
+          </div>
+          <a class="btn-card-play" href="/?play=a5bffcf2-3924-40a7-998a-221011fb0a20">▶ Слушать</a>
+        </article>
+    <article class="st-card">
+          <div>
+            <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://pic.qtfm.cn/2022/0211/20220211102019.jpeg" alt="清晨音乐台" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">清晨音乐台</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-94de57d1/">清晨音乐台</a></h3>
+                  <a class="st-ext-link" href="https://www.qtfm.cn/radios/4915/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 清晨音乐台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇳 Китай</div>
               </div>
             </div>
@@ -663,7 +810,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">CC</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">CCTV-4中文国际伴音</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/cctv-4-7478cbd8/">CCTV-4中文国际伴音</a></h3>
+                  <a class="st-ext-link" href="https://www.cctv.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт CCTV-4中文国际伴音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇳 Китай</div>
               </div>
             </div>
@@ -679,7 +829,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://pic.qtfm.cn/2022/0619/20220619063631.jpeg" alt="两广之声音乐台" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">两广之声音乐台</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-ba8cf3a2/">两广之声音乐台</a></h3>
+                  <a class="st-ext-link" href="https://www.qingting.fm/radios/20500149/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 两广之声音乐台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇳 Китай</div>
               </div>
             </div>
@@ -695,7 +848,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">CC</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">CCTV-2财经伴音</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/cctv-2-948c6e7c/">CCTV-2财经伴音</a></h3>
+                  <a class="st-ext-link" href="https://www.cctv.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт CCTV-2财经伴音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇳 Китай</div>
               </div>
             </div>
@@ -711,7 +867,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">FM</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">安徽小说评书广播</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/station-288d0219/">安徽小说评书广播</a></h3>
+                  <a class="st-ext-link" href="http://www.ahrtv.cn/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт 安徽小说评书广播"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇨🇳 Китай</div>
               </div>
             </div>

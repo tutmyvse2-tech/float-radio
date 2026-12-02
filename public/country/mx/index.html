@@ -331,8 +331,16 @@
     min-width: 0;
     flex: 1;
   }
+  .st-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
   .st-title {
     margin: 0;
+    flex: 1;
+    min-width: 0;
     font-size: 15.5px;
     font-weight: 700;
     line-height: 1.3;
@@ -344,6 +352,25 @@
   }
   .st-title a { color: #FFFFFF; }
   .st-title a:hover { color: var(--primary); text-decoration: none; }
+  .st-ext-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    color: var(--dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    margin-top: -1px;
+  }
+  .st-ext-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-color: var(--primary-line);
+    text-decoration: none;
+  }
   .st-country {
     margin-top: 3px;
     font-size: 12.5px;
@@ -410,6 +437,77 @@
     line-height: 1.75;
   }
   .prose p:last-child { margin-bottom: 0; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .spec-item {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+  .spec-val a { color: var(--primary); }
+
+  .contacts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-site:hover {
+    background: rgba(0, 229, 204, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .site-host {
+    font-size: 13.5px;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .contact-row {
+    font-size: 14px;
+    color: #E2E8F0;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 14px;
+  }
+  .contact-label {
+    color: var(--dim);
+    margin-right: 6px;
+    font-weight: 600;
+  }
 
   .faq-list { display: grid; gap: 10px; }
   .faq-item {
@@ -555,7 +653,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.lamejor.com.mx/u/plantillas/p/la-mejor-fm/imgs/favicons//apple-touch-icon.png?v2" alt="La Mejor Ciudad de México" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">LA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">La Mejor Ciudad de México</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/la-mejor-ciudad-de-m-xico-97-7-fm-xerc-fm-mvs-radio-ciudad-d-f8fb7eac/">La Mejor Ciudad de México</a></h3>
+                  <a class="st-ext-link" href="https://www.lamejor.com.mx/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт La Mejor Ciudad de México"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇽 Мексика</div>
               </div>
             </div>
@@ -571,7 +672,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">RA</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Radio 710 AM &quot;Pura musica mexicana&quot; (XEMP) IMER</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/radio-710-am-pura-musica-mexicana-xemp-imer-b9101f84/">Radio 710 AM &quot;Pura musica mexicana&quot; (XEMP) IMER</a></h3>
+                  <a class="st-ext-link" href="https://www.imer.mx/radio710/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Radio 710 AM &quot;Pura musica mexicana&quot; (XEMP) IMER"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇽 Мексика</div>
               </div>
             </div>
@@ -587,7 +691,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://www.iheart.com/static/assets/favicon.ico" alt="Disco by MIX (iHeart Radio)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">DI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Disco by MIX (iHeart Radio)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/disco-by-mix-iheart-radio-online-acir-online-iheart-radio-ci-a3944d8a/">Disco by MIX (iHeart Radio)</a></h3>
+                  <a class="st-ext-link" href="https://www.iheart.com/live/disco-by-mix-8055/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Disco by MIX (iHeart Radio)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇽 Мексика</div>
               </div>
             </div>
@@ -603,7 +710,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><div class="st-fallback">XE</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">XEB La B grande de Mexico 1220 AM / 94.5 HD2 &quot;Con la Música de México&quot; IMER</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/xeb-la-b-grande-de-mexico-1220-am-94-5-hd2-con-la-m-sica-de--68aba27b/">XEB La B grande de Mexico 1220 AM / 94.5 HD2 &quot;Con la Música de México&quot; IMER</a></h3>
+                  <a class="st-ext-link" href="https://www.imer.mx/xeb/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт XEB La B grande de Mexico 1220 AM / 94.5 HD2 &quot;Con la Música de México&quot; IMER"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇽 Мексика</div>
               </div>
             </div>
@@ -619,7 +729,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://static.wixstatic.com/media/646761_a3b5a9ab296d42d4a1a75d010bec8a82%7emv2.png/v1/fill/w_180%2ch_180%2clg_1%2cusm_0.66_1.00_0.01/646761_a3b5a9ab296d42d4a1a75d010bec8a82%7emv2.png" alt="Rock 101" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">RO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Rock 101</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/rock-101-7a163be5/">Rock 101</a></h3>
+                  <a class="st-ext-link" href="https://rock101online.mx/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Rock 101"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇽 Мексика</div>
               </div>
             </div>
@@ -635,7 +748,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://static.mytuner.mobi/media/tvos_radios/2C5DZ9pVXS.jpg" alt="Wonder 80&#39;s Flashback" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">WO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Wonder 80&#39;s Flashback</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/wonder-80-s-flashback-a14b9dde/">Wonder 80&#39;s Flashback</a></h3>
+                  <a class="st-ext-link" href="https://mytuner-radio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Wonder 80&#39;s Flashback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇽 Мексика</div>
               </div>
             </div>
@@ -651,7 +767,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://u.jimcdn.com/cms/o/s924f1217ff669ab4/img/favicon.png?t=1504408222" alt="BOLLOCKS Rock &amp; Metal Radio" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">BO</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">BOLLOCKS Rock &amp; Metal Radio</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/bollocks-rock-metal-radio-a9e7148e/">BOLLOCKS Rock &amp; Metal Radio</a></h3>
+                  <a class="st-ext-link" href="http://bollocksradio.com/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт BOLLOCKS Rock &amp; Metal Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇽 Мексика</div>
               </div>
             </div>
@@ -667,7 +786,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://i.iheart.com/v3/re/new_assets/5bc5ed95c7977ca1c9302289" alt="Azul 89 (iHeart Radio)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">AZ</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Azul 89 (iHeart Radio)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/azul-89-iheart-radio-online-acir-online-iheart-radio-ciudad--d1450c2f/">Azul 89 (iHeart Radio)</a></h3>
+                  <a class="st-ext-link" href="https://www.iheart.com/live/azul-89-7874/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Azul 89 (iHeart Radio)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇽 Мексика</div>
               </div>
             </div>
@@ -683,7 +805,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://nextfm.mx/favicon.ico" alt="Next FM (Ciudad de México)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">NE</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Next FM (Ciudad de México)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/next-fm-ciudad-de-m-xico-online-next-fm-radio-ciudad-de-m-xi-8a1f1b95/">Next FM (Ciudad de México)</a></h3>
+                  <a class="st-ext-link" href="https://nextfm.mx/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Next FM (Ciudad de México)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇽 Мексика</div>
               </div>
             </div>
@@ -699,7 +824,10 @@
             <div class="st-top">
               <div class="st-logo-wrap"><img class="st-logo" src="https://i.iheart.com/v3/re/new_assets/5c33cbc1a34d5f3cd68a3595" alt="Fitness Music (iHeart Radio)" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">FI</div></div>
               <div class="st-title-col">
-                <h3 class="st-title">Fitness Music (iHeart Radio)</h3>
+                <div class="st-title-row">
+                  <h3 class="st-title"><a href="/station/fitness-music-iheart-radio-online-acir-online-iheart-radio-c-b6e5025d/">Fitness Music (iHeart Radio)</a></h3>
+                  <a class="st-ext-link" href="https://www.iheart.com/live/fitness-music-8180/" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт Fitness Music (iHeart Radio)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
                 <div class="st-country">🇲🇽 Мексика</div>
               </div>
             </div>
