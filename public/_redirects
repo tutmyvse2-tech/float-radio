@@ -1,12 +1,4 @@
-# Cloudflare Pages SPA fallback + корректная 404
-# Порядок правил важен: сначала статические страницы, потом fallback на SPA.
-# Документация: https://developers.cloudflare.com/pages/configuration/redirects/
+# Cloudflare Pages — SPA fallback для Float Radio
+# Правило /m3u убрано: страницы /m3u не существует, правило давало 301 → 404.
 
-# Явные редиректы со старых URL без слэша (чтобы canonical сходился)
-/about            /about/          301
-/m3u              /m3u/            301
-
-# Всё, что не найдено на диске, отдаём приложению: оно само рисует 404-страницу
-# (через React Router / проверку пути). Статус ответа для SPA-роутов — 200,
-# это нормально для приложения; HTML-страница 404 отдаётся для путей без точки.
-/*                /index.html      200
+/*    /index.html    200
