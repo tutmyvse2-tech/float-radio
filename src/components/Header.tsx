@@ -216,13 +216,14 @@ export const Header: React.FC<HeaderProps> = ({
         className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink cursor-pointer text-left group"
         title="Float Radio — На главную"
       >
-        <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[var(--surface2)]/80 border border-[var(--line)] flex items-center justify-center shrink-0 group-hover:border-[var(--primary-line)] transition-colors shadow-sm">
+        <div className="flex items-center justify-center shrink-0">
           <img
-            src="/brand-mark.png"
+            src="/logo-44.png"
+            srcSet="/logo-44@2x.png 2x, /logo-44@3x.png 3x"
             alt=""
-            width={24}
-            height={24}
-            className="w-4 h-4 sm:w-6 sm:h-6 object-contain"
+            width={44}
+            height={44}
+            className="w-9 h-9 sm:w-11 sm:h-11 object-contain"
             aria-hidden="true"
           />
         </div>
