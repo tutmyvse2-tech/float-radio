@@ -118,6 +118,9 @@ footer.site{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);f
 footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
 footer.site a{color:var(--muted)}
 footer.site a:hover{color:var(--accent)}
+/* hero-картинка на /about/ */
+.hero-img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);margin:6px 0 26px;box-shadow:0 24px 60px -30px rgba(0,229,204,.35)}
+@media(max-width:640px){.hero-img{border-radius:12px}}
 /* поиск на 404 */
 .search{display:flex;gap:10px;margin:8px 0 4px;flex-wrap:wrap}
 .search input{flex:1 1 260px;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:16px;font-family:inherit}
@@ -220,6 +223,9 @@ const aboutBody = `
   <nav class="crumbs"><a href="/">Главная</a> / О проекте</nav>
   <h1>О проекте Float Radio</h1>
   <p class="lead">Float Radio — бесплатное интернет-радио, которое живёт в плавающем окне поверх других программ. Тысячи станций мира, поиск по жанрам и странам, свои M3U-плейлисты и определение играющего трека — без регистрации и без рекламы в эфире.</p>
+
+  <img class="hero-img" src="/about-hero.jpg" width="1200" height="520" loading="eager" decoding="async"
+       alt="Float Radio — логотип: неоновый круг с буквами FR в бирюзово-фиолетовых тонах" />
 
   <h2>Что умеет сайт</h2>
   <div class="grid g3">
