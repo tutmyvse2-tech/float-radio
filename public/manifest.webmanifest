@@ -1,0 +1,50 @@
+{
+  "name": "Float Radio — интернет-радио плавающим окном",
+  "short_name": "Float Radio",
+  "description": "Тысячи радиостанций мира: поиск по странам и жанрам, свой M3U, определение трека и плавающее окно поверх экрана.",
+  "id": "/",
+  "start_url": "/?utm_source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#050B18",
+  "theme_color": "#050B18",
+  "lang": "ru",
+  "dir": "ltr",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Избранное",
+      "short_name": "Избранное",
+      "url": "/?tab=favorites",
+      "description": "Открыть список избранных станций"
+    },
+    {
+      "name": "Жанры",
+      "short_name": "Жанры",
+      "url": "/genre/jazz/",
+      "description": "Популярные жанры радио"
+    }
+  ]
+}
