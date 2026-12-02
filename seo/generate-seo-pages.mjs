@@ -748,6 +748,13 @@ function getFlag(cc) {
   return String.fromCodePoint(0x1f1e6 + u.charCodeAt(0) - 65, 0x1f1e6 + u.charCodeAt(1) - 65);
 }
 
+// Флаги — SVG-картинки из public/flags/. Эмодзи-флаги на Windows и части
+// Android не рендерятся и превращаются в текст «de», поэтому не используются.
+function flagImg(cc, size = 20) {
+  if (!cc || cc.length !== 2 || !/^[A-Za-z]{2}$/.test(cc)) return "";
+  return `<img class="flag-ico" src="/flags/${cc.toLowerCase()}.svg" alt="" width="${size}" height="${size}" loading="lazy" />`;
+}
+
 function translateTags(tagsStr, maxItems = 2) {
   const list = String(tagsStr || "")
     .split(",")
@@ -974,6 +981,14 @@ const SHARED_CSS = `
     display: flex;
     align-items: center;
   }
+  .flag-ico {
+    display: inline-block;
+    vertical-align: -0.18em;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+  }
+
   .hero-art {
     position: absolute;
     right: 0;
@@ -1473,7 +1488,7 @@ function renderStationCardsGrid(stations) {
                   <h3 class="st-title"><a href="${esc(pagePath)}">${esc(displayTitle)}</a></h3>
                   ${extIconHtml}
                 </div>
-                <div class="st-country">${getFlag(cc)} ${esc(countryRu)}</div>
+                <div class="st-country">${flagImg(cc, 18)} ${esc(countryRu)}</div>
               </div>
             </div>
             <div class="st-tags" style="margin-top:12px;">
@@ -1514,7 +1529,7 @@ function renderCountryLinksRow(countryCodes) {
         ${countryCodes
           .map((cc) => {
             const label = texts.countries[cc]?.nameRu || cc.toUpperCase();
-            return `<a class="country-link" href="/country/${encodeURIComponent(cc)}/">${getFlag(cc)} ${esc(label)}</a>`;
+            return `<a class="country-link" href="/country/${encodeURIComponent(cc)}/">${flagImg(cc)} ${esc(label)}</a>`;
           })
           .join("\n        ")}
       </div>`;
@@ -2098,7 +2113,7 @@ async function main() {
         { name: cInfo.nameRu, path: `/country/${cc}/` },
       ],
       hero: {
-        eyebrow: `${flag} ${cInfo.nameRu} · Топ-${top10.length} эфира`,
+        eyebrow: `${flagImg(cc)} ${cInfo.nameRu} · Топ-${top10.length} эфира`,
         h1: `Радио ${cInfo.genitive} онлайн`,
         subtitle,
         image: countryCover,
@@ -2327,7 +2342,7 @@ async function main() {
       canonical,
       breadcrumbs,
       hero: {
-        eyebrow: `${flag} ${countryName} · ${bitrateNum} кбит/с HTTPS`,
+        eyebrow: `${flagImg(cc)} ${countryName} · ${bitrateNum} кбит/с HTTPS`,
         h1: `${displayTitle} — слушать онлайн`,
         subtitle: content.subtitle,
         image: heroImage,
