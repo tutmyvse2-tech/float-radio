@@ -10,6 +10,7 @@ import { Header } from './components/Header';
 import { SearchAndFilters } from './components/SearchAndFilters';
 import { FeaturedStations } from './components/FeaturedStations';
 import { StationList, StationStreamStatus } from './components/StationList';
+import { SiteFooter } from './components/SiteFooter';
 import { BottomPlayerBar } from './components/BottomPlayerBar';
 import { PlayerPanel } from './components/PlayerPanel';
 import { FloatingBubble } from './components/FloatingBubble';
@@ -800,6 +801,8 @@ const RadioAppInner: React.FC = () => {
             streamStatuses={streamStatuses}
             isVerifyingStreams={((isLoading || isVerifyingCatalog) && sourceTab === 'all') || isVerifyingSaved}
           />
+
+          <SiteFooter />
         </section>
 
         {/* Right/Full Column: Expandable Player Panel */}
