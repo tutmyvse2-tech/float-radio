@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -45,6 +46,8 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
   historyCount,
   customCount
 }) => {
+
+  const { t, isEn, lang } = useI18n();
   const [countryDropOpen, setCountryDropOpen] = useState(false);
   const [genreDropOpen, setGenreDropOpen] = useState(false);
   const [countrySearch, setCountrySearch] = useState('');
@@ -226,7 +229,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
               <span className="text-[#14F1D9]">Radio</span>
             </h2>
             <p className="text-xs sm:text-base text-slate-200/90 font-medium mt-1.5">
-              Твоя музыка. Всегда с тобой.
+              {t("Твоя музыка. Всегда с тобой.")}
             </p>
           </div>
 
@@ -248,7 +251,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                 type="button"
                 onClick={() => onSearchChange('')}
                 className="p-1.5 text-slate-400 hover:text-white transition-colors shrink-0 cursor-pointer"
-                aria-label="Очистить поиск"
+                aria-label={t("Очистить поиск")}
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -257,7 +260,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
               type="submit"
               className="h-8 sm:h-9 px-3.5 sm:px-5 rounded-full bg-[#14F1D9] hover:brightness-110 active:scale-95 text-[#041218] text-xs sm:text-sm font-bold transition-all shadow-[0_0_20px_rgba(20,241,217,0.35)] shrink-0 cursor-pointer"
             >
-              Поиск
+              {t("Поиск")}
             </button>
           </form>
 
@@ -286,7 +289,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                   ) : (
                     <>
                       <Globe className="w-3.5 h-3.5 text-[#14F1D9] shrink-0" />
-                      <span className="truncate">Все страны</span>
+                      <span className="truncate">{t("Все страны")}</span>
                     </>
                   )}
                 </div>
@@ -297,7 +300,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                       onSelectCountry(null);
                     }}
                     className="p-0.5 hover:bg-black/15 rounded-full shrink-0"
-                    title="Сбросить страну"
+                    title={t("Сбросить страну")}
                   >
                     <X className="w-3.5 h-3.5" />
                   </span>
@@ -333,7 +336,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                       }`}
                     >
                       <span className="flex items-center gap-2">
-                        <span>🌐</span> Все страны
+                        <span>🌐</span> {t("Все страны")}
                       </span>
                       {!selectedCountry && <Check className="w-3.5 h-3.5" />}
                     </button>
@@ -341,7 +344,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                     {filteredCountries.favs.length > 0 && (
                       <>
                         <div className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider text-amber-400 mt-1">
-                          ★ Избранные страны
+                          {t("★ Избранные страны")}
                         </div>
                         {filteredCountries.favs.map(c => (
                           <button
@@ -376,7 +379,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                     )}
 
                     <div className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider text-[var(--dim)] mt-1">
-                      Остальные страны
+                      {t("Остальные страны")}
                     </div>
                     {filteredCountries.rest.map(c => (
                       <button
@@ -429,7 +432,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                 <div className="flex items-center gap-1.5 sm:gap-2 truncate">
                   <Music2 className={`w-3.5 h-3.5 shrink-0 ${selectedGenre ? 'text-[#041218]' : 'text-[#14F1D9]'}`} />
                   <span className="truncate">
-                    {selectedGenre ? getTagRussianLabel(selectedGenre) : 'Все жанры'}
+                    {selectedGenre ? getTagRussianLabel(selectedGenre) : t('Все жанры')}
                   </span>
                 </div>
                 {selectedGenre ? (
@@ -439,7 +442,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                       onSelectGenre('');
                     }}
                     className="p-0.5 hover:bg-black/15 rounded-full shrink-0"
-                    title="Сбросить жанр"
+                    title={t("Сбросить жанр")}
                   >
                     <X className="w-3.5 h-3.5" />
                   </span>
@@ -474,14 +477,14 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                           : 'hover:bg-[var(--surface2)] text-[var(--text)]'
                       }`}
                     >
-                      <span>Все жанры</span>
+                      <span>{t("Все жанры")}</span>
                       {!selectedGenre && <Check className="w-3.5 h-3.5" />}
                     </button>
 
                     {filteredGenres.favs.length > 0 && (
                       <>
                         <div className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider text-amber-400 mt-1">
-                          ★ Избранные жанры
+                          {t("★ Избранные жанры")}
                         </div>
                         {filteredGenres.favs.map(g => (
                           <button
@@ -503,7 +506,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                               <span
                                 onClick={e => toggleFavoriteGenre(g.tag, e)}
                                 className="p-1 hover:text-amber-400 text-amber-400"
-                                title="Удалить из избранных жанров"
+                                title={t("Удалить из избранных жанров")}
                               >
                                 <Star className="w-3.5 h-3.5 fill-current" />
                               </span>
@@ -514,7 +517,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                     )}
 
                     <div className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider text-[var(--dim)] mt-1">
-                      {filteredGenres.favs.length > 0 ? 'Остальные жанры' : 'Жанры каталога'}
+                      {filteredGenres.favs.length > 0 ? t('Остальные жанры') : t('Жанры каталога')}
                     </div>
                     {filteredGenres.rest.map(g => (
                       <button
@@ -536,7 +539,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                           <span
                             onClick={e => toggleFavoriteGenre(g.tag, e)}
                             className="p-1 text-[var(--dim)] hover:text-amber-400"
-                            title="Добавить в избранные жанры"
+                            title={t("Добавить в избранные жанры")}
                           >
                             <Star className="w-3.5 h-3.5" />
                           </span>
@@ -564,7 +567,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                 : 'text-[var(--dim)] hover:text-[var(--text)]'
             }`}
           >
-            Все
+            {t("Все")}
           </button>
 
           <button
@@ -576,7 +579,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                 : 'text-[var(--dim)] hover:text-[var(--text)]'
             }`}
           >
-            <span>Избранное</span>
+            <span>{t("Избранное")}</span>
             {favoritesCount > 0 && (
               <span className="text-[10px] font-mono tabular-nums opacity-80">
                 {favoritesCount}
@@ -602,9 +605,9 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                 ? 'bg-[var(--primary)] text-[var(--primary-ink)] shadow-[0_0_16px_var(--primary-glow)]'
                 : 'text-[var(--dim)] hover:text-[var(--text)]'
             }`}
-            title="История (Длительное нажатие: очистить за день, неделю, месяц)"
+            title={t("История (Длительное нажатие: очистить за день, неделю, месяц)")}
           >
-            <span>История</span>
+            <span>{t("История")}</span>
             {historyCount > 0 && (
               <span className="text-[10px] font-mono tabular-nums opacity-80">
                 {historyCount}
@@ -622,7 +625,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                   : 'text-[var(--dim)] hover:text-[var(--text)]'
               }`}
             >
-              <span>Свои</span>
+              <span>{t("Свои")}</span>
               <span className="text-[10px] font-mono tabular-nums opacity-80">{customCount}</span>
             </button>
           )}
@@ -644,7 +647,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                         ? 'bg-[var(--primary)] text-[var(--primary-ink)] border-[var(--primary)] shadow-[0_0_14px_var(--primary-glow)]'
                         : 'bg-[var(--surface)] text-[var(--text)] border-[var(--line)] hover:border-[var(--primary-line)]'
                     }`}
-                    title={`Фильтр по жанру: ${getTagRussianLabel(tag)}`}
+                    title={t(`Фильтр по жанру: ${getTagRussianLabel(tag)}`)}
                   >
                     <GenreIcon
                       genre={tag}
@@ -657,7 +660,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                       type="button"
                       onClick={e => toggleFavoriteGenre(tag, e)}
                       className="p-0.5 hover:text-red-400 opacity-65 hover:opacity-100 transition-opacity ml-0.5 rounded-full cursor-pointer"
-                      title="Удалить из избранных жанров"
+                      title={t("Удалить из избранных жанров")}
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -685,8 +688,8 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                   <Trash2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold leading-tight">Очистка истории</h3>
-                  <p className="text-[11px] text-[var(--dim)]">Выберите период для удаления</p>
+                  <h3 className="text-sm font-bold leading-tight">{t("Очистка истории")}</h3>
+                  <p className="text-[11px] text-[var(--dim)]">{t("Выберите период для удаления")}</p>
                 </div>
               </div>
               <button
@@ -707,8 +710,8 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                 }}
                 className="w-full h-10 px-3.5 rounded-xl bg-[var(--surface2)] hover:bg-[var(--surface3)] text-xs font-semibold text-left flex items-center justify-between transition-colors border border-[var(--line)]"
               >
-                <span>За день (последние 24 часа)</span>
-                <span className="text-[10px] text-[var(--dim)] font-mono bg-[var(--surface)] px-1.5 py-0.5 rounded">24 ч</span>
+                <span>{t("За день (последние 24 часа)")}</span>
+                <span className="text-[10px] text-[var(--dim)] font-mono bg-[var(--surface)] px-1.5 py-0.5 rounded">{t("24 ч")}</span>
               </button>
 
               <button
@@ -719,8 +722,8 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                 }}
                 className="w-full h-10 px-3.5 rounded-xl bg-[var(--surface2)] hover:bg-[var(--surface3)] text-xs font-semibold text-left flex items-center justify-between transition-colors border border-[var(--line)]"
               >
-                <span>За неделю (последние 7 дней)</span>
-                <span className="text-[10px] text-[var(--dim)] font-mono bg-[var(--surface)] px-1.5 py-0.5 rounded">7 дн</span>
+                <span>{t("За неделю (последние 7 дней)")}</span>
+                <span className="text-[10px] text-[var(--dim)] font-mono bg-[var(--surface)] px-1.5 py-0.5 rounded">{t("7 дн")}</span>
               </button>
 
               <button
@@ -731,8 +734,8 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                 }}
                 className="w-full h-10 px-3.5 rounded-xl bg-[var(--surface2)] hover:bg-[var(--surface3)] text-xs font-semibold text-left flex items-center justify-between transition-colors border border-[var(--line)]"
               >
-                <span>За месяц (последние 30 дней)</span>
-                <span className="text-[10px] text-[var(--dim)] font-mono bg-[var(--surface)] px-1.5 py-0.5 rounded">30 дн</span>
+                <span>{t("За месяц (последние 30 дней)")}</span>
+                <span className="text-[10px] text-[var(--dim)] font-mono bg-[var(--surface)] px-1.5 py-0.5 rounded">{t("30 дн")}</span>
               </button>
 
               <button
@@ -743,8 +746,8 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                 }}
                 className="w-full h-10 px-3.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold text-left flex items-center justify-between transition-colors border border-red-500/20"
               >
-                <span>Очистить всю историю</span>
-                <span className="text-[10px] text-red-400 font-mono bg-red-500/20 px-1.5 py-0.5 rounded">Вся</span>
+                <span>{t("Очистить всю историю")}</span>
+                <span className="text-[10px] text-red-400 font-mono bg-red-500/20 px-1.5 py-0.5 rounded">{t("Вся")}</span>
               </button>
             </div>
 
@@ -753,7 +756,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
               onClick={() => setShowClearHistoryModal(false)}
               className="w-full h-9 rounded-xl bg-[var(--surface2)] text-xs font-medium text-[var(--dim)] hover:text-[var(--text)] transition-colors"
             >
-              Отмена
+              {t("Отмена")}
             </button>
           </div>
         </div>
