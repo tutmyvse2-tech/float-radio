@@ -905,6 +905,10 @@ const SHARED_CSS = `
     background: rgba(5, 11, 24, 0.88);
     backdrop-filter: blur(14px);
   }
+/* переключатель языка RU|EN */
+.head-right{display:inline-flex;align-items:center;gap:10px}
+.lang{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#94A3B8;text-decoration:none;border:1px solid rgba(148,163,184,.22);border-radius:999px;padding:7px 13px;line-height:1}
+.lang:hover{color:#14F1D9;border-color:rgba(20,241,217,.5)}
   .topbar-inner {
     height: 62px;
     display: flex;
@@ -1547,6 +1551,43 @@ function renderFaqSection(faqItems) {
   </section>`;
 }
 
+/* ── hreflang: карта русский URL ↔ английский URL (раздел /en/) ──
+   Островок английских страниц ограничен: 6 стран + 8 жанров + главная.
+   Для остальных страниц отдаём только hreflang="ru" и x-default,
+   иначе Google получит пары с 404. */
+const EN_COUNTRIES = ["us", "gb", "au", "ca", "nz", "ie"];
+const EN_GENRES = ["jazz", "rock", "electronic", "lofi", "classical", "country", "indie", "oldies"];
+
+function enUrlFor(canonical) {
+  const p = String(canonical).replace(/^https:\/\/float-radio\.com/, "").replace(/\/$/, "");
+  if (p === "") return "/en/";
+  const m = p.match(/^\/(country|genre)\/([a-z-]+)$/);
+  if (!m) return null;
+  const list = m[1] === "country" ? EN_COUNTRIES : EN_GENRES;
+  return list.includes(m[2]) ? `/en/${m[1]}/${m[2]}/` : null;
+}
+
+function hreflangBlock(canonical) {
+  const self = String(canonical).replace(/\/$/, "") + "/";
+  const en = enUrlFor(canonical);
+  const lines = [`    <link rel="alternate" hreflang="ru" href="${esc(self)}" />`];
+  if (en) {
+    // Английский аналог существует: ru ↔ en, x-default ведёт на английскую версию.
+    lines.push(`    <link rel="alternate" hreflang="en" href="${esc(SITE + en)}" />`);
+    lines.push(`    <link rel="alternate" hreflang="x-default" href="${esc(SITE + en)}" />`);
+  } else {
+    // Английского аналога нет — не подставляем хаб, иначе Google получит
+    // пару «немецкая страница ↔ английская главная» и проигнорирует разметку.
+    lines.push(`    <link rel="alternate" hreflang="x-default" href="${esc(self)}" />`);
+  }
+  return lines.join("\n");
+}
+
+function langSwitchHtml(canonical) {
+  const en = enUrlFor(canonical);
+  return `<div class="head-right"><a class="lang" href="${esc(en)}" hreflang="en" lang="en" title="Switch to English">EN</a><a class="btn-open" href="/">Открыть плеер</a></div>`;
+}
+
 function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml, jsonLdList, ogImage }) {
   const crumbsHtml = breadcrumbs
     .map((b, i) =>
@@ -1569,7 +1610,9 @@ function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <link rel="canonical" href="${esc(canonical)}" />
+${hreflangBlock(canonical)}
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content="Float Radio" />
     <meta property="og:url" content="${esc(canonical)}" />
     <meta property="og:title" content="${esc(title)}" />
@@ -1598,7 +1641,7 @@ function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml
             </span>
             <span>Float <span class="brand-accent">Radio</span></span>
           </a>
-          <a class="btn-open" href="/">Открыть плеер</a>
+          ${langSwitchHtml(canonical)}
         </div>
       </header>
 

@@ -1,0 +1,413 @@
+{
+  "_note": "Английские тексты для раздела /en/. Только 6 стран и 9 жанров — те, что дают другой рынок запросов, а не дублируют русские страницы. Формат повторяет texts.json, но без genitive: в английском нет родительного падежа.",
+
+  "countries": {
+    "us": {
+      "name": "United States",
+      "title": "American Radio Stations Online — Listen Free | Float Radio",
+      "h1": "American radio stations online",
+      "description": "Listen to American radio online free: NPR, KEXP, WNYC, college radio and hundreds of local stations. Live HTTPS streams, no signup, floating mini-player.",
+      "subtitle": "Top US stations including NPR, KEXP and WNYC — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "The United States has more radio stations than any other country — over 15,000 licensed broadcasters, from giant national networks to single-town AM outlets. Online streaming opened all of them up: a listener in Berlin can follow a Brooklyn community station the same minute it goes on air.",
+        "Public radio is the standout. NPR affiliates, WNYC, KEXP and WFMU built some of the most distinctive programming in the world — long-form journalism, live sessions, experimental music blocks. All of it streams in HTTPS and plays directly in the browser.",
+        "Commercial radio leans on tight formats: Top 40, country, classic rock, talk. That predictability is the point — if you want a station that never surprises you, American commercial radio delivers.",
+        "College radio is where new music breaks first. Stations at university campuses run without playlists or advertisers, and their hosts pick whatever they want. For discovering something before anyone else, that is the best place to start."
+      ],
+      "faq": [
+        {
+          "q": "Are American radio stations free to listen to online?",
+          "a": "Yes. Every station in the catalogue publishes a public stream. Float Radio is a player — it opens those streams in your browser without registration, subscription or ads inserted by us."
+        },
+        {
+          "q": "Do US stations work outside the United States?",
+          "a": "Most do. A few sports broadcasters geo-block live games because of rights agreements, but music and talk stations are normally available worldwide."
+        },
+        {
+          "q": "What is the difference between NPR and commercial radio?",
+          "a": "NPR affiliates are non-profit and funded by listeners and sponsors; they carry long-form news, culture and music programming. Commercial stations are ad-funded and usually follow a fixed music or talk format."
+        }
+      ]
+    },
+
+    "gb": {
+      "name": "United Kingdom",
+      "title": "British Radio Stations Online — Listen Free | Float Radio",
+      "h1": "British radio stations online",
+      "description": "Listen to UK radio online free: BBC Radio 1, 6 Music, Radio 4, Jazz FM and independent stations. Live HTTPS streams, no signup, floating mini-player.",
+      "subtitle": "Top UK stations including BBC Radio 1, 6 Music and Jazz FM — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "British radio has a structure no other country matches. The BBC runs national stations funded by the licence fee, so there are no ad breaks at all — Radio 4 for speech, 6 Music for alternative, Radio 3 for classical, Radio 1 for new pop.",
+        "Alongside the BBC sits a dense commercial sector. Global and Bauer run national brands like Classic FM, Absolute Radio and Capital, while dozens of local stations serve single cities.",
+        "The UK is also the birthplace of pirate radio culture, and that spirit survives in online-only stations: garage, drum and bass, dub and grime broadcast from bedroom studios with no licence and no playlist.",
+        "For a listener outside Britain, the appeal is variety inside one language — a speech station, a classical station and an underground dance station all a click apart."
+      ],
+      "faq": [
+        {
+          "q": "Is BBC radio free to listen to online?",
+          "a": "BBC radio streams are free to listen to. A BBC account is required for the official BBC Sounds app, but the raw audio streams play in any browser without login."
+        },
+        {
+          "q": "Can I listen to UK radio from abroad?",
+          "a": "Yes for music and speech stations. Some BBC sports coverage is restricted outside the UK because of rights deals, and those blocks apply to the stream itself."
+        },
+        {
+          "q": "What is BBC 6 Music?",
+          "a": "A digital BBC station focused on alternative, indie and left-field music, with presenters given unusual freedom in what they play. It is one of the most-recommended stations for music discovery."
+        }
+      ]
+    },
+
+    "au": {
+      "name": "Australia",
+      "title": "Australian Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Australian radio stations online",
+      "description": "Listen to Australian radio online free: Triple J, ABC Radio, Double J and city stations. Live HTTPS streams, no signup, floating mini-player.",
+      "subtitle": "Top Australian stations including Triple J, Double J and ABC Radio — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "Australian radio splits cleanly between the ABC and everything else. The public broadcaster runs Triple J for new music, Double J for the older and stranger end, and ABC Local for regional news — none of them carry commercials.",
+        "Triple J is the reason many listeners outside Australia tune in at all. Its playlist has broken more international acts than any other single station, and its Hottest 100 poll is followed worldwide.",
+        "Commercial radio is dominated by two networks, Austereo and ARN, with tight hit-music formats and breakfast shows built around personalities.",
+        "Time zones make Australian radio useful in an unexpected way: when Europe goes to bed, Sydney breakfast radio is just starting, so there is always something live."
+      ],
+      "faq": [
+        {
+          "q": "Is Triple J free to listen to online?",
+          "a": "Yes. Triple J streams in HTTPS and plays in the browser with no account, no app and no ads inserted by the player."
+        },
+        {
+          "q": "How do Australian time zones affect live radio?",
+          "a": "Australia runs three main time zones, so a breakfast show in Sydney starts while Perth is still on night programming. For a listener abroad that means Australian radio is live during European and American nights."
+        },
+        {
+          "q": "What is the Hottest 100?",
+          "a": "An annual listener poll run by Triple J since 1993, where the audience votes for its favourite songs of the year. The countdown broadcast each January is one of the largest music events in Australia."
+        }
+      ]
+    },
+
+    "ca": {
+      "name": "Canada",
+      "title": "Canadian Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Canadian radio stations online",
+      "description": "Listen to Canadian radio online free: CBC Radio 1, Radio 3, campus stations and city radio. Live HTTPS streams, no signup, floating mini-player.",
+      "subtitle": "Top Canadian stations including CBC Radio 1 and CBC Music — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "Canadian broadcasting is built on a rule most countries do not have: a quota for domestic music on commercial radio. The result is that Canadian stations play Canadian artists far more often than their neighbours do, and the catalogue reflects it.",
+        "CBC Radio 1 carries national news and current affairs, while CBC Music runs three channels covering classical, popular and Indigenous music. None of them carry commercial advertising.",
+        "Campus and community radio is unusually strong across Canada, with stations in most cities broadcasting in English, French and a dozen other languages.",
+        "French-language radio from Quebec is its own world — distinct humour, distinct music charts, and stations that barely overlap with English-Canadian programming."
+      ],
+      "faq": [
+        {
+          "q": "Is Canadian radio free to listen to online?",
+          "a": "Yes. All stations listed stream publicly over HTTPS and play in the browser without an account or subscription."
+        },
+        {
+          "q": "What is the Canadian content rule?",
+          "a": "Commercial stations must devote a set share of their music to Canadian artists, enforced by the broadcasting regulator. It is the main reason Canadian radio sounds different from American radio."
+        },
+        {
+          "q": "Can I listen to Quebec radio from outside Canada?",
+          "a": "Yes. French-language stations from Montreal and Quebec City stream worldwide; only live sports coverage is sometimes restricted by rights."
+        }
+      ]
+    },
+
+    "nz": {
+      "name": "New Zealand",
+      "title": "New Zealand Radio Stations Online — Listen Free | Float Radio",
+      "h1": "New Zealand radio stations online",
+      "description": "Listen to New Zealand radio online free: RNZ National, Radio Hauraki, student and community stations. Live HTTPS streams, no signup, floating mini-player.",
+      "subtitle": "Top New Zealand stations including RNZ National and Radio Hauraki — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "New Zealand is small enough that its radio feels personal. RNZ National is the public broadcaster, running news, interviews and long-form documentary without commercial breaks.",
+        "Commercial radio is concentrated in a handful of networks, but the independent and student stations carry disproportionate influence for a country of five million — 95bFM in Auckland and Radio Active in Wellington have launched more local acts than any commercial playlist.",
+        "Radio Hauraki deserves its own mention: founded in 1966 as a pirate station broadcasting from a ship, it is now a mainstream rock station with that history still in its branding.",
+        "Māori-language broadcasting is a real presence rather than a token one, with stations and programming that matter to a large part of the audience."
+      ],
+      "faq": [
+        {
+          "q": "Is RNZ free to listen to online?",
+          "a": "Yes. RNZ National and RNZ Concert stream in HTTPS with no advertising and no account required."
+        },
+        {
+          "q": "What makes New Zealand radio different?",
+          "a": "A small market forces stations to be distinctive rather than chase the same format. Independent and student stations have far more influence on the local music scene than their audience size would suggest."
+        },
+        {
+          "q": "Can I listen from outside New Zealand?",
+          "a": "Yes for music, news and talk. Live sport commentary is occasionally geo-restricted because of rights agreements."
+        }
+      ]
+    },
+
+    "ie": {
+      "name": "Ireland",
+      "title": "Irish Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Irish radio stations online",
+      "description": "Listen to Irish radio online free: RTÉ Radio 1, 2FM, Today FM and local stations. Live HTTPS streams, no signup, floating mini-player.",
+      "subtitle": "Top Irish stations including RTÉ Radio 1 and Today FM — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "Irish radio is famously talk-heavy. RTÉ Radio 1 runs phone-in shows, farming reports and long interviews that would not survive on commercial stations elsewhere, and it has a loyal audience across the diaspora.",
+        "2FM covers the pop and new-music side for the public broadcaster, while commercial stations like Today FM and Newstalk compete on personality-led programming.",
+        "Local radio matters more in Ireland than in most countries — nearly every county has its own station, and they carry local news no national outlet covers.",
+        "For listeners abroad, Irish radio is a direct line to the country's conversation, which is why so much of the diaspora audience tunes in."
+      ],
+      "faq": [
+        {
+          "q": "Is RTÉ radio free to listen to online?",
+          "a": "Yes. RTÉ Radio 1 and 2FM stream over HTTPS and play in the browser with no account required."
+        },
+        {
+          "q": "Can I listen to Irish radio from abroad?",
+          "a": "Yes, and much of the audience does. Some live sport is restricted outside Ireland because of rights agreements, but music, news and talk are available worldwide."
+        },
+        {
+          "q": "Why is Irish radio so talk-focused?",
+          "a": "A strong public-service tradition and a small market mean speech programming is cheaper to produce and more distinctive than competing on music format alone."
+        }
+      ]
+    }
+  },
+
+  "genres": {
+    "jazz": {
+      "label": "Jazz",
+      "title": "Jazz Radio Online — Smooth, Bebop & Free Jazz Stations | Float Radio",
+      "h1": "Jazz radio stations online",
+      "description": "Listen to jazz radio online free: smooth jazz, bebop, fusion and free jazz stations streaming in HTTPS. No signup, floating mini-player.",
+      "subtitle": "Smooth jazz, bebop, fusion and free jazz — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "Jazz radio splits into two very different listening experiences. Smooth jazz stations keep a steady, unobtrusive groove designed for background listening — saxophone melodies, light funk bass, no surprises.",
+        "Straight-ahead and bebop stations do the opposite. They play the real catalogue: Blue Note sessions, live club recordings, hard bop from the 1960s, and modern players working the same language.",
+        "Free and avant-garde jazz is the third strand, and it is where online radio beats broadcast radio entirely. No commercial station would program it, but several listener-funded streams exist purely for it.",
+        "For anyone learning the music, a straight-ahead station is the fastest route in: standards are recognisable, and the same tunes come back played by different artists."
+      ],
+      "faq": [
+        {
+          "q": "What is the difference between smooth jazz and straight-ahead jazz?",
+          "a": "Smooth jazz is produced with a steady groove and polished production, built for background listening. Straight-ahead jazz is the acoustic tradition — smaller groups, improvised solos, the standard repertoire."
+        },
+        {
+          "q": "Are jazz radio stations free?",
+          "a": "Yes. Every station listed streams publicly over HTTPS and plays in the browser without registration or payment."
+        },
+        {
+          "q": "Where can I hear modern jazz?",
+          "a": "Public and listener-funded streams carry the most new releases. Campus radio in the US and UK is also a reliable source for current jazz that commercial stations ignore."
+        }
+      ]
+    },
+
+    "rock": {
+      "label": "Rock",
+      "title": "Rock Radio Online — Classic Rock, Alt & Indie Stations | Float Radio",
+      "h1": "Rock radio stations online",
+      "description": "Listen to rock radio online free: classic rock, alternative, indie and hard rock stations streaming in HTTPS. No signup, floating mini-player.",
+      "subtitle": "Classic rock, alternative, indie and hard rock — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "Classic rock radio is a known quantity: the same 500 songs, from Led Zeppelin to Guns N' Roses, sequenced by a format clock. It works because the catalogue is genuinely strong and listeners want familiarity.",
+        "Alternative and indie rock stations take the opposite approach. They play what came after the mainstream moved on — the 1990s college circuit, 2000s garage revival, and whatever is in small venues right now.",
+        "Active rock and metal stations serve the harder end, with fewer boundaries on volume but their own rigid rules about what counts as heavy enough.",
+        "Online rock radio has one advantage over broadcast: no format clock forced by advertisers. Stations funded by listeners can play a 12-minute track if they want to."
+      ],
+      "faq": [
+        {
+          "q": "What counts as classic rock?",
+          "a": "Broadly, guitar-driven rock from the mid-1960s to the early 1990s. Stations draw the line differently, but most include the 1970s album-rock era as the core."
+        },
+        {
+          "q": "Are rock radio stations free to listen to?",
+          "a": "Yes. All streams listed are public and play directly in the browser over HTTPS with no account."
+        },
+        {
+          "q": "What is the difference between alternative and indie rock?",
+          "a": "Alternative describes the reaction against mainstream rock that peaked in the 1990s. Indie refers more to how the music is released — independent labels and self-released records — than to a specific sound."
+        }
+      ]
+    },
+
+    "electronic": {
+      "label": "Electronic",
+      "title": "Electronic Radio Online — House, Techno & Ambient Stations | Float Radio",
+      "h1": "Electronic radio stations online",
+      "description": "Listen to electronic radio online free: house, techno, trance, drum and bass and ambient stations streaming in HTTPS. No signup, floating mini-player.",
+      "subtitle": "House, techno, trance, drum and bass and ambient — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "Electronic music radio grew out of pirate broadcasting and never lost that structure. The best stations are still run by people who care about a specific sound rather than a demographic.",
+        "House and techno stations form the core, playing long DJ sets rather than three-minute tracks. That format only makes sense on radio — a set builds over an hour and cannot be reduced to singles.",
+        "Drum and bass and jungle stations run at a tempo and density that no commercial format would risk, which is exactly why they hold a dedicated audience.",
+        "Ambient and downtempo streams serve a different purpose entirely: they are working music, chosen to be present without demanding attention."
+      ],
+      "faq": [
+        {
+          "q": "Are electronic radio stations free?",
+          "a": "Yes. Every stream listed is public, plays over HTTPS and opens in the browser with no registration."
+        },
+        {
+          "q": "What is the difference between house and techno?",
+          "a": "House sits around 120–128 BPM with a soul and disco lineage and a prominent bassline. Techno is faster, more mechanical and more focused on texture and repetition than on groove."
+        },
+        {
+          "q": "Why do electronic stations play long sets?",
+          "a": "The music is built for continuous mixing — tracks are structured as layers that join and separate rather than as songs with a chorus. A set only makes sense heard across an hour."
+        }
+      ]
+    },
+
+    "lofi": {
+      "label": "Lo-Fi",
+      "title": "Lo-Fi Radio Online — Beats to Study and Relax | Float Radio",
+      "h1": "Lo-fi radio stations online",
+      "description": "Listen to lo-fi radio online free: instrumental hip-hop beats, chillhop and study music streaming in HTTPS. No signup, floating mini-player.",
+      "subtitle": "Instrumental hip-hop beats, chillhop and study music — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "Lo-fi is the only major genre that grew up entirely on the internet. It borrows the production of 1990s hip-hop — vinyl crackle, filtered drums, sampled jazz chords — and removes the vocals, leaving something built for concentration.",
+        "The sound is deliberately imperfect. Tape hiss, dropped notes and slightly off-grid drums are part of the style, not mistakes in it.",
+        "It is music with a job: most listeners put it on while studying or working and leave it running for hours. That is why lo-fi stations program continuous blocks rather than shows.",
+        "Chillhop is the closest relative, with a little more melody and a little less grit, and the two are usually played side by side."
+      ],
+      "faq": [
+        {
+          "q": "What exactly is lo-fi?",
+          "a": "Instrumental hip-hop built from sampled jazz and soul records, with the imperfections of tape and vinyl left in on purpose. It is designed as background music for focus."
+        },
+        {
+          "q": "Is lo-fi radio free to listen to?",
+          "a": "Yes. All listed streams are public and play over HTTPS in the browser without an account."
+        },
+        {
+          "q": "Is lo-fi good for studying?",
+          "a": "That is what it is made for. No vocals and a steady, repetitive rhythm give the brain something to occupy without competing for attention."
+        }
+      ]
+    },
+
+    "classical": {
+      "label": "Classical",
+      "title": "Classical Radio Online — Symphony, Chamber & Opera | Float Radio",
+      "h1": "Classical radio stations online",
+      "description": "Listen to classical radio online free: symphony, chamber music, opera and contemporary classical streaming in HTTPS. No signup, floating mini-player.",
+      "subtitle": "Symphony, chamber music, opera and contemporary classical — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "Classical radio is the one format where public broadcasters clearly beat commercial ones. Stations like BBC Radio 3 and several European public networks carry full-length works without interruption, which no advertising-funded station can afford.",
+        "Programming usually splits three ways: the popular repertoire of Beethoven, Mozart and Tchaikovsky; deeper album repertoire; and early or contemporary music that rarely reaches a concert hall.",
+        "Opera is the hardest to broadcast well — a single act can run forty minutes — but dedicated streams exist and carry complete performances with libretto information.",
+        "For listeners new to the music, a classical station is more useful than a streaming playlist: presenters name the work, the movement and the performers, which is exactly what a beginner needs and what recommendation algorithms omit."
+      ],
+      "faq": [
+        {
+          "q": "Are classical radio stations free?",
+          "a": "Yes. Public broadcasters and independent streams listed here are free and play over HTTPS in any browser."
+        },
+        {
+          "q": "Where do I start with classical music?",
+          "a": "Start with a station that announces what it plays. Recognising a work by name and hearing it several times in different performances is the fastest way in."
+        },
+        {
+          "q": "Do classical stations play complete works?",
+          "a": "Public-service stations usually do. Commercial classical stations often cut movements to fit a format, which is one reason public broadcasters are preferred for this repertoire."
+        }
+      ]
+    },
+
+    "country": {
+      "label": "Country",
+      "title": "Country Radio Online — Nashville, Outlaw & Bluegrass | Float Radio",
+      "h1": "Country radio stations online",
+      "description": "Listen to country radio online free: Nashville country, outlaw country, bluegrass and Americana streaming in HTTPS. No signup, floating mini-player.",
+      "subtitle": "Nashville country, outlaw country, bluegrass and Americana — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "Country radio in the United States is one of the most tightly formatted genres in broadcasting. Nashville stations follow a playlist built by a small number of labels, and a record's chart position is largely decided by how many stations add it in a single week.",
+        "Outside that system sit the alternatives. Outlaw country carries the 1970s lineage of Waylon Jennings and Willie Nelson — rougher, less produced, and generally ignored by mainstream stations.",
+        "Bluegrass is its own tradition entirely: acoustic instruments, high harmony vocals and a rhythm built around the mandolin chop. It predates commercial country and survived separately.",
+        "Americana is the modern umbrella for all of it, covering artists who work in country, folk and roots styles without fitting a commercial format."
+      ],
+      "faq": [
+        {
+          "q": "Are country radio stations free to listen to online?",
+          "a": "Yes. All listed streams are public and play in the browser over HTTPS without registration."
+        },
+        {
+          "q": "What is outlaw country?",
+          "a": "A movement from the 1970s led by artists who rejected Nashville's polished production and studio system in favour of their own bands and rougher recordings."
+        },
+        {
+          "q": "What is the difference between country and Americana?",
+          "a": "Americana is broader — it covers folk, roots rock and bluegrass alongside country. In practice, artists who do not fit a commercial country format are usually described as Americana."
+        }
+      ]
+    },
+
+    "indie": {
+      "label": "Indie",
+      "title": "Indie Radio Online — Independent & Alternative Music | Float Radio",
+      "h1": "Indie radio stations online",
+      "description": "Listen to indie radio online free: independent labels, alternative music and college radio streaming in HTTPS. No signup, floating mini-player.",
+      "subtitle": "Independent labels, alternative music and college radio — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "Indie radio exists because the mainstream would not play this music. College stations, community broadcasters and online-only streams built the audience one record at a time, without advertisers to answer to.",
+        "The strongest indie stations are programmed by people rather than clocks. A presenter can play four unknown bands in a row, then a 1980s B-side, then something that arrived in the post that morning.",
+        "Indie is not one sound. It covers guitar bands, bedroom electronics, experimental folk and everything adjacent, joined only by how the music reaches listeners — through independent labels or self-releases.",
+        "That is also why indie radio is still the best place to hear something first. Algorithms recommend what already resembles what you played; a human programmer does not have to."
+      ],
+      "faq": [
+        {
+          "q": "What does indie mean as a genre?",
+          "a": "Strictly, it refers to music released on independent labels. As a style it describes guitar-led alternative music that sits outside major-label production, though the boundary is deliberately loose."
+        },
+        {
+          "q": "Are indie radio stations free?",
+          "a": "Yes. The streams listed are public and play over HTTPS in the browser with no account."
+        },
+        {
+          "q": "Why is college radio associated with indie?",
+          "a": "Campus stations are funded by the university rather than advertisers, so their programmers face no commercial pressure. That freedom made them the first place most independent music was played."
+        }
+      ]
+    },
+
+    "oldies": {
+      "label": "Oldies",
+      "title": "Oldies Radio Online — 50s, 60s & 70s Hits | Float Radio",
+      "h1": "Oldies radio stations online",
+      "description": "Listen to oldies radio online free: 1950s rock and roll, 1960s pop and soul, 1970s classics streaming in HTTPS. No signup, floating mini-player.",
+      "subtitle": "1950s rock and roll, 1960s pop and soul, 1970s classics — live in HTTPS with no ads in the stream.",
+      "eyebrow": "Top-10 on air",
+      "paragraphs": [
+        "Oldies radio covers roughly three decades — the rock and roll of the 1950s, the pop and soul of the 1960s, and the singer-songwriter and soft rock era of the 1970s.",
+        "The format relies on familiarity more than any other. Oldies stations rarely break new music at all; the catalogue is fixed, and the audience wants exactly that.",
+        "Motown and soul from the 1960s forms the emotional core for many listeners, alongside British invasion bands and the California pop of the same years.",
+        "Several oldies stations now broadcast only online. Broadcast frequencies in most cities have migrated to newer formats, while the audience for this music has moved to streaming."
+      ],
+      "faq": [
+        {
+          "q": "What years count as oldies?",
+          "a": "Usually 1955 to 1979. Some stations extend into the early 1980s, but most treat the 1970s as the outer edge."
+        },
+        {
+          "q": "Are oldies radio stations free?",
+          "a": "Yes. All streams listed are public and play over HTTPS in the browser without an account."
+        },
+        {
+          "q": "Why do oldies stations play the same songs?",
+          "a": "The format is built on recognition. The audience tunes in to hear specific records, so testing new material would work against the reason they are listening."
+        }
+      ]
+    }
+  }
+}

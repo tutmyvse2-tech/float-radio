@@ -1,7 +1,7 @@
 // Генератор sitemap.xml для float-radio.com
 // Запуск: node seo/generate-sitemap.mjs
 // Результат: public/sitemap.xml
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from "node:fs";
 
 const SITE = "https://float-radio.com";
 const API_MIRRORS = [
@@ -58,9 +58,23 @@ const FORCE_COUNTRIES = [
   "my","ao","mw","ma","cy"
 ];
 
+// Страны: только те, для которых generate-seo-pages.mjs реально создал страницу
+// (public/country/{cc}/index.html). Раньше список строился по ответу API с порогом
+// stationcount > 20 — а генератор падал на странах с пустым HTTPS-пулом (lv, np),
+// и эти URL отдавали 404.
+const readyCountries = new Set(
+  existsSync("public/country")
+    ? readdirSync("public/country").filter((d) => existsSync(`public/country/${d}/index.html`))
+    : []
+);
+if (readyCountries.size === 0) {
+  console.warn("⚠ public/country пуст — сначала запустите seo/generate-seo-pages.mjs");
+}
+
 for (const c of allCountries) {
-  if (c.iso_3166_1 && c.stationcount > 20) {
-    push(`${SITE}/country/${c.iso_3166_1.toLowerCase()}`, 0.7, "weekly");
+  const cc = (c.iso_3166_1 || "").toLowerCase();
+  if (cc && c.stationcount > 20 && readyCountries.has(cc)) {
+    push(`${SITE}/country/${cc}`, 0.7, "weekly");
   }
 }
 
@@ -71,14 +85,43 @@ for (const cc of FORCE_COUNTRIES) {
   }
 }
 
-const seen = new Set();
-for (const stations of [topClick, topVote]) {
-  for (const s of stations) {
-    if (!s.url_resolved?.startsWith("https://")) continue;
-    if (seen.has(s.stationuuid)) continue;
-    seen.add(s.stationuuid);
-    push(`${SITE}/station/${slugify(s.name)}-${s.stationuuid.slice(0, 8)}`, 0.6, "monthly");
+// Станции: только те, для которых generate-seo-pages.mjs реально создал
+// страницу. Раньше сюда попадали все станции из topclick/topvote, а страницы
+// генерируются лишь для top-100 по голосам — в итоге ~150 URL в sitemap отдавали 404.
+// Источник правды — кэш seo/stations.json (поле topStations).
+let sitemapStations = [];
+if (existsSync("seo/stations.json")) {
+  try {
+    const cache = JSON.parse(readFileSync("seo/stations.json", "utf8"));
+    sitemapStations = Array.isArray(cache.topStations) ? cache.topStations : [];
+  } catch {
+    sitemapStations = [];
   }
+}
+if (sitemapStations.length === 0) {
+  console.warn("⚠ seo/stations.json без topStations — станции в sitemap не попали");
+}
+
+const seen = new Set();
+for (const s of sitemapStations) {
+  if (!s.url_resolved?.startsWith("https://")) continue;
+  if (seen.has(s.stationuuid)) continue;
+  seen.add(s.stationuuid);
+  push(`${SITE}/station/${slugify(s.name)}-${s.stationuuid.slice(0, 8)}`, 0.6, "monthly");
+}
+
+// ── Английский раздел /en/ (6 стран + 8 жанров + хаб) ──────────────
+// Файлы генерит seo/generate-en-pages.mjs. Список дублируем здесь,
+// чтобы sitemap собирался даже если /en/ ещё не сгенерирован на диске.
+const EN_SITEMAP = [
+  "/en/",
+  ...["us", "gb", "au", "ca", "nz", "ie"].map((cc) => `/en/country/${cc}/`),
+  ...["jazz", "rock", "electronic", "lofi", "classical", "country", "indie", "oldies"].map(
+    (g) => `/en/genre/${g}/`
+  ),
+];
+for (const p of EN_SITEMAP) {
+  if (!urls.some((u) => u.loc === SITE + p)) push(SITE + p, 0.6, "monthly");
 }
 
 const xml =
