@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -17,6 +18,7 @@ import {
   Columns2,
   Minimize2,
   Plus,
+  Puzzle,
   Share2,
   Bookmark,
   Check,
@@ -29,15 +31,19 @@ import { ActiveView } from '../types';
 
 interface HeaderProps {
   onOpenCustomStationModal?: () => void;
+  onOpenExtensionModal?: () => void;
   activeView: ActiveView;
   onViewChange: (view: ActiveView) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onOpenCustomStationModal,
+  onOpenExtensionModal,
   activeView,
   onViewChange
 }) => {
+
+  const { t, isEn, lang } = useI18n();
   const {
     theme,
     setTheme,
@@ -108,11 +114,11 @@ export const Header: React.FC<HeaderProps> = ({
 
   const handleExportFavorites = () => {
     if (favorites.length === 0) {
-      showToast('В избранном пока нет станций для экспорта');
+      showToast(t('В избранном пока нет станций для экспорта'));
       return;
     }
     downloadM3U(favorites, 'float-radio-favorites.m3u8');
-    showToast('Плейлист скачан');
+    showToast(t('Плейлист скачан'));
     setM3uMenuOpen(false);
   };
 
@@ -137,7 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
     return `${origin}/`;
   };
 
-  const copySiteLink = async (toastText = 'Прямая ссылка на сайт скопирована') => {
+  const copySiteLink = async (toastText = t('Прямая ссылка на сайт скопирована')) => {
     const url = getSiteUrl();
     if (!url) return;
     try {
@@ -182,7 +188,7 @@ export const Header: React.FC<HeaderProps> = ({
     setShareMenuOpen(false);
     setM3uMenuOpen(false);
     if (nextOpen) {
-      showToast(`Нажмите ${bookmarkShortcut}, чтобы добавить сайт в закладки браузера`);
+      showToast(t(`Нажмите ${bookmarkShortcut}, чтобы добавить сайт в закладки браузера`));
     }
   };
 
@@ -196,8 +202,8 @@ export const Header: React.FC<HeaderProps> = ({
     }
     showToast(
       next
-        ? `Отмечено! Используйте ${bookmarkShortcut} или ★ в адресной строке браузера`
-        : 'Отметка закладки снята'
+        ? t(`Отмечено! Используйте ${bookmarkShortcut} или ★ в адресной строке браузера`)
+        : t('Отметка закладки снята')
     );
   };
 
@@ -211,7 +217,7 @@ export const Header: React.FC<HeaderProps> = ({
         type="button"
         onClick={() => onViewChange('stations')}
         className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink cursor-pointer text-left group"
-        title="Float Radio — На главную"
+        title={t("Float Radio — На главную")}
       >
         <div className="flex items-center justify-center shrink-0">
           <img
@@ -233,7 +239,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Center Navigation Pills */}
       <nav
-        aria-label="Основные разделы"
+        aria-label={t("Основные разделы")}
         className="flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-full bg-[var(--surface)]/80 border border-[var(--line)] shrink-0"
       >
         <button
@@ -244,10 +250,10 @@ export const Header: React.FC<HeaderProps> = ({
               ? 'bg-[var(--primary)] text-[var(--primary-ink)] shadow-[0_0_18px_var(--primary-glow)]'
               : 'text-[var(--dim)] hover:text-[var(--text)]'
           }`}
-          title="Главная страница и каталог станций"
+          title={t("Главная страница и каталог станций")}
         >
           <ListMusic className="hidden sm:block w-3.5 h-3.5 shrink-0" />
-          <span>Главная</span>
+          <span>{t("Главная")}</span>
         </button>
 
         <button
@@ -261,10 +267,10 @@ export const Header: React.FC<HeaderProps> = ({
               ? 'bg-[var(--primary)] text-[var(--primary-ink)] shadow-[0_0_18px_var(--primary-glow)]'
               : 'text-[var(--dim)] hover:text-[var(--text)]'
           }`}
-          title="Полноэкранный плеер"
+          title={t("Полноэкранный плеер")}
         >
           <Music2 className="hidden sm:block w-3.5 h-3.5 shrink-0" />
-          <span>Плеер</span>
+          <span>{t("Плеер")}</span>
           {status === 'playing' && (
             <span
               className={`w-1.5 h-1.5 rounded-full animate-pulse shrink-0 ${
@@ -285,10 +291,10 @@ export const Header: React.FC<HeaderProps> = ({
               ? 'bg-[var(--primary)] text-[var(--primary-ink)] shadow-[0_0_18px_var(--primary-glow)]'
               : 'text-[var(--dim)] hover:text-[var(--text)]'
           }`}
-          title="Каталог и боковая панель плеера вместе"
+          title={t("Каталог и боковая панель плеера вместе")}
         >
           <Columns2 className="w-3.5 h-3.5 shrink-0" />
-          <span className="hidden lg:inline">Вместе</span>
+          <span className="hidden lg:inline">{t("Вместе")}</span>
         </button>
       </nav>
 
@@ -308,11 +314,11 @@ export const Header: React.FC<HeaderProps> = ({
                 ? 'bg-[var(--primary-soft)] border-[var(--primary-line)] text-[var(--primary)]'
                 : 'bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] border-[var(--line)] text-[var(--text)]'
             }`}
-            title="Свой список M3U: нажать для выбора файла .m3u / .m3u8 (ПКМ: меню)"
-            aria-label="Свой список M3U"
+            title={t("Свой список M3U: нажать для выбора файла .m3u / .m3u8 (ПКМ: меню)")}
+            aria-label={t("Свой список M3U")}
           >
             <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden xl:inline">Свой список M3U</span>
+            <span className="hidden xl:inline">{t("Свой список M3U")}</span>
             <span className="hidden sm:inline xl:hidden">M3U</span>
             {m3uStations.length > 0 && (
               <span className="text-[11px] font-mono tabular-nums opacity-85">
@@ -326,7 +332,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setM3uMenuOpen(prev => !prev)}
               className="h-7 sm:h-9 px-1.5 rounded-r-full border-y border-r border-[var(--line)] bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--text)] -ml-2 text-[10px] cursor-pointer"
-              title="Меню M3U (очистить, экспорт)"
+              title={t("Меню M3U (очистить, экспорт)")}
             >
               ▾
             </button>
@@ -335,7 +341,7 @@ export const Header: React.FC<HeaderProps> = ({
           {m3uMenuOpen && (
             <div className="absolute right-0 top-full mt-2 w-60 rounded-2xl bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow)] p-1.5 z-50 text-xs animate-fade-in">
               <div className="px-3 py-2 text-[10px] uppercase font-bold tracking-wider text-[var(--dim)]">
-                Плейлисты и потоки
+                {t("Плейлисты и потоки")}
               </div>
               <button
                 type="button"
@@ -346,7 +352,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-[var(--text)] hover:bg-[var(--surface2)] transition-colors cursor-pointer"
               >
                 <Upload className="w-4 h-4 text-[var(--primary)]" />
-                <span>Загрузить .m3u / .m3u8...</span>
+                <span>{t("Загрузить .m3u / .m3u8...")}</span>
               </button>
               {onOpenCustomStationModal && (
                 <button
@@ -358,7 +364,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-[var(--text)] hover:bg-[var(--surface2)] transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4 text-[var(--primary)]" />
-                  <span>Добавить свою станцию...</span>
+                  <span>{t("Добавить свою станцию...")}</span>
                 </button>
               )}
               <button
@@ -367,7 +373,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-[var(--text)] hover:bg-[var(--surface2)] transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4 text-[var(--dim)]" />
-                <span>Экспорт избранного (.m3u8)</span>
+                <span>{t("Экспорт избранного (.m3u8)")}</span>
               </button>
               {m3uStations.length > 0 && (
                 <>
@@ -406,9 +412,9 @@ export const Header: React.FC<HeaderProps> = ({
               ? 'bg-[var(--surface2)] border border-[var(--primary-line)] text-[var(--primary)] shadow-inner'
               : 'bg-[var(--surface2)] hover:bg-[var(--surface3)] text-[var(--dim)] border border-[var(--line)]'
           }`}
-          title={isDark ? 'Тёмная тема' : 'Светлая тема'}
+          title={isDark ? t('Тёмная тема') : t('Светлая тема')}
           aria-pressed={isDark}
-          aria-label={isDark ? 'Тёмная тема' : 'Светлая тема'}
+          aria-label={isDark ? t('Тёмная тема') : t('Светлая тема')}
         >
           {isDark ? (
             <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--primary)]" />
@@ -424,7 +430,7 @@ export const Header: React.FC<HeaderProps> = ({
             const next = !isCollapsedToBubble;
             setIsCollapsedToBubble(next);
             if (next) {
-              showToast('Плеер свёрнут в плавающий пузырь (ПКМ по пузырю разворачивает)');
+              showToast(t('Плеер свёрнут в плавающий пузырь (ПКМ по пузырю разворачивает)'));
             }
           }}
           className={`h-7 sm:h-9 px-2 sm:px-3 text-xs font-semibold rounded-full border transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap ${
@@ -432,23 +438,26 @@ export const Header: React.FC<HeaderProps> = ({
               ? 'bg-[var(--primary)] text-[var(--primary-ink)] border-[var(--primary)] shadow-[0_0_16px_var(--primary-glow)]'
               : 'bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--text)] border-[var(--line)]'
           }`}
-          title={isCollapsedToBubble ? 'Развернуть плеер из пузыря' : 'Свернуть плеер в плавающий пузырь на странице'}
-          aria-label="Пузырь"
+          title={isCollapsedToBubble ? t('Развернуть плеер из пузыря') : t('Свернуть плеер в плавающий пузырь на странице')}
+          aria-label={t("Пузырь")}
         >
           <Minimize2 className="w-3.5 h-3.5 stroke-[2] shrink-0" />
-          <span className="hidden lg:inline">{isCollapsedToBubble ? 'Развернуть' : 'Пузырь'}</span>
+          <span className="hidden lg:inline">{isCollapsedToBubble ? t('Развернуть') : t('Пузырь')}</span>
         </button>
 
-        {/* Переход на английскую версию раздела */}
-        <a
-          href="/en/"
-          hrefLang="en"
-          lang="en"
-          title="Switch to English"
-          className="h-7 sm:h-9 px-2 sm:px-3 text-xs font-bold rounded-full border border-[var(--line)] bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--primary)] hover:border-[var(--primary-line)] transition-all flex items-center justify-center shrink-0 no-underline"
-        >
-          EN
-        </a>
+        {/* Browser Extension Modal Trigger */}
+        {onOpenExtensionModal && (
+          <button
+            type="button"
+            onClick={onOpenExtensionModal}
+            className="h-7 sm:h-9 px-2 sm:px-3 text-xs font-semibold rounded-full bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--primary)] border border-[var(--line)] hover:border-[var(--primary-line)] transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
+            title={t("Скачать расширение Chrome / Edge (пузырь поверх всех сайтов)")}
+            aria-label={t("Расширение для браузера")}
+          >
+            <Puzzle className="w-3.5 h-3.5 stroke-[2] shrink-0" />
+            <span className="hidden xl:inline">{t("Расширение")}</span>
+          </button>
+        )}
 
         {/* Bookmark / Add Site to Browser Favorites */}
         <div className="relative flex items-center" ref={bookmarkRef}>
@@ -461,26 +470,26 @@ export const Header: React.FC<HeaderProps> = ({
                 ? 'bg-[var(--primary-soft)] border-[var(--primary-line)] text-[var(--primary)]'
                 : 'bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--text)] border-[var(--line)] hover:border-[var(--primary-line)]'
             }`}
-            title={`Добавить сайт в закладки (${bookmarkShortcut})`}
-            aria-label="Добавить в закладки"
+            title={t(`Добавить сайт в закладки (${bookmarkShortcut})`)}
+            aria-label={t("Добавить в закладки")}
           >
             <Bookmark className={`w-3.5 h-3.5 shrink-0 ${isBookmarkedHint ? 'fill-current' : ''}`} />
-            <span className="hidden 2xl:inline">В закладки</span>
+            <span className="hidden 2xl:inline">{t("В закладки")}</span>
           </button>
 
           {bookmarkMenuOpen && (
             <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow)] p-3 z-50 text-xs animate-fade-in">
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--primary)]">
-                  Добавить в закладки
+                  {t("Добавить в закладки")}
                 </span>
                 <kbd className="px-2 py-0.5 rounded-md bg-[var(--surface2)] border border-[var(--line)] font-mono text-[11px] font-bold text-[var(--text)]">
                   {bookmarkShortcut}
                 </kbd>
               </div>
               <p className="text-[11.5px] text-[var(--dim)] leading-relaxed mb-2.5">
-                Нажмите <strong className="text-[var(--text)]">{bookmarkShortcut}</strong> или значок{' '}
-                <strong className="text-[var(--text)]">★</strong> в адресной строке браузера, чтобы сохранить Float Radio в закладки.
+                {t("Нажмите")} <strong className="text-[var(--text)]">{bookmarkShortcut}</strong> или значок{' '}
+                <strong className="text-[var(--text)]">★</strong> {t("в адресной строке браузера, чтобы сохранить Float Radio в закладки.")}
               </p>
               <div className="flex flex-col gap-1.5">
                 <button
@@ -493,11 +502,11 @@ export const Header: React.FC<HeaderProps> = ({
                   }`}
                 >
                   <Bookmark className={`w-3.5 h-3.5 ${isBookmarkedHint ? 'fill-current' : ''}`} />
-                  <span>{isBookmarkedHint ? 'Добавлено в закладки' : 'Отметить как добавленное'}</span>
+                  <span>{isBookmarkedHint ? t('Добавлено в закладки') : t('Отметить как добавленное')}</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => copySiteLink('Адрес сайта скопирован для закладки')}
+                  onClick={() => copySiteLink(t('Адрес сайта скопирован для закладки'))}
                   className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold bg-[var(--surface2)] hover:bg-[var(--surface3)] text-[var(--text)] border border-[var(--line)] transition-colors cursor-pointer"
                 >
                   {copiedSiteUrl ? (
@@ -505,7 +514,7 @@ export const Header: React.FC<HeaderProps> = ({
                   ) : (
                     <Copy className="w-3.5 h-3.5 text-[var(--dim)]" />
                   )}
-                  <span>{copiedSiteUrl ? 'Адрес скопирован' : 'Скопировать адрес сайта'}</span>
+                  <span>{copiedSiteUrl ? t('Адрес скопирован') : t('Скопировать адрес сайта')}</span>
                 </button>
               </div>
             </div>
@@ -527,21 +536,21 @@ export const Header: React.FC<HeaderProps> = ({
                 ? 'bg-[var(--primary-soft)] border-[var(--primary-line)] text-[var(--primary)]'
                 : 'bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--text)] border-[var(--line)] hover:border-[var(--primary-line)]'
             }`}
-            title="Поделиться сайтом Float Radio"
-            aria-label="Поделиться сайтом"
+            title={t("Поделиться сайтом Float Radio")}
+            aria-label={t("Поделиться сайтом")}
           >
             {copiedSiteUrl ? (
               <Check className="w-3.5 h-3.5 shrink-0 text-[var(--primary)]" />
             ) : (
               <Share2 className="w-3.5 h-3.5 shrink-0" />
             )}
-            <span className="hidden 2xl:inline">Поделиться</span>
+            <span className="hidden 2xl:inline">{t("Поделиться")}</span>
           </button>
 
           {shareMenuOpen && (
             <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow)] p-2 z-50 text-xs animate-fade-in">
               <div className="px-2 py-1 text-[10px] uppercase font-bold tracking-wider text-[var(--dim)]">
-                Прямая ссылка на сайт
+                {t("Прямая ссылка на сайт")}
               </div>
 
               <div className="flex items-center gap-1.5 px-2.5 py-1.5 mb-1.5 rounded-xl bg-[var(--surface2)] border border-[var(--line)]">
@@ -550,15 +559,15 @@ export const Header: React.FC<HeaderProps> = ({
                   readOnly
                   value={shareUrl}
                   onFocus={e => e.currentTarget.select()}
-                  aria-label="Прямая ссылка на сайт"
+                  aria-label={t("Прямая ссылка на сайт")}
                   className="w-full min-w-0 bg-transparent text-[11px] font-mono text-[var(--text)] outline-none select-all"
                 />
                 <button
                   type="button"
                   onClick={() => copySiteLink()}
                   className="p-1 rounded-lg hover:bg-[var(--surface3)] text-[var(--primary)] shrink-0 cursor-pointer"
-                  title="Скопировать прямую ссылку"
-                  aria-label="Скопировать прямую ссылку"
+                  title={t("Скопировать прямую ссылку")}
+                  aria-label={t("Скопировать прямую ссылку")}
                 >
                   {copiedSiteUrl ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
@@ -577,7 +586,7 @@ export const Header: React.FC<HeaderProps> = ({
                 ) : (
                   <Copy className="w-4 h-4 text-[var(--primary)] shrink-0" />
                 )}
-                <span>Скопировать ссылку</span>
+                <span>{t("Скопировать ссылку")}</span>
               </button>
 
               {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (
@@ -587,7 +596,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-[var(--text)] hover:bg-[var(--surface2)] transition-colors cursor-pointer"
                 >
                   <Share2 className="w-4 h-4 text-[var(--primary)] shrink-0" />
-                  <span>Системное меню…</span>
+                  <span>{t("Системное меню…")}</span>
                 </button>
               )}
 
@@ -616,7 +625,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[var(--text)] hover:bg-[var(--surface2)] transition-colors"
               >
-                <span>ВКонтакте</span>
+                <span>{t("ВКонтакте")}</span>
                 <ExternalLink className="w-3.5 h-3.5 text-[var(--dim)]" />
               </a>
               <a
@@ -643,11 +652,11 @@ export const Header: React.FC<HeaderProps> = ({
             openPictureInPicture();
           }}
           className="h-7 sm:h-9 px-2 sm:px-3.5 text-xs font-bold rounded-full bg-[var(--primary)] hover:brightness-110 active:scale-95 text-[var(--primary-ink)] transition-all flex items-center justify-center gap-1.5 shadow-[0_0_18px_var(--primary-glow)] shrink-0 cursor-pointer whitespace-nowrap"
-          title="Вынести плеер в системное плавающее окно (Document PiP)"
-          aria-label="В окно"
+          title={t("Вынести плеер в системное плавающее окно (Document PiP)")}
+          aria-label={t("В окно")}
         >
           <ExternalLink className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
-          <span className="hidden sm:inline">В окно</span>
+          <span className="hidden sm:inline">{t("В окно")}</span>
         </button>
       </div>
     </header>
