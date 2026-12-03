@@ -1,5 +1,4 @@
 import { useI18n } from '../i18n';
-import { translate } from '../i18n/core';
 /**
  * SiteFooter — SEO-подвал приложения Float Radio.
  *
@@ -18,28 +17,28 @@ import { Radio, Github, Mail } from 'lucide-react';
 
 /** 24 жанра — слаги совпадают с папками public/genre/ */
 const GENRES: Array<{ slug: string; label: string }> = [
-  { slug: 'pop', label: translate('Поп') },
-  { slug: 'rock', label: translate('Рок') },
-  { slug: 'jazz', label: translate('Джаз') },
-  { slug: 'electronic', label: translate('Электроника') },
+  { slug: 'pop', label: 'Поп' },
+  { slug: 'rock', label: 'Рок' },
+  { slug: 'jazz', label: 'Джаз' },
+  { slug: 'electronic', label: 'Электроника' },
   { slug: 'chillout', label: 'Chillout' },
   { slug: 'lofi', label: 'Lo-Fi' },
-  { slug: 'house', label: translate('Хаус') },
-  { slug: 'techno', label: translate('Техно') },
-  { slug: 'trance', label: translate('Транс') },
-  { slug: 'dance', label: translate('Танцевальная') },
-  { slug: 'hip-hop', label: translate('Хип-хоп') },
-  { slug: 'indie', label: translate('Инди') },
-  { slug: 'metal', label: translate('Метал') },
-  { slug: 'classical', label: translate('Классика') },
-  { slug: 'blues', label: translate('Блюз') },
-  { slug: 'soul', label: translate('Соул') },
-  { slug: 'funk', label: translate('Фанк') },
-  { slug: 'reggae', label: translate('Регги') },
-  { slug: 'latin', label: translate('Латина') },
-  { slug: 'country', label: translate('Кантри') },
-  { slug: 'oldies', label: translate('Ретро') },
-  { slug: 'ambient', label: translate('Эмбиент') },
+  { slug: 'house', label: 'Хаус' },
+  { slug: 'techno', label: 'Техно' },
+  { slug: 'trance', label: 'Транс' },
+  { slug: 'dance', label: 'Танцевальная' },
+  { slug: 'hip-hop', label: 'Хип-хоп' },
+  { slug: 'indie', label: 'Инди' },
+  { slug: 'metal', label: 'Метал' },
+  { slug: 'classical', label: 'Классика' },
+  { slug: 'blues', label: 'Блюз' },
+  { slug: 'soul', label: 'Соул' },
+  { slug: 'funk', label: 'Фанк' },
+  { slug: 'reggae', label: 'Регги' },
+  { slug: 'latin', label: 'Латина' },
+  { slug: 'country', label: 'Кантри' },
+  { slug: 'oldies', label: 'Ретро' },
+  { slug: 'ambient', label: 'Эмбиент' },
   { slug: 'synthwave', label: 'Synthwave' },
   // ВАЖНО: у этого жанра в URL пробелы (папка называется "drum and bass").
   // Так исторически сложилось в генераторе; оставлено для совместимости.
@@ -48,33 +47,33 @@ const GENRES: Array<{ slug: string; label: string }> = [
 
 /** 50 стран из sitemap — только те, для которых реально есть страница */
 const COUNTRIES: Array<{ code: string; label: string }> = [
-  { code: 'ru', label: translate('Россия') },
-  { code: 'us', label: translate('США') },
-  { code: 'de', label: translate('Германия') },
-  { code: 'fr', label: translate('Франция') },
-  { code: 'gb', label: translate('Великобритания') },
-  { code: 'ua', label: translate('Украина') },
-  { code: 'pl', label: translate('Польша') },
-  { code: 'it', label: translate('Италия') },
-  { code: 'es', label: translate('Испания') },
-  { code: 'nl', label: translate('Нидерланды') },
-  { code: 'se', label: translate('Швеция') },
-  { code: 'no', label: translate('Норвегия') },
-  { code: 'dk', label: translate('Дания') },
-  { code: 'cz', label: translate('Чехия') },
-  { code: 'at', label: translate('Австрия') },
-  { code: 'ch', label: translate('Швейцария') },
-  { code: 'be', label: translate('Бельгия') },
-  { code: 'pt', label: translate('Португалия') },
-  { code: 'gr', label: translate('Греция') },
-  { code: 'tr', label: translate('Турция') },
-  { code: 'ca', label: translate('Канада') },
-  { code: 'br', label: translate('Бразилия') },
-  { code: 'mx', label: translate('Мексика') },
-  { code: 'ar', label: translate('Аргентина') },
-  { code: 'in', label: translate('Индия') },
-  { code: 'cn', label: translate('Китай') },
-  { code: 'au', label: translate('Австралия') },
+  { code: 'ru', label: 'Россия' },
+  { code: 'us', label: 'США' },
+  { code: 'de', label: 'Германия' },
+  { code: 'fr', label: 'Франция' },
+  { code: 'gb', label: 'Великобритания' },
+  { code: 'ua', label: 'Украина' },
+  { code: 'pl', label: 'Польша' },
+  { code: 'it', label: 'Италия' },
+  { code: 'es', label: 'Испания' },
+  { code: 'nl', label: 'Нидерланды' },
+  { code: 'se', label: 'Швеция' },
+  { code: 'no', label: 'Норвегия' },
+  { code: 'dk', label: 'Дания' },
+  { code: 'cz', label: 'Чехия' },
+  { code: 'at', label: 'Австрия' },
+  { code: 'ch', label: 'Швейцария' },
+  { code: 'be', label: 'Бельгия' },
+  { code: 'pt', label: 'Португалия' },
+  { code: 'gr', label: 'Греция' },
+  { code: 'tr', label: 'Турция' },
+  { code: 'ca', label: 'Канада' },
+  { code: 'br', label: 'Бразилия' },
+  { code: 'mx', label: 'Мексика' },
+  { code: 'ar', label: 'Аргентина' },
+  { code: 'in', label: 'Индия' },
+  { code: 'cn', label: 'Китай' },
+  { code: 'au', label: 'Австралия' },
 ].filter((c) =>
   // Оставляем только страны, для которых есть статическая страница
   [
@@ -92,7 +91,16 @@ const headCls =
   'text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]/70 mb-2.5';
 
 export const SiteFooter: React.FC = () => {
-  const { t } = useI18n();
+  const { t, isEn } = useI18n();
+  // Английский подвал ведёт на английские страницы: для 6 стран и 8 жанров
+  // они сгенерированы статически. Для остальных такого URL нет — тогда
+  // ссылка ведёт в плеер с фильтром на нужном языке.
+  const EN_COUNTRY_CODES = ['us', 'gb', 'au', 'ca', 'nz', 'ie'];
+  const EN_GENRE_SLUGS = ['jazz', 'rock', 'electronic', 'lofi', 'classical', 'country', 'indie', 'oldies'];
+  const genreHref = (slug: string) =>
+    isEn ? (EN_GENRE_SLUGS.includes(slug) ? `/en/genre/${encodeURIComponent(slug)}/` : `/?lang=en`) : `/genre/${encodeURIComponent(slug)}/`;
+  const countryHref = (code: string) =>
+    isEn ? (EN_COUNTRY_CODES.includes(code) ? `/en/country/${code}/` : `/?lang=en`) : `/country/${code}/`;
   return (
   <footer className="mt-8 mb-4 px-3 sm:px-4">
     <div className="max-w-6xl mx-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)]/60 backdrop-blur-sm p-5 sm:p-6">
@@ -106,8 +114,7 @@ export const SiteFooter: React.FC = () => {
             </span>
           </div>
           <p className="text-xs text-[var(--dim)] leading-relaxed mb-3">
-            Бесплатное интернет-радио с плавающим окном поверх других программ.
-            Тысячи станций мира, без регистрации и рекламы в эфире.
+            {t('Бесплатное интернет-радио с плавающим окном поверх других программ. Тысячи станций мира, без регистрации и рекламы в эфире.')}
           </p>
           <div className="flex flex-col gap-1.5">
             <a href="/about/" className={linkCls}>{t("О проекте")}</a>
@@ -121,8 +128,8 @@ export const SiteFooter: React.FC = () => {
           <div className={headCls}>{t("Жанры")}</div>
           <div className="grid grid-cols-1 gap-1.5">
             {GENRES.slice(0, 12).map((g) => (
-              <a key={g.slug} href={`/genre/${encodeURIComponent(g.slug)}/`} className={linkCls}>
-                {g.label}
+              <a key={g.slug} href={genreHref(g.slug)} className={linkCls}>
+                {t(g.label)}
               </a>
             ))}
           </div>
@@ -133,8 +140,8 @@ export const SiteFooter: React.FC = () => {
           <div className={`${headCls} sm:mt-0`}>&nbsp;</div>
           <div className="grid grid-cols-1 gap-1.5">
             {GENRES.slice(12).map((g) => (
-              <a key={g.slug} href={`/genre/${encodeURIComponent(g.slug)}/`} className={linkCls}>
-                {g.label}
+              <a key={g.slug} href={genreHref(g.slug)} className={linkCls}>
+                {t(g.label)}
               </a>
             ))}
           </div>
@@ -145,8 +152,8 @@ export const SiteFooter: React.FC = () => {
           <div className={headCls}>{t("Страны")}</div>
           <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
             {COUNTRIES.slice(0, 24).map((c) => (
-              <a key={c.code} href={`/country/${c.code}/`} className={linkCls}>
-                {c.label}
+              <a key={c.code} href={countryHref(c.code)} className={linkCls}>
+                {t(c.label)}
               </a>
             ))}
           </div>
@@ -156,8 +163,8 @@ export const SiteFooter: React.FC = () => {
       {/* Нижняя строка */}
       <div className="mt-6 pt-4 border-t border-[var(--line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <p className="text-[11px] text-[var(--dim)] leading-relaxed">
-          © {new Date().getFullYear()} Float Radio. Каталог станций — открытые
-          данные{' '}
+          © {new Date().getFullYear()} Float Radio.{' '}
+          {t('Каталог станций — открытые данные')}{' '}
           <a
             href="https://www.radio-browser.info"
             target="_blank"
@@ -166,8 +173,7 @@ export const SiteFooter: React.FC = () => {
           >
             Radio Browser
           </a>
-          . Сайт не хранит и не транслирует аудио: права принадлежат
-          радиостанциям.
+          . {t('Сайт не хранит и не транслирует аудио: права принадлежат радиостанциям.')}
         </p>
         <div className="flex items-center gap-3 shrink-0">
           <a

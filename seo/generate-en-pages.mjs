@@ -201,12 +201,12 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
 </html>`;
 }
 
-// Какие станции реально имеют статическую страницу: generate-seo-pages.mjs
-// создаёт их только для top-100 по голосам. Если страницы нет — ведём сразу
-// в плеер (/?play=uuid), иначе получим битые ссылки внутри /en/.
+// Какие станции реально имеют статическую страницу в /en/station/…
+// (их делает seo/generate-station-pages.mjs для всего каталога).
+// Если страницы почему-то нет — ведём в плеер (/?play=uuid&lang=en).
 function stationPages() {
   const set = new Set();
-  const dir = "public/station";
+  const dir = "public/en/station";
   if (!existsSync(dir)) return set;
   for (const name of readdirSync(dir)) {
     if (existsSync(path.join(dir, name, "index.html"))) set.add(name);
@@ -218,7 +218,9 @@ function stationCards(list, pages) {
   return `<div class="cards">${list
     .map((s) => {
       const slug = stationSlugFor(s);
-      const href = pages.has(slug) ? `/station/${slug}/` : `/?play=${encodeURIComponent(s.stationuuid)}`;
+      const href = pages.has(slug)
+        ? `/en/station/${slug}/`
+        : `/?play=${encodeURIComponent(s.stationuuid)}&lang=en`;
       const tag = pages.has(slug) ? "" : ` <span class="play-hint">▶ play</span>`;
       return `<a class="card" href="${esc(href)}">
         <div class="nm">${esc(s.name)}${tag}</div>

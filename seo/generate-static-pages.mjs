@@ -406,16 +406,10 @@ writePage(
   }) + aboutBody + footer()
 );
 
-writePage(
-  '404.html',
-  head({
-    title: NOT_FOUND_TITLE,
-    description: NOT_FOUND_DESC,
-    canonical: `${SITE}/404.html`,
-    robots: 'noindex',
-    extraLd: notFoundLd,
-  }) + notFoundBody + footer()
-);
+// 404.html здесь НЕ пишется: его генерирует seo/generate-station-pages.mjs —
+// на двух языках (public/404.html и public/en/404.html) и с автопереключением
+// на английскую версию для адресов /en/… .
+// Иначе этот скрипт, запущенный после, затирал русскую 404 старой версией.
 
-console.log('\nГотово. Cloudflare Pages отдаёт public/404.html автоматически со статусом 404.');
+console.log('\nГотово. 404.html генерирует seo/generate-station-pages.mjs.');
 

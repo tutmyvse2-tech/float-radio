@@ -41,7 +41,11 @@ const push = (loc, priority = 0.5, changefreq = "weekly") =>
 push(`${SITE}/`, 1.0, "daily");
 push(`${SITE}/about/`, 0.3, "monthly");
 
-for (const g of GENRES) push(`${SITE}/genre/${encodeURIComponent(g)}`, 0.8, "daily");
+for (const g of GENRES) {
+  // drum and bass лежит в папке «drum and bass» — для URL нужен +, а не %20
+  const seg = encodeURIComponent(g).replace(/%20/g, "+");
+  push(`${SITE}/genre/${seg}/`, 0.8, "daily");
+}
 
 const [allCountries, topClick, topVote] = await Promise.all([
   get(`/countries?order=stationcount&reverse=true&limit=50`),
@@ -74,22 +78,29 @@ if (readyCountries.size === 0) {
 for (const c of allCountries) {
   const cc = (c.iso_3166_1 || "").toLowerCase();
   if (cc && c.stationcount > 20 && readyCountries.has(cc)) {
-    push(`${SITE}/country/${cc}`, 0.7, "weekly");
+    push(`${SITE}/country/${cc}/`, 0.7, "weekly");
   }
 }
 
 // Страны ниже порога, но с рабочим HTTPS-каталогом
 for (const cc of FORCE_COUNTRIES) {
   if (!urls.some((u) => u.loc === `${SITE}/country/${cc}`)) {
-    push(`${SITE}/country/${cc}`, 0.7, "weekly");
+    push(`${SITE}/country/${cc}/`, 0.7, "weekly");
   }
 }
 
-// Станции: только те, для которых generate-seo-pages.mjs реально создал
-// страницу. Раньше сюда попадали все станции из topclick/topvote, а страницы
-// генерируются лишь для top-100 по голосам — в итоге ~150 URL в sitemap отдавали 404.
-// Источник правды — кэш seo/stations.json (поле topStations).
+// Станции: раньше в sitemap попадали только 100 страниц из topStations.
+// Сейчас seo/generate-station-pages.mjs делает страницу для КАЖДОЙ станции
+// каталога и на обоих языках, поэтому список берём из файлов на диске:
+// что реально лежит в public/station и public/en/station, то и в sitemap.
+// Так sitemap физически не может содержать 404.
 let sitemapStations = [];
+let stationSlugs = [];
+if (existsSync("public/station")) {
+  stationSlugs = readdirSync("public/station").filter((d) =>
+    existsSync(`public/station/${d}/index.html`)
+  );
+}
 if (existsSync("seo/stations.json")) {
   try {
     const cache = JSON.parse(readFileSync("seo/stations.json", "utf8"));
@@ -102,12 +113,15 @@ if (sitemapStations.length === 0) {
   console.warn("⚠ seo/stations.json без topStations — станции в sitemap не попали");
 }
 
-const seen = new Set();
-for (const s of sitemapStations) {
-  if (!s.url_resolved?.startsWith("https://")) continue;
-  if (seen.has(s.stationuuid)) continue;
-  seen.add(s.stationuuid);
-  push(`${SITE}/station/${slugify(s.name)}-${s.stationuuid.slice(0, 8)}`, 0.6, "monthly");
+if (stationSlugs.length > 0) {
+  for (const slug of stationSlugs) {
+    push(`${SITE}/station/${encodeURIComponent(slug)}/`, 0.6, "monthly");
+    if (existsSync(`public/en/station/${slug}/index.html`)) {
+      push(`${SITE}/en/station/${encodeURIComponent(slug)}/`, 0.5, "monthly");
+    }
+  }
+} else {
+  console.warn("⚠ public/station пуст — сначала запустите seo/generate-station-pages.mjs");
 }
 
 // ── Английский раздел /en/ (6 стран + 8 жанров + хаб) ──────────────

@@ -613,7 +613,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
             {t("Рекомендуемые станции")}
           </h2>
           <span className="hidden sm:inline text-[11px] font-mono text-[var(--dim)]">
-            ({orderedStyles.length} стилей)
+            {t(`{0} стилей`).replace('{0}', String(orderedStyles.length))}
           </span>
         </div>
 
@@ -812,7 +812,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
             <div className="flex items-center gap-2 min-w-0">
               <GenreIcon genre={expandedStyle.tag} className="w-4 h-4 text-[var(--primary)] shrink-0" />
               <span className="text-xs sm:text-sm font-bold text-[var(--text)] truncate">
-                {expandedStyle.label} — проверенные потоки ({expandedState.stations.length}/10)
+                {t(`{0} — проверенные потоки ({1}/10)`).replace('{0}', t(expandedStyle.subGenre)).replace('{1}', String(expandedState.stations.length))}
               </span>
               {expandedState.isChecking && (
                 <span className="inline-flex items-center gap-1 text-[11px] text-[var(--primary)] font-medium shrink-0">
@@ -852,8 +852,8 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
               const isFav = isFavorite(st);
               const flagCode = getNormalizedCountryCode(st.country);
               const countryLabel = st.countryName || st.country || '';
-              const stationHref = getStationSeoHref(st);
-              const playHref = getStationPlayHref(st);
+              const stationHref = getStationSeoHref(st, isEn);
+              const playHref = getStationPlayHref(st, isEn);
               const homepageUrl = getSafeHomepageUrl(st.homepage);
 
               return (

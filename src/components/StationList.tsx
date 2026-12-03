@@ -146,8 +146,8 @@ export const StationList: React.FC<StationListProps> = ({
             const isStationPaused = isActive && status === 'paused';
             const streamStatus = streamStatuses?.[st.url];
             const flagCode = getNormalizedCountryCode(st.country);
-            const stationHref = getStationSeoHref(st);
-            const playHref = getStationPlayHref(st);
+            const stationHref = getStationSeoHref(st, isEn);
+            const playHref = getStationPlayHref(st, isEn);
             const homepageUrl = getSafeHomepageUrl(st.homepage);
 
             return (
@@ -247,7 +247,11 @@ export const StationList: React.FC<StationListProps> = ({
                     {stationHref ? (
                       <a
                         href={stationHref}
-                        onClick={e => e.stopPropagation()}
+                        onClick={e => {
+                          // тот же станционный адрес со страницы каталога — пусть
+                          // SPA обработает кликом, а не перезагружает страницу
+                          e.stopPropagation();
+                        }}
                         title={t(`${st.name} — страница станции`)}
                         className={`text-sm font-bold truncate hover:underline ${
                           isActive ? 'text-[var(--primary)]' : 'text-[var(--text)] group-hover:text-[var(--primary)]'

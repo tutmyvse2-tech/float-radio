@@ -28,12 +28,13 @@ import {
   isHttpsUrl
 } from './services/radioApi';
 import { BUILTIN_STATIONS, getTagRussianLabel } from './data/builtinStations';
+import { localizeCountryItem, localizeGenreLabel } from './utils/localize';
 import { trackGoal } from './services/analytics';
 import { CountryItem, GenreItem, SourceTab, Station, ActiveView } from './types';
 import { ExternalLink, Radio, UploadCloud } from 'lucide-react';
 
 const RadioAppInner: React.FC = () => {
-  const { t } = useI18n();
+  const { t, isEn } = useI18n();
 
   const {
     favorites,
@@ -98,7 +99,11 @@ const RadioAppInner: React.FC = () => {
     fetchTopGenres().then(setGenres).catch(() => {});
   }, []);
 
-  // Support /?play={stationuuid} deep links and /station/{slug}-{id8} SPA fallback
+  // Deep links: /?play={uuid} (и /?play={uuid}&lang=en).
+  // Адреса /station/… и /en/station/… сюда не попадают: для каждой станции из
+  // каталога теперь сгенерирована настоящая статическая страница, а для
+  // несуществующей честно отдаётся 404.html. Поэтому «нашлась похожая станция
+  // вместо запрошенной» больше не случается.
   const playHandledRef = useRef(false);
   useEffect(() => {
     if (playHandledRef.current || typeof window === 'undefined') return;
@@ -126,33 +131,6 @@ const RadioAppInner: React.FC = () => {
         .finally(() => {
           window.history.replaceState({}, '', '/');
         });
-      return;
-    }
-
-    // Fallback when navigating to a /station/{slug}-{id8} page not pre-rendered statically
-    const stationPathMatch = window.location.pathname.match(/^\/station\/(.+)-([0-9a-f]{8})\/?$/i);
-    if (stationPathMatch) {
-      playHandledRef.current = true;
-      const slugWords = stationPathMatch[1].replace(/-/g, ' ').trim();
-      const id8 = stationPathMatch[2].toLowerCase();
-      const builtinByPrefix = BUILTIN_STATIONS.find(
-        s => ((s.stationuuid || s.id).toLowerCase().startsWith(id8)) && isHttpsUrl(s.url)
-      );
-      if (builtinByPrefix) {
-        playStation(builtinByPrefix);
-        return;
-      }
-      if (slugWords) {
-        searchStations({ name: slugWords.split(/\s+/).slice(0, 3).join(' '), limit: 20 })
-          .then(found => {
-            const match =
-              found.find(s => (s.stationuuid || s.id).toLowerCase().startsWith(id8)) || found[0];
-            if (match && isHttpsUrl(match.url)) {
-              playStation(match);
-            }
-          })
-          .catch(() => {});
-      }
     }
   }, [playStation]);
 
@@ -713,9 +691,10 @@ const RadioAppInner: React.FC = () => {
     if (sourceTab === 'history') return t('Недавно прослушанные');
     if (sourceTab === 'm3u') return t('Список M3U');
     if (sourceTab === 'custom') return t('Пользовательские потоки');
-    if (selectedCountry && selectedGenre) return `${selectedCountry.nameRu} · ${getTagRussianLabel(selectedGenre)}`;
-    if (selectedCountry) return `Станции: ${selectedCountry.nameRu}`;
-    if (selectedGenre) return `Жанр: ${getTagRussianLabel(selectedGenre)}`;
+    if (selectedCountry && selectedGenre)
+      return `${localizeCountryItem(selectedCountry, isEn)} · ${localizeGenreLabel(selectedGenre, isEn)}`;
+    if (selectedCountry) return t(`Станции: ${localizeCountryItem(selectedCountry, isEn)}`);
+    if (selectedGenre) return t(`Жанр: ${localizeGenreLabel(selectedGenre, isEn)}`);
     if (searchQuery) return `Результаты поиска "${searchQuery}"`;
     return t('Популярный мировой эфир');
   };
