@@ -557,6 +557,9 @@ function render404(T) {
   // Переключатель языка меняет только текст на этой же странице (?lang=ru / ?lang=en).
   // Никаких переходов на /en/404/ — такого файла с расширением не существует,
   // и Cloudflare отдавал его как octet-stream (скачивание вместо показа).
+  // Переключатель языка НЕ должен содержать шаблонных подстановок ${...}:
+  // раньше в data-атрибутах оказывались готовые строки, и вместе с кнопкой
+  // «Открыть плеер» ломался клик. Здесь всё строится самим скриптом.
   const langSwitch = `
 <script>
   (function(){
@@ -565,34 +568,44 @@ function render404(T) {
       var q = new URLSearchParams(location.search).get("lang");
       var stored = null; try{ stored = localStorage.getItem("fr_lang"); }catch(e){}
       var en = q ? q === "en" : (p.indexOf("/en/") === 0 || stored === "en");
+
       var ruBlock = document.querySelector("[data-ru]");
       var enBlock = document.querySelector("[data-en]");
       if (ruBlock) ruBlock.style.display = en ? "none" : "";
       if (enBlock) enBlock.style.display = en ? "" : "none";
       document.documentElement.setAttribute("lang", en ? "en" : "ru");
       document.title = en ? "Page not found — Float Radio" : "Страница не найдена — Float Radio";
+
       var meta = document.querySelector('meta[name="description"]');
       if (meta) meta.setAttribute("content", en
         ? "This page does not exist. Search for a station by name, genre or country — or go back to the Float Radio player."
         : "Такой страницы нет. Найдите радиостанцию по названию, жанру или стране — или вернитесь в плеер Float Radio.");
+
       var link = document.querySelector("[data-lang-switch]");
       if (link) {
         link.setAttribute("href", en ? "/404.html?lang=ru" : "/404.html?lang=en");
         link.setAttribute("hreflang", en ? "ru" : "en");
         link.textContent = en ? "RU" : "EN";
       }
-      // Кнопка «Открыть плеер» и подвал тоже переключаются: на английской
-      // странице не должно оставаться русских надписей.
-      var swap = function (el, textAttr, hrefAttr) {
-        if (!el) return;
-        var t = el.getAttribute(en ? textAttr[0] : textAttr[1]);
-        if (t) el.textContent = t;
-        var h = el.getAttribute(en ? hrefAttr[0] : hrefAttr[1]);
-        if (h) el.setAttribute("href", h);
-      };
-      swap(document.querySelector("[data-btn-open]"), ["data-en-text", "data-ru-text"], ["data-en-href", "data-ru-href"]);
-      swap(document.querySelector("[data-footer-text]"), ["data-en-text", "data-ru-text"], ["data-en-href", "data-ru-href"]);
-      swap(document.querySelector("[data-home-link]"), ["data-en-text", "data-ru-text"], ["data-en-href", "data-ru-href"]);
+
+      // Кнопка плеера: обычная ссылка без обработчиков.
+      var btn = document.querySelector("[data-player-btn]");
+      if (btn) {
+        btn.setAttribute("href", en ? "/?lang=en" : "/?lang=ru");
+        btn.textContent = en ? "Open player" : "Открыть плеер";
+      }
+
+      // Подвал: текст и ссылка «Главная / Home».
+      var foot = document.querySelector("[data-footer-text]");
+      if (foot) foot.textContent = en
+        ? "© Float Radio — internet radio catalog. The site does not host or broadcast audio: all rights belong to the stations."
+        : "© Float Radio — каталог интернет-радио. Сайт не хранит и не транслирует аудио: права принадлежат радиостанциям.";
+      var home = document.querySelector("[data-home-link]");
+      if (home) {
+        home.setAttribute("href", en ? "/en/" : "/");
+        home.textContent = en ? "Home" : "Главная";
+      }
+
       try{ localStorage.setItem("fr_lang", en ? "en" : "ru"); }catch(e){}
     }catch(err){}
   })();
@@ -640,9 +653,7 @@ ${CSS}
       <a class="lang" href="${isEn ? "/404.html?lang=ru" : "/404.html?lang=en"}"
          hreflang="${isEn ? "ru" : "en"}"
          data-lang-switch="${isEn ? "ru" : "en"}">${isEn ? "RU" : "EN"}</a>
-      <a class="btn-open" href="/?lang=en" data-en-href="/?lang=en" data-ru-href="/?lang=ru"
-         data-en-text="${esc(T.openPlayerEn)}" data-ru-text="${esc(T.openPlayer)}"
-         data-btn-open>${esc(isEn ? T.openPlayerEn : T.openPlayer)}</a>
+      <a class="btn-open" data-player-btn>${esc(isEn ? T.openPlayerEn : T.openPlayer)}</a>
     </div>
   </div>
 </header>
@@ -655,8 +666,8 @@ ${enBlock}
 
 <footer class="site">
   <div class="wrap">
-    <span data-en-text="${esc(T.footerEn)}" data-ru-text="${esc(T.footer)}" data-footer-text>${esc(isEn ? T.footerEn : T.footer)}</span>
-    <span><a href="${prefix || ""}/" data-en-href="/en/" data-ru-href="/" data-en-text="${esc(T.homeEn)}" data-ru-text="${esc(T.home)}" data-home-link>${esc(isEn ? T.homeEn : T.home)}</a></span>
+    <span data-footer-text>${esc(isEn ? T.footerEn : T.footer)}</span>
+    <span><a href="${prefix || ""}/" data-home-link>${esc(isEn ? T.homeEn : T.home)}</a></span>
   </div>
 </footer>
 ${isEn ? "" : langSwitch}

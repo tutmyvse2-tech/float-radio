@@ -71,6 +71,26 @@ if (existsSync("public/_redirects")) {
   }
 }
 
+// 4c. В _redirects не должно быть шаблонных подстановок и непарсерных
+//     комментариев «//» — Cloudflare читает их как правила.
+if (existsSync("public/_redirects")) {
+  const txt = readFileSync("public/_redirects", "utf8");
+  const bad = [];
+  if (/\$\{/.test(txt)) bad.push("подстановки вида доллар-скобки");
+  if (/^\s*\/\//m.test(txt)) bad.push("комментарии // (в _redirects только #)");
+  bad.length ? fail(`_redirects: ${bad.join(", ")} — Cloudflare сломает маршрутизацию`) : ok("_redirects безопасен для парсера");
+}
+
+// 4d. Кнопка плеера на 404 — живая ссылка (без JS href подставляется в разметке).
+for (const page of ["public/404.html", "public/en/404.html"]) {
+  if (!existsSync(page)) continue;
+  const html = readFileSync(page, "utf8");
+  const m = html.match(/<a class="btn-open"[^>]*>/);
+  if (!m) fail(`${page}: нет кнопки плеера`);
+  else if (!/data-player-btn/.test(m[0])) fail(`${page}: кнопка плеера без data-player-btn`);
+  else ok(`${page}: кнопка плеера управляется скриптом`);
+}
+
 // 5. Страницы станций: их должно быть столько же, сколько в карте слагов
 let count = 0;
 if (existsSync("public/station")) count = readdirSync("public/station").length;
