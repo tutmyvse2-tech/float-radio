@@ -17,7 +17,6 @@ import { BottomPlayerBar } from './components/BottomPlayerBar';
 import { PlayerPanel } from './components/PlayerPanel';
 import { FloatingBubble } from './components/FloatingBubble';
 import { CustomStationModal } from './components/CustomStationModal';
-import { ExtensionModal } from './components/ExtensionModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import {
   fetchCountries,
@@ -91,7 +90,6 @@ const RadioAppInner: React.FC = () => {
   const catalogHeadingRef = useRef<HTMLDivElement | null>(null);
 
   const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
-  const [isExtensionModalOpen, setIsExtensionModalOpen] = useState(false);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
 
   // Load countries and top genres on mount
@@ -744,7 +742,6 @@ const RadioAppInner: React.FC = () => {
       {/* Top Header */}
       <Header
         onOpenCustomStationModal={() => setIsCustomModalOpen(true)}
-        onOpenExtensionModal={() => setIsExtensionModalOpen(true)}
         activeView={activeView}
         onViewChange={setActiveView}
       />
@@ -860,12 +857,6 @@ const RadioAppInner: React.FC = () => {
       <CustomStationModal
         isOpen={isCustomModalOpen}
         onClose={() => setIsCustomModalOpen(false)}
-      />
-
-      {/* Browser Extension Modal */}
-      <ExtensionModal
-        isOpen={isExtensionModalOpen}
-        onClose={() => setIsExtensionModalOpen(false)}
       />
 
       {/* Drag & Drop Overlay */}
