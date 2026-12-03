@@ -136,12 +136,15 @@ h2{font-size:clamp(19px,2.6vw,24px);margin:34px 0 14px;letter-spacing:-.02em}
 p{color:#C7D3E2;margin:0 0 14px}
 .lead{color:#94A3B8;font-size:16px}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.st{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(148,163,184,.06);border:1px solid rgba(148,163,184,.14);text-decoration:none;transition:.15s;min-width:0}
+.st{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(148,163,184,.06);border:1px solid rgba(148,163,184,.14);text-decoration:none;transition:.15s;min-width:0;overflow:hidden}
 .st:hover{border-color:rgba(20,241,217,.55);background:rgba(20,241,217,.07)}
-.st img,.st .ph{width:38px;height:38px;border-radius:10px;object-fit:cover;flex:none;background:#0B1424;display:flex;align-items:center;justify-content:center;font-weight:800;color:#94A3B8}
-.st .txt{min-width:0}
-.st .nm{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st .sub{font-size:11.5px;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* min-width:0 обязателен: без него flex-элемент не сжимается ниже ширины
+   текста, и длинное название станции выезжало поверх соседней карточки */
+.st img,.st .ph{width:38px;height:38px;border-radius:10px;object-fit:cover;flex:0 0 38px;background:#0B1424;display:flex;align-items:center;justify-content:center;font-weight:800;color:#94A3B8;overflow:hidden}
+.st .txt{display:block;flex:1 1 auto;min-width:0;max-width:100%;overflow:hidden}
+.st .nm,.st .sub{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .nm{font-size:13.5px;font-weight:700;line-height:1.35}
+.st .sub{font-size:11.5px;color:#94A3B8;line-height:1.35}
 .specs{display:grid;gap:8px;margin:16px 0 0}
 .spec{display:flex;gap:10px;font-size:14px;border-bottom:1px dashed rgba(148,163,184,.18);padding-bottom:8px}
 .spec b{color:#94A3B8;font-weight:600;min-width:110px;flex:none}
@@ -259,7 +262,7 @@ function stationCard(s, T, slug) {
   const fav = isHttps(s.favicon) ? s.favicon : "";
   return `<a class="st" href="${esc(href)}">
         ${fav ? `<img src="${esc(fav)}" alt="" loading="lazy" referrerpolicy="no-referrer" />` : `<span class="ph">${esc(String(s.name).charAt(0).toUpperCase())}</span>`}
-        <span class="txt"><span class="nm">${esc(s.name)}</span><span class="sub">${esc(sub)}</span></span>
+        <span class="txt"><span class="nm" title="${esc(s.name)}">${esc(s.name)}</span><span class="sub">${esc(sub)}</span></span>
       </a>`;
 }
 
@@ -434,8 +437,10 @@ ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`)
 function extraSection(s, related, T, slugsMap) {
   const g = String(s.tags || "").split(",")[0].trim();
   const cc = String(s.countrycode || "").toLowerCase();
-  const inGenre = g ? related.filter((x) => String(x.tags || "").split(",")[0].trim().toLowerCase() === g.toLowerCase()) : [];
   const inCountry = cc ? related.filter((x) => String(x.countrycode || "").toLowerCase() === cc) : [];
+  const countryUrls = new Set(inCountry.map((x) => x.stationuuid));
+  const inGenre = (g ? related.filter((x) => String(x.tags || "").split(",")[0].trim().toLowerCase() === g.toLowerCase()) : [])
+    .filter((x) => !countryUrls.has(x.stationuuid));
   let html = "";
   if (inGenre.length >= 3) {
     html += `<h2>${esc(T.sameGenre)}</h2>
@@ -497,7 +502,7 @@ ${isEn ? "" : `<script>
   // (/en/…) или гость уже выбрал английский — показываем английскую 404.
   (function(){try{
     var en = location.pathname.indexOf("/en/") === 0 || localStorage.getItem("fr_lang") === "en";
-    if (en) location.replace("/en/404.html");
+    if (en) location.replace("/en/404");
   }catch(e){}})();
 </script>`}
 <style>
@@ -517,7 +522,7 @@ ${CSS}
       <span>Float <span class="brand-accent">Radio</span></span>
     </a>
     <div class="head-right">
-      <a class="lang" href="${isEn ? "/404.html" : "/en/404.html"}" hreflang="${isEn ? "ru" : "en"}">${isEn ? "RU" : "EN"}</a>
+      <a class="lang" href="${isEn ? "/404" : "/en/404"}" hreflang="${isEn ? "ru" : "en"}">${isEn ? "RU" : "EN"}</a>
       <a class="btn-open" href="${prefix || ""}/?lang=${T.lang}">${esc(T.openPlayer)}</a>
     </div>
   </div>
@@ -670,6 +675,9 @@ function main() {
   writeFileSync("public/404.html", render404(RU), "utf8");
   mkdirSync("public/en", { recursive: true });
   writeFileSync("public/en/404.html", render404(EN), "utf8");
+  // дубль без расширения: /en/404.html отдаётся через 308 → /en/404,
+  // поэтому автопереключение ведём на короткий адрес, чтобы не было двух переходов
+  writeFileSync("public/en/404", render404(EN), "utf8");
 
   console.log(`station pages: ru=${ru}, en=${en}; slug map=${Object.keys(map).length}; 404 ru+en`);
 }
