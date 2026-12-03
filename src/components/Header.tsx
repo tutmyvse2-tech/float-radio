@@ -427,7 +427,11 @@ export const Header: React.FC<HeaderProps> = ({
             const next = !isCollapsedToBubble;
             setIsCollapsedToBubble(next);
             if (next) {
-              showToast(t('Плеер свёрнут в плавающий пузырь (ПКМ по пузырю разворачивает)'));
+              // Подсказываем, как вынести пузырь поверх других окон: сам пузырь
+              // живёт внутри страницы, а системное окно даёт «В окно PiP».
+              showToast(
+                t('Пузырь живёт на странице. Чтобы он висел поверх других окон — ПКМ по пузырю → «В окно»')
+              );
             }
           }}
           className={`h-7 sm:h-9 px-2 sm:px-3 text-xs font-semibold rounded-full border transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap ${

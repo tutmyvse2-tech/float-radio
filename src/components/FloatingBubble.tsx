@@ -5,7 +5,7 @@ import { useI18n } from '../i18n';
  */
 
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { Play, Pause, SkipBack, SkipForward, Loader2 } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, Loader2, ExternalLink } from 'lucide-react';
 import { useRadio } from '../context/RadioContext';
 
 export const FloatingBubble: React.FC = () => {
@@ -20,7 +20,8 @@ export const FloatingBubble: React.FC = () => {
     activeQueue,
     setIsCollapsedToBubble,
     isCollapsedToBubble,
-    audioLevels
+    audioLevels,
+    openPictureInPicture
   } = useRadio();
 
   // Position state (clamped to keep satellite buttons and station badge within screen)
@@ -144,6 +145,24 @@ export const FloatingBubble: React.FC = () => {
       }}
       className="fixed z-50 flex flex-col items-center select-none touch-none filter drop-shadow-[0_12px_28px_rgba(0,0,0,0.55)]"
     >
+      {/* Вынести пузырь в отдельное окно поверх других приложений.
+          Сам пузырь — элемент страницы и физически не может выйти за её
+          пределы; системное окно (Document PiP) может. */}
+      <button
+        type="button"
+        onClick={async e => {
+          e.stopPropagation();
+          const opened = await openPictureInPicture({ bubble: true });
+          if (opened) setIsCollapsedToBubble(false);
+        }}
+        className="mb-1.5 h-6 px-2.5 rounded-full bg-[var(--surface)]/90 hover:bg-[var(--primary)] text-[var(--dim)] hover:text-[var(--primary-ink)] border border-[var(--line)] hover:border-[var(--primary)] backdrop-blur-md shadow-md flex items-center justify-center gap-1 text-[10px] font-bold transition-all cursor-pointer"
+        title={t('Вынести пузырь в отдельное окно поверх других приложений')}
+        aria-label={t('Вынести пузырь в отдельное окно поверх других приложений')}
+      >
+        <ExternalLink className="w-3 h-3 stroke-[2.5]" />
+        <span>{t('В окно')}</span>
+      </button>
+
       {/* Cluster row: Prev Button + Main Circular Bubble + Next Button */}
       <div className="flex items-center gap-2">
         {/* Left Satellite: Previous Station */}

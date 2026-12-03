@@ -897,7 +897,13 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
     >
       <div
         className={`flex flex-col flex-1 w-full min-w-0 mx-auto ${
-          isFullView ? 'max-w-5xl px-3 sm:px-6 lg:px-8 py-4 sm:py-6 gap-4 sm:gap-5' : 'p-4 gap-3.5'
+          !isFullView
+            ? 'p-4 gap-3.5'
+            : isDetached
+              // Окно Pop out: узкая одна колонка и плотные отступы, чтобы
+              // блок «Сейчас в эфире» целиком попадал в первый экран.
+              ? 'max-w-xl px-3 py-3 gap-3'
+              : 'max-w-5xl px-3 sm:px-6 lg:px-8 py-4 sm:py-6 gap-4 sm:gap-5'
         }`}
       >
         {/* Top Navigation Bar */}
@@ -922,13 +928,19 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
         {/* Main Studio Grid (2 columns in Fullscreen desktop, 1 column in Sidebar/Mobile) */}
         <div
           className={`flex flex-col gap-4 w-full min-w-0 ${
-            isFullView ? 'lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start lg:gap-6' : ''
+            isFullView && !isDetached
+              ? 'lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start lg:gap-6'
+              : ''
           }`}
         >
           {/* LEFT / PRIMARY COLUMN: Atmospheric Station Hero, Studio Equalizer & Controls */}
           <div className="flex flex-col gap-3.5 w-full min-w-0">
             {/* Atmospheric Oceanic Station Hero Card */}
-            <div className="relative w-full min-w-0 rounded-2xl border border-[var(--line)] bg-[var(--surface)]/85 backdrop-blur-xl shadow-[var(--shadow)] p-4 sm:p-5 overflow-hidden">
+            <div
+              className={`relative w-full min-w-0 rounded-2xl border border-[var(--line)] bg-[var(--surface)]/85 backdrop-blur-xl shadow-[var(--shadow)] overflow-hidden ${
+                isDetached ? 'p-3' : 'p-4 sm:p-5'
+              }`}
+            >
               {/* Selected Mood Backdrop or Blurred Cover */}
               {activeMood.image ? (
                 <img
@@ -1766,8 +1778,12 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     : t('Список станций пуст')}
                 </div>
               ) : isFullView ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[290px] overflow-y-auto pr-0.5 station-scroll-container">
-                  {discoveryList.slice(0, 12).map(st => {
+                <div
+                  className={`grid grid-cols-1 gap-2 overflow-y-auto pr-0.5 station-scroll-container ${
+                    isDetached ? 'max-h-[210px]' : 'sm:grid-cols-2 max-h-[290px]'
+                  }`}
+                >
+                  {discoveryList.slice(0, isDetached ? 6 : 12).map(st => {
                     const isCurrent = currentStation?.url === st.url;
                     const stPlaying = isCurrent && isPlaying;
                     return (

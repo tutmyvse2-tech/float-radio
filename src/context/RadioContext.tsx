@@ -690,9 +690,31 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (window.documentPictureInPicture?.requestWindow) {
       try {
         const pipWin = await window.documentPictureInPicture.requestWindow({
-          width: bubbleMode ? 260 : 380,
-          height: bubbleMode ? 220 : 600
+          width: bubbleMode ? 300 : 440,
+          height: bubbleMode ? 260 : 860
         });
+
+        // Окно PiP по высоте почти на весь экран: в полном плеере блок
+        // «Сейчас в эфире» (NOW PLAYING) и подбор станций должны быть видны
+        // целиком, без прокрутки внутри окна.
+        if (!bubbleMode) {
+          try {
+            const availW = window.screen?.availWidth || 1440;
+            const availH = window.screen?.availHeight || 900;
+            const targetW = Math.min(520, Math.max(400, Math.round(availW * 0.32)));
+            const targetH = Math.max(540, availH - 80);
+            pipWin.resizeTo?.(targetW, targetH);
+
+            const screenLeft = typeof window.screenX === 'number' ? window.screenX : 0;
+            const screenTop = typeof window.screenY === 'number' ? window.screenY : 0;
+            const browserW = window.outerWidth || availW;
+            const left = Math.max(0, Math.round(screenLeft + browserW - targetW - 24));
+            const top = Math.max(0, Math.round(screenTop + 48));
+            pipWin.moveTo?.(left, top);
+          } catch {
+            // resizeTo/moveTo могут быть запрещены — размер из requestWindow уже ок
+          }
+        }
 
         // Copy styles
         document.querySelectorAll('style, link[rel="stylesheet"]').forEach(el => {
@@ -738,7 +760,12 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // 2. Fallback: window.open popup
     try {
-      const popup = window.open('', 'FloatRadioPiP', 'popup,width=380,height=600,menubar=no,toolbar=no');
+      const popupH = Math.max(540, (window.screen?.availHeight || 900) - 120);
+      const popup = window.open(
+        '',
+        'FloatRadioPiP',
+        `popup,width=440,height=${popupH},left=40,top=40,menubar=no,toolbar=no`
+      );
       if (popup && popup.document) {
         document.querySelectorAll('style, link[rel="stylesheet"]').forEach(el => {
           popup.document.head.appendChild(el.cloneNode(true));
@@ -785,9 +812,10 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (pipWindowRef.current && !pipWindowRef.current.closed) {
         try {
           if (next) {
-            pipWindowRef.current.resizeTo(260, 220);
+            pipWindowRef.current.resizeTo(300, 260);
           } else {
-            pipWindowRef.current.resizeTo(380, 600);
+            const availH = window.screen?.availHeight || 900;
+            pipWindowRef.current.resizeTo(440, Math.max(540, availH - 80));
           }
         } catch {
           // ignore resize restriction if any

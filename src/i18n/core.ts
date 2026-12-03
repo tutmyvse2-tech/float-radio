@@ -86,6 +86,10 @@ const EN: Record<string, string> = {
   'Плеер свёрнут в плавающий пузырь (ПКМ по пузырю разворачивает)': 'Player minimised to a floating bubble (right-click the bubble to expand)',
   'Свернуть плеер в плавающий пузырь на странице (ПКМ по пузырю разворачивает)': 'Minimise the player into a floating bubble (right-click the bubble to expand)',
   'Плеер свёрнут в плавающий пузырь': 'Player minimised to a floating bubble',
+  'Пузырь живёт на странице. Чтобы он висел поверх других окон — ПКМ по пузырю → «В окно»':
+    'The bubble lives on the page. To keep it on top of other windows — right-click the bubble → “Pop out”.',
+  'Вынести пузырь в отдельное окно поверх других приложений':
+    'Pop the bubble out into a window that stays on top of other apps',
   'Ошибка потока — нажмите повтор': 'Stream error — click to retry',
   'Лайк': 'Like',
   'Нравится': 'Liked',
