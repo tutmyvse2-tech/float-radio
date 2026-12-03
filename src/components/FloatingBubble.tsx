@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -8,6 +9,8 @@ import { Play, Pause, SkipBack, SkipForward, Loader2 } from 'lucide-react';
 import { useRadio } from '../context/RadioContext';
 
 export const FloatingBubble: React.FC = () => {
+
+  const { t, isEn, lang } = useI18n();
   const {
     currentStation,
     status,
@@ -153,8 +156,8 @@ export const FloatingBubble: React.FC = () => {
             prevStation();
           }}
           className="w-9 h-9 rounded-full bg-[var(--surface)]/90 hover:bg-[var(--surface2)] active:bg-[var(--primary-soft)] text-[var(--dim)] hover:text-[var(--primary)] border border-[var(--line)] hover:border-[var(--primary)] shadow-md hover:shadow-[0_0_16px_var(--primary-glow)] backdrop-blur-md flex items-center justify-center transition-all duration-150 active:scale-90 cursor-pointer group"
-          title={prevName ? `Предыдущая станция: ${prevName}` : 'Предыдущая станция (⏮)'}
-          aria-label="Предыдущая станция"
+          title={prevName ? t(`Предыдущая станция: ${prevName}`) : t('Предыдущая станция (⏮)')}
+          aria-label={t("Предыдущая станция")}
         >
           <SkipBack className="w-4 h-4 transition-transform group-hover:-translate-x-0.5 group-active:scale-90" />
         </button>
@@ -175,7 +178,7 @@ export const FloatingBubble: React.FC = () => {
             setIsCollapsedToBubble(false);
           }}
           className="relative w-16 h-16 rounded-full bg-[var(--surface)] border-2 border-[var(--primary)] shadow-[0_10px_25px_rgba(0,0,0,0.45),0_0_20px_var(--primary-glow)] cursor-grab active:cursor-grabbing p-1 backdrop-blur-md transition-transform duration-200 hover:scale-105 active:scale-95 group/center"
-          title={`${currentStation?.name || 'Float Radio'} (Клик: пауза/старт, ПКМ: развернуть плеер)`}
+          title={t(`${currentStation?.name || 'Float Radio'} (Клик: пауза/старт, ПКМ: развернуть плеер)`)}
         >
           {/* Ambient pulse halo when playing */}
           {status === 'playing' && (
@@ -238,8 +241,8 @@ export const FloatingBubble: React.FC = () => {
             nextStation();
           }}
           className="w-9 h-9 rounded-full bg-[var(--surface)]/90 hover:bg-[var(--surface2)] active:bg-[var(--primary-soft)] text-[var(--dim)] hover:text-[var(--primary)] border border-[var(--line)] hover:border-[var(--primary)] shadow-md hover:shadow-[0_0_16px_var(--primary-glow)] backdrop-blur-md flex items-center justify-center transition-all duration-150 active:scale-90 cursor-pointer group"
-          title={nextName ? `Следующая станция: ${nextName}` : 'Следующая станция (⏭)'}
-          aria-label="Следующая станция"
+          title={nextName ? t(`Следующая станция: ${nextName}`) : t('Следующая станция (⏭)')}
+          aria-label={t("Следующая станция")}
         >
           <SkipForward className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-active:scale-90" />
         </button>
@@ -254,7 +257,7 @@ export const FloatingBubble: React.FC = () => {
           setIsCollapsedToBubble(false);
         }}
         className="mt-1.5 px-3 py-0.5 max-w-[170px] truncate text-center text-[11px] font-semibold tracking-tight rounded-full bg-[var(--surface)]/95 text-[var(--text)] border border-[var(--line)] hover:border-[var(--primary)] shadow-[0_4px_16px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all flex items-center justify-center gap-1.5 cursor-pointer group"
-        title={`${currentStation?.name || 'Float Radio'} (Клик: развернуть плеер)`}
+        title={t(`${currentStation?.name || 'Float Radio'} (Клик: развернуть плеер)`)}
       >
         {status === 'playing' ? (
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] shadow-[0_0_6px_var(--primary)] animate-pulse shrink-0" />
