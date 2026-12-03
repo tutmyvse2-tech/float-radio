@@ -2,4 +2,16 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<App />);
+// Снимаем «заглушку» сразу после того, как React отрисовал приложение:
+// в index.html лежит статическая SEO-разметка (её видит Яндекс и медленный
+// Googlebot), но пока приложение не готово, она скрыта классом
+// fr-shell-pending на <html>. Без этого гость успевал увидеть её на долю
+// секунды — «мелькнула какая-то заглушка».
+const rootEl = document.getElementById('root')!;
+createRoot(rootEl).render(<App />);
+
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
+    document.documentElement.classList.remove('fr-shell-pending');
+  });
+});

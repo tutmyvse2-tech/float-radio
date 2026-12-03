@@ -905,10 +905,15 @@ const RadioAppInner: React.FC = () => {
 
 export default function App() {
   return (
-    <ErrorBoundary>
-      <RadioProvider>
-        <RadioAppInner />
-      </RadioProvider>
-    </ErrorBoundary>
+    <I18nProvider>
+      <ErrorBoundary>
+        <RadioProvider>
+          <RadioAppInner />
+          {/* Плашка «есть английская версия» — только для гостей не из СНГ.
+              Никогда не редиректит, данные берёт из /api/lang-hint. */}
+          <LangNotice />
+        </RadioProvider>
+      </ErrorBoundary>
+    </I18nProvider>
   );
 }
