@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -165,6 +166,8 @@ function useHorizontalDragScroll(ref: React.RefObject<HTMLDivElement | null>) {
 }
 
 export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFullView }) => {
+
+  const { t, isEn, lang } = useI18n();
   const {
     currentStation,
     status,
@@ -478,7 +481,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
           setSimilarStations(nextStations);
 
           if (isRefresh) {
-            showToast(`Список «Похожие» обновлён (${nextStations.length})`);
+            showToast(t(`Список «Похожие» обновлён (${nextStations.length})`));
           }
         }
       } catch {
@@ -562,7 +565,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
 
       if (updatedQueue.length > 0) {
         setActiveQueue(updatedQueue);
-        showToast(`Список «Очередь» обновлён (${updatedQueue.length})`);
+        showToast(t(`Список «Очередь» обновлён (${updatedQueue.length})`));
       }
     } finally {
       if (!controller.signal.aborted) {
@@ -583,7 +586,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
     const textToCopy = track ? `${track.artist} - ${track.title}` : currentStation?.name;
     if (textToCopy) {
       navigator.clipboard.writeText(textToCopy);
-      showToast(`Скопировано: ${textToCopy}`);
+      showToast(t(`Скопировано: ${textToCopy}`));
     }
   };
 
@@ -591,7 +594,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
     if (!currentStation?.url) return;
     navigator.clipboard.writeText(currentStation.url);
     setCopiedLink(true);
-    showToast('Ссылка на поток скопирована');
+    showToast(t('Ссылка на поток скопирована'));
     setTimeout(() => setCopiedLink(false), 1800);
   };
 
@@ -673,15 +676,15 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
 
       showToast(
         result.liked
-          ? `Лайк треку «${track.title}» сохранён в базу`
-          : `Лайк треку «${track.title}» убран`
+          ? t(`Лайк треку «${track.title}» сохранён в базу`)
+          : t(`Лайк треку «${track.title}» убран`)
       );
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
       showToast(
         msg.includes('Quota exceeded')
-          ? 'Превышен суточный лимит базы данных (сбросится завтра)'
-          : 'Не удалось сохранить лайк трека в базу данных'
+          ? t('Превышен суточный лимит базы данных (сбросится завтра)')
+          : t('Не удалось сохранить лайк трека в базу данных')
       );
     } finally {
       setLikingTrack(false);
@@ -705,15 +708,15 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
 
       showToast(
         result.liked
-          ? `Лайк станции «${currentStation.name}» сохранён в базу`
-          : `Лайк станции «${currentStation.name}» убран`
+          ? t(`Лайк станции «${currentStation.name}» сохранён в базу`)
+          : t(`Лайк станции «${currentStation.name}» убран`)
       );
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
       showToast(
         msg.includes('Quota exceeded')
-          ? 'Превышен суточный лимит базы данных (сбросится завтра)'
-          : 'Не удалось сохранить лайк станции в базу данных'
+          ? t('Превышен суточный лимит базы данных (сбросится завтра)')
+          : t('Не удалось сохранить лайк станции в базу данных')
       );
     } finally {
       setLikingStation(false);
@@ -747,8 +750,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
             type="button"
             onClick={() => togglePipBubble(false)}
             className="w-7 h-7 rounded-lg bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--text)] transition-colors flex items-center justify-center border border-[var(--line)] shadow-sm"
-            title="Развернуть полный плеер (ПКМ по пузырю)"
-            aria-label="Развернуть полный плеер"
+            title={t("Развернуть полный плеер (ПКМ по пузырю)")}
+            aria-label={t("Развернуть полный плеер")}
           >
             <Maximize2 className="w-3.5 h-3.5" />
           </button>
@@ -761,8 +764,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
             type="button"
             onClick={restorePictureInPicture}
             className="w-7 h-7 rounded-lg bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--text)] transition-colors flex items-center justify-center border border-[var(--line)] shadow-sm"
-            title="Вернуть плеер обратно в основное окно"
-            aria-label="В окно браузера"
+            title={t("Вернуть плеер обратно в основное окно")}
+            aria-label={t("В окно браузера")}
           >
             <CornerUpLeft className="w-3.5 h-3.5" />
           </button>
@@ -778,8 +781,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                 prevStation();
               }}
               className="w-9 h-9 rounded-full bg-[var(--surface)] hover:bg-[var(--surface2)] active:bg-[var(--primary-soft)] text-[var(--dim)] hover:text-[var(--primary)] border border-[var(--line)] hover:border-[var(--primary)] shadow-md hover:shadow-[0_0_16px_var(--primary-glow)] flex items-center justify-center transition-all duration-150 active:scale-90 cursor-pointer group shrink-0"
-              title={prevName ? `Предыдущая станция: ${prevName}` : 'Предыдущая станция (⏮)'}
-              aria-label="Предыдущая станция"
+              title={prevName ? t(`Предыдущая станция: ${prevName}`) : t('Предыдущая станция (⏮)')}
+              aria-label={t("Предыдущая станция")}
             >
               <SkipBack className="w-4 h-4 transition-transform group-hover:-translate-x-0.5 group-active:scale-90" />
             </button>
@@ -796,7 +799,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                 togglePipBubble(false);
               }}
               className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-[var(--surface)] border-2 border-[var(--primary)] shadow-[0_10px_25px_rgba(0,0,0,0.45),0_0_20px_var(--primary-glow)] cursor-pointer p-1 transition-transform duration-200 hover:scale-105 active:scale-95 group/center shrink-0"
-              title={`${currentStation?.name || 'Float Radio'} (Клик: ${status === 'playing' ? 'пауза' : 'старт'}, ПКМ: развернуть)`}
+              title={t(`${currentStation?.name || 'Float Radio'} (Клик: ${status === 'playing' ? 'пауза' : 'старт'}, ПКМ: развернуть)`)}
             >
               {status === 'playing' && (
                 <div className="absolute -inset-1 rounded-full bg-[var(--primary)]/30 blur-sm animate-pulse -z-10 pointer-events-none" />
@@ -851,8 +854,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                 nextStation();
               }}
               className="w-9 h-9 rounded-full bg-[var(--surface)] hover:bg-[var(--surface2)] active:bg-[var(--primary-soft)] text-[var(--dim)] hover:text-[var(--primary)] border border-[var(--line)] hover:border-[var(--primary)] shadow-md hover:shadow-[0_0_16px_var(--primary-glow)] flex items-center justify-center transition-all duration-150 active:scale-90 cursor-pointer group shrink-0"
-              title={nextName ? `Следующая станция: ${nextName}` : 'Следующая станция (⏭)'}
-              aria-label="Следующая станция"
+              title={nextName ? t(`Следующая станция: ${nextName}`) : t('Следующая станция (⏭)')}
+              aria-label={t("Следующая станция")}
             >
               <SkipForward className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-active:scale-90" />
             </button>
@@ -867,7 +870,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
             togglePipBubble(false);
           }}
           className="mb-1 px-3 py-1 max-w-[210px] truncate text-center text-[11px] font-semibold tracking-tight rounded-full bg-[var(--surface2)]/95 text-[var(--text)] border border-[var(--line)] shadow-[0_4px_16px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all flex items-center justify-center gap-1.5 cursor-pointer hover:border-[var(--primary)] shrink-0"
-          title={`${currentStation?.name || 'Float Radio'} (Клик или ПКМ: развернуть)`}
+          title={t(`${currentStation?.name || 'Float Radio'} (Клик или ПКМ: развернуть)`)}
         >
           {status === 'playing' ? (
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] shadow-[0_0_6px_var(--primary)] animate-pulse shrink-0" />
@@ -902,12 +905,12 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
               className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[var(--surface)]/80 hover:bg-[var(--surface2)] border border-[var(--line)] text-xs font-semibold text-[var(--dim)] hover:text-[var(--primary)] transition-colors cursor-pointer"
             >
               <CornerUpLeft className="w-3.5 h-3.5" />
-              <span>{isFullView ? 'К каталогу станций' : 'Скрыть панель'}</span>
+              <span>{isFullView ? t('К каталогу станций') : t('Скрыть панель')}</span>
             </button>
 
             <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]">
               <Radio className="w-3.5 h-3.5 text-[var(--primary)]" />
-              <span>Студия эфира</span>
+              <span>{t("Студия эфира")}</span>
             </div>
           </div>
         )}
@@ -1030,15 +1033,15 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     ) : isLoading ? (
                       <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase text-amber-400">
                         <Loader2 className="w-3 h-3 animate-spin" />
-                        <span>БУФЕРИЗАЦИЯ</span>
+                        <span>{t("БУФЕРИЗАЦИЯ")}</span>
                       </span>
                     ) : isError ? (
                       <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase text-rose-400">
-                        <span>ОШИБКА ПОТОКА</span>
+                        <span>{t("ОШИБКА ПОТОКА")}</span>
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase text-[var(--dim)]">
-                        <span>ПАУЗА</span>
+                        <span>{t("ПАУЗА")}</span>
                       </span>
                     )}
 
@@ -1059,12 +1062,12 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       isFullView ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'
                     }`}
                   >
-                    {currentStation?.name || 'Выберите радиостанцию'}
+                    {currentStation?.name || t('Выберите радиостанцию')}
                   </h2>
 
                   <div className="flex items-center gap-1.5 text-xs text-[var(--dim)] mt-1 truncate">
                     <GenreIcon genre={genreTagForIcon} className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
-                    <span className="truncate">{currentStation?.genre || 'Прямой эфир'}</span>
+                    <span className="truncate">{currentStation?.genre || t('Прямой эфир')}</span>
                     {currentStation?.country && (
                       <>
                         <span className="opacity-45">·</span>
@@ -1092,10 +1095,10 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           ? 'bg-amber-400/15 text-amber-400 border-amber-400/40'
                           : 'bg-[var(--surface2)]/80 text-[var(--dim)] border-[var(--line)] hover:text-[var(--text)] hover:border-[var(--primary-line)]'
                       }`}
-                      title={isFav ? 'Удалить из избранного' : 'Добавить в избранное'}
+                      title={isFav ? t('Удалить из избранного') : t('Добавить в избранное')}
                     >
                       <Star className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
-                      <span className="hidden sm:inline">{isFav ? 'В избранном' : 'Избранное'}</span>
+                      <span className="hidden sm:inline">{isFav ? t('В избранном') : t('Избранное')}</span>
                     </button>
 
                     {/* Station Like Button (tracked separately from song likes) */}
@@ -1112,9 +1115,9 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       title={
                         authUser
                           ? isStationLiked
-                            ? 'Убрать лайк радиостанции'
-                            : 'Поставить лайк радиостанции (учитывается отдельно от песен)'
-                          : 'Войти через Google и поставить лайк радиостанции'
+                            ? t('Убрать лайк радиостанции')
+                            : t('Поставить лайк радиостанции (учитывается отдельно от песен)')
+                          : t('Войти через Google и поставить лайк радиостанции')
                       }
                     >
                       {likingStation ? (
@@ -1122,7 +1125,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       ) : (
                         <ThumbsUp className={`w-3.5 h-3.5 shrink-0 ${isStationLiked ? 'fill-current' : ''}`} />
                       )}
-                      <span className="hidden sm:inline">Лайк</span>
+                      <span className="hidden sm:inline">{t("Лайк")}</span>
                       {stationAggregate && stationAggregate.likesCount > 0 && (
                         <span className="font-mono text-[11px] tabular-nums opacity-90">
                           {stationAggregate.likesCount}
@@ -1140,16 +1143,16 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                             ? 'bg-[var(--primary-soft)] text-[var(--primary)] border-[var(--primary-line)]'
                             : 'bg-[var(--surface2)]/80 text-[var(--dim)] border-[var(--line)] hover:text-[var(--text)] hover:border-[var(--primary-line)]'
                         }`}
-                        title="Таймер сна"
+                        title={t("Таймер сна")}
                       >
                         <Clock className="w-3.5 h-3.5" />
-                        <span>{sleepMinutesLeft > 0 ? `${sleepMinutesLeft} мин` : 'Таймер'}</span>
+                        <span>{sleepMinutesLeft > 0 ? t(`${sleepMinutesLeft} мин`) : t('Таймер')}</span>
                       </button>
 
                       {sleepMenuOpen && (
                         <div className="absolute left-0 top-full mt-1.5 w-44 rounded-2xl bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow)] p-1.5 z-50 text-xs animate-fade-in">
                           <div className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider text-[var(--dim)]">
-                            Таймер сна
+                            {t("Таймер сна")}
                           </div>
                           <div className="grid grid-cols-2 gap-1 mt-0.5">
                             {SLEEP_PRESETS.map(mins => (
@@ -1166,7 +1169,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                                     : 'text-[var(--text)] hover:bg-[var(--surface2)]'
                                 }`}
                               >
-                                {mins === 0 ? 'Выкл' : `${mins} мин`}
+                                {mins === 0 ? t('Выкл') : t(`${mins} мин`)}
                               </button>
                             ))}
                           </div>
@@ -1178,14 +1181,14 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       type="button"
                       onClick={handleCopyStreamUrl}
                       className="h-8 px-2.5 rounded-full bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--text)] border border-[var(--line)] hover:border-[var(--primary-line)] text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
-                      title="Скопировать URL потока"
+                      title={t("Скопировать URL потока")}
                     >
                       {copiedLink ? (
                         <Check className="w-3.5 h-3.5 text-[var(--primary)]" />
                       ) : (
                         <Link2 className="w-3.5 h-3.5" />
                       )}
-                      <span className="hidden sm:inline">{copiedLink ? 'Скопировано' : 'Поток'}</span>
+                      <span className="hidden sm:inline">{copiedLink ? t('Скопировано') : t('Поток')}</span>
                     </button>
 
                     <button
@@ -1197,14 +1200,14 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           ? 'bg-[var(--primary-soft)] text-[var(--primary)] border-[var(--primary-line)] shadow-[0_0_12px_var(--primary-glow)]'
                           : 'bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--text)] border-[var(--line)] hover:border-[var(--primary-line)]'
                       }`}
-                      title={`Фон плеера: ${activeMood.label} — ${activeMood.vibe}`}
+                      title={t(`Фон плеера: ${activeMood.label} — ${activeMood.vibe}`)}
                     >
                       <span
                         aria-hidden="true"
                         className="w-3 h-3 rounded-full border border-white/25 shrink-0"
                         style={{ background: activeMood.swatchGradient }}
                       />
-                      <span className="hidden sm:inline">Фон</span>
+                      <span className="hidden sm:inline">{t("Фон")}</span>
                     </button>
                   </div>
                 </div>
@@ -1231,8 +1234,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           moodCarouselRef.current?.scrollBy({ left: -180, behavior: 'smooth' });
                         }}
                         className="w-6 h-6 rounded-full bg-[var(--surface2)]/90 hover:bg-[var(--surface3)] border border-[var(--line)] hover:border-[var(--primary-line)] text-[var(--dim)] hover:text-[var(--primary)] flex items-center justify-center transition-colors cursor-pointer"
-                        title="Предыдущие фоны"
-                        aria-label="Прокрутить фоны влево"
+                        title={t("Предыдущие фоны")}
+                        aria-label={t("Прокрутить фоны влево")}
                       >
                         <ChevronLeft className="w-3.5 h-3.5" />
                       </button>
@@ -1242,8 +1245,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           moodCarouselRef.current?.scrollBy({ left: 180, behavior: 'smooth' });
                         }}
                         className="w-6 h-6 rounded-full bg-[var(--surface2)]/90 hover:bg-[var(--surface3)] border border-[var(--line)] hover:border-[var(--primary-line)] text-[var(--dim)] hover:text-[var(--primary)] flex items-center justify-center transition-colors cursor-pointer"
-                        title="Следующие фоны"
-                        aria-label="Прокрутить фоны вправо"
+                        title={t("Следующие фоны")}
+                        aria-label={t("Прокрутить фоны вправо")}
                       >
                         <ChevronRight className="w-3.5 h-3.5" />
                       </button>
@@ -1253,7 +1256,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                   <div
                     ref={moodCarouselRef}
                     role="radiogroup"
-                    aria-label="Выбор фоновой картинки по настроению"
+                    aria-label={t("Выбор фоновой картинки по настроению")}
                     {...moodDragHandlers}
                     onWheel={e => {
                       if (moodCarouselRef.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -1358,8 +1361,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           eqCarouselRef.current?.scrollBy({ left: -144, behavior: 'smooth' });
                         }}
                         className="w-[22px] h-[22px] rounded-full bg-[var(--surface2)]/90 hover:bg-[var(--surface3)] border border-[var(--line)] hover:border-[var(--primary-line)] text-[var(--dim)] hover:text-[var(--primary)] flex items-center justify-center transition-colors cursor-pointer"
-                        title="Предыдущие стили эквалайзера"
-                        aria-label="Прокрутить стили эквалайзера влево"
+                        title={t("Предыдущие стили эквалайзера")}
+                        aria-label={t("Прокрутить стили эквалайзера влево")}
                       >
                         <ChevronLeft className="w-3 h-3" />
                       </button>
@@ -1369,8 +1372,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           eqCarouselRef.current?.scrollBy({ left: 144, behavior: 'smooth' });
                         }}
                         className="w-[22px] h-[22px] rounded-full bg-[var(--surface2)]/90 hover:bg-[var(--surface3)] border border-[var(--line)] hover:border-[var(--primary-line)] text-[var(--dim)] hover:text-[var(--primary)] flex items-center justify-center transition-colors cursor-pointer"
-                        title="Следующие стили эквалайзера"
-                        aria-label="Прокрутить стили эквалайзера вправо"
+                        title={t("Следующие стили эквалайзера")}
+                        aria-label={t("Прокрутить стили эквалайзера вправо")}
                       >
                         <ChevronRight className="w-3 h-3" />
                       </button>
@@ -1380,7 +1383,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                   <div
                     ref={eqCarouselRef}
                     role="radiogroup"
-                    aria-label="Выбор вида эквалайзера"
+                    aria-label={t("Выбор вида эквалайзера")}
                     {...eqDragHandlers}
                     onWheel={e => {
                       if (eqCarouselRef.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -1452,8 +1455,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     type="button"
                     onClick={prevStation}
                     className="w-11 h-11 rounded-full bg-[var(--surface2)]/90 hover:bg-[var(--surface3)] border border-[var(--line)] hover:border-[var(--primary-line)] text-[var(--text)] flex items-center justify-center transition-all active:scale-95 cursor-pointer"
-                    title={prevName ? `Предыдущая: ${prevName}` : 'Предыдущая станция (←)'}
-                    aria-label="Предыдущая станция"
+                    title={prevName ? t(`Предыдущая: ${prevName}`) : t('Предыдущая станция (←)')}
+                    aria-label={t("Предыдущая станция")}
                   >
                     <SkipBack className="w-5 h-5 fill-current" />
                   </button>
@@ -1463,7 +1466,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       type="button"
                       onClick={retryPlayback}
                       className="w-16 h-16 rounded-full bg-rose-500 hover:bg-rose-400 text-white flex items-center justify-center shadow-lg shadow-rose-500/30 transition-all active:scale-95 cursor-pointer"
-                      title="Повторить попытку подключения"
+                      title={t("Повторить попытку подключения")}
                     >
                       <RotateCw className="w-7 h-7" />
                     </button>
@@ -1472,8 +1475,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       type="button"
                       onClick={togglePlay}
                       className="w-16 h-16 rounded-full bg-[var(--primary)] hover:brightness-110 text-[var(--primary-ink)] flex items-center justify-center shadow-[0_0_26px_var(--primary-glow)] transition-all active:scale-95 cursor-pointer"
-                      title={isPlaying ? 'Пауза (Пробел)' : 'Играть (Пробел)'}
-                      aria-label={isPlaying ? 'Пауза' : 'Играть'}
+                      title={isPlaying ? t('Пауза (Пробел)') : t('Играть (Пробел)')}
+                      aria-label={isPlaying ? t('Пауза') : t('Играть')}
                     >
                       {isLoading ? (
                         <Loader2 className="w-7 h-7 animate-spin" />
@@ -1489,8 +1492,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     type="button"
                     onClick={nextStation}
                     className="w-11 h-11 rounded-full bg-[var(--surface2)]/90 hover:bg-[var(--surface3)] border border-[var(--line)] hover:border-[var(--primary-line)] text-[var(--text)] flex items-center justify-center transition-all active:scale-95 cursor-pointer"
-                    title={nextName ? `Следующая: ${nextName}` : 'Следующая станция (→)'}
-                    aria-label="Следующая станция"
+                    title={nextName ? t(`Следующая: ${nextName}`) : t('Следующая станция (→)')}
+                    aria-label={t("Следующая станция")}
                   >
                     <SkipForward className="w-5 h-5 fill-current" />
                   </button>
@@ -1502,8 +1505,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     type="button"
                     onClick={toggleMute}
                     className="w-7 h-7 rounded-full flex items-center justify-center text-[var(--dim)] hover:text-[var(--text)] transition-colors shrink-0 cursor-pointer"
-                    title={muted ? 'Включить звук (M)' : 'Выключить звук (M)'}
-                    aria-label="Звук"
+                    title={muted ? t('Включить звук (M)') : t('Выключить звук (M)')}
+                    aria-label={t("Звук")}
                   >
                     {muted || volume === 0 ? (
                       <VolumeX className="w-4 h-4 text-rose-400" />
@@ -1525,7 +1528,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       background: `linear-gradient(to right, var(--primary) 0%, var(--primary) ${(muted ? 0 : volume) * 100}%, var(--surface3) ${(muted ? 0 : volume) * 100}%, var(--surface3) 100%)`
                     }}
                     className="flex-1 h-1.5 rounded-full appearance-none cursor-pointer"
-                    aria-label="Громкость"
+                    aria-label={t("Громкость")}
                   />
 
                   <span className="text-[11px] font-mono text-[var(--dim)] tabular-nums w-9 text-right shrink-0 pr-1">
@@ -1547,7 +1550,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       track && isPlaying ? 'bg-[var(--primary)] animate-pulse' : 'bg-[var(--dim)]/50'
                     }`}
                   />
-                  <span>Сейчас в эфире</span>
+                  <span>{t("Сейчас в эфире")}</span>
                 </span>
 
                 <div className="flex items-center gap-2.5 normal-case shrink-0">
@@ -1556,10 +1559,10 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       type="button"
                       onClick={signOutUser}
                       className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--dim)] hover:text-[var(--text)] transition-colors cursor-pointer"
-                      title={`Выйти (${authUser.email || authUser.displayName || 'Google'})`}
+                      title={t(`Выйти (${authUser.email || authUser.displayName || 'Google'})`)}
                     >
                       <span className="max-w-[90px] truncate">
-                        {authUser.displayName?.split(' ')[0] || 'Аккаунт'}
+                        {authUser.displayName?.split(' ')[0] || t('Аккаунт')}
                       </span>
                       <LogOut className="w-3 h-3 shrink-0" />
                     </button>
@@ -1570,10 +1573,10 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       type="button"
                       onClick={handleCopyTrack}
                       className="text-[var(--primary)] hover:underline flex items-center gap-1 font-semibold text-xs cursor-pointer"
-                      title="Скопировать название трека"
+                      title={t("Скопировать название трека")}
                     >
                       <Copy className="w-3 h-3" />
-                      <span>Копировать</span>
+                      <span>{t("Копировать")}</span>
                     </button>
                   )}
                 </div>
@@ -1597,9 +1600,9 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       title={
                         authUser
                           ? isTrackLiked
-                            ? 'Убрать лайк из базы данных'
-                            : 'Поставить лайк и сохранить в базу данных'
-                          : 'Войти через Google и поставить лайк треку'
+                            ? t('Убрать лайк из базы данных')
+                            : t('Поставить лайк и сохранить в базу данных')
+                          : t('Войти через Google и поставить лайк треку')
                       }
                       className={`h-9 px-3 rounded-full border flex items-center gap-1.5 text-xs font-semibold transition-all shrink-0 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
                         isTrackLiked
@@ -1612,7 +1615,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       ) : (
                         <Heart className={`w-3.5 h-3.5 shrink-0 ${isTrackLiked ? 'fill-current' : ''}`} />
                       )}
-                      <span>{isTrackLiked ? 'Нравится' : 'Лайк'}</span>
+                      <span>{isTrackLiked ? t('Нравится') : t('Лайк')}</span>
                       {trackAggregate && trackAggregate.likesCount > 0 && (
                         <span className="font-mono text-[11px] tabular-nums opacity-90">
                           {trackAggregate.likesCount}
@@ -1624,8 +1627,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
               ) : (
                 <p className="text-xs text-[var(--dim)] leading-relaxed">
                   {isPlaying
-                    ? 'Ожидание названия трека из потока...'
-                    : 'Нажмите воспроизведение, чтобы услышать прямой эфир'}
+                    ? t('Ожидание названия трека из потока...')
+                    : t('Нажмите воспроизведение, чтобы услышать прямой эфир')}
                 </p>
               )}
 
@@ -1675,7 +1678,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     className="text-[var(--dim)] hover:text-[var(--primary)] flex items-center gap-1 transition-colors"
                   >
                     <ExternalLink className="w-3 h-3" />
-                    <span>Яндекс</span>
+                    <span>{t("Яндекс")}</span>
                   </a>
                 </div>
               )}
@@ -1695,7 +1698,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     }`}
                   >
                     <Sparkles className="w-3 h-3" />
-                    <span>Похожие</span>
+                    <span>{t("Похожие")}</span>
                   </button>
                   <button
                     type="button"
@@ -1707,7 +1710,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     }`}
                   >
                     <ListMusic className="w-3 h-3" />
-                    <span>Очередь</span>
+                    <span>{t("Очередь")}</span>
                   </button>
                 </div>
 
@@ -1729,13 +1732,13 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     className="h-7 px-2.5 rounded-full bg-[var(--surface2)] hover:bg-[var(--primary)] text-[var(--dim)] hover:text-[var(--primary-ink)] border border-[var(--line)] hover:border-[var(--primary)] flex items-center gap-1 text-[11px] font-semibold transition-all cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                     title={
                       discoveryTab === 'similar'
-                        ? 'Обновить список похожих станций'
-                        : 'Обновить список очереди'
+                        ? t('Обновить список похожих станций')
+                        : t('Обновить список очереди')
                     }
                     aria-label={
                       discoveryTab === 'similar'
-                        ? 'Обновить список похожих'
-                        : 'Обновить список очереди'
+                        ? t('Обновить список похожих')
+                        : t('Обновить список очереди')
                     }
                   >
                     <RefreshCw
@@ -1743,7 +1746,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                         (discoveryTab === 'similar' ? loadingSimilar : loadingQueue) ? 'animate-spin' : ''
                       }`}
                     />
-                    <span className="hidden sm:inline">Обновить</span>
+                    <span className="hidden sm:inline">{t("Обновить")}</span>
                   </button>
                 </div>
               </div>
@@ -1751,8 +1754,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
               {discoveryList.length === 0 ? (
                 <div className="py-6 text-center text-xs text-[var(--dim)]">
                   {discoveryTab === 'similar' && loadingSimilar
-                    ? 'Подбор похожих живых потоков...'
-                    : 'Список станций пуст'}
+                    ? t('Подбор похожих живых потоков...')
+                    : t('Список станций пуст')}
                 </div>
               ) : isFullView ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[290px] overflow-y-auto pr-0.5 station-scroll-container">
@@ -1808,7 +1811,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                             )}
                           </div>
                           <div className="text-[10.5px] text-[var(--dim)] truncate">
-                            {st.genre || 'Прямой эфир'}
+                            {st.genre || t('Прямой эфир')}
                             {st.bitrate > 0 ? ` · ${st.bitrate} kbps` : ''}
                           </div>
                         </div>
@@ -1865,7 +1868,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           {st.name}
                         </div>
                         <div className="text-[10px] text-[var(--dim)] truncate leading-tight">
-                          {st.genre || 'Прямой эфир'}
+                          {st.genre || t('Прямой эфир')}
                         </div>
                       </div>
                     );
@@ -1883,14 +1886,14 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     togglePipBubble(true);
                   } else {
                     setIsCollapsedToBubble(true);
-                    showToast('Плеер свёрнут в плавающий пузырь (ПКМ по пузырю разворачивает)');
+                    showToast(t('Плеер свёрнут в плавающий пузырь (ПКМ по пузырю разворачивает)'));
                   }
                 }}
                 className="flex-1 h-9 px-3.5 text-xs font-semibold rounded-full bg-[var(--surface)]/90 hover:bg-[var(--surface2)] text-[var(--dim)] hover:text-[var(--text)] border border-[var(--line)] hover:border-[var(--primary-line)] flex items-center justify-center gap-1.5 transition-all cursor-pointer"
-                title="Свернуть плеер в плавающий пузырь на странице (ПКМ по пузырю разворачивает)"
+                title={t("Свернуть плеер в плавающий пузырь на странице (ПКМ по пузырю разворачивает)")}
               >
                 <Minimize2 className="w-3.5 h-3.5" />
-                <span>Свернуть в пузырь</span>
+                <span>{t("Свернуть в пузырь")}</span>
               </button>
 
               {isDetached ? (
@@ -1898,22 +1901,22 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                   type="button"
                   onClick={restorePictureInPicture}
                   className="h-9 px-4 text-xs font-bold rounded-full bg-[var(--primary)] hover:brightness-105 active:scale-95 text-[var(--primary-ink)] flex items-center justify-center gap-1.5 transition-all shadow-[0_0_18px_var(--primary-glow)] cursor-pointer"
-                  title="Вернуть плеер обратно в основное окно"
-                  aria-label="Обратно в окно"
+                  title={t("Вернуть плеер обратно в основное окно")}
+                  aria-label={t("Обратно в окно")}
                 >
                   <CornerUpLeft className="w-3.5 h-3.5 stroke-[2.5]" />
-                  <span>Обратно в окно</span>
+                  <span>{t("Обратно в окно")}</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => openPictureInPicture()}
                   className="h-9 px-4 text-xs font-bold rounded-full bg-[var(--primary)] hover:brightness-110 active:scale-95 text-[var(--primary-ink)] flex items-center justify-center gap-1.5 transition-all shadow-[0_0_18px_var(--primary-glow)] cursor-pointer"
-                  title="Вынести плеер в системное окно поверх других приложений"
-                  aria-label="В окно PiP"
+                  title={t("Вынести плеер в системное окно поверх других приложений")}
+                  aria-label={t("В окно PiP")}
                 >
                   <ExternalLink className="w-3.5 h-3.5 stroke-[2.5]" />
-                  <span>В окно PiP</span>
+                  <span>{t("В окно PiP")}</span>
                 </button>
               )}
             </div>
