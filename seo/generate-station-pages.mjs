@@ -653,7 +653,7 @@ ${CSS}
       <a class="lang" href="${isEn ? "/404.html?lang=ru" : "/404.html?lang=en"}"
          hreflang="${isEn ? "ru" : "en"}"
          data-lang-switch="${isEn ? "ru" : "en"}">${isEn ? "RU" : "EN"}</a>
-      <a class="btn-open" data-player-btn>${esc(isEn ? T.openPlayerEn : T.openPlayer)}</a>
+      <a class="btn-open" href="/?lang=${isEn ? "en" : "ru"}" data-player-btn>${esc(isEn ? T.openPlayerEn : T.openPlayer)}</a>
     </div>
   </div>
 </header>
@@ -670,7 +670,7 @@ ${enBlock}
     <span><a href="${prefix || ""}/" data-home-link>${esc(isEn ? T.homeEn : T.home)}</a></span>
   </div>
 </footer>
-${isEn ? "" : langSwitch}
+${langSwitch}
 </body>
 </html>
 `;
