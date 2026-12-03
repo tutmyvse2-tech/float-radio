@@ -243,7 +243,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
               type="text"
               value={searchQuery}
               onChange={e => onSearchChange(e.target.value)}
-              placeholder="Поиск станций, жанров или треков..."
+              placeholder={t("Поиск станций, жанров или треков...")}
               className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none py-1.5 sm:py-2"
             />
             {searchQuery && (
@@ -316,7 +316,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                       type="text"
                       value={countrySearch}
                       onChange={e => setCountrySearch(e.target.value)}
-                      placeholder="Поиск страны..."
+                      placeholder={t("Поиск страны...")}
                       className="w-full h-8 px-3 rounded-xl bg-[var(--surface2)] text-xs text-[var(--text)] outline-none border border-transparent focus:border-[var(--primary)]"
                       autoFocus
                     />
@@ -458,7 +458,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                       type="text"
                       value={genreSearch}
                       onChange={e => setGenreSearch(e.target.value)}
-                      placeholder="Поиск жанра..."
+                      placeholder={t("Поиск жанра...")}
                       className="w-full h-8 px-3 rounded-xl bg-[var(--surface2)] text-xs text-[var(--text)] outline-none border border-transparent focus:border-[var(--primary)]"
                       autoFocus
                     />

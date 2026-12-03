@@ -88,7 +88,7 @@ export const CustomStationModal: React.FC<CustomStationModalProps> = ({ isOpen, 
               required
               value={name}
               onChange={e => setName(e.target.value)}
-              placeholder="Например: Моё любимое радио"
+              placeholder={t("Например: Моё любимое радио")}
               className="w-full h-9 px-3 rounded-xl bg-[var(--surface2)] border border-[var(--line)] text-sm text-[var(--text)] placeholder-[var(--dim)] focus:outline-none focus:border-[var(--primary)]"
             />
           </div>
@@ -116,7 +116,7 @@ export const CustomStationModal: React.FC<CustomStationModalProps> = ({ isOpen, 
                 type="text"
                 value={genre}
                 onChange={e => setGenre(e.target.value)}
-                placeholder="Рок, Джаз..."
+                placeholder={t("Рок, Джаз...")}
                 className="w-full h-9 px-3 rounded-xl bg-[var(--surface2)] border border-[var(--line)] text-sm text-[var(--text)] placeholder-[var(--dim)] focus:outline-none focus:border-[var(--primary)]"
               />
             </div>
