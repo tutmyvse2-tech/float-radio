@@ -1,3 +1,5 @@
+import { useI18n } from '../i18n';
+import { translate } from '../i18n/core';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -63,7 +65,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-rock',
     tag: 'rock',
     label: 'Rock Vibes',
-    subGenre: 'Рок',
+    subGenre: translate('Рок'),
     image: cardRockImg,
     fallbackGradient: 'from-indigo-900 via-blue-950 to-slate-950',
     fallbackRegex: /(rock|рок|инди|альтернатива)/i
@@ -72,7 +74,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-chill',
     tag: 'chillout',
     label: 'Chill Zone',
-    subGenre: 'Чиллаут',
+    subGenre: translate('Чиллаут'),
     image: cardChillImg,
     fallbackGradient: 'from-amber-900/80 via-rose-950 to-slate-950',
     fallbackRegex: /(эмбиент|чиллаут|лаунж|даунтемпо|lo-fi)/i
@@ -81,7 +83,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-electronic',
     tag: 'electronic',
     label: 'Electronic Dreams',
-    subGenre: 'Электроника',
+    subGenre: translate('Электроника'),
     image: cardElectronicImg,
     fallbackGradient: 'from-cyan-900 via-fuchsia-950 to-slate-950',
     fallbackRegex: /(электроника|синтвейв|idm|ретровейв)/i
@@ -90,7 +92,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-jazz',
     tag: 'jazz',
     label: 'Jazz Lounge',
-    subGenre: 'Джаз',
+    subGenre: translate('Джаз'),
     image: cardJazzImg,
     fallbackGradient: 'from-amber-950 via-stone-900 to-slate-950',
     fallbackRegex: /(джаз|блюз|свинг|лаунж|соул)/i
@@ -99,7 +101,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-synthwave',
     tag: 'synthwave',
     label: 'Neon Synthwave',
-    subGenre: 'Синтвейв',
+    subGenre: translate('Синтвейв'),
     image: cardSynthwaveImg,
     fallbackGradient: 'from-fuchsia-950 via-violet-950 to-slate-950',
     fallbackRegex: /(синтвейв|ретровейв|darksynth|электроника)/i
@@ -117,7 +119,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-ambient',
     tag: 'ambient',
     label: 'Ambient Space',
-    subGenre: 'Эмбиент',
+    subGenre: translate('Эмбиент'),
     image: cardAmbientImg,
     fallbackGradient: 'from-teal-950 via-slate-900 to-slate-950',
     fallbackRegex: /(эмбиент|спейс|для сна|дрон)/i
@@ -126,7 +128,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-house',
     tag: 'house',
     label: 'Deep House',
-    subGenre: 'Хаус',
+    subGenre: translate('Хаус'),
     image: cardHouseImg,
     fallbackGradient: 'from-sky-950 via-blue-950 to-slate-950',
     fallbackRegex: /(электроника|idm|синтвейв)/i
@@ -135,7 +137,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-techno',
     tag: 'techno',
     label: 'Techno Pulse',
-    subGenre: 'Техно',
+    subGenre: translate('Техно'),
     image: cardTechnoImg,
     fallbackGradient: 'from-slate-900 via-cyan-950 to-black',
     fallbackRegex: /(электроника|idm|darksynth)/i
@@ -144,7 +146,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-pop',
     tag: 'pop',
     label: 'Pop Hits',
-    subGenre: 'Поп-хиты',
+    subGenre: translate('Поп-хиты'),
     image: cardPopImg,
     fallbackGradient: 'from-rose-950 via-indigo-950 to-slate-950',
     fallbackRegex: /(инди|эклектика|рок)/i
@@ -153,7 +155,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-classical',
     tag: 'classical',
     label: 'Classic Symphony',
-    subGenre: 'Классика',
+    subGenre: translate('Классика'),
     image: cardClassicalImg,
     fallbackGradient: 'from-amber-950 via-slate-900 to-black',
     fallbackRegex: /(классика|симфони|опера|акустика)/i
@@ -162,7 +164,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-blues',
     tag: 'blues',
     label: 'Midnight Blues',
-    subGenre: 'Блюз',
+    subGenre: translate('Блюз'),
     image: cardBluesImg,
     fallbackGradient: 'from-blue-950 via-slate-950 to-black',
     fallbackRegex: /(блюз|джаз|соул)/i
@@ -171,7 +173,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-funk',
     tag: 'funk',
     label: 'Funk & Groove',
-    subGenre: 'Фанк',
+    subGenre: translate('Фанк'),
     image: cardFunkImg,
     fallbackGradient: 'from-purple-950 via-amber-950 to-slate-950',
     fallbackRegex: /(джаз|соул|даунтемпо|лаунж)/i
@@ -180,7 +182,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-reggae',
     tag: 'reggae',
     label: 'Reggae Sun',
-    subGenre: 'Регги',
+    subGenre: translate('Регги'),
     image: cardReggaeImg,
     fallbackGradient: 'from-emerald-950 via-amber-950 to-slate-950',
     fallbackRegex: /(лаунж|чиллаут|мировая)/i
@@ -189,7 +191,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-hiphop',
     tag: 'hip hop',
     label: 'Hip-Hop Flow',
-    subGenre: 'Хип-хоп',
+    subGenre: translate('Хип-хоп'),
     image: cardHiphopImg,
     fallbackGradient: 'from-rose-950 via-slate-950 to-black',
     fallbackRegex: /(чилл-хоп|битс|lo-fi)/i
@@ -198,7 +200,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-indie',
     tag: 'indie',
     label: 'Indie Waves',
-    subGenre: 'Инди',
+    subGenre: translate('Инди'),
     image: cardIndieImg,
     fallbackGradient: 'from-teal-950 via-indigo-950 to-slate-950',
     fallbackRegex: /(инди|альтернатива|рок)/i
@@ -207,7 +209,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-oldies',
     tag: 'oldies',
     label: 'Retro Gold',
-    subGenre: 'Ретро',
+    subGenre: translate('Ретро'),
     image: cardRetroImg,
     fallbackGradient: 'from-stone-900 via-amber-950 to-slate-950',
     fallbackRegex: /(60s|70s|80s|классический рок)/i
@@ -216,7 +218,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     id: 'featured-metal',
     tag: 'metal',
     label: 'Heavy Metal',
-    subGenre: 'Метал',
+    subGenre: translate('Метал'),
     image: cardMetalImg,
     fallbackGradient: 'from-red-950 via-zinc-950 to-black',
     fallbackRegex: /(рок|пост-панк|darksynth)/i
@@ -279,6 +281,8 @@ let styleOrderCache: FeaturedStyleConfig[] | null = null;
 const styleDiagnosticsCache = new Map<string, StyleDiagnosticsState>();
 
 export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) => {
+
+  const { t, isEn, lang } = useI18n();
   const {
     currentStation,
     status,
@@ -403,7 +407,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
             nextOffset: res.nextOffset
           });
           if (opts?.isRefresh) {
-            showToast(`Список «${style.label}» обновлён (${resolved.length} станций)`);
+            showToast(t(`Список «${style.label}» обновлён (${resolved.length} станций)`));
           }
         })
         .catch(() => {
@@ -583,7 +587,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
       return [...rest, style];
     });
 
-    showToast(`Стиль «${style.label}» перемещён в конец списка`);
+    showToast(t(`Стиль «${style.label}» перемещён в конец списка`));
   };
 
   const expandedStyle = expandedStyleId
@@ -600,12 +604,12 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
     : null;
 
   return (
-    <section aria-label="Рекомендуемые станции" className="px-3 sm:px-6 pt-3 sm:pt-4 pb-1">
+    <section aria-label={t("Рекомендуемые станции")} className="px-3 sm:px-6 pt-3 sm:pt-4 pb-1">
       <div className="flex items-center justify-between gap-3 mb-2.5 sm:mb-3">
         <div className="flex items-center gap-2 min-w-0">
           <Star className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-amber-400 fill-amber-400 shrink-0" />
           <h2 className="text-sm sm:text-base font-bold tracking-tight text-[var(--text)] truncate">
-            Рекомендуемые станции
+            {t("Рекомендуемые станции")}
           </h2>
           <span className="hidden sm:inline text-[11px] font-mono text-[var(--dim)]">
             ({orderedStyles.length} стилей)
@@ -617,7 +621,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
           onClick={onSeeAll}
           className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline shrink-0 cursor-pointer"
         >
-          <span>Смотреть все</span>
+          <span>{t("Смотреть все")}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -666,8 +670,8 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
               }}
               title={
                 isPlaying
-                  ? `Нажмите, чтобы поставить на паузу: ${style.label}`
-                  : `Включить стиль «${style.label}» (перетаскивайте ленту мышкой)`
+                  ? t(`Нажмите, чтобы поставить на паузу: ${style.label}`)
+                  : t(`Включить стиль «${style.label}» (перетаскивайте ленту мышкой)`)
               }
               className={`relative w-[240px] sm:w-[258px] lg:w-[calc(25%-10.5px)] lg:min-w-[235px] shrink-0 h-[142px] sm:h-[154px] rounded-2xl overflow-hidden group border transition-all duration-200 bg-gradient-to-br ${style.fallbackGradient} ${
                 activeFromStyle
@@ -715,7 +719,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                         ? 'bg-[#14F1D9] text-[#041218] border-[#14F1D9]'
                         : 'bg-black/55 hover:bg-black/80 text-white/95 border-white/20'
                     }`}
-                    title={`Показать проверенный список станций (${count})`}
+                    title={t(`Показать проверенный список станций (${count})`)}
                   >
                     {isChecking ? (
                       <Loader2 className="w-3 h-3 animate-spin text-[#14F1D9]" />
@@ -741,19 +745,19 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                       onClick={e => handleRefreshStyleStations(style, e)}
                       disabled={isChecking}
                       className="h-5 px-1.5 rounded-full bg-black/55 hover:bg-[#14F1D9] text-white/90 hover:text-[#041218] border border-white/20 hover:border-[#14F1D9] backdrop-blur-md flex items-center gap-1 text-[9.5px] font-semibold transition-all cursor-pointer disabled:opacity-60 disabled:cursor-wait"
-                      title="Обновить список из подгруженных станций на очередные 10"
-                      aria-label={`Обновить станции стиля ${style.label}`}
+                      title={t("Обновить список из подгруженных станций на очередные 10")}
+                      aria-label={t(`Обновить станции стиля ${style.label}`)}
                     >
                       <RefreshCw className={`w-2.5 h-2.5 ${isChecking ? 'animate-spin' : ''}`} />
-                      <span>Ещё</span>
+                      <span>{t("Ещё")}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={e => handleMoveStyleToEnd(style, e)}
                       className="w-5 h-5 rounded-full bg-black/55 hover:bg-[#14F1D9] text-white/90 hover:text-[#041218] border border-white/20 hover:border-[#14F1D9] backdrop-blur-md flex items-center justify-center transition-all cursor-pointer"
-                      title="Переместить данный стиль музыки в конец пула из 18 жанров"
-                      aria-label={`Переместить стиль ${style.label} в конец списка`}
+                      title={t("Переместить данный стиль музыки в конец пула из 18 жанров")}
+                      aria-label={t(`Переместить стиль ${style.label} в конец списка`)}
                     >
                       <ArrowRightToLine className="w-2.5 h-2.5" />
                     </button>
@@ -772,8 +776,8 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                     <span className="opacity-50">·</span>
                     <span className="truncate font-mono text-[10.5px] text-[#14F1D9]/90">
                       {isChecking
-                        ? `проверка ${count}/${TARGET_STATIONS_PER_STYLE}`
-                        : `${count} станций`}
+                        ? t(`проверка ${count}/${TARGET_STATIONS_PER_STYLE}`)
+                        : t(`${count} станций`)}
                     </span>
                   </div>
                 </div>
@@ -812,7 +816,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
               {expandedState.isChecking && (
                 <span className="inline-flex items-center gap-1 text-[11px] text-[var(--primary)] font-medium shrink-0">
                   <Loader2 className="w-3 h-3 animate-spin" />
-                  <span className="hidden sm:inline">проверка потока...</span>
+                  <span className="hidden sm:inline">{t("проверка потока...")}</span>
                 </span>
               )}
             </div>
@@ -823,16 +827,16 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                 onClick={e => handleRefreshStyleStations(expandedStyle, e)}
                 disabled={expandedState.isChecking}
                 className="h-7 px-2.5 rounded-full bg-[var(--surface2)] hover:bg-[var(--primary)] text-[var(--text)] hover:text-[var(--primary-ink)] border border-[var(--line)] text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-60"
-                title="Загрузить очередные 10 станций этого стиля"
+                title={t("Загрузить очередные 10 станций этого стиля")}
               >
                 <RefreshCw className={`w-3 h-3 ${expandedState.isChecking ? 'animate-spin' : ''}`} />
-                <span className="hidden sm:inline">Обновить список</span>
+                <span className="hidden sm:inline">{t("Обновить список")}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setExpandedStyleId(null)}
                 className="w-7 h-7 rounded-full flex items-center justify-center text-[var(--dim)] hover:text-[var(--text)] hover:bg-[var(--surface2)] transition-colors cursor-pointer"
-                aria-label="Скрыть список стиля"
+                aria-label={t("Скрыть список стиля")}
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -897,8 +901,8 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                       setActiveQueue(expandedState.stations);
                       playStation(st);
                     }}
-                    title={`Слушать ${st.name}`}
-                    aria-label={`Слушать ${st.name}`}
+                    title={t(`Слушать ${st.name}`)}
+                    aria-label={t(`Слушать ${st.name}`)}
                     className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-[10px] font-mono font-bold transition-colors ${
                       isStPlaying
                         ? 'bg-[var(--primary)] text-[var(--primary-ink)]'
@@ -923,7 +927,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                         <a
                           href={stationHref}
                           onClick={e => e.stopPropagation()}
-                          title={`${st.name} — страница станции`}
+                          title={t(`${st.name} — страница станции`)}
                           className={`text-xs font-semibold truncate hover:underline ${
                             isStActive ? 'text-[var(--primary)]' : 'text-[var(--text)] hover:text-[var(--primary)]'
                           }`}
@@ -945,8 +949,8 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={e => e.stopPropagation()}
-                          title="Официальный сайт станции"
-                          aria-label={`Официальный сайт ${st.name}`}
+                          title={t("Официальный сайт станции")}
+                          aria-label={t(`Официальный сайт ${st.name}`)}
                           className="text-[var(--dim)] hover:text-[var(--primary)] shrink-0 opacity-65 hover:opacity-100"
                         >
                           <ExternalLink className="w-2.5 h-2.5" />
@@ -971,9 +975,9 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                       ) : null}
                     </div>
                     <div className="text-[10px] text-[var(--dim)] truncate flex items-center gap-1 mt-0.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title="Поток подтверждён" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title={t("Поток подтверждён")} />
                       <span className="font-mono tabular-nums">
-                        {st.bitrate > 0 ? `${st.bitrate} kbps` : 'Поток OK'}
+                        {st.bitrate > 0 ? `${st.bitrate} kbps` : t('Поток OK')}
                       </span>
                       {countryLabel && (
                         <>
@@ -999,8 +1003,8 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                         ? 'text-amber-400 hover:text-amber-300 bg-amber-400/15'
                         : 'text-[var(--dim)] hover:text-[var(--text)] opacity-60 group-hover:opacity-100 hover:bg-[var(--surface3)]'
                     }`}
-                    title={isFav ? 'Удалить из избранного' : 'Добавить в избранное'}
-                    aria-label={isFav ? 'Удалить из избранного' : 'Добавить в избранное'}
+                    title={isFav ? t('Удалить из избранного') : t('Добавить в избранное')}
+                    aria-label={isFav ? t('Удалить из избранного') : t('Добавить в избранное')}
                   >
                     <Star className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
                   </button>
