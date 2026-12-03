@@ -70,7 +70,7 @@ footer.site a:hover{color:var(--accent)}
 const BODY = `
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/en/"><img class="logo-mark" src="/logo-44.png" srcset="/logo-44@2x.png 2x, /logo-44@3x.png 3x" alt="" width="40" height="40" />Float Radio</a>
+    <a class="logo" href="/?lang=en" aria-label="Float Radio — open the player"><img class="logo-mark" src="/logo-44.png" srcset="/logo-44@2x.png 2x, /logo-44@3x.png 3x" alt="" width="40" height="40" />Float Radio</a>
     <div class="head-right">
       <a class="lang" href="${RU_PATH}" hreflang="ru" lang="ru">RU</a>
       <a class="btn btn-primary" href="/?lang=en">Open player</a>
