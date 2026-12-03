@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n';
+import { localizeGenreList } from '../utils/localize';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -248,7 +249,7 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
                 ? t('Подключение к потоку...')
                 : track
                 ? `${track.artist} — ${track.title}`
-                : currentStation.genre || t('Прямой эфир')}
+                : localizeGenreList(currentStation.genre, isEn) || t('Прямой эфир')}
             </p>
           </div>
 

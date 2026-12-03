@@ -40,6 +40,7 @@ import { useRadio } from '../context/RadioContext';
 import { searchStations, verifyStationsProgressive } from '../services/radioApi';
 import { Station } from '../types';
 import { getCountryFlag, getEnglishTagFromRussian, BUILTIN_STATIONS } from '../data/builtinStations';
+import { localizeGenreList, localizeCountryName } from '../utils/localize';
 import { PLAYER_MOODS } from '../data/playerMoods';
 import { GenreIcon } from './GenreIcon';
 import { AudioEqualizer, EQUALIZER_STYLES, EqualizerStyleIcon } from './AudioEqualizer';
@@ -634,13 +635,13 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
     }
     const controller = new AbortController();
     setStationDescription(null);
-    fetchAiStationDescription(currentStation, controller.signal).then(desc => {
+    fetchAiStationDescription(currentStation, isEn ? 'en' : 'ru', controller.signal).then(desc => {
       if (!controller.signal.aborted && desc) {
         setStationDescription(desc);
       }
     });
     return () => controller.abort();
-  }, [currentStation?.url]);
+  }, [currentStation?.url, isEn]);
 
   // Optional track info via user's AI proxy (degrades silently if unavailable)
   useEffect(() => {
@@ -650,13 +651,13 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
     }
     const controller = new AbortController();
     setTrackAiInfo(null);
-    fetchAiTrackInfo(track, currentStation, controller.signal).then(info => {
+    fetchAiTrackInfo(track, currentStation, isEn ? 'en' : 'ru', controller.signal).then(info => {
       if (!controller.signal.aborted && info) {
         setTrackAiInfo(info);
       }
     });
     return () => controller.abort();
-  }, [currentTrackKey]);
+  }, [currentTrackKey, isEn]);
 
   const handleToggleTrackLike = async () => {
     if (!track || !hasDetectedSong || likingTrack) return;
@@ -1067,13 +1068,17 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
 
                   <div className="flex items-center gap-1.5 text-xs text-[var(--dim)] mt-1 truncate">
                     <GenreIcon genre={genreTagForIcon} className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
-                    <span className="truncate">{currentStation?.genre || t('Прямой эфир')}</span>
+                    <span className="truncate">
+                      {localizeGenreList(currentStation?.genre, isEn) || t('Прямой эфир')}
+                    </span>
                     {currentStation?.country && (
                       <>
                         <span className="opacity-45">·</span>
                         <span className="shrink-0" title={currentStation.countryName || currentStation.country}>
                           {getCountryFlag(currentStation.country)}{' '}
-                          <span className="hidden sm:inline">{currentStation.countryName || currentStation.country}</span>
+                          <span className="hidden sm:inline">
+                            {localizeCountryName(currentStation, isEn)}
+                          </span>
                         </span>
                       </>
                     )}
@@ -1811,7 +1816,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                             )}
                           </div>
                           <div className="text-[10.5px] text-[var(--dim)] truncate">
-                            {st.genre || t('Прямой эфир')}
+                            {localizeGenreList(st.genre, isEn) || t('Прямой эфир')}
                             {st.bitrate > 0 ? ` · ${st.bitrate} kbps` : ''}
                           </div>
                         </div>
@@ -1868,7 +1873,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           {st.name}
                         </div>
                         <div className="text-[10px] text-[var(--dim)] truncate leading-tight">
-                          {st.genre || t('Прямой эфир')}
+                          {localizeGenreList(st.genre, isEn) || t('Прямой эфир')}
                         </div>
                       </div>
                     );

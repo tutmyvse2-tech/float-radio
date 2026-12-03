@@ -9,6 +9,7 @@ import { Star, Loader2, Signal, Play, Pause, Radio, RefreshCw, ExternalLink } fr
 import { Station } from '../types';
 import { useRadio } from '../context/RadioContext';
 import { getCountryFlag } from '../data/builtinStations';
+import { localizeGenreList } from '../utils/localize';
 import { getStationSeoHref, getStationPlayHref, getSafeHomepageUrl } from '../utils/stationSlug';
 
 export type StationStreamStatus = 'checking' | 'ok' | 'offline';
@@ -283,7 +284,7 @@ export const StationList: React.FC<StationListProps> = ({
                     )}
                   </div>
                   <div className="text-xs text-[var(--dim)] truncate flex items-center gap-1.5 mt-0.5">
-                    <span className="truncate">{st.genre || t('Прямой эфир')}</span>
+                    <span className="truncate">{localizeGenreList(st.genre, isEn) || t('Прямой эфир')}</span>
                     {streamStatus === 'offline' ? (
                       <>
                         <span className="opacity-45">·</span>

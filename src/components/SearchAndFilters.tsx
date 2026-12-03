@@ -7,7 +7,7 @@ import { useI18n } from '../i18n';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Search, Globe, Music2, X, Star, Check, Trash2, ChevronDown } from 'lucide-react';
 import { CountryItem, GenreItem, SourceTab } from '../types';
-import { getTagRussianLabel } from '../data/builtinStations';
+import { localizeCountryItem, localizeGenreLabel } from '../utils/localize';
 import { useRadio } from '../context/RadioContext';
 import { GenreIcon } from './GenreIcon';
 import heroRadioImg from '../assets/images/hero_radio_listener_1795785327290.jpg';
@@ -178,7 +178,11 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
     const q = genreSearch.trim().toLowerCase();
     const matches = genres.filter(g => {
       if (!q) return true;
-      return g.tag.includes(q) || g.nameRu.toLowerCase().includes(q);
+      return (
+        g.tag.includes(q) ||
+        g.nameRu.toLowerCase().includes(q) ||
+        localizeGenreLabel(g.tag, true).toLowerCase().includes(q)
+      );
     });
 
     const favs = matches.filter(g => favoriteGenreTags.includes(g.tag));
@@ -284,7 +288,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                   {selectedCountry ? (
                     <>
                       <span className="text-sm">{selectedCountry.flag}</span>
-                      <span className="truncate">{selectedCountry.nameRu}</span>
+                      <span className="truncate">{localizeCountryItem(selectedCountry, isEn)}</span>
                     </>
                   ) : (
                     <>
@@ -362,7 +366,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                           >
                             <span className="flex items-center gap-2 truncate">
                               <span>{c.flag}</span>
-                              <span className="truncate">{c.nameRu}</span>
+                              <span className="truncate">{localizeCountryItem(c, isEn)}</span>
                             </span>
                             <div className="flex items-center gap-1.5 shrink-0">
                               <span className="text-[10px] text-[var(--dim)]">{c.stationCount}</span>
@@ -397,7 +401,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                       >
                         <span className="flex items-center gap-2 truncate">
                           <span>{c.flag}</span>
-                          <span className="truncate">{c.nameRu}</span>
+                          <span className="truncate">{localizeCountryItem(c, isEn)}</span>
                         </span>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <span className="text-[10px] text-[var(--dim)]">{c.stationCount}</span>
@@ -432,7 +436,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                 <div className="flex items-center gap-1.5 sm:gap-2 truncate">
                   <Music2 className={`w-3.5 h-3.5 shrink-0 ${selectedGenre ? 'text-[#041218]' : 'text-[#14F1D9]'}`} />
                   <span className="truncate">
-                    {selectedGenre ? getTagRussianLabel(selectedGenre) : t('Все жанры')}
+                    {selectedGenre ? localizeGenreLabel(selectedGenre, isEn) : t('Все жанры')}
                   </span>
                 </div>
                 {selectedGenre ? (
@@ -500,7 +504,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                                 : 'hover:bg-[var(--surface2)] text-[var(--text)]'
                             }`}
                           >
-                            <span className="truncate">{g.nameRu}</span>
+                            <span className="truncate">{localizeGenreLabel(g.tag, isEn)}</span>
                             <div className="flex items-center gap-1.5 shrink-0">
                               <span className="text-[10px] text-[var(--dim)] tabular-nums">{g.count}</span>
                               <span
@@ -533,7 +537,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                             : 'hover:bg-[var(--surface2)] text-[var(--text)]'
                         }`}
                       >
-                        <span className="truncate">{g.nameRu}</span>
+                        <span className="truncate">{localizeGenreLabel(g.tag, isEn)}</span>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <span className="text-[10px] text-[var(--dim)] tabular-nums">{g.count}</span>
                           <span
@@ -647,7 +651,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                         ? 'bg-[var(--primary)] text-[var(--primary-ink)] border-[var(--primary)] shadow-[0_0_14px_var(--primary-glow)]'
                         : 'bg-[var(--surface)] text-[var(--text)] border-[var(--line)] hover:border-[var(--primary-line)]'
                     }`}
-                    title={t(`Фильтр по жанру: ${getTagRussianLabel(tag)}`)}
+                    title={t(`Фильтр по жанру: ${localizeGenreLabel(tag, isEn)}`)}
                   >
                     <GenreIcon
                       genre={tag}
@@ -655,7 +659,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                         isSelected ? 'text-[var(--primary-ink)]' : 'text-[var(--primary)]'
                       }`}
                     />
-                    <span>{getTagRussianLabel(tag)}</span>
+                    <span>{localizeGenreLabel(tag, isEn)}</span>
                     <button
                       type="button"
                       onClick={e => toggleFavoriteGenre(tag, e)}

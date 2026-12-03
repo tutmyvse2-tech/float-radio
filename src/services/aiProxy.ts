@@ -20,8 +20,10 @@ export interface AiRecommendResult {
 }
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-const TRACK_CACHE_PREFIX = 'float_ai_track_v1:';
-const STATION_CACHE_PREFIX = 'float_ai_station_v1:';
+const TRACK_CACHE_PREFIX = 'float_ai_track_v2:';
+const STATION_CACHE_PREFIX = 'float_ai_station_v2:';
+
+const CYRILLIC_RE = /[А-Яа-яЁё]/;
 
 const trackInfoCache = new Map<string, AiTrackInfoResult | null>();
 const stationDescCache = new Map<string, string | null>();
@@ -125,13 +127,14 @@ function extractTextField(obj: Record<string, unknown>, keys: string[]): string 
 export async function fetchAiTrackInfo(
   track: TrackMetadata,
   station?: Station | null,
+  lang: 'ru' | 'en' = 'ru',
   signal?: AbortSignal
 ): Promise<AiTrackInfoResult | null> {
   const artist = (track.artist || '').trim();
   const title = (track.title || '').trim();
   if (!title) return null;
 
-  const cacheKey = `${artist.toLowerCase()}::${title.toLowerCase()}`;
+  const cacheKey = `${lang}:${artist.toLowerCase()}::${title.toLowerCase()}`;
   if (trackInfoCache.has(cacheKey)) {
     return trackInfoCache.get(cacheKey) || null;
   }
@@ -147,7 +150,8 @@ export async function fetchAiTrackInfo(
     '/api/ai/track-info',
     {
       station: station?.name || '',
-      track: rawTrack
+      track: rawTrack,
+      lang
     },
     { signal, timeoutMs: 6000 }
   );
@@ -157,8 +161,9 @@ export async function fetchAiTrackInfo(
   }
 
   const summary = extractTextField(data, [
-    'description_ru',
+    'description',
     'summary',
+    'description_ru',
     'info',
     'description',
     'text',
@@ -169,12 +174,15 @@ export async function fetchAiTrackInfo(
   const year = extractTextField(data, ['year', 'releaseYear']);
   const genre = extractTextField(data, ['genre', 'style']);
 
-  if (!summary && !album && !year && !genre) {
+  const safeSummary =
+    summary && lang === 'en' && CYRILLIC_RE.test(summary) ? '' : summary;
+
+  if (!safeSummary && !album && !year && !genre) {
     return null;
   }
 
   const result: AiTrackInfoResult = {
-    summary,
+    summary: safeSummary,
     ...(album ? { album } : {}),
     ...(year ? { year } : {}),
     ...(genre ? { genre } : {})
@@ -186,9 +194,10 @@ export async function fetchAiTrackInfo(
 
 export async function fetchAiStationDescription(
   station: Station,
+  lang: 'ru' | 'en' = 'ru',
   signal?: AbortSignal
 ): Promise<string | null> {
-  const cacheKey = station.url || station.id;
+  const cacheKey = `${lang}:${station.url || station.id}`;
   if (!cacheKey) return null;
   if (stationDescCache.has(cacheKey)) {
     return stationDescCache.get(cacheKey) || null;
@@ -200,13 +209,14 @@ export async function fetchAiStationDescription(
     return stored;
   }
 
+  // `language` is reused by the proxy as the output language (ru/en)
   const data = await postAiProxy(
     '/api/ai/describe-station',
     {
       name: station.name,
       tags: station.genre || '',
       country: station.countryName || station.country || '',
-      language: ''
+      language: lang
     },
     { signal, timeoutMs: 6000 }
   );
@@ -216,14 +226,18 @@ export async function fetchAiStationDescription(
   }
 
   const description = extractTextField(data, [
-    'description_ru',
-    'short_ru',
     'description',
     'summary',
     'info',
     'text',
-    'result'
+    'result',
+    'description_ru',
+    'short_ru'
   ]);
+  if (description && lang === 'en' && CYRILLIC_RE.test(description)) {
+    // Proxy answered in Russian — do not show a Russian sentence in the English UI
+    return null;
+  }
   const resolved = description || null;
   if (resolved) {
     stationDescCache.set(cacheKey, resolved);

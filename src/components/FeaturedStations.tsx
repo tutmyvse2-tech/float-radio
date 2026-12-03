@@ -21,6 +21,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { BUILTIN_STATIONS, getCountryFlag } from '../data/builtinStations';
+import { localizeCountryName } from '../utils/localize';
 import { fetchVerifiedStationsByGenre, isHttpsUrl } from '../services/radioApi';
 import { useRadio } from '../context/RadioContext';
 import { Station } from '../types';
