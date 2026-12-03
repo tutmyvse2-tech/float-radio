@@ -1976,7 +1976,9 @@ async function main() {
     const candidates = genrePools[slug] || [];
     const top10 = dedupeStations([...curated.slice(0, 2), ...candidates, ...curated], 10);
 
-    const canonical = `${SITE}/genre/${encodeURIComponent(slug)}`;
+    // canonical со слэшем: Cloudflare Pages отдаёт /genre/jazz → 308 → /genre/jazz/,
+    // и canonical без слэша указывал бы на редирект (для Google это ошибка).
+    const canonical = `${SITE}/genre/${encodeURIComponent(slug)}/`;
     const title = `${gInfo.title} — слушать бесплатно | Float Radio`;
     const relatedCountries = cfg.relatedCountries.filter((c) => countryCodes.includes(c));
     const finalCountries = relatedCountries.length === 3 ? relatedCountries : countryCodes.slice(0, 3);
@@ -2086,7 +2088,7 @@ async function main() {
     const top10 = dedupeStations(pool, 10);
     if (top10.length === 0) zeroStationCountries.push(cc);
     batchCountryStats.push(`${cc}:${top10.length}`);
-    const canonical = `${SITE}/country/${cc}`;
+    const canonical = `${SITE}/country/${cc}/`;
     const title = `Радио ${cInfo.genitive} онлайн — слушать бесплатно | Float Radio`;
     const flag = getFlag(cc);
 
@@ -2209,7 +2211,7 @@ async function main() {
     const heroImage = gMeta?.img || "/seo-assets/hero-radio.jpg";
 
     const content = buildStationProseAndFaq(station, primaryGenre, countryCodes);
-    const canonical = `${SITE}/station/${slug}`;
+    const canonical = `${SITE}/station/${slug}/`;
 
     // Подбираем 10 похожих станций: сначала из топ-100 того же жанра/страны (со статическими страницами), затем из пулов
     const sameGenreTop100 = primaryGenre
