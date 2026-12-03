@@ -129,6 +129,7 @@ if (stationSlugs.length > 0) {
 // чтобы sitemap собирался даже если /en/ ещё не сгенерирован на диске.
 const EN_SITEMAP = [
   "/en/",
+  "/en/about/",
   ...["us", "gb", "au", "ca", "nz", "ie"].map((cc) => `/en/country/${cc}/`),
   ...["jazz", "rock", "electronic", "lofi", "classical", "country", "indie", "oldies"].map(
     (g) => `/en/genre/${g}/`

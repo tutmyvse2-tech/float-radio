@@ -45,7 +45,14 @@ const GENRES = JSON.parse(
 
 /* ─────────────────────────── шапка / подвал ─────────────────────────── */
 
-const head = ({ title, description, canonical, robots = 'index, follow', extraLd = '' }) => `<!doctype html>
+const head = ({
+  title,
+  description,
+  canonical,
+  robots = 'index, follow',
+  extraLd = '',
+  alternates = '',
+}) => `<!doctype html>
 <html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
@@ -55,6 +62,7 @@ const head = ({ title, description, canonical, robots = 'index, follow', extraLd
 <meta name="description" content="${description}" />
 ${robots === 'noindex' ? '<meta name="robots" content="noindex, follow" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />'}
 <link rel="canonical" href="${canonical}" />
+${alternates}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="${SITE_NAME}" />
 <meta property="og:locale" content="ru_RU" />
@@ -143,7 +151,11 @@ figure.shot figcaption{color:var(--muted);font-size:13px;margin-top:10px;text-al
 <header class="site">
   <div class="wrap">
     <a class="logo" href="/"><img class="logo-mark" src="/logo-44.png" srcset="/logo-44@2x.png 2x, /logo-44@3x.png 3x" alt="" width="40" height="40" />Float Radio</a>
-    <a class="btn btn-primary" href="/">Открыть плеер</a>
+    <span style="display:inline-flex;align-items:center;gap:8px">
+      <a class="lang" href="/en/about/" hreflang="en" lang="en"
+         style="font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px">EN</a>
+      <a class="btn btn-primary" href="/">Открыть плеер</a>
+    </span>
   </div>
 </header>
 `;
@@ -154,6 +166,7 @@ const footer = () => `
     <span>© ${new Date().getFullYear()} Float Radio — интернет-радио плавающим окном</span>
     <span>
       <a href="/about/">О проекте</a> ·
+      <a href="/en/about/" hreflang="en" lang="en">About (EN)</a> ·
       <a href="/genre/pop/">Жанры</a> ·
       <a href="/country/ru/">Страны</a> ·
       <a href="/">Плеер</a>
@@ -403,6 +416,12 @@ writePage(
     description: ABOUT_DESC,
     canonical: `${SITE}/about/`,
     extraLd: aboutLd,
+    // Английская версия той же страницы — /en/about/ (её пишет
+    // generate-en-about.mjs). Без этих тегов Google считал страницы
+    // дублями, а переключатель языка вёл на главную.
+    alternates: `<link rel="alternate" hreflang="ru" href="${SITE}/about/" />
+<link rel="alternate" hreflang="en" href="${SITE}/en/about/" />
+<link rel="alternate" hreflang="x-default" href="${SITE}/about/" />`,
   }) + aboutBody + footer()
 );
 

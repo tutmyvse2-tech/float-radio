@@ -117,8 +117,8 @@ export const SiteFooter: React.FC = () => {
             {t('Бесплатное интернет-радио с плавающим окном поверх других программ. Тысячи станций мира, без регистрации и рекламы в эфире.')}
           </p>
           <div className="flex flex-col gap-1.5">
-            <a href="/about/" className={linkCls}>{t("О проекте")}</a>
-            <a href="/m3u/" className={linkCls}>{t("Свои M3U-плейлисты")}</a>
+            <a href={isEn ? '/en/about/' : '/about/'} className={linkCls}>{t("О проекте")}</a>
+            <a href={isEn ? '/?lang=en' : '/'} className={linkCls}>{t("Свои M3U-плейлисты")}</a>
             <a href="/sitemap.xml" className={linkCls}>{t("Карта сайта")}</a>
           </div>
         </div>
@@ -177,13 +177,13 @@ export const SiteFooter: React.FC = () => {
         </p>
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="/about/"
+            href={isEn ? '/en/about/#contacts' : '/about/#contacts'}
             className="text-[11px] text-[var(--dim)] hover:text-[var(--primary)] transition-colors"
           >
             {t("Контакты")}
           </a>
           <a
-            href="/about/#dmca"
+            href={isEn ? '/en/about/#dmca' : '/about/#dmca'}
             className="text-[11px] text-[var(--dim)] hover:text-[var(--primary)] transition-colors"
           >
             DMCA

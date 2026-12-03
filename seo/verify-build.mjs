@@ -7,23 +7,52 @@ const fail = (msg) => { console.error("✗ " + msg); failed++; };
 const ok = (msg) => console.log("✓ " + msg);
 
 // 1. Обязательные файлы
-for (const f of ["public/404.html", "public/en/404.html", "public/en/404/index.html", "public/sitemap.xml", "public/_station-slugs.json"]) {
+for (const f of ["public/404.html", "public/en/404.html", "public/sitemap.xml", "public/_station-slugs.json"]) {
   existsSync(f) ? ok(f) : fail(`нет файла ${f}`);
 }
 
-// 2. Адреса, которые Cloudflare отдаёт как файл на скачивание:
-//    расширение после последнего сегмента у страницы быть не должно.
-const html = readFileSync("public/404.html", "utf8");
-const langHrefs = [...html.matchAll(/class="lang" href="([^"]+)"/g)].map((m) => m[1]);
-for (const h of langHrefs) {
-  if (/\.[a-z0-9]{2,5}$/i.test(h.split("?")[0])) {
-    fail(`ссылка переключения языка указывает на файл с расширением: ${h} — браузер предложит сохранить`);
+// 2. Главная ловушка Cloudflare Pages: файл БЕЗ расширения отдаётся как
+//    application/octet-stream, и браузер предлагает его скачать вместо того,
+//    чтобы показать страницу. Так было с public/en/404 — из-за него кнопка EN
+//    на 404 открывала диалог сохранения. Проверяем, что таких файлов нет.
+if (existsSync("public/en/404")) {
+  fail("есть public/en/404 без расширения — Cloudflare отдаст его как octet-stream (скачивание)");
+} else {
+  ok("нет файлов без расширения (/en/404 убран)");
+}
+
+// 3. 404 не должна ссылаться на /en/404/ и не должна редиректить на неё.
+{
+  const html = readFileSync("public/404.html", "utf8");
+  if (html.includes("/en/404/")) {
+    fail("в public/404.html осталась ссылка/редирект на /en/404/");
   } else {
-    ok(`переключатель языка: ${h}`);
+    ok("404 без ссылок на /en/404/");
+  }
+  if (!html.includes("data-ru") || !html.includes("data-en")) {
+    fail("в 404 нет двуязычных блоков (data-ru / data-en)");
+  } else {
+    ok("404 двуязычная в одном файле");
   }
 }
 
-// 3. Страницы станций: их должно быть столько же, сколько в карте слагов
+// 4. Ссылки переключения языка не должны вести на файл без расширения.
+for (const page of ["public/404.html", "public/en/404.html"]) {
+  if (!existsSync(page)) continue;
+  const html = readFileSync(page, "utf8");
+  const langHrefs = [...html.matchAll(/class="lang"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+  for (const h of langHrefs) {
+    const clean = h.split("?")[0];
+    const last = clean.split("/").filter(Boolean).pop() || "";
+    if (!/\./.test(last)) {
+      fail(`${page}: переключатель языка ведёт на ${h} — файл без расширения скачается`);
+    } else {
+      ok(`${page}: переключатель языка → ${h}`);
+    }
+  }
+}
+
+// 5. Страницы станций: их должно быть столько же, сколько в карте слагов
 let count = 0;
 if (existsSync("public/station")) count = readdirSync("public/station").length;
 count > 100 ? ok(`страниц станций: ${count}`) : fail(`страниц станций слишком мало: ${count}`);
@@ -33,12 +62,25 @@ if (existsSync("public/en/station") && readdirSync("public/en/station").length !
   ok("ru/en страницы станций совпадают по количеству");
 }
 
-// 4. Битые «...»-заглушки в разметке (были в index.html)
+// 6. Битые «...»-заглушки в разметке (были в index.html)
 const index = readFileSync("index.html", "utf8");
 if (/^\s*\.\.\.\s*$/m.test(index)) fail("в index.html осталась строка-заглушка ...");
 else ok("index.html без заглушек");
 
-// 5. Ссылки на станции в статической главной должны вести на существующие файлы.
+// 7. Английские статические страницы: /en/about/ (Contacts, DMCA).
+//    Раньше кнопки в подвале английской версии вели на русскую /about/.
+if (existsSync("public/en/about/index.html")) {
+  const enAbout = readFileSync("public/en/about/index.html", "utf8");
+  if (!/id="dmca"/.test(enAbout) || !/id="contacts"/.test(enAbout)) {
+    fail("в /en/about/ нет якорей #contacts или #dmca");
+  } else {
+    ok("/en/about/ на месте (Contacts + DMCA)");
+  }
+} else {
+  fail("нет public/en/about/index.html — Contacts/DMCA в EN ведут на русскую страницу");
+}
+
+// 8. Ссылки на станции в статической главной должны вести на существующие файлы.
 //    Раньше слаг «самодельный» (<slug>-<id8>) не совпадал с картой
 //    _station-slugs.json — карточки вели на 404.
 try {

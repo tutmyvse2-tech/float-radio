@@ -17,7 +17,7 @@
 //  4. public/404.html — русская страница; public/en/404.html — английская.
 //     Cloudflare Pages отдаёт их с кодом 404, поэтому «ложных» адресов нет.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 
 const SITE = "https://float-radio.com";
@@ -362,7 +362,24 @@ function renderStation(s, slugs, related, T) {
 <meta name="twitter:title" content="${esc(title)}" />
 <meta name="twitter:description" content="${esc(description)}" />
 <meta name="twitter:image" content="${SITE}/og-image-v2.jpg" />
-<script>try{localStorage.setItem("fr_lang","${T.lang}")}catch(e){}</script>
+<script>
+// Язык страницы всегда фиксируем в localStorage — иначе плеер откроется
+// на языке, выбранном когда-то раньше.
+try{localStorage.setItem("fr_lang","${T.lang}")}catch(e){}
+// Переключатель языка: без ".html" Cloudflare отдаёт 308 на адрес без
+// расширения, и браузер предлагал СОХРАНИТЬ файл вместо перехода.
+// Поэтому ведём на каталог с index.html — он отдаётся сразу.
+(function(){
+  try{
+    var links = document.querySelectorAll('a.lang');
+    for (var i=0;i<links.length;i++){
+      var a = links[i], h = a.getAttribute('href') || '';
+      if (h.indexOf('/404') !== -1) continue;
+      if (h.charAt(h.length-1) !== '/') a.setAttribute('href', h + '/');
+    }
+  }catch(e){}
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -462,21 +479,111 @@ function extraSection(s, related, T, slugsMap) {
 function render404(T) {
   const isEn = T.lang === "en";
   const prefix = isEn ? "/en" : "";
-  const genres = isEn
-    ? [["jazz", "Jazz"], ["rock", "Rock"], ["electronic", "Electronic"], ["lofi", "Lo-Fi"], ["classical", "Classical"], ["country", "Country"], ["indie", "Indie"], ["oldies", "Oldies"]]
-    : [["pop", "Поп"], ["rock", "Рок"], ["jazz", "Джаз"], ["electronic", "Электроника"], ["chillout", "Chillout"], ["classical", "Классика"], ["hip-hop", "Хип-хоп"], ["dance", "Танцевальная"], ["lounge", "Лаунж"], ["blues", "Блюз"], ["reggae", "Регги"], ["ambient", "Эмбиент"]];
-  const countries = isEn
-    ? [["us", "United States"], ["gb", "United Kingdom"], ["au", "Australia"], ["ca", "Canada"], ["nz", "New Zealand"], ["ie", "Ireland"]]
-    : [["by", "Беларусь"], ["ru", "Россия"], ["de", "Германия"], ["us", "США"], ["fr", "Франция"], ["gb", "Великобритания"], ["ua", "Украина"], ["pl", "Польша"]];
+  // Канонический адрес — реально существующий файл:
+  //   /404.html (RU) и /en/404.html (EN).
+  // Раньше при английском адресе в canonical подставлялся /en/404.html,
+  // которого сборка не создаёт, и Cloudflare отдавал на этот адрес файл
+  // /en/404 БЕЗ расширения — как application/octet-stream. Отсюда и
+  // «браузер предлагает скачать страницу».
+  const canonical = `${SITE}${isEn ? "/en" : ""}/404.html`;
 
-  const title = isEn ? "Page not found — Float Radio" : "Страница не найдена — Float Radio";
+  const title = isEn
+    ? "Page not found — Float Radio"
+    : "Страница не найдена — Float Radio";
   const desc = isEn
     ? "This page does not exist. Search for a station by name, genre or country — or go back to the Float Radio player."
     : "Такой страницы нет. Найдите радиостанцию по названию, жанру или стране — или вернитесь в плеер Float Radio.";
-  const canonical = `${SITE}${prefix}/404.html`;
+
+  const ruBlock = `
+  <div data-ru${isEn ? ' style="display:none"' : ""}>
+    <h1>Такой страницы нет</h1>
+    <p class="lead">Возможно, ссылка устарела или в адресе опечатка. Ищите по названию станции, жанру или стране.</p>
+    <form class="search" action="/" method="get" role="search">
+      <input type="search" name="q" placeholder="Название станции, жанр или страна…" aria-label="Поиск радиостанции" />
+      <button type="submit">Найти</button>
+    </form>
+    <h2>Популярные жанры</h2>
+    <div class="chips">
+      ${[["pop","Поп"],["rock","Рок"],["jazz","Джаз"],["electronic","Электроника"],["chillout","Chillout"],["classical","Классика"],["hip-hop","Хип-хоп"],["dance","Танцевальная"],["lounge","Лаунж"],["blues","Блюз"],["reggae","Регги"],["ambient","Эмбиент"]]
+        .map(([slug, label]) => `<a class="chip" href="/genre/${encodeURIComponent(slug)}/">${esc(label)}</a>`)
+        .join("\n      ")}
+    </div>
+    <h2>Популярные страны</h2>
+    <div class="chips">
+      ${[["by","Беларусь"],["ru","Россия"],["de","Германия"],["us","США"],["fr","Франция"],["gb","Великобритания"],["ua","Украина"],["pl","Польша"]]
+        .map(([cc, label]) => `<a class="chip" href="/country/${cc}/">${esc(label)}</a>`)
+        .join("\n      ")}
+    </div>
+    <h2>Полезное</h2>
+    <p>
+      <a href="/">Открыть плеер</a> ·
+      <a href="/about/">О проекте</a> ·
+      <a href="/sitemap.xml">Карта сайта</a>
+    </p>
+  </div>`;
+
+  const enBlock = `
+  <div data-en${isEn ? "" : ' style="display:none"'}>
+    <h1>This page does not exist</h1>
+    <p class="lead">The link may be outdated, or there is a typo in the address. Search by station name, genre or country.</p>
+    <form class="search" action="/en/" method="get" role="search">
+      <input type="search" name="q" placeholder="Station name, genre or country…" aria-label="Search for a station" />
+      <button type="submit">Search</button>
+    </form>
+    <h2>Popular genres</h2>
+    <div class="chips">
+      ${[["jazz","Jazz"],["rock","Rock"],["electronic","Electronic"],["lofi","Lo-Fi"],["classical","Classical"],["country","Country"],["indie","Indie"],["oldies","Oldies"]]
+        .map(([slug, label]) => `<a class="chip" href="/en/genre/${encodeURIComponent(slug)}/">${esc(label)}</a>`)
+        .join("\n      ")}
+    </div>
+    <h2>Popular countries</h2>
+    <div class="chips">
+      ${[["us","United States"],["gb","United Kingdom"],["au","Australia"],["ca","Canada"],["nz","New Zealand"],["ie","Ireland"]]
+        .map(([cc, label]) => `<a class="chip" href="/en/country/${cc}/">${esc(label)}</a>`)
+        .join("\n      ")}
+    </div>
+    <h2>Useful links</h2>
+    <p>
+      <a href="/?lang=en">Open player</a> ·
+      <a href="/en/about/">About</a> ·
+      <a href="/sitemap.xml">Sitemap</a>
+    </p>
+  </div>`;
+
+  // Переключатель языка меняет только текст на этой же странице (?lang=ru / ?lang=en).
+  // Никаких переходов на /en/404/ — такого файла с расширением не существует,
+  // и Cloudflare отдавал его как octet-stream (скачивание вместо показа).
+  const langSwitch = `
+<script>
+  (function(){
+    try{
+      var p = location.pathname;
+      var q = new URLSearchParams(location.search).get("lang");
+      var stored = null; try{ stored = localStorage.getItem("fr_lang"); }catch(e){}
+      var en = q ? q === "en" : (p.indexOf("/en/") === 0 || stored === "en");
+      var ruBlock = document.querySelector("[data-ru]");
+      var enBlock = document.querySelector("[data-en]");
+      if (ruBlock) ruBlock.style.display = en ? "none" : "";
+      if (enBlock) enBlock.style.display = en ? "" : "none";
+      document.documentElement.setAttribute("lang", en ? "en" : "ru");
+      document.title = en ? "Page not found — Float Radio" : "Страница не найдена — Float Radio";
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute("content", en
+        ? "This page does not exist. Search for a station by name, genre or country — or go back to the Float Radio player."
+        : "Такой страницы нет. Найдите радиостанцию по названию, жанру или стране — или вернитесь в плеер Float Radio.");
+      var link = document.querySelector("[data-lang-switch]");
+      if (link) {
+        link.setAttribute("href", en ? "/404.html?lang=ru" : "/404.html?lang=en");
+        link.setAttribute("hreflang", en ? "ru" : "en");
+        link.textContent = en ? "RU" : "EN";
+      }
+      try{ localStorage.setItem("fr_lang", en ? "en" : "ru"); }catch(e){}
+    }catch(err){}
+  })();
+</script>`;
 
   return `<!doctype html>
-<html lang="${T.lang}" data-theme="dark">
+<html lang="${isEn ? "en" : "ru"}" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -497,14 +604,6 @@ function render404(T) {
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-${isEn ? "" : `<script>
-  // Cloudflare отдаёт один 404.html на всё: если адрес английский
-  // (/en/…) или гость уже выбрал английский — показываем английскую 404.
-  (function(){try{
-    var en = location.pathname.indexOf("/en/") === 0 || localStorage.getItem("fr_lang") === "en";
-    if (en) location.replace("/en/404");
-  }catch(e){}})();
-</script>`}
 <style>
 ${CSS}
 .err{font-size:clamp(64px,14vw,120px);font-weight:800;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:2px #14F1D9;margin:8px 0 0}
@@ -522,7 +621,9 @@ ${CSS}
       <span>Float <span class="brand-accent">Radio</span></span>
     </a>
     <div class="head-right">
-      <a class="lang" href="${isEn ? "/404" : "/en/404"}" hreflang="${isEn ? "ru" : "en"}">${isEn ? "RU" : "EN"}</a>
+      <a class="lang" href="${isEn ? "/404.html?lang=ru" : "/404.html?lang=en"}"
+         hreflang="${isEn ? "ru" : "en"}"
+         data-lang-switch="${isEn ? "ru" : "en"}">${isEn ? "RU" : "EN"}</a>
       <a class="btn-open" href="${prefix || ""}/?lang=${T.lang}">${esc(T.openPlayer)}</a>
     </div>
   </div>
@@ -530,29 +631,8 @@ ${CSS}
 
 <main class="wrap">
   <div class="err">404</div>
-  <h1>${isEn ? "This page does not exist" : "Такой страницы нет"}</h1>
-  <p class="lead">${isEn ? "The link may be outdated, or there is a typo in the address. Search by station name, genre or country." : "Возможно, ссылка устарела или в адресе опечатка. Ищите по названию станции, жанру или стране."}</p>
-
-  <form class="search" action="${prefix || ""}/" method="get" role="search">
-    <input type="search" name="q" placeholder="${isEn ? "Station name, genre or country…" : "Название станции, жанр или страна…"}" aria-label="${isEn ? "Search for a station" : "Поиск радиостанции"}" autofocus />
-    <button type="submit">${isEn ? "Search" : "Найти"}</button>
-  </form>
-
-  <h2>${isEn ? "Popular genres" : "Популярные жанры"}</h2>
-  <div class="chips">
-    ${genres.map(([slug, label]) => `<a class="chip" href="${prefix}/genre/${encodeURIComponent(slug)}/">${esc(label)}</a>`).join("\n    ")}
-  </div>
-
-  <h2>${isEn ? "Popular countries" : "Популярные страны"}</h2>
-  <div class="chips">
-    ${countries.map(([cc, label]) => `<a class="chip" href="${prefix}/country/${cc}/">${esc(label)}</a>`).join("\n    ")}
-  </div>
-
-  <h2>${isEn ? "Useful links" : "Полезное"}</h2>
-  <p>
-    <a href="${prefix || ""}/?lang=${T.lang}">${esc(T.openPlayer)}</a> ·
-    <a href="/${isEn ? "en/" : "about/"}">${isEn ? "Home" : "О проекте"}</a>
-  </p>
+${ruBlock}
+${enBlock}
 </main>
 
 <footer class="site">
@@ -561,6 +641,7 @@ ${CSS}
     <span><a href="${prefix || ""}/">${esc(T.home)}</a></span>
   </div>
 </footer>
+${isEn ? "" : langSwitch}
 </body>
 </html>
 `;
@@ -648,6 +729,15 @@ function main() {
     return pool.slice(0, TARGET_MIN);
   };
 
+  /* ── чистим прошлые сборки, чтобы не оставались страницы станций,
+        которых уже нет в каталоге (иначе в папке копится мусор) ── */
+  for (const dir of [OUT_RU, OUT_EN]) {
+    if (!existsSync(dir)) continue;
+    for (const entry of readdirSync(dir)) {
+      rmSync(path.join(dir, entry), { recursive: true, force: true });
+    }
+  }
+
   /* ── пишем страницы ── */
   let ru = 0;
   let en = 0;
@@ -672,12 +762,24 @@ function main() {
   writeFileSync(MAP_FILE, JSON.stringify(map), "utf8");
 
   /* ── 404 на обоих языках ── */
+  // public/404.html — единственный файл, который Cloudflare Pages отдаёт на
+  // любой несуществующий адрес (и на /station/…, и на /en/…). Внутри него две
+  // версии текста, нужная включается по адресу или по выбранному языку.
   writeFileSync("public/404.html", render404(RU), "utf8");
+
+  // Английская версия отдельным файлом — для прямых ссылок и для «своего»
+  // 404.html внутри /en/ (Cloudflare берёт ближайший по пути).
   mkdirSync("public/en", { recursive: true });
   writeFileSync("public/en/404.html", render404(EN), "utf8");
-  // дубль без расширения: /en/404.html отдаётся через 308 → /en/404,
-  // поэтому автопереключение ведём на короткий адрес, чтобы не было двух переходов
-  writeFileSync("public/en/404", render404(EN), "utf8");
+  // Старая папка /en/404/ больше НЕ создаётся: Cloudflare отдавал её как
+  // application/octet-stream (файл без расширения), и браузер скачивал HTML
+  // вместо того, чтобы показать страницу. Если папка осталась от прошлой
+  // сборки — убираем, иначе она снова «всплывёт».
+  try {
+    rmSync("public/en/404", { recursive: true, force: true });
+  } catch {
+    /* нечего удалять */
+  }
 
   console.log(`station pages: ru=${ru}, en=${en}; slug map=${Object.keys(map).length}; 404 ru+en`);
 }
