@@ -1585,7 +1585,9 @@ function hreflangBlock(canonical) {
 
 function langSwitchHtml(canonical) {
   const en = enUrlFor(canonical);
-  return `<div class="head-right"><a class="lang" href="${esc(en)}" hreflang="en" lang="en" title="Switch to English">EN</a><a class="btn-open" href="/">Открыть плеер</a></div>`;
+  // ?lang=ru фиксирует русский язык плеера, даже если гость раньше
+  // переключался на английский — иначе кнопка ведёт «не туда, куда обещает».
+  return `<div class="head-right"><a class="lang" href="${esc(en)}" hreflang="en" lang="en" title="Switch to English">EN</a><a class="btn-open" href="/?lang=ru">Открыть плеер</a></div>`;
 }
 
 function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml, jsonLdList, ogImage }) {
@@ -1624,6 +1626,9 @@ ${hreflangBlock(canonical)}
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
     <meta name="twitter:image" content="${esc(ogImage ? (ogImage.startsWith("http") ? ogImage : SITE + ogImage) : `${SITE}/og-image-v2.jpg`)}" />
+    <!-- фиксируем язык плеера по адресу страницы, чтобы кнопка
+         «Открыть плеер» открыла его на языке той страницы, откуда пришли -->
+    <script>try{var m=location.pathname.indexOf("/en/")===0||location.pathname==="/en/"||location.pathname==="/en"?"en":"ru";localStorage.setItem("fr_lang",m)}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
