@@ -17,7 +17,6 @@ import {
   Columns2,
   Minimize2,
   Plus,
-  Puzzle,
   Share2,
   Bookmark,
   Check,
@@ -30,14 +29,12 @@ import { ActiveView } from '../types';
 
 interface HeaderProps {
   onOpenCustomStationModal?: () => void;
-  onOpenExtensionModal?: () => void;
   activeView: ActiveView;
   onViewChange: (view: ActiveView) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onOpenCustomStationModal,
-  onOpenExtensionModal,
   activeView,
   onViewChange
 }) => {
@@ -442,20 +439,6 @@ export const Header: React.FC<HeaderProps> = ({
           <span className="hidden lg:inline">{isCollapsedToBubble ? 'Развернуть' : 'Пузырь'}</span>
         </button>
 
-        {/* Browser Extension Modal Trigger */}
-        {onOpenExtensionModal && (
-          <button
-            type="button"
-            onClick={onOpenExtensionModal}
-            className="h-7 sm:h-9 px-2 sm:px-3 text-xs font-semibold rounded-full bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--primary)] border border-[var(--line)] hover:border-[var(--primary-line)] transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
-            title="Скачать расширение Chrome / Edge (пузырь поверх всех сайтов)"
-            aria-label="Расширение для браузера"
-          >
-            <Puzzle className="w-3.5 h-3.5 stroke-[2] shrink-0" />
-            <span className="hidden xl:inline">Расширение</span>
-          </button>
-        )}
-
         {/* Bookmark / Add Site to Browser Favorites */}
         <div className="relative flex items-center" ref={bookmarkRef}>
           <button
@@ -659,3 +642,4 @@ export const Header: React.FC<HeaderProps> = ({
     </header>
   );
 };
+
