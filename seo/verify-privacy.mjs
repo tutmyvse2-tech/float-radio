@@ -22,7 +22,8 @@ for (const rel of ['privacy/index.html','en/privacy/index.html']) {
   if (!/name="robots" content="noindex,follow"/.test(readFileSync(base+'/'+rel,'utf8'))) errors.push('Pending-owner draft must be noindex: '+rel);
 }
 const consent=readFileSync(base+'/privacy-consent.js','utf8');
-for (const token of ['webvisor: false','clickmap: false','trackLinks: false','sendTitle: false','defer: true','if (!granted() || started || loading) return;']) if(!consent.includes(token)) errors.push('Missing consent safeguard: '+token);
+for (const token of ['webvisor: false','clickmap: false','trackLinks: false','sendTitle: false','defer: true','if (!granted() || started || loading) return;',"var regionMode = 'pending';","fetch('/api/privacy-region'","regionMode === 'outside'","finish('required')","cache: 'no-store'"]) if(!consent.includes(token)) errors.push('Missing consent safeguard: '+token);
+if (!existsSync('functions/api/privacy-region.js')) errors.push('Missing Cloudflare region function');
 const xml=readFileSync(base+'/sitemap.xml','utf8');
 if(/<loc>[^<]*\/privacy\//.test(xml))errors.push('Pending-owner privacy drafts must not be listed in sitemap');
 if(errors.length)throw new Error(errors.slice(0,20).join('\n'));

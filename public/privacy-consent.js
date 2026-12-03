@@ -1,8 +1,9 @@
-/* Float Radio: optional analytics is off unless a valid explicit choice permits it. */
+/* Float Radio: EU/unknown location requires consent; elsewhere opt-out analytics. */
 (function () {
   'use strict';
   if (window.FloatPrivacy) return;
   var KEY = 'fr_privacy_choice_v1', VERSION = 1, MAX_AGE = 180 * 86400000, COUNTER = 114808337;
+  var regionMode = 'pending'; // Never persist or infer location from browser language.
   var memory = null, started = false, loading = false, stopping = false, reloadSafe = true, panel, shadow, languageObserver;
   function valid(value) {
     return value && value.version === VERSION && (value.analytics === true || value.analytics === false) &&
@@ -14,7 +15,34 @@
     try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return valid(v) ? v : null; }
     catch (_) { return valid(memory) ? memory : null; }
   }
-  function granted() { var c = read(); return !!c && c.analytics === true && !stopping; }
+  function granted() {
+    var c = read();
+    return !stopping && (c ? c.analytics === true : regionMode === 'outside');
+  }
+  function applyPolicy() {
+    if (granted()) start();
+    else if (started || loading) stop();
+    else eraseOwnCookies();
+    if (!read() && regionMode === 'required') open(); else render();
+    notify();
+  }
+  function resolveRegion() {
+    var settled = false;
+    function finish(mode) {
+      if (settled) return;
+      settled = true; clearTimeout(timer); regionMode = mode; applyPolicy();
+    }
+    // A missing function, malformed response, network failure or timeout is consent-first.
+    var timer = setTimeout(function () { finish('required'); }, 3000);
+    try {
+      fetch('/api/privacy-region', { cache: 'no-store', credentials: 'same-origin', referrerPolicy: 'no-referrer' })
+        .then(function (r) { if (!r.ok) throw new Error('region unavailable'); return r.json(); })
+        .then(function (data) {
+          if (!data || data.version !== 1 || typeof data.consentRequired !== 'boolean') throw new Error('invalid region');
+          finish(data.consentRequired ? 'required' : 'outside');
+        }).catch(function () { finish('required'); });
+    } catch (_) { finish('required'); }
+  }
   function en() {
     return document.documentElement.lang === 'en' || document.documentElement.lang.indexOf('en-') === 0;
   }
@@ -67,7 +95,7 @@
         window.ym(COUNTER, 'hit', cleanUrl(location.href), { referer: cleanUrl(document.referrer), title: 'Float Radio' });
       } catch (_) { /* Playback must not depend on analytics. */ }
     };
-    s.onerror = function () { loading = false; };
+    s.onerror = function () { loading = false; s.remove(); };
     document.head.appendChild(s);
   }
   function notify() {
@@ -79,12 +107,14 @@
     reloadSafe = true;
     try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch (_) {
       if (allow !== true) {
-        try { localStorage.removeItem(KEY); } catch (_) { reloadSafe = false; }
+        // Even successful removal cannot persist an opt-out outside the EU.
+        reloadSafe = false;
+        try { localStorage.removeItem(KEY); } catch (_) {}
       }
     }
     hide(); notify();
     if (allow === true) start();
-    else { if (wasActive) stop(); else eraseOwnCookies(); }
+    else { if (wasActive) stop(); else { eraseOwnCookies(); if (!reloadSafe) open(); } }
   }
   function hide() { if (panel) panel.hidden = true; }
   function open() {
@@ -101,12 +131,14 @@
     shadow.innerHTML = '<style>:host{font-family:system-ui,sans-serif;color:#f1f5f9}*{box-sizing:border-box}.box{background:#0b1424;border:1px solid #536277;border-radius:16px;padding:18px;box-shadow:0 12px 50px #0009;max-height:65vh;overflow:auto}h2{font-size:18px;margin:0 0 10px}p{font-size:14px;line-height:1.5;margin:0 0 12px;color:#c7d3e2}a{color:#14f1d9}.actions{display:flex;gap:10px;flex-wrap:wrap}button{flex:1;min-width:130px;padding:12px;border:1px solid #14f1d9;border-radius:10px;background:#0b1424;color:#f1f5f9;font:600 14px system-ui;cursor:pointer}button:hover{background:#16313b}button:focus-visible,a:focus-visible{outline:3px solid #14f1d9;outline-offset:3px}.close{margin-top:10px;width:100%;border-color:#536277}</style>' +
       '<section class="box" role="dialog" aria-modal="false" aria-labelledby="privacy-title"><h2 id="privacy-title">' +
       (isEn ? 'Privacy and analytics' : 'Приватность и аналитика') + '</h2><p>' +
-      (isEn ? 'Optional Yandex Metrica analytics is off until you accept. Session replay, click maps and automatic link tracking are disabled. Rejecting does not prevent you from using the player. Other services needed for site features may still receive requests.' : 'Необязательная аналитика Яндекс.Метрики выключена до вашего согласия. Вебвизор, карта кликов и автоматическое отслеживание ссылок отключены. Отказ не мешает пользоваться плеером. Другие сервисы для функций сайта могут по-прежнему получать запросы.') +
+      (regionMode === 'outside' ? (isEn ? 'For connections outside the 27 EU countries, Yandex Metrica is enabled by default unless you reject it. You can disable it below.' : 'Для подключений вне 27 стран ЕС Яндекс.Метрика включается по умолчанию, если вы не отказались. Ниже её можно отключить.') : (isEn ? 'For connections from the 27 EU countries, or when location is unknown, Yandex Metrica stays off until you accept.' : 'Для подключений из 27 стран ЕС и при неизвестной стране Яндекс.Метрика выключена до вашего согласия.')) + ' ' +
+      (isEn ? 'Session replay, click maps and automatic link tracking are disabled. Yandex may process data in Russia. Rejecting does not prevent use of the player. Other site services may still receive requests.' : 'Вебвизор, карта кликов и автоматическое отслеживание ссылок отключены. Данные могут обрабатываться Яндексом в России. Отказ не мешает плееру. Другие сервисы сайта могут по-прежнему получать запросы.') +
       '</p><p><a href="' + (isEn ? '/en/privacy/' : '/privacy/') + '">' + (isEn ? 'Privacy policy (draft)' : 'Политика конфиденциальности (черновик)') + '</a></p>' +
-      (!reloadSafe ? '<p>' + (isEn ? 'Your browser could not save this choice. Analytics has been stopped on this page. Clear this site’s stored data in browser settings before reopening it to remove an older saved acceptance.' : 'Браузер не смог сохранить выбор. Аналитика остановлена на этой странице. Перед повторным открытием очистите данные сайта в настройках браузера, чтобы удалить прежнее согласие.') + '</p>' : '') +
+      (!reloadSafe ? '<p>' + (isEn ? 'Your browser could not save this choice. Analytics has been stopped on this page. Clear this site’s stored data in browser settings; rejection may not survive reopening the page.' : 'Браузер не смог сохранить выбор. Аналитика остановлена на этой странице. Очистите данные сайта в настройках браузера; при повторном открытии отказ может не сохраниться.') + '</p>' : '') +
+      (!c && regionMode === 'outside' ? '<p>' + (isEn ? 'Analytics is on by regional default; this is not a saved consent.' : 'Аналитика включена по региональному правилу; это не сохранённое согласие.') + '</p>' : '') +
       (c ? '<p>' + (isEn ? 'Current choice: analytics ' + (c.analytics ? 'allowed.' : 'rejected.') : 'Текущий выбор: аналитика ' + (c.analytics ? 'разрешена.' : 'отклонена.')) + '</p>' : '') +
       '<div class="actions"><button type="button" id="reject">' + (isEn ? 'Reject analytics' : 'Отклонить аналитику') + '</button><button type="button" id="accept">' + (isEn ? 'Accept analytics' : 'Принять аналитику') + '</button></div>' +
-      (c ? '<button type="button" class="close" id="close">' + (isEn ? 'Keep current choice' : 'Оставить текущий выбор') + '</button>' : '') + '</section>';
+      (c || regionMode === 'outside' ? '<button type="button" class="close" id="close">' + (isEn ? 'Keep current choice' : 'Оставить текущий выбор') + '</button>' : '') + '</section>';
     shadow.getElementById('reject').onclick = function () { choose(false); };
     shadow.getElementById('accept').onclick = function () { choose(true); };
     var close = shadow.getElementById('close'); if (close) close.onclick = hide;
@@ -121,15 +153,17 @@
     window.addEventListener('storage', function (e) {
       if (e.key !== KEY && e.key !== null) return;
       memory = null;
-      if (granted()) start(); else if (started || loading) stop();
-      if (!read()) open(); else render();
-      notify();
+      applyPolicy();
     });
     languageObserver = new MutationObserver(function () { render(); localizeLinks(); });
     languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     localizeLinks();
-    if (granted()) start(); else { eraseOwnCookies(); if (!read()) open(); }
-    window.setInterval(function () { if ((started || loading) && !granted()) { stop(); open(); } }, 60000);
+    if (granted()) start(); else { var initial = read(); if (initial && !initial.analytics) eraseOwnCookies(); }
+    resolveRegion();
+    window.setInterval(function () {
+      if (granted()) start();
+      else if (started || loading) { stop(); if (!read() && regionMode === 'required') open(); }
+    }, 60000);
   }
   function localizeLinks() {
     var isEn = en();

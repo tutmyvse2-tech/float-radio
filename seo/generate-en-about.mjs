@@ -158,7 +158,7 @@ const BODY = `
   </div>
 
   <h2 id="privacy">Privacy</h2>
-  <p>Optional analytics loads only after consent, without session replay. See the <a href="/en/privacy/">draft privacy policy</a> for data and service details. <a href="/en/privacy/#choices" data-fr-consent-open>Analytics settings</a>.</p>
+  <p>For connections from the 27 EU countries, analytics requires consent; outside the EU it is on by default with an opt-out. Unknown location requires consent. Session replay is disabled. See the <a href="/en/privacy/">draft privacy policy</a> for data and service details. <a href="/en/privacy/#choices" data-fr-consent-open>Analytics settings</a>.</p>
 
   <h2>FAQ</h2>
   <details><summary>Is Float Radio legal?</summary><p>The site does not host or rebroadcast audio. It is a player that opens public streams from the open Radio Browser catalog. Rights to the music belong to the stations and rights holders.</p></details>

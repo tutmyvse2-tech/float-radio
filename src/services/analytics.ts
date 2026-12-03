@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-/** Optional analytics: no consent, no queuing, no user-provided event parameters. */
+/** Analytics: regional permission/explicit choice required; no user-provided event parameters. */
 export const YM_COUNTER_ID = 114808337;
 
 declare global {
