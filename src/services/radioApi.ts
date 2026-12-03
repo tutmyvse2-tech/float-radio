@@ -115,6 +115,12 @@ export async function searchStations(options: SearchStationParams): Promise<Stat
         .slice(0, 3)
         .map(getTagRussianLabel)
         .join(', '),
+      genreTags: (s.tags || '')
+        .split(',')
+        .map(t => t.trim())
+        .filter(Boolean)
+        .slice(0, 3)
+        .join(', ') || undefined,
       country: countryCode,
       countryName: countryRu || s.country || '',
       favicon: isHttpsUrl(faviconUrl) ? faviconUrl : '',
@@ -161,6 +167,12 @@ export async function fetchStationByUuid(stationuuid: string): Promise<Station |
       .slice(0, 3)
       .map(getTagRussianLabel)
       .join(', '),
+    genreTags: (s.tags || '')
+      .split(',')
+      .map(t => t.trim())
+      .filter(Boolean)
+      .slice(0, 3)
+      .join(', ') || undefined,
     country: countryCode,
     countryName: countryRu || s.country || '',
     favicon: isHttpsUrl(faviconUrl) ? faviconUrl : '',

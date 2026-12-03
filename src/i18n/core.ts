@@ -406,7 +406,23 @@ const EN: Record<string, string> = {
   'M3U Плейлист': 'M3U playlist',
   'Каталог радиостанций временно недоступен': 'The station catalogue is temporarily unavailable',
   'Радиостанция': 'Radio station',
+  'кбит/с': 'kbps',
+
+  /* ── подписи жанров станций (builtinStations + теги каталога) ── */
+  'Мировая': 'World', 'Спейс-музыка': 'Space music', 'Шпионский джаз': 'Spy jazz',
+  'Хакер': 'Hacker', 'Мелодик': 'Melodic', 'Фьюжн': 'Fusion', 'Боп': 'Bop',
+  'Свинг': 'Swing', 'Гараж': 'Garage', 'Пост-панк': 'Post-punk', 'Грув': 'Groove',
+  'Даб': 'Dub', 'Ретровейв': 'Retrowave', 'Симфоническая': 'Symphonic',
+  'Классический рок': 'Classic rock', 'Инди-рок': 'Indie rock', 'Чилл-хоп': 'Chillhop',
+  'Битс': 'Beats', 'Дрон': 'Drone', 'Спейс': 'Space', 'Пост-рок': 'Post-rock',
 };
+
+/**
+ * Тот же словарь для тех, кому нужен прямой доступ:
+ * src/utils/localize.ts переводит через него подписи жанров станций
+ * (Мировая → World, Фьюжн → Fusion …), которых нет в TAG_RU.
+ */
+export const TRANSLATIONS: Record<string, string> = EN;
 
 /* ───────────────────────── ядро ───────────────────────── */
 

@@ -11,6 +11,8 @@ export interface Station {
   homepage?: string;
   language?: string;
   genre: string;
+  /** Сырые теги станции (латиницей, как их отдаёт каталог) — для перевода на лету */
+  genreTags?: string;
   country: string;
   countryName: string;
   favicon: string;

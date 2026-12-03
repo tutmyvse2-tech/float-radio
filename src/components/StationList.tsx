@@ -9,7 +9,7 @@ import { Star, Loader2, Signal, Play, Pause, Radio, RefreshCw, ExternalLink } fr
 import { Station } from '../types';
 import { useRadio } from '../context/RadioContext';
 import { getCountryFlag } from '../data/builtinStations';
-import { localizeGenreList } from '../utils/localize';
+import { stationGenre, localizeCountryName } from '../utils/localize';
 import { getStationSeoHref, getStationPlayHref, getSafeHomepageUrl } from '../utils/stationSlug';
 
 export type StationStreamStatus = 'checking' | 'ok' | 'offline';
@@ -282,13 +282,13 @@ export const StationList: React.FC<StationListProps> = ({
                       </a>
                     )}
                     {st.country && (
-                      <span className="text-xs shrink-0" title={st.countryName || st.country}>
+                      <span className="text-xs shrink-0" title={localizeCountryName(st, isEn)}>
                         {getCountryFlag(st.country)}
                       </span>
                     )}
                   </div>
                   <div className="text-xs text-[var(--dim)] truncate flex items-center gap-1.5 mt-0.5">
-                    <span className="truncate">{localizeGenreList(st.genre, isEn) || t('Прямой эфир')}</span>
+                    <span className="truncate">{stationGenre(st, isEn) || t('Прямой эфир')}</span>
                     {streamStatus === 'offline' ? (
                       <>
                         <span className="opacity-45">·</span>
@@ -308,14 +308,14 @@ export const StationList: React.FC<StationListProps> = ({
                           title={t("Проверка потока вещания...")}
                         >
                           <Loader2 className="w-3 h-3 animate-spin text-[var(--primary)]" />
-                          {st.bitrate > 0 && <span className="opacity-70">{st.bitrate} kbps</span>}
+                          {st.bitrate > 0 && <span className="opacity-70">{st.bitrate} {t('кбит/с')}</span>}
                         </span>
                       </>
                     ) : st.bitrate > 0 ? (
                       <>
                         <span className="opacity-45">·</span>
                         <span className="shrink-0 font-mono text-[11px] tabular-nums">
-                          {st.bitrate} kbps
+                          {st.bitrate} {t('кбит/с')}
                         </span>
                       </>
                     ) : null}

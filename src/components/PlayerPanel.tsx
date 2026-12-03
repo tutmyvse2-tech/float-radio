@@ -40,7 +40,7 @@ import { useRadio } from '../context/RadioContext';
 import { searchStations, verifyStationsProgressive } from '../services/radioApi';
 import { Station } from '../types';
 import { getCountryFlag, getEnglishTagFromRussian, BUILTIN_STATIONS } from '../data/builtinStations';
-import { localizeGenreList, localizeCountryName } from '../utils/localize';
+import { stationGenre, localizeCountryName } from '../utils/localize';
 import { PLAYER_MOODS } from '../data/playerMoods';
 import { GenreIcon } from './GenreIcon';
 import { AudioEqualizer, EQUALIZER_STYLES, EqualizerStyleIcon } from './AudioEqualizer';
@@ -286,7 +286,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
 
       setLoadingSimilar(true);
       try {
-        const rawTags = (currentStation.genre || '')
+        const rawTags = (currentStation.genreTags || currentStation.genre || '')
           .split(',')
           .map(t => t.trim())
           .filter(Boolean);
@@ -729,7 +729,10 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
   const isLoading = status === 'loading';
   const isError = status === 'error';
   const flagCode = getNormalizedCountryCode(currentStation?.country);
-  const primaryGenre = currentStation?.genre ? currentStation.genre.split(',')[0].trim() : '';
+  // Жанр для иконки и для поиска похожих берём «сырой» (латиницей):
+  // в русском интерфейсе старые русские подписи тоже поддерживаются.
+  const genreSourceForTags = (currentStation?.genreTags || currentStation?.genre || '').trim();
+  const primaryGenre = genreSourceForTags ? genreSourceForTags.split(',')[0].trim() : '';
   const genreTagForIcon = primaryGenre ? getEnglishTagFromRussian(primaryGenre) || primaryGenre : 'default';
 
   const activeEqMeta = EQUALIZER_STYLES.find(s => s.id === eqStyle) || EQUALIZER_STYLES[0];
@@ -1050,7 +1053,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       <>
                         <span className="text-[var(--dim)] opacity-45">·</span>
                         <span className="text-[11px] font-mono text-[var(--dim)] tabular-nums">
-                          {[currentStation.codec, currentStation.bitrate ? `${currentStation.bitrate} kbps` : '']
+                          {[currentStation.codec, currentStation.bitrate ? `${currentStation.bitrate} ${t('кбит/с')}` : '']
                             .filter(Boolean)
                             .join(' · ')}
                         </span>
@@ -1069,12 +1072,12 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                   <div className="flex items-center gap-1.5 text-xs text-[var(--dim)] mt-1 truncate">
                     <GenreIcon genre={genreTagForIcon} className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
                     <span className="truncate">
-                      {localizeGenreList(currentStation?.genre, isEn) || t('Прямой эфир')}
+                      {stationGenre(currentStation, isEn) || t('Прямой эфир')}
                     </span>
                     {currentStation?.country && (
                       <>
                         <span className="opacity-45">·</span>
-                        <span className="shrink-0" title={currentStation.countryName || currentStation.country}>
+                        <span className="shrink-0" title={localizeCountryName(currentStation, isEn)}>
                           {getCountryFlag(currentStation.country)}{' '}
                           <span className="hidden sm:inline">
                             {localizeCountryName(currentStation, isEn)}
@@ -1816,8 +1819,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                             )}
                           </div>
                           <div className="text-[10.5px] text-[var(--dim)] truncate">
-                            {localizeGenreList(st.genre, isEn) || t('Прямой эфир')}
-                            {st.bitrate > 0 ? ` · ${st.bitrate} kbps` : ''}
+                            {stationGenre(st, isEn) || t('Прямой эфир')}
+                            {st.bitrate > 0 ? ` · ${st.bitrate} ${t('кбит/с')}` : ''}
                           </div>
                         </div>
                       </button>
@@ -1873,7 +1876,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           {st.name}
                         </div>
                         <div className="text-[10px] text-[var(--dim)] truncate leading-tight">
-                          {localizeGenreList(st.genre, isEn) || t('Прямой эфир')}
+                          {stationGenre(st, isEn) || t('Прямой эфир')}
                         </div>
                       </div>
                     );

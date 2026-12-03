@@ -851,7 +851,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
               const isStLoading = isStActive && status === 'loading';
               const isFav = isFavorite(st);
               const flagCode = getNormalizedCountryCode(st.country);
-              const countryLabel = st.countryName || st.country || '';
+              const countryLabel = localizeCountryName(st, isEn);
               const stationHref = getStationSeoHref(st, isEn);
               const playHref = getStationPlayHref(st, isEn);
               const homepageUrl = getSafeHomepageUrl(st.homepage);
@@ -978,7 +978,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                     <div className="text-[10px] text-[var(--dim)] truncate flex items-center gap-1 mt-0.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title={t("Поток подтверждён")} />
                       <span className="font-mono tabular-nums">
-                        {st.bitrate > 0 ? `${st.bitrate} kbps` : t('Поток OK')}
+                        {st.bitrate > 0 ? `${st.bitrate} ${t('кбит/с')}` : t('Поток OK')}
                       </span>
                       {countryLabel && (
                         <>
