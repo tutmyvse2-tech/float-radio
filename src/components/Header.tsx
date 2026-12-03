@@ -439,6 +439,17 @@ export const Header: React.FC<HeaderProps> = ({
           <span className="hidden lg:inline">{isCollapsedToBubble ? 'Развернуть' : 'Пузырь'}</span>
         </button>
 
+        {/* Переход на английскую версию раздела */}
+        <a
+          href="/en/"
+          hrefLang="en"
+          lang="en"
+          title="Switch to English"
+          className="h-7 sm:h-9 px-2 sm:px-3 text-xs font-bold rounded-full border border-[var(--line)] bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--primary)] hover:border-[var(--primary-line)] transition-all flex items-center justify-center shrink-0 no-underline"
+        >
+          EN
+        </a>
+
         {/* Bookmark / Add Site to Browser Favorites */}
         <div className="relative flex items-center" ref={bookmarkRef}>
           <button
@@ -642,4 +653,3 @@ export const Header: React.FC<HeaderProps> = ({
     </header>
   );
 };
-
