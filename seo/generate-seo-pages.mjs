@@ -13,6 +13,7 @@ import {
   readdirSync,
 } from "node:fs";
 import path from "node:path";
+import { loadStationCatalog, buildStationSlugs, stationHref } from "./station-catalog.mjs";
 
 const SITE = "https://float-radio.com";
 const DEFAULT_HERO = "/seo-assets/hero-radio.jpg";
@@ -667,15 +668,7 @@ const esc = (s) =>
 const escJson = (obj) =>
   JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
 
-const slugify = (s) =>
-  String(s)
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 60) || "station";
-
-const stationSlugFor = (s) => `${slugify(s.name)}-${s.stationuuid.slice(0, 8)}`;
+let stationSlugs = new Map();
 
 const isHttps = (u) => typeof u === "string" && /^https:\/\//i.test(u.trim());
 
@@ -1476,7 +1469,7 @@ function renderStationCardsGrid(stations) {
         const logoHtml = fav
           ? `<img class="st-logo" src="${esc(fav)}" alt="${esc(displayTitle)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="st-fallback" style="display:none">${esc(initials)}</div>`
           : `<div class="st-fallback">${esc(initials)}</div>`;
-        const pagePath = `/station/${stationSlugFor(s)}/`;
+        const pagePath = stationHref(s, stationSlugs);
         const homepageUrl = isValidHttpUrl(s.homepage) ? s.homepage.trim() : "";
         const extIconHtml = homepageUrl
           ? `<a class="st-ext-link" href="${esc(homepageUrl)}" target="_blank" rel="noopener" title="Официальный сайт станции" aria-label="Официальный сайт ${esc(displayTitle)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>`
@@ -1575,9 +1568,9 @@ function hreflangBlock(canonical) {
   const en = enUrlFor(canonical);
   const lines = [`    <link rel="alternate" hreflang="ru" href="${esc(self)}" />`];
   if (en) {
-    // Английский аналог существует: ru ↔ en, x-default ведёт на английскую версию.
+    // Identical x-default on both language versions: the RU canonical.
     lines.push(`    <link rel="alternate" hreflang="en" href="${esc(SITE + en)}" />`);
-    lines.push(`    <link rel="alternate" hreflang="x-default" href="${esc(SITE + en)}" />`);
+    lines.push(`    <link rel="alternate" hreflang="x-default" href="${esc(self)}" />`);
   } else {
     // Английского аналога нет — не подставляем хаб, иначе Google получит
     // пару «немецкая страница ↔ английская главная» и проигнорирует разметку.
@@ -1587,7 +1580,11 @@ function hreflangBlock(canonical) {
 }
 
 function langSwitchHtml(canonical) {
-  const en = enUrlFor(canonical);
+  const equivalent = enUrlFor(canonical);
+  const match = new URL(canonical).pathname.match(/^\/(country|genre)\/([^/]+)\/$/);
+  const en = equivalent || (match
+    ? `/?${match[1] === "country" ? "country" : "genre"}=${encodeURIComponent(decodeURIComponent(match[2]))}&lang=en`
+    : "/?lang=en");
   // ?lang=ru фиксирует русский язык плеера, даже если гость раньше
   // переключался на английский — иначе кнопка ведёт «не туда, куда обещает».
   return `<div class="head-right"><a class="lang" href="${esc(en)}" hreflang="en" lang="en" title="Switch to English">EN</a><a class="btn-open" href="/?lang=ru">Открыть плеер</a></div>`;
@@ -1702,19 +1699,11 @@ const FORCE_COUNTRIES = [
 ];
 
 function getSitemapCountries() {
-  let list = [];
-  if (existsSync("public/sitemap.xml")) {
-    const xml = readFileSync("public/sitemap.xml", "utf8");
-    const matches = [...xml.matchAll(/\/country\/([a-z]{2})</g)].map((m) => m[1]);
-    if (matches.length >= 20) list = [...new Set(matches)];
-  }
-  if (list.length === 0) {
-    list = Object.keys(texts.countries);
-  }
-  for (const cc of FORCE_COUNTRIES) {
-    if (!list.includes(cc)) list.push(cc);
-  }
-  return list;
+  // The previous sitemap is output, never an input defining the next build.
+  let cached = {};
+  try { cached = JSON.parse(readFileSync(CACHE_PATH, "utf8")); } catch {}
+  return [...new Set([...Object.keys(texts.countries), ...Object.keys(cached.countries || {}), ...FORCE_COUNTRIES])]
+    .filter((cc) => /^[a-z]{2}$/.test(cc));
 }
 
 function detectPrimaryGenre(station) {
@@ -2029,6 +2018,7 @@ async function main() {
     forceRefresh,
     onlyCountries,
   });
+  stationSlugs = buildStationSlugs(loadStationCatalog());
 
   if (!onlyCountries) {
     // Очищаем старые папки в public/genre, public/country, public/station только при полной пересборке

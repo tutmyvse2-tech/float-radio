@@ -12,6 +12,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { loadStationCatalog, buildStationSlugs, stationHref } from "./station-catalog.mjs";
 
 const SITE = "https://float-radio.com";
 const CACHE = "seo/stations.json";
@@ -28,10 +29,7 @@ const esc = (s) =>
 
 const escJson = (o) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
 
-const slugify = (s) =>
-  String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "station";
-
-const stationSlugFor = (s) => `${slugify(s.name)}-${s.stationuuid.slice(0, 8)}`;
+let stationSlugs = new Map();
 const isHttps = (u) => typeof u === "string" && /^https:\/\//i.test(u.trim());
 
 const flagImg = (cc, size = 20) => {
@@ -205,22 +203,15 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
 // (их делает seo/generate-station-pages.mjs для всего каталога).
 // Если страницы почему-то нет — ведём в плеер (/?play=uuid&lang=en).
 function stationPages() {
-  const set = new Set();
-  const dir = "public/en/station";
-  if (!existsSync(dir)) return set;
-  for (const name of readdirSync(dir)) {
-    if (existsSync(path.join(dir, name, "index.html"))) set.add(name);
-  }
-  return set;
+  if (!stationSlugs.size) stationSlugs = buildStationSlugs(loadStationCatalog());
+  return new Set(stationSlugs.values());
 }
 
 function stationCards(list, pages) {
   return `<div class="cards">${list
     .map((s) => {
-      const slug = stationSlugFor(s);
-      const href = pages.has(slug)
-        ? `/en/station/${slug}/`
-        : `/?play=${encodeURIComponent(s.stationuuid)}&lang=en`;
+      const slug = stationSlugs.get(s.stationuuid);
+      const href = stationHref(s, stationSlugs, "en");
       const tag = pages.has(slug) ? "" : ` <span class="play-hint">▶ play</span>`;
       return `<a class="card" href="${esc(href)}">
         <div class="nm">${esc(s.name)}${tag}</div>

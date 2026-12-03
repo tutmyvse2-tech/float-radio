@@ -1,6 +1,7 @@
 // Проверка сборки: ищет то, что чаще всего ломается молча.
 // Запуск: node seo/verify-build.mjs (входит в npm run build)
 import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { verifySeoLinks } from "./verify-seo-links.mjs";
 
 let failed = 0;
 const fail = (msg) => { console.error("✗ " + msg); failed++; };
@@ -144,8 +145,10 @@ try {
   }
 }
 
+try { verifySeoLinks(); } catch (error) { fail(error.message); }
+
 if (failed > 0) {
   console.error(`\nСборка проверена: ${failed} проблем(ы). Исправьте перед деплоем.`);
-  process.exit(0); // не роняем сборку, но пишем заметно
+  process.exit(1); // stop deployment when generated links or SEO metadata are broken
 }
 console.log("\nПроверка сборки пройдена.");

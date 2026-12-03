@@ -19,6 +19,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
+import { loadStationCatalog, buildStationSlugs, countryHref } from "./station-catalog.mjs";
 
 const SITE = "https://float-radio.com";
 const CACHE = "seo/stations.json";
@@ -40,16 +41,6 @@ const esc = (s) =>
     .replace(/'/g, "&#39;");
 
 const escJson = (o) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
-
-const slugify = (s) =>
-  String(s)
-    .toLowerCase()
-    .trim()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 60) || "station";
 
 const isHttps = (u) => typeof u === "string" && /^https:\/\//i.test(u.trim());
 
@@ -89,21 +80,7 @@ function englishTag(tag) {
 
 /* ─────────────────────── данные ─────────────────────── */
 
-function loadStations() {
-  const data = JSON.parse(readFileSync(CACHE, "utf8"));
-  const byUuid = new Map();
-  const push = (s) => {
-    if (!s || !s.name || !s.stationuuid) return;
-    if (!isHttps(s.url_resolved) && !isHttps(s.url)) return;
-    const prev = byUuid.get(s.stationuuid);
-    // предпочитаем запись с большим числом голосов
-    if (!prev || (s.votes || 0) > (prev.votes || 0)) byUuid.set(s.stationuuid, s);
-  };
-  (data.topStations || []).forEach(push);
-  Object.values(data.countries || {}).forEach((list) => (list || []).forEach(push));
-  Object.values(data.genres || {}).forEach((list) => (list || []).forEach(push));
-  return [...byUuid.values()];
-}
+function loadStations() { return loadStationCatalog(CACHE); }
 
 /* ─────────────────────── стили (общие для RU и EN) ─────────────────────── */
 
@@ -285,15 +262,16 @@ function renderStation(s, slugs, related, T) {
   const otherLang = T.lang === "en" ? `${SITE}/station/${slug}/` : `${SITE}/en/station/${slug}/`;
   const playerHref = `/?play=${encodeURIComponent(s.stationuuid)}${T.lang === "en" ? "&lang=en" : "&lang=ru"}`;
   const homeHref = T.lang === "en" ? "/en/" : "/";
+  const countryPath = countryHref(cc, T.lang);
 
   const crumbs = [
     { name: T.home, path: homeHref },
-    ...(cc && CC_EN[cc] ? [{ name: country, path: T.lang === "en" ? `/en/country/${cc}/` : `/country/${cc}/` }] : []),
+    ...(countryPath ? [{ name: country, path: countryPath }] : []),
     { name: prettyName, path: `${T.lang === "en" ? "/en" : ""}/station/${slug}/` }
   ];
 
   const specs = [
-    country ? [T.country, cc && CC_EN[cc] ? `<a href="${T.lang === "en" ? "/en" : ""}/country/${cc}/">${esc(country)}</a>` : esc(country)] : null,
+    country ? [T.country, countryPath ? `<a href="${esc(countryPath)}">${esc(country)}</a>` : esc(country)] : null,
     s.language ? [T.language, esc(String(s.language).split(",").slice(0, 2).join(", "))] : null,
     tags.length ? [T.tags, esc(tags.join(", "))] : null,
     br ? [T.bitrate, `${br} kbps`] : null,
@@ -354,7 +332,7 @@ function renderStation(s, slugs, related, T) {
 <link rel="canonical" href="${esc(canonical)}" />
 <link rel="alternate" hreflang="ru" href="${esc(T.lang === "ru" ? canonical : otherLang)}" />
 <link rel="alternate" hreflang="en" href="${esc(T.lang === "en" ? canonical : otherLang)}" />
-<link rel="alternate" hreflang="x-default" href="${esc(T.lang === "en" ? canonical : otherLang)}" />
+<link rel="alternate" hreflang="x-default" href="${esc(T.lang === "en" ? otherLang : canonical)}" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="${T.lang === "en" ? "en_US" : "ru_RU"}" />
 <meta property="og:site_name" content="Float Radio" />
@@ -503,13 +481,14 @@ function render404(T) {
     <h1>Такой страницы нет</h1>
     <p class="lead">Возможно, ссылка устарела или в адресе опечатка. Ищите по названию станции, жанру или стране.</p>
     <form class="search" action="/" method="get" role="search">
+      <input type="hidden" name="lang" value="ru" />
       <input type="search" name="q" placeholder="Название станции, жанр или страна…" aria-label="Поиск радиостанции" />
       <button type="submit">Найти</button>
     </form>
     <h2>Популярные жанры</h2>
     <div class="chips">
       ${[["pop","Поп"],["rock","Рок"],["jazz","Джаз"],["electronic","Электроника"],["chillout","Chillout"],["classical","Классика"],["hip-hop","Хип-хоп"],["dance","Танцевальная"],["lounge","Лаунж"],["blues","Блюз"],["reggae","Регги"],["ambient","Эмбиент"]]
-        .map(([slug, label]) => `<a class="chip" href="/genre/${encodeURIComponent(slug)}/">${esc(label)}</a>`)
+        .map(([slug, label]) => `<a class="chip" href="${slug === "lounge" ? "/?genre=lounge&amp;lang=ru" : `/genre/${encodeURIComponent(slug)}/`}">${esc(label)}</a>`)
         .join("\n      ")}
     </div>
     <h2>Популярные страны</h2>
@@ -530,7 +509,8 @@ function render404(T) {
   <div data-en${isEn ? "" : ' style="display:none"'}>
     <h1>This page does not exist</h1>
     <p class="lead">The link may be outdated, or there is a typo in the address. Search by station name, genre or country.</p>
-    <form class="search" action="/en/" method="get" role="search">
+    <form class="search" action="/" method="get" role="search">
+      <input type="hidden" name="lang" value="en" />
       <input type="search" name="q" placeholder="Station name, genre or country…" aria-label="Search for a station" />
       <button type="submit">Search</button>
     </form>
@@ -714,16 +694,7 @@ function main() {
 
   /* ── карта слагов: id8 + имя, с защитой от коллизий ── */
   const sorted = [...all].sort((a, b) => (b.votes || 0) - (a.votes || 0));
-  const used = new Set();
-  const slugs = new Map(); // stationuuid → slug
-  for (const s of sorted) {
-    const base = `${slugify(s.name)}-${String(s.stationuuid).slice(0, 8)}`;
-    let slug = base;
-    let n = 2;
-    while (used.has(slug)) slug = `${base}-${n++}`;
-    used.add(slug);
-    slugs.set(s.stationuuid, slug);
-  }
+  const slugs = buildStationSlugs(all);
 
   /* ── индексы для похожих станций ── */
   const byGenre = new Map();

@@ -30,6 +30,7 @@ import {
 import { BUILTIN_STATIONS, getTagRussianLabel } from './data/builtinStations';
 import { localizeCountryItem, localizeGenreLabel } from './utils/localize';
 import { trackGoal } from './services/analytics';
+import { readCatalogFilters } from './utils/catalogFilters';
 import { CountryItem, GenreItem, SourceTab, Station, ActiveView } from './types';
 import { ExternalLink, Radio, UploadCloud } from 'lucide-react';
 
@@ -64,9 +65,12 @@ const RadioAppInner: React.FC = () => {
 
   const [countries, setCountries] = useState<CountryItem[]>([]);
   const [genres, setGenres] = useState<GenreItem[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState<CountryItem | null>(null);
-  const [selectedGenre, setSelectedGenre] = useState('');
+  const [initialFilters] = useState(() => readCatalogFilters(
+    typeof window === 'undefined' ? '' : window.location.search
+  ));
+  const [searchQuery, setSearchQuery] = useState(initialFilters.q);
+  const [selectedCountry, setSelectedCountry] = useState<CountryItem | null>(initialFilters.country);
+  const [selectedGenre, setSelectedGenre] = useState(initialFilters.genre);
   const [sourceTab, setSourceTab] = useState<SourceTab>('all');
 
   const [remoteStations, setRemoteStations] = useState<Station[]>([]);

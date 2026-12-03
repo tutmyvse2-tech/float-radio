@@ -130,7 +130,7 @@ const BODY = `
     <li><strong>Public station streams</strong> — SomaFM, Radio Paradise, Radio France, KEXP, SRG SSR and other broadcasters that publish their own listening URLs.</li>
     <li><strong>Your own playlists</strong> — M3U files and direct links you add manually. They stay in your browser (or in your account).</li>
   </ul>
-  <p>We check stream availability automatically and hide stations that stopped responding, but the catalog is maintained by a third party — so some links may go stale. If a station does not play, try another one from the same <a href="/en/genre/pop/">genre</a> or <a href="/en/country/gb/">country</a>.</p>
+  <p>We check stream availability automatically and hide stations that stopped responding, but the catalog is maintained by a third party — so some links may go stale. If a station does not play, try another one from the same <a href="/?genre=pop&amp;lang=en">genre</a> or <a href="/en/country/gb/">country</a>.</p>
 
   <h2 id="dmca">Copyright and DMCA</h2>
   <p>The site does not store, copy or rebroadcast any music. Float Radio is a player that opens direct links to public streams. All rights to music, shows and trademarks belong to the respective stations and rights holders.</p>
