@@ -294,7 +294,7 @@ const aboutBody = `
   </div>
 
   <figure class="shot">
-    <img src="/screenshot-player.jpg" width="1448" height="888" loading="lazy" decoding="async"
+    <img src="/screenshot-player-v2.jpg" width="2103" height="1187" loading="lazy" decoding="async"
          alt="Интерфейс Float Radio: поиск станций, рекомендованные станции, мировой эфир и панель плеера с LED-спектром" />
     <figcaption>Так выглядит Float Radio: поиск и фильтры, рекомендованные станции, популярный мировой эфир и панель плеера с LED-спектром.</figcaption>
   </figure>

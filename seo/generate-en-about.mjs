@@ -54,6 +54,9 @@ p{margin:0 0 14px;color:#C7D3E2}
 .grid.g3{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 ul{margin:0 0 14px;padding-left:20px;color:#C7D3E2}
 li{margin:6px 0}
+figure.shot{margin:26px 0 0}
+figure.shot img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
+figure.shot figcaption{color:var(--muted);font-size:13px;margin-top:10px;text-align:center}
 .hero-img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);margin:6px 0 26px}
 details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px 0}
 summary{cursor:pointer;font-weight:700;font-size:16px}
@@ -122,6 +125,12 @@ const BODY = `
       <p>Send the player to a small always-on-top window and keep listening while you work.</p>
     </div>
   </div>
+
+  <figure class="shot">
+    <img src="/screenshot-player-v2.jpg" width="2103" height="1187" loading="lazy" decoding="async"
+         alt="Float Radio interface with the current logo, station catalogue and floating player" />
+    <figcaption>Float Radio: station search, recommended stations, worldwide radio and the player with an audio visualizer.</figcaption>
+  </figure>
 
   <h2>Where the stations come from</h2>
   <p>Float Radio does not build its own catalog and does not host any audio. The station list comes from open sources:</p>

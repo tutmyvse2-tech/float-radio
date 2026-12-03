@@ -7,6 +7,7 @@ import { useI18n } from '../i18n';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Play, Pause, SkipBack, SkipForward, Loader2, ExternalLink } from 'lucide-react';
 import { useRadio } from '../context/RadioContext';
+import { BubbleVolume } from './BubbleVolume';
 
 export const FloatingBubble: React.FC = () => {
 
@@ -24,11 +25,13 @@ export const FloatingBubble: React.FC = () => {
     openPictureInPicture
   } = useRadio();
 
+  const clusterRef = useRef<HTMLDivElement>(null);
+
   // Position state (clamped to keep satellite buttons and station badge within screen)
   const [position, setPosition] = useState<{ x: number; y: number }>(() => {
     return {
       x: typeof window !== 'undefined' ? Math.max(16, window.innerWidth - 180) : 20,
-      y: typeof window !== 'undefined' ? Math.max(16, window.innerHeight - 110) : 20
+      y: typeof window !== 'undefined' ? Math.max(16, window.innerHeight - 200) : 20
     };
   });
 
@@ -47,13 +50,14 @@ export const FloatingBubble: React.FC = () => {
   useEffect(() => {
     const handleResize = () => {
       setPosition(prev => ({
-        x: Math.max(12, Math.min(prev.x, window.innerWidth - 180)),
-        y: Math.max(12, Math.min(prev.y, window.innerHeight - 110))
+        x: Math.max(12, Math.min(prev.x, window.innerWidth - (clusterRef.current?.offsetWidth || 180) - 12)),
+        y: Math.max(12, Math.min(prev.y, window.innerHeight - (clusterRef.current?.offsetHeight || 188) - 12))
       }));
     };
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  }, [isCollapsedToBubble]);
 
   // Compute next and previous station names for rich tooltips
   const { prevName, nextName } = useMemo(() => {
@@ -111,8 +115,8 @@ export const FloatingBubble: React.FC = () => {
       }
     }
 
-    const nextX = Math.max(12, Math.min(window.innerWidth - 180, dragStartRef.current.initX + dx));
-    const nextY = Math.max(12, Math.min(window.innerHeight - 110, dragStartRef.current.initY + dy));
+    const nextX = Math.max(12, Math.min(window.innerWidth - (clusterRef.current?.offsetWidth || 180) - 12, dragStartRef.current.initX + dx));
+    const nextY = Math.max(12, Math.min(window.innerHeight - (clusterRef.current?.offsetHeight || 188) - 12, dragStartRef.current.initY + dy));
 
     setPosition({ x: nextX, y: nextY });
   };
@@ -139,11 +143,12 @@ export const FloatingBubble: React.FC = () => {
 
   return (
     <div
+      ref={clusterRef}
       style={{
         left: `${position.x}px`,
         top: `${position.y}px`
       }}
-      className="fixed z-50 flex flex-col items-center select-none touch-none filter drop-shadow-[0_12px_28px_rgba(0,0,0,0.55)]"
+      className="fixed z-50 flex flex-col items-center select-none filter drop-shadow-[0_12px_28px_rgba(0,0,0,0.55)]"
     >
       {/* Вынести пузырь в отдельное окно поверх других приложений.
           Сам пузырь — элемент страницы и физически не может выйти за её
@@ -196,7 +201,7 @@ export const FloatingBubble: React.FC = () => {
             e.stopPropagation();
             setIsCollapsedToBubble(false);
           }}
-          className="relative w-16 h-16 rounded-full bg-[var(--surface)] border-2 border-[var(--primary)] shadow-[0_10px_25px_rgba(0,0,0,0.45),0_0_20px_var(--primary-glow)] cursor-grab active:cursor-grabbing p-1 backdrop-blur-md transition-transform duration-200 hover:scale-105 active:scale-95 group/center"
+          className="relative w-16 h-16 rounded-full bg-[var(--surface)] border-2 border-[var(--primary)] shadow-[0_10px_25px_rgba(0,0,0,0.45),0_0_20px_var(--primary-glow)] touch-none cursor-grab active:cursor-grabbing p-1 backdrop-blur-md transition-transform duration-200 hover:scale-105 active:scale-95 group/center"
           title={t(`${currentStation?.name || 'Float Radio'} (Клик: пауза/старт, ПКМ: развернуть плеер)`)}
         >
           {/* Ambient pulse halo when playing */}
@@ -266,6 +271,8 @@ export const FloatingBubble: React.FC = () => {
           <SkipForward className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-active:scale-90" />
         </button>
       </div>
+
+      <BubbleVolume />
 
       {/* Station Name Badge below the cluster in matching visual style */}
       <div

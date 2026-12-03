@@ -37,6 +37,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { useRadio } from '../context/RadioContext';
+import { BubbleVolume } from './BubbleVolume';
 import { searchStations, verifyStationsProgressive } from '../services/radioApi';
 import { Station } from '../types';
 import { getCountryFlag, getEnglishTagFromRussian, BUILTIN_STATIONS } from '../data/builtinStations';
@@ -252,14 +253,20 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
   similarStationsRef.current = similarStations;
 
   useEffect(() => {
-    const handleOutside = (e: MouseEvent) => {
+    const handleOutside = (e: PointerEvent) => {
       if (sleepMenuRef.current && !sleepMenuRef.current.contains(e.target as Node)) {
         setSleepMenuOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleOutside);
+    const doc = sleepMenuRef.current?.ownerDocument || document;
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSleepMenuOpen(false);
+    };
+    doc.addEventListener('pointerdown', handleOutside);
+    doc.addEventListener('keydown', handleEscape);
     return () => {
-      document.removeEventListener('mousedown', handleOutside);
+      doc.removeEventListener('pointerdown', handleOutside);
+      doc.removeEventListener('keydown', handleEscape);
       similarAbortRef.current?.abort();
       queueAbortRef.current?.abort();
     };
@@ -866,6 +873,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
           </div>
         </div>
 
+        <BubbleVolume />
+
         {/* Station Name Badge */}
         <div
           onClick={() => togglePipBubble(false)}
@@ -997,7 +1006,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                 </div>
               )}
 
-              <div className="relative z-10 flex items-start gap-4">
+              <div data-player-toolbar className={`relative flex items-start gap-4 ${sleepMenuOpen ? 'z-30' : 'z-10'}`}>
                 {/* Artwork with Active Cyan Halo */}
                 <div className="relative shrink-0">
                   {isPlaying && (
@@ -1157,7 +1166,12 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     <div className="relative" ref={sleepMenuRef}>
                       <button
                         type="button"
-                        onClick={() => setSleepMenuOpen(prev => !prev)}
+                        onClick={() => {
+                          setMoodPickerOpen(false);
+                          setSleepMenuOpen(prev => !prev);
+                        }}
+                        aria-expanded={sleepMenuOpen}
+                        aria-haspopup="dialog"
                         className={`h-8 px-2.5 rounded-full text-xs font-semibold border flex items-center gap-1.5 transition-all cursor-pointer ${
                           sleepMinutesLeft > 0
                             ? 'bg-[var(--primary-soft)] text-[var(--primary)] border-[var(--primary-line)]'
@@ -1170,7 +1184,12 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       </button>
 
                       {sleepMenuOpen && (
-                        <div className="absolute left-0 top-full mt-1.5 w-44 rounded-2xl bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow)] p-1.5 z-50 text-xs animate-fade-in">
+                        <div
+                          role="dialog"
+                          aria-label={t("Таймер сна")}
+                          data-sleep-menu
+                          className="absolute right-0 top-full mt-1.5 w-44 max-w-[calc(100vw-3rem)] max-h-[60dvh] overflow-y-auto rounded-2xl bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow)] p-1.5 z-50 text-xs animate-fade-in"
+                        >
                           <div className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider text-[var(--dim)]">
                             {t("Таймер сна")}
                           </div>
@@ -1213,7 +1232,10 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
 
                     <button
                       type="button"
-                      onClick={() => setMoodPickerOpen(prev => !prev)}
+                      onClick={() => {
+                        setSleepMenuOpen(false);
+                        setMoodPickerOpen(prev => !prev);
+                      }}
                       aria-expanded={moodPickerOpen}
                       className={`h-8 px-2.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
                         moodPickerOpen
