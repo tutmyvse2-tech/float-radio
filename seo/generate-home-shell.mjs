@@ -154,7 +154,16 @@ function main() {
 </div>
 `;
 
-  const STYLE = `<style id="seo-shell-style">${CSS}</style>`;
+  // Пока React не смонтировался, SEO-разметка видна. На медленном соединении
+  // или холодном старте Cloudflare гость успевает увидеть её и только потом —
+  // приложение: «мелькнула заглушка». Прячем shell до готовности React:
+  // main.tsx снимает html-shell-pending сразу после createRoot(...).render().
+  const STYLE = `<style id="seo-shell-style">
+#seo-shell{transition:opacity .12s ease}
+html.fr-shell-pending #seo-shell{opacity:0;pointer-events:none}
+html.fr-shell-pending #root{opacity:0}
+</style>
+<style id="seo-shell-css">${CSS}</style>`;
 
   let done = 0;
   for (const target of TARGETS) {
@@ -163,6 +172,8 @@ function main() {
 
     // защита от повторного запуска
     html = html.replace(/<style id="seo-shell-style">[\s\S]*?<\/style>/g, "");
+    html = html.replace(/<style id="seo-shell-css">[\s\S]*?<\/style>/g, "");
+    html = html.replace(/<html([^>]*?)class="fr-shell-pending"/, "<html$1");
     html = html.replace(/<div class="shell" id="seo-shell">[\s\S]*?<\/div>\s*(?=<\/div>\s*<script)/g, "");
 
     if (!/id="root"/.test(html)) {
@@ -171,6 +182,8 @@ function main() {
     }
 
     html = html.replace("</head>", `${STYLE}\n  </head>`);
+    // помечаем документ как «shell ещё виден», main.tsx снимет метку
+    html = html.replace(/<html lang="ru"/, '<html lang="ru" class="fr-shell-pending"');
     html = html.replace(
       /<div id="root">\s*<\/div>/,
       `<div id="root">${shell}</div>`
