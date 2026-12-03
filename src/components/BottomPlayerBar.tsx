@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -47,6 +48,8 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
   activeView,
   onToggleExpand
 }) => {
+
+  const { t, isEn, lang } = useI18n();
   const {
     currentStation,
     status,
@@ -143,15 +146,15 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
 
       showToast(
         result.liked
-          ? `Лайк станции «${currentStation.name}» сохранён в базу`
-          : `Лайк станции «${currentStation.name}» убран`
+          ? t(`Лайк станции «${currentStation.name}» сохранён в базу`)
+          : t(`Лайк станции «${currentStation.name}» убран`)
       );
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
       showToast(
         msg.includes('Quota exceeded')
-          ? 'Превышен суточный лимит базы данных (сбросится завтра)'
-          : 'Не удалось сохранить лайк станции в базу данных'
+          ? t('Превышен суточный лимит базы данных (сбросится завтра)')
+          : t('Не удалось сохранить лайк станции в базу данных')
       );
     } finally {
       setLikingStation(false);
@@ -177,15 +180,15 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
 
       showToast(
         result.liked
-          ? `Лайк треку «${track.title}» сохранён в базу`
-          : `Лайк треку «${track.title}» убран`
+          ? t(`Лайк треку «${track.title}» сохранён в базу`)
+          : t(`Лайк треку «${track.title}» убран`)
       );
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
       showToast(
         msg.includes('Quota exceeded')
-          ? 'Превышен суточный лимит базы данных (сбросится завтра)'
-          : 'Не удалось сохранить лайк трека в базу данных'
+          ? t('Превышен суточный лимит базы данных (сбросится завтра)')
+          : t('Не удалось сохранить лайк трека в базу данных')
       );
     } finally {
       setLikingTrack(false);
@@ -199,7 +202,7 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
         <div
           onClick={onToggleExpand}
           className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 md:flex-initial cursor-pointer group"
-          title="Нажмите, чтобы развернуть плеер"
+          title={t("Нажмите, чтобы развернуть плеер")}
         >
           <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[var(--surface2)] border border-[var(--line)] overflow-hidden shrink-0 flex items-center justify-center font-bold text-sm text-[var(--dim)]">
             {currentStation.favicon ? (
@@ -240,12 +243,12 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
             </div>
             <p className="text-[11px] text-[var(--dim)] truncate">
               {isError
-                ? 'Ошибка потока — нажмите повтор'
+                ? t('Ошибка потока — нажмите повтор')
                 : isLoading
-                ? 'Подключение к потоку...'
+                ? t('Подключение к потоку...')
                 : track
                 ? `${track.artist} — ${track.title}`
-                : currentStation.genre || 'Прямой эфир'}
+                : currentStation.genre || t('Прямой эфир')}
             </p>
           </div>
 
@@ -261,8 +264,8 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
                   ? 'text-amber-400 hover:text-amber-300'
                   : 'text-[var(--dim)] hover:text-[var(--text)] hover:bg-[var(--surface2)]'
               }`}
-              title={isFav ? 'Удалить из избранного' : 'Добавить в избранное'}
-              aria-label="В избранное"
+              title={isFav ? t('Удалить из избранного') : t('Добавить в избранное')}
+              aria-label={t("В избранное")}
             >
               <Star className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
             </button>
@@ -281,11 +284,11 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
               title={
                 authUser
                   ? isStationLiked
-                    ? 'Убрать лайк радиостанции'
-                    : 'Поставить лайк радиостанции'
-                  : 'Войти через Google и поставить лайк радиостанции'
+                    ? t('Убрать лайк радиостанции')
+                    : t('Поставить лайк радиостанции')
+                  : t('Войти через Google и поставить лайк радиостанции')
               }
-              aria-label="Лайк радиостанции"
+              aria-label={t("Лайк радиостанции")}
             >
               {likingStation ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
@@ -314,11 +317,11 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
                 title={
                   authUser
                     ? isTrackLiked
-                      ? `Убрать лайк песне «${track.title}»`
-                      : `Поставить лайк песне «${track.artist} — ${track.title}»`
-                    : `Войти через Google и поставить лайк песне «${track.title}»`
+                      ? t(`Убрать лайк песне «${track.title}»`)
+                      : t(`Поставить лайк песне «${track.artist} — ${track.title}»`)
+                    : t(`Войти через Google и поставить лайк песне «${track.title}»`)
                 }
-                aria-label="Лайк песне"
+                aria-label={t("Лайк песне")}
               >
                 {likingTrack ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
@@ -341,8 +344,8 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
             type="button"
             onClick={prevStation}
             className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[var(--dim)] hover:text-[var(--text)] hover:bg-[var(--surface2)] transition-colors cursor-pointer active:scale-95"
-            title="Предыдущая станция (←)"
-            aria-label="Предыдущая станция"
+            title={t("Предыдущая станция (←)")}
+            aria-label={t("Предыдущая станция")}
           >
             <SkipBack className="w-4 h-4 fill-current" />
           </button>
@@ -352,8 +355,8 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
               type="button"
               onClick={retryPlayback}
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-red-500 hover:bg-red-400 text-white flex items-center justify-center shadow-md transition-all cursor-pointer active:scale-95"
-              title="Повторить подключение"
-              aria-label="Повторить подключение"
+              title={t("Повторить подключение")}
+              aria-label={t("Повторить подключение")}
             >
               <RotateCw className="w-4 h-4" />
             </button>
@@ -362,8 +365,8 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
               type="button"
               onClick={togglePlay}
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--text)] hover:scale-105 active:scale-95 text-[var(--bg)] flex items-center justify-center shadow-lg transition-all cursor-pointer"
-              title={isPlaying ? 'Пауза (Пробел)' : 'Играть (Пробел)'}
-              aria-label={isPlaying ? 'Пауза' : 'Играть'}
+              title={isPlaying ? t('Пауза (Пробел)') : t('Играть (Пробел)')}
+              aria-label={isPlaying ? t('Пауза') : t('Играть')}
             >
               {isLoading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -379,8 +382,8 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
             type="button"
             onClick={nextStation}
             className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[var(--dim)] hover:text-[var(--text)] hover:bg-[var(--surface2)] transition-colors cursor-pointer active:scale-95"
-            title="Следующая станция (→)"
-            aria-label="Следующая станция"
+            title={t("Следующая станция (→)")}
+            aria-label={t("Следующая станция")}
           >
             <SkipForward className="w-4 h-4 fill-current" />
           </button>
@@ -392,8 +395,8 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
                 type="button"
                 onClick={toggleMute}
                 className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--dim)] hover:text-[var(--text)] hover:bg-[var(--surface2)] transition-colors cursor-pointer"
-                title={muted ? 'Включить звук (M)' : 'Выключить звук (M)'}
-                aria-label="Звук"
+                title={muted ? t('Включить звук (M)') : t('Выключить звук (M)')}
+                aria-label={t("Звук")}
               >
                 {muted || volume === 0 ? (
                   <VolumeX className="w-4 h-4 text-red-400" />
@@ -415,7 +418,7 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
                   background: `linear-gradient(to right, var(--primary) 0%, var(--primary) ${(muted ? 0 : volume) * 100}%, var(--surface3) ${(muted ? 0 : volume) * 100}%, var(--surface3) 100%)`
                 }}
                 className="w-16 md:w-20 lg:w-24 h-1.5 rounded-full appearance-none cursor-pointer"
-                aria-label="Громкость"
+                aria-label={t("Громкость")}
               />
             </div>
 
@@ -424,8 +427,8 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
               <button
                 type="button"
                 onClick={() => setEqMenuOpen(prev => !prev)}
-                title={`Эквалайзер: ${activeEqMeta.label} (нажмите для выбора вида)`}
-                aria-label="Выбрать вид эквалайзера"
+                title={t(`Эквалайзер: ${activeEqMeta.label} (нажмите для выбора вида)`)}
+                aria-label={t("Выбрать вид эквалайзера")}
                 aria-expanded={eqMenuOpen}
                 className={`flex items-center justify-center h-9 w-[108px] px-2.5 rounded-xl bg-[var(--surface2)]/65 hover:bg-[var(--surface2)] border transition-all relative overflow-hidden shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
                   eqMenuOpen
@@ -451,11 +454,11 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
               {eqMenuOpen && (
                 <div
                   role="menu"
-                  aria-label="Вид эквалайзера"
+                  aria-label={t("Вид эквалайзера")}
                   className="absolute bottom-full right-0 mb-2.5 w-64 rounded-2xl bg-[var(--surface)]/95 backdrop-blur-xl border border-[var(--line)] shadow-[var(--shadow)] p-1.5 z-50 animate-fade-in"
                 >
                   <div className="px-2.5 py-1.5 text-[11px] font-bold text-[var(--dim)]">
-                    Вид эквалайзера
+                    {t("Вид эквалайзера")}
                   </div>
                   <div className="flex flex-col gap-0.5">
                     {EQUALIZER_STYLES.map(opt => {
@@ -512,8 +515,8 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
                 ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
                 : 'text-[var(--dim)] hover:text-[var(--text)] hover:bg-[var(--surface2)]'
             }`}
-            title={isExpanded ? 'Свернуть панель плеера' : 'Развернуть панель плеера'}
-            aria-label={isExpanded ? 'Свернуть панель плеера' : 'Развернуть панель плеера'}
+            title={isExpanded ? t('Свернуть панель плеера') : t('Развернуть панель плеера')}
+            aria-label={isExpanded ? t('Свернуть панель плеера') : t('Развернуть панель плеера')}
           >
             {isExpanded ? (
               <ChevronDown className="w-4 h-4" />
