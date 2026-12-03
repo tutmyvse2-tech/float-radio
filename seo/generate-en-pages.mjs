@@ -70,6 +70,9 @@ main{padding:26px 0 70px}
 .flag-ico{display:inline-block;vertical-align:-.18em;border-radius:50%;object-fit:cover;flex:none}
 h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;font-weight:800;margin:0 0 14px;letter-spacing:-.02em}
 .subtitle{font-size:16px;line-height:1.6;color:#CBD5E1;margin:0 0 18px;max-width:600px}
+.hero-cta{margin:0 0 16px}
+.btn-play{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;background:#14F1D9;color:#04211F;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 8px 24px rgba(20,241,217,.25)}
+.btn-play:hover{filter:brightness(1.08)}
 .badges{display:flex;flex-wrap:wrap;gap:9px}
 .badge{font-size:12.5px;font-weight:600;color:#94A3B8;border:1px solid rgba(148,163,184,.22);border-radius:999px;padding:6px 13px}
 .section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin:34px 0 16px}
@@ -144,7 +147,8 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+<script>try{var m=location.pathname.indexOf("/en/")===0||location.pathname==="/en/"||location.pathname==="/en"?"en":"ru";localStorage.setItem("fr_lang",m)}catch(e){}</script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`).join("\n    ")}
@@ -161,7 +165,7 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
           </a>
           <div style="display:flex;align-items:center;gap:4px">
             <a class="lang" href="${esc(ruPath)}" hreflang="ru" lang="ru">RU</a>
-            <a class="btn-open" href="/">Open player</a>
+            <a class="btn-open" href="/?lang=en">Open player</a>
           </div>
         </div>
       </header>
@@ -176,6 +180,7 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
             ${hero.eyebrow ? `<div class="eyebrow">${hero.eyebrow}</div>` : ""}
             <h1>${esc(hero.h1)}</h1>
             <p class="subtitle">${esc(hero.subtitle)}</p>
+            ${hero.cta ? `<div class="hero-cta">${hero.cta}</div>` : ""}
             <div class="badges">${hero.badges.map((b) => `<span class="badge">${esc(b)}</span>`).join("")}</div>
           </div>
         </section>
@@ -420,17 +425,6 @@ function main() {
 
   // ── хаб /en/
   const hub = `
-      <section class="hero-card">
-        <img class="hero-art" src="/seo-assets/hero-radio.jpg" alt="Float Radio — internet radio" />
-        <div class="hero-mask"></div>
-        <div class="hero-content">
-          <div class="eyebrow">Float Radio · English</div>
-          <h1>Radio stations online — listen free</h1>
-          <p class="subtitle">Thousands of stations from around the world. Search by country and genre, or pop the player out into a floating window that stays on top of everything.</p>
-          <div class="badges"><span class="badge">No signup</span><span class="badge">HTTPS streams</span><span class="badge">Floating player</span></div>
-        </div>
-      </section>
-
       <div class="section-head"><h2>Radio by country</h2><span class="section-hint">English-language markets</span></div>
       <div class="chips">${countries
         .map((x) => `<a class="chip" href="/en/country/${x}/">${flagImg(x, 18)}${esc(en.countries[x].name)}</a>`)
@@ -456,7 +450,17 @@ function main() {
       canonical: `${SITE}/en/`,
       ruPath: "/",
       breadcrumbs: [{ name: "Home", path: "/en/" }],
-      hero: { eyebrow: "", h1: "", subtitle: "", image: "", badges: [] },
+      // Раньше здесь стоял пустой hero — из-за него над баннером рисовалась
+      // серая карточка-призрак (min-height 230px без содержимого).
+      hero: {
+        eyebrow: "Float Radio · English",
+        h1: "Radio stations online — listen free",
+        subtitle:
+          "Thousands of stations from around the world. Search by country and genre, or pop the player out into a floating window that stays on top of everything.",
+        image: "/seo-assets/hero-radio.jpg",
+        cta: `<a class="btn-play" href="/?lang=en">▶ Open the player</a>`,
+        badges: ["No signup", "HTTPS streams", "Floating player"],
+      },
       mainHtml: hub,
       jsonLd: [
         {
