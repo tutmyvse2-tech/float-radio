@@ -10,7 +10,7 @@ function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]);
 }
 export function verifySeoLinks() {
-  const files = ['index.html', 'public/en/index.html', 'public/404.html', 'public/en/404.html', ...['country','genre','station','about','en/country','en/genre','en/station','en/about'].flatMap((d) => walk('public/' + d).filter((f) => f.endsWith('.html')))];
+  const files = ['index.html', 'public/en/index.html', 'public/404.html', 'public/en/404.html', ...['country','genre','station','about','en/country','en/genre','en/station','en/about','privacy','en/privacy'].flatMap((d) => walk('public/' + d).filter((f) => f.endsWith('.html')))];
   const errors = new Set(), records = new Map(), exists = new Map(); let links = 0;
   function resolve(url) {
     const pathname = decodeURIComponent(url.pathname);

@@ -19,7 +19,7 @@ const TITLE = "About Float Radio — free internet radio with a floating player"
 const DESC =
   "What Float Radio is: free internet radio in a floating window. Data sources, contacts, terms of use and DMCA policy.";
 
-const METRIKA = `<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114808337','ym');ym(114808337,'init',{ssr:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>`;
+const METRIKA = ""; // Analytics is managed only by privacy-consent.js after consent.
 
 const CSS = `
 :root{--bg:#050B18;--panel:#0B1424;--line:rgba(255,255,255,.08);--text:#E8EEF7;--muted:#93A3B8;--accent:#14F1D9}
@@ -157,8 +157,8 @@ const BODY = `
     <p style="margin:10px 0 0;color:var(--muted);font-size:14px">We reply within 2–3 business days. For copyright matters, put “DMCA” in the subject line.</p>
   </div>
 
-  <h2>Privacy</h2>
-  <p>We do not sell data and we do not collect more than we need. Analytics is Yandex Metrica (anonymous traffic and player events). Favorites, history and sign-in use Firebase (Google). The player requests streams directly from station servers, so stations can see your IP address just as they would during normal browser listening.</p>
+  <h2 id="privacy">Privacy</h2>
+  <p>Optional analytics loads only after consent, without session replay. See the <a href="/en/privacy/">draft privacy policy</a> for data and service details. <a href="/en/privacy/#choices" data-fr-consent-open>Analytics settings</a>.</p>
 
   <h2>FAQ</h2>
   <details><summary>Is Float Radio legal?</summary><p>The site does not host or rebroadcast audio. It is a player that opens public streams from the open Radio Browser catalog. Rights to the music belong to the stations and rights holders.</p></details>

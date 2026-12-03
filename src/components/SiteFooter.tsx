@@ -175,7 +175,7 @@ export const SiteFooter: React.FC = () => {
           </a>
           . {t('Сайт не хранит и не транслирует аудио: права принадлежат радиостанциям.')}
         </p>
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3">
           <a
             href={isEn ? '/en/about/#contacts' : '/about/#contacts'}
             className="text-[11px] text-[var(--dim)] hover:text-[var(--primary)] transition-colors"
@@ -187,6 +187,12 @@ export const SiteFooter: React.FC = () => {
             className="text-[11px] text-[var(--dim)] hover:text-[var(--primary)] transition-colors"
           >
             DMCA
+          </a>
+          <a href={isEn ? '/en/privacy/' : '/privacy/'} className="text-[11px] text-[var(--dim)] hover:text-[var(--primary)]">
+            {isEn ? 'Privacy (draft)' : 'Приватность (черновик)'}
+          </a>
+          <a href={isEn ? '/en/privacy/#choices' : '/privacy/#choices'} data-fr-consent-open className="text-[11px] text-[var(--dim)] hover:text-[var(--primary)]">
+            {isEn ? 'Analytics settings' : 'Настройки аналитики'}
           </a>
         </div>
       </div>
