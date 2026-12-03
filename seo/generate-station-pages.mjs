@@ -163,6 +163,10 @@ const RU = {
   lang: "ru",
   openPlayer: "Открыть плеер",
   home: "Главная",
+  openPlayerEn: "Open player",
+  homeEn: "Home",
+  footerEn:
+    "© Float Radio — internet radio catalog. The site does not host or broadcast audio: all rights belong to the stations.",
   stations: "Станции",
   listen: "Слушать в плеере",
   specs: "Характеристики",
@@ -577,6 +581,18 @@ function render404(T) {
         link.setAttribute("hreflang", en ? "ru" : "en");
         link.textContent = en ? "RU" : "EN";
       }
+      // Кнопка «Открыть плеер» и подвал тоже переключаются: на английской
+      // странице не должно оставаться русских надписей.
+      var swap = function (el, textAttr, hrefAttr) {
+        if (!el) return;
+        var t = el.getAttribute(en ? textAttr[0] : textAttr[1]);
+        if (t) el.textContent = t;
+        var h = el.getAttribute(en ? hrefAttr[0] : hrefAttr[1]);
+        if (h) el.setAttribute("href", h);
+      };
+      swap(document.querySelector("[data-btn-open]"), ["data-en-text", "data-ru-text"], ["data-en-href", "data-ru-href"]);
+      swap(document.querySelector("[data-footer-text]"), ["data-en-text", "data-ru-text"], ["data-en-href", "data-ru-href"]);
+      swap(document.querySelector("[data-home-link]"), ["data-en-text", "data-ru-text"], ["data-en-href", "data-ru-href"]);
       try{ localStorage.setItem("fr_lang", en ? "en" : "ru"); }catch(e){}
     }catch(err){}
   })();
@@ -624,7 +640,9 @@ ${CSS}
       <a class="lang" href="${isEn ? "/404.html?lang=ru" : "/404.html?lang=en"}"
          hreflang="${isEn ? "ru" : "en"}"
          data-lang-switch="${isEn ? "ru" : "en"}">${isEn ? "RU" : "EN"}</a>
-      <a class="btn-open" href="${prefix || ""}/?lang=${T.lang}">${esc(T.openPlayer)}</a>
+      <a class="btn-open" href="/?lang=en" data-en-href="/?lang=en" data-ru-href="/?lang=ru"
+         data-en-text="${esc(T.openPlayerEn)}" data-ru-text="${esc(T.openPlayer)}"
+         data-btn-open>${esc(isEn ? T.openPlayerEn : T.openPlayer)}</a>
     </div>
   </div>
 </header>
@@ -637,8 +655,8 @@ ${enBlock}
 
 <footer class="site">
   <div class="wrap">
-    <span>${esc(T.footer)}</span>
-    <span><a href="${prefix || ""}/">${esc(T.home)}</a></span>
+    <span data-en-text="${esc(T.footerEn)}" data-ru-text="${esc(T.footer)}" data-footer-text>${esc(isEn ? T.footerEn : T.footer)}</span>
+    <span><a href="${prefix || ""}/" data-en-href="/en/" data-ru-href="/" data-en-text="${esc(T.homeEn)}" data-ru-text="${esc(T.home)}" data-home-link>${esc(isEn ? T.homeEn : T.home)}</a></span>
   </div>
 </footer>
 ${isEn ? "" : langSwitch}

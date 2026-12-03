@@ -52,6 +52,25 @@ for (const page of ["public/404.html", "public/en/404.html"]) {
   }
 }
 
+// 4b. _redirects не должен создавать петлю: Cloudflare сам делает
+//     308 /x.html → /x, поэтому правило «/x → /x.html» зацикливает редирект
+//     (именно так «не работал» /en/404/).
+if (existsSync("public/_redirects")) {
+  const redirects = readFileSync("public/_redirects", "utf8")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"));
+  const loops = redirects.filter((line) => {
+    const [from, to] = line.split(/\s+/);
+    return from && to && `${from}.html` === to;
+  });
+  if (loops.length > 0) {
+    fail(`_redirects зациклит редирект (Cloudflare снимает .html): ${loops.join(", ")}`);
+  } else {
+    ok("_redirects без петель вида /x → /x.html");
+  }
+}
+
 // 5. Страницы станций: их должно быть столько же, сколько в карте слагов
 let count = 0;
 if (existsSync("public/station")) count = readdirSync("public/station").length;
