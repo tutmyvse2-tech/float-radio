@@ -423,15 +423,17 @@ export const Header: React.FC<HeaderProps> = ({
         {/* In-page Bubble Toggle button */}
         <button
           type="button"
-          onClick={() => {
-            const next = !isCollapsedToBubble;
-            setIsCollapsedToBubble(next);
-            if (next) {
-              // Подсказываем, как вынести пузырь поверх других окон: сам пузырь
-              // живёт внутри страницы, а системное окно даёт «В окно PiP».
-              showToast(
-                t('Пузырь живёт на странице. Чтобы он висел поверх других окон — ПКМ по пузырю → «В окно»')
-              );
+          onClick={async () => {
+            if (isCollapsedToBubble) {
+              setIsCollapsedToBubble(false);
+              return;
+            }
+            // «Пузырь» сразу открывает маленькое системное окно (Document PiP):
+            // оно живёт поверх других приложений. Если браузер такое окно не
+            // умеет — openPictureInPicture сам свернёт плеер в пузырь на странице.
+            const opened = await openPictureInPicture({ bubble: true });
+            if (opened) {
+              setIsCollapsedToBubble(false);
             }
           }}
           className={`h-7 sm:h-9 px-2 sm:px-3 text-xs font-semibold rounded-full border transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap ${

@@ -1905,12 +1905,17 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
             <div className="flex items-center justify-between gap-2 pt-1">
               <button
                 type="button"
-                onClick={() => {
+                onClick={async () => {
                   if (isDetached) {
+                    // Уже в отдельном окне — превращаем его в маленький пузырь.
                     togglePipBubble(true);
                   } else {
-                    setIsCollapsedToBubble(true);
-                    showToast(t('Плеер свёрнут в плавающий пузырь (ПКМ по пузырю разворачивает)'));
+                    // Сразу маленькое системное окно поверх других приложений;
+                    // если браузер не поддерживает — фолбэк в пузырь на странице.
+                    const opened = await openPictureInPicture({ bubble: true });
+                    if (!opened) {
+                      setIsCollapsedToBubble(true);
+                    }
                   }
                 }}
                 className="flex-1 h-9 px-3.5 text-xs font-semibold rounded-full bg-[var(--surface)]/90 hover:bg-[var(--surface2)] text-[var(--dim)] hover:text-[var(--text)] border border-[var(--line)] hover:border-[var(--primary-line)] flex items-center justify-center gap-1.5 transition-all cursor-pointer"

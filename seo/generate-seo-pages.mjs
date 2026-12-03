@@ -794,6 +794,9 @@ function isSpamStation(s, allowedKeywords = []) {
   const tagsArr = rawTags.split(",").map((t) => t.trim()).filter(Boolean);
 
   if (tagsArr.length > 26) return true;
+  // Сезонное и аниме не пускаем в подборки на сайте (главная, жанры, страны),
+  // но страницу станции всё равно генерируем — иначе по запросу популярной
+  // станции сайт отдаёт 404, хотя станция есть в «Популярном эфире».
   const bannedWords = ["christmas", "xmas", "holiday", "advent", "noël", "weihnacht", "anime"];
   for (const w of bannedWords) {
     if (!allowedKeywords.includes(w) && (nameLower.includes(w) || tagsArr.some((t) => t.includes(w)))) {
@@ -1867,27 +1870,82 @@ async function collectAllData(countryCodes, opts = {}) {
     });
   }
 
-  // 3. Загружаем топ-станций по голосам для топ-100 страниц станций (из кэша, если уже сохранены)
-  let top100Stations = Array.isArray(cached?.topStations) ? cached.topStations : [];
-  if (!onlyCountries && (forceRefresh || top100Stations.length < 50)) {
-    let topVoteRaw = [];
+  // 3. Популярные станции — ровно те, что видит посетитель на главной:
+  //    плеер запрашивает Radio Browser с order=clickcount&reverse=true.
+  //
+  //    Раньше кэш строился по голосам и обрезался до 100 записей — отсюда
+  //    «в списке одни станции, а страниц описания у других нет». Теперь:
+  //    1) три страницы поиска по прослушиваниям (300 самых слушаемых),
+  //    2) топ по голосам,
+  //    3) пулы жанров/стран,
+  //    дедуп по uuid + нормализованному названию, лимит TOP_POPULAR_TARGET.
+  //
+  //    Порядок полей в ответе API плавает, поэтому все три части сортируем
+  //    по clickcount — тогда карточки на главной идут от популярных к редким.
+  const TOP_POPULAR_TARGET = 500;
+  let popularStations = Array.isArray(cached?.topStations) ? cached.topStations : [];
+  if (!onlyCountries && (forceRefresh || popularStations.length < TOP_POPULAR_TARGET * 0.8)) {
+    const clickPerPage = 100;
+    const clickPages = 3;
+
+    let clickRaw = [];
+    let voteRaw = [];
+
+    // API иногда отдаёт меньше запрошенного, поэтому добираем страницами,
+    // пока не наберём достаточно уникальных станций.
+    for (let offset = 0; offset < clickPerPage * clickPages; offset += clickPerPage) {
+      try {
+        const page = await apiGet(
+          `/stations/search?limit=${clickPerPage}&offset=${offset}` +
+            `&hidebroken=true&is_https=true&order=clickcount&reverse=true`
+        );
+        if (Array.isArray(page) && page.length > 0) clickRaw.push(...page);
+      } catch {
+        /* страница не критична */
+      }
+    }
+
     try {
       const [rawVotes, grooveRes] = await Promise.all([
         apiGet("/stations/topvote/300?hidebroken=true"),
         apiGet(`/stations/byuuid/${GROOVE_SALAD_UUID}`),
       ]);
-      topVoteRaw = [...(grooveRes || []), ...(rawVotes || [])];
+      voteRaw = [...(grooveRes || []), ...(rawVotes || [])];
     } catch {
-      topVoteRaw = cached?.topVote || [];
+      voteRaw = [];
     }
 
-    const allCollected = [
-      ...topVoteRaw,
-      ...Object.values(genrePools).flat(),
-      ...Object.values(countryPools).flat(),
-    ]
-      .filter((s) => s && isHttps(s.url_resolved) && !isSpamStation(s))
-      .sort((a, b) => Number(b.votes || 0) - Number(a.votes || 0));
+    // Мягкий фильтр: режем только «мусорные» названия без букв и потоки без
+    // HTTPS. Праздничные и аниме-станции тоже получают страницу — они реально
+    // есть в списке популярных на главной, и битых ссылок быть не должно.
+    // Дедуп только по uuid — без склейки по названию (см. ниже).
+    const dedupeByUuidOnly = (list, limit) => {
+      const out = [];
+      const seen = new Set();
+      for (const s of list) {
+        if (!s || !s.stationuuid || seen.has(s.stationuuid)) continue;
+        seen.add(s.stationuuid);
+        out.push(s);
+        if (out.length >= limit) break;
+      }
+      return out;
+    };
+
+    const usable = (s) =>
+      s &&
+      s.stationuuid &&
+      s.name &&
+      /[\p{L}]/u.test(String(s.name)) &&
+      isHttps(s.url_resolved);
+    const byClicks = (a, b) => Number(b.clickcount || 0) - Number(a.clickcount || 0);
+
+    const popularFirst = clickRaw.filter(usable).sort(byClicks);
+    const votedNext = voteRaw.filter(usable).sort(byClicks);
+    const pooled = [...Object.values(genrePools).flat(), ...Object.values(countryPools).flat()]
+      .filter(usable)
+      .sort(byClicks);
+
+    const allCollected = [...popularFirst, ...votedNext, ...pooled];
 
     const grooveStation =
       allCollected.find((s) => s.stationuuid === GROOVE_SALAD_UUID) || {
@@ -1905,7 +1963,21 @@ async function collectAllData(countryCodes, opts = {}) {
         clickcount: 4500,
       };
 
-    top100Stations = dedupeStations([grooveStation, ...allCollected], 100);
+    // Страница описания должна быть у каждой станции из «Популярного
+    // мирового эфира» — поэтому 500, а не 100.
+    // Дедуп только по uuid: у станций бывают «двойники» (Classic Vinyl HD и
+    // Classic Vinyl HD Opus) и одноимённые станции разных стран (RTL DE/FR).
+    // Склейка по названию оставляла часть карточек плеера без страницы.
+    popularStations = dedupeByUuidOnly(
+      [grooveStation, ...allCollected.filter((s) => s.stationuuid !== GROOVE_SALAD_UUID)],
+      TOP_POPULAR_TARGET
+    );
+
+    // Порядок ответа API плавает между зеркалами — задаём его сами:
+    // от самых слушаемых к менее популярным.
+    popularStations.sort(
+      (a, b) => Number(b.clickcount || 0) - Number(a.clickcount || 0)
+    );
   }
 
   // Сохраняем компактный кэш в seo/stations.json
@@ -1924,7 +1996,7 @@ async function collectAllData(countryCodes, opts = {}) {
         updatedAt: new Date().toISOString(),
         genres: compactGenreCache,
         countries: compactCountryCache,
-        topStations: top100Stations,
+        topStations: popularStations,
       }),
       "utf8"
     );
@@ -1932,7 +2004,7 @@ async function collectAllData(countryCodes, opts = {}) {
     console.warn("Warn: failed to write cache", err.message);
   }
 
-  return { genrePools, countryPools, top100Stations };
+  return { genrePools, countryPools, top100Stations: popularStations };
 }
 
 // ---------------------------------------------------------------------------

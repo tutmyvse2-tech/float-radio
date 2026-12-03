@@ -31,11 +31,28 @@ const slugify = (s) =>
   String(s)
     .toLowerCase()
     .trim()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
     .slice(0, 60) || "station";
 
-const stationSlugFor = (s) => `${slugify(s.name)}-${s.stationuuid.slice(0, 8)}`;
+// Слаг берём из карты, которую пишет generate-station-pages.mjs: там уже
+// учтены коллизии имён (-2, -3) и нормализация кириллицы. Без карты ссылка
+// «станция-<id8>» ведёт на несуществующую страницу.
+const SLUG_MAP_FILE = "public/_station-slugs.json";
+const slugMap = (() => {
+  try {
+    return JSON.parse(readFileSync(SLUG_MAP_FILE, "utf8"));
+  } catch {
+    return {};
+  }
+})();
+
+const stationSlugFor = (s) => {
+  const id8 = String(s.stationuuid || "").slice(0, 8);
+  return slugMap[id8] || `${slugify(s.name)}-${id8}`;
+};
 
 const isHttps = (u) => typeof u === "string" && /^https:\/\//i.test(u.trim());
 
@@ -87,11 +104,25 @@ function main() {
   const countries = Object.keys(data.countries || {});
   const genres = Object.keys(data.genres || {});
 
-  // Топ станций: только HTTPS, по голосам, максимум 12
-  const top = (data.topStations || [])
+  // Популярные станции для статической части главной.
+  // Сортировка — по прослушиваниям (clickcount), как в плеере, поэтому карточки
+  // на странице совпадают с «Популярным мировым эфиром» в каталоге.
+  // Чтобы блок не выглядел «застывшим», из топ-60 берём окно из 12 подряд,
+  // а начало окна сдвигается от даты сборки (и от номера дня, и от часа).
+  const popularSorted = (data.topStations || [])
     .filter((s) => s && s.name && isHttps(s.url_resolved) && s.lastcheckok !== 0)
-    .sort((a, b) => (b.votes || 0) - (a.votes || 0))
-    .slice(0, 12);
+    .sort((a, b) => (b.clickcount || 0) - (a.clickcount || 0));
+
+  const GROOVE = popularSorted.filter((s) => /groove salad/i.test(s.name));
+  const rest = popularSorted.filter((s) => !/groove salad/i.test(s.name));
+
+  const pool = rest.slice(0, 60);
+  const now = new Date();
+  const daySeed = Math.floor(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86400000);
+  const start = pool.length > 12 ? (daySeed * 5) % pool.length : 0;
+  const rotated = [...pool.slice(start), ...pool.slice(0, start)].slice(0, 12);
+
+  const top = [...GROOVE.slice(0, 1), ...rotated].slice(0, 12);
 
   const cardsHtml = top
     .map((s) => {
