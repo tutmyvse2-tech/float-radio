@@ -1,3 +1,5 @@
+import { useI18n } from '../i18n';
+import { translate } from '../i18n/core';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -16,33 +18,33 @@ export interface EqualizerStyleOption {
 export const EQUALIZER_STYLES: EqualizerStyleOption[] = [
   {
     id: 'led',
-    label: 'LED-спектр с пиками',
+    label: translate('LED-спектр с пиками'),
     shortLabel: 'LED',
-    description: 'Сегментные полосы с пиковыми метками'
+    description: translate('Сегментные полосы с пиковыми метками')
   },
   {
     id: 'waves',
-    label: 'Океанические волны',
-    shortLabel: 'Волны',
-    description: 'Плавные многослойные неоновые ленты'
+    label: translate('Океанические волны'),
+    shortLabel: translate('Волны'),
+    description: translate('Плавные многослойные неоновые ленты')
   },
   {
     id: 'aurora',
-    label: 'Северная Аврора',
-    shortLabel: 'Аврора',
-    description: 'Переливающиеся полярные лучи и завесы'
+    label: translate('Северная Аврора'),
+    shortLabel: translate('Аврора'),
+    description: translate('Переливающиеся полярные лучи и завесы')
   },
   {
     id: 'vu',
-    label: 'Стерео VU-шкалы',
+    label: translate('Стерео VU-шкалы'),
     shortLabel: 'VU',
-    description: 'Симметричные левый и правый каналы'
+    description: translate('Симметричные левый и правый каналы')
   },
   {
     id: 'matrix',
-    label: 'Точечная матрица',
-    shortLabel: 'Матрица',
-    description: 'Сетка светящихся микроиндикаторов'
+    label: translate('Точечная матрица'),
+    shortLabel: translate('Матрица'),
+    description: translate('Сетка светящихся микроиндикаторов')
   }
 ];
 
