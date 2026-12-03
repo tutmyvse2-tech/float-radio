@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -13,6 +14,8 @@ interface CustomStationModalProps {
 }
 
 export const CustomStationModal: React.FC<CustomStationModalProps> = ({ isOpen, onClose }) => {
+
+  const { t, isEn, lang } = useI18n();
   const { addCustomStation, showToast } = useRadio();
 
   const [name, setName] = useState('');
@@ -28,21 +31,21 @@ export const CustomStationModal: React.FC<CustomStationModalProps> = ({ isOpen, 
 
     const trimmedUrl = url.trim();
     if (!trimmedUrl) {
-      showToast('Укажите ссылку на аудиопоток');
+      showToast(t('Укажите ссылку на аудиопоток'));
       return;
     }
 
     if (!/^https:\/\//i.test(trimmedUrl)) {
-      showToast('Ссылка должна начинаться с https://');
+      showToast(t('Ссылка должна начинаться с https://'));
       return;
     }
 
-    const stationName = name.trim() || 'Мой поток';
+    const stationName = name.trim() || t('Мой поток');
 
     addCustomStation({
       name: stationName,
       url: trimmedUrl,
-      genre: genre.trim() || 'Свой поток',
+      genre: genre.trim() || t('Свой поток'),
       country: country.trim().toUpperCase() || '',
       countryName: '',
       favicon: favicon.trim() || '',
@@ -64,7 +67,7 @@ export const CustomStationModal: React.FC<CustomStationModalProps> = ({ isOpen, 
         <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--line)]">
           <div className="flex items-center gap-2">
             <Radio className="w-4 h-4 text-[var(--primary)]" />
-            <h2 className="text-sm font-bold text-[var(--text)]">Добавить свою радиостанцию</h2>
+            <h2 className="text-sm font-bold text-[var(--text)]">{t("Добавить свою радиостанцию")}</h2>
           </div>
           <button
             onClick={onClose}
@@ -78,7 +81,7 @@ export const CustomStationModal: React.FC<CustomStationModalProps> = ({ isOpen, 
         <form onSubmit={handleSubmit} className="p-5 flex flex-col gap-3.5 text-xs">
           <div>
             <label className="block text-[var(--dim)] font-medium mb-1">
-              Название радиостанции *
+              {t("Название радиостанции *")}
             </label>
             <input
               type="text"
@@ -92,7 +95,7 @@ export const CustomStationModal: React.FC<CustomStationModalProps> = ({ isOpen, 
 
           <div>
             <label className="block text-[var(--dim)] font-medium mb-1">
-              Ссылка на поток (URL) *
+              {t("Ссылка на поток (URL) *")}
             </label>
             <input
               type="url"
@@ -107,7 +110,7 @@ export const CustomStationModal: React.FC<CustomStationModalProps> = ({ isOpen, 
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-[var(--dim)] font-medium mb-1">
-                Жанр
+                {t("Жанр")}
               </label>
               <input
                 type="text"
@@ -119,7 +122,7 @@ export const CustomStationModal: React.FC<CustomStationModalProps> = ({ isOpen, 
             </div>
             <div>
               <label className="block text-[var(--dim)] font-medium mb-1">
-                Код страны (ISO)
+                {t("Код страны (ISO)")}
               </label>
               <input
                 type="text"
@@ -134,7 +137,7 @@ export const CustomStationModal: React.FC<CustomStationModalProps> = ({ isOpen, 
 
           <div>
             <label className="block text-[var(--dim)] font-medium mb-1">
-              Ссылка на логотип (необязательно)
+              {t("Ссылка на логотип (необязательно)")}
             </label>
             <input
               type="url"
@@ -151,14 +154,14 @@ export const CustomStationModal: React.FC<CustomStationModalProps> = ({ isOpen, 
               onClick={onClose}
               className="h-9 px-4 rounded-xl bg-[var(--surface2)] hover:bg-[var(--surface3)] text-[var(--text)] font-semibold transition-colors"
             >
-              Отмена
+              {t("Отмена")}
             </button>
             <button
               type="submit"
               className="h-9 px-4 rounded-xl bg-[var(--primary)] hover:brightness-105 text-[var(--primary-ink)] font-semibold flex items-center gap-1.5 transition-all shadow-md shadow-[var(--primary-glow)]"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
-              <span>Добавить и включить</span>
+              <span>{t("Добавить и включить")}</span>
             </button>
           </div>
         </form>
