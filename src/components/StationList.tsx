@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -65,6 +66,8 @@ export const StationList: React.FC<StationListProps> = ({
   streamStatuses,
   isVerifyingStreams = false
 }) => {
+
+  const { t, isEn, lang } = useI18n();
   const { currentStation, status, playStation, toggleFavorite, isFavorite } = useRadio();
   const activeStationRef = useRef<HTMLDivElement | null>(null);
   const isInitialMountRef = useRef(true);
@@ -100,12 +103,12 @@ export const StationList: React.FC<StationListProps> = ({
           {isVerifyingStreams && stations.length > 0 && (
             <Loader2
               className="w-3.5 h-3.5 animate-spin text-[var(--primary)]"
-              aria-label="Проверка потоков"
+              aria-label={t("Проверка потоков")}
             />
           )}
           <span className="text-xs font-mono tabular-nums text-[var(--dim)]">
             {stations.length}{' '}
-            {stations.length === 1 ? 'станция' : stations.length > 1 && stations.length < 5 ? 'станции' : 'станций'}
+            {stations.length === 1 ? t('станция') : stations.length > 1 && stations.length < 5 ? t('станции') : t('станций')}
           </span>
           {onRefresh && (
             <button
@@ -113,11 +116,11 @@ export const StationList: React.FC<StationListProps> = ({
               onClick={onRefresh}
               disabled={isRefreshing}
               className="h-7 px-2.5 rounded-full bg-[var(--surface2)] hover:bg-[var(--primary)] text-[var(--dim)] hover:text-[var(--primary-ink)] border border-[var(--line)] hover:border-[var(--primary)] flex items-center gap-1.5 text-[11px] font-semibold transition-all cursor-pointer disabled:opacity-60 disabled:cursor-wait"
-              title="Обновить список станций"
-              aria-label="Обновить список станций"
+              title={t("Обновить список станций")}
+              aria-label={t("Обновить список станций")}
             >
               <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
-              <span>Обновить</span>
+              <span>{t("Обновить")}</span>
             </button>
           )}
         </div>
@@ -127,9 +130,9 @@ export const StationList: React.FC<StationListProps> = ({
       {stations.length === 0 && !isLoading ? (
         <div className="py-14 text-center flex flex-col items-center justify-center text-[var(--dim)] gap-2 rounded-2xl bg-[var(--surface)]/50 border border-[var(--line)]">
           <Signal className="w-10 h-10 opacity-30 stroke-[1.5]" />
-          <p className="text-sm font-semibold text-[var(--text)]">Станции не найдены</p>
+          <p className="text-sm font-semibold text-[var(--text)]">{t("Станции не найдены")}</p>
           <p className="text-xs max-w-sm px-4">
-            Попробуйте изменить запрос, выбрать другой жанр или страну, либо переключите вкладку источника.
+            {t("Попробуйте изменить запрос, выбрать другой жанр или страну, либо переключите вкладку источника.")}
           </p>
         </div>
       ) : (
@@ -153,12 +156,12 @@ export const StationList: React.FC<StationListProps> = ({
                 onClick={() => playStation(st)}
                 title={
                   streamStatus === 'offline'
-                    ? `${st.name} — поток вещания не обнаружен`
+                    ? t(`${st.name} — поток вещания не обнаружен`)
                     : isStationPlaying
-                    ? `Нажмите, чтобы остановить: ${st.name}`
+                    ? t(`Нажмите, чтобы остановить: ${st.name}`)
                     : isStationPaused
-                    ? `Нажмите, чтобы возобновить: ${st.name}`
-                    : `Воспроизвести: ${st.name}`
+                    ? t(`Нажмите, чтобы возобновить: ${st.name}`)
+                    : t(`Воспроизвести: ${st.name}`)
                 }
                 className={`group relative overflow-hidden flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl cursor-pointer transition-all border ${
                   isActive
@@ -244,7 +247,7 @@ export const StationList: React.FC<StationListProps> = ({
                       <a
                         href={stationHref}
                         onClick={e => e.stopPropagation()}
-                        title={`${st.name} — страница станции`}
+                        title={t(`${st.name} — страница станции`)}
                         className={`text-sm font-bold truncate hover:underline ${
                           isActive ? 'text-[var(--primary)]' : 'text-[var(--text)] group-hover:text-[var(--primary)]'
                         }`}
@@ -266,8 +269,8 @@ export const StationList: React.FC<StationListProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={e => e.stopPropagation()}
-                        title="Официальный сайт станции"
-                        aria-label={`Официальный сайт ${st.name}`}
+                        title={t("Официальный сайт станции")}
+                        aria-label={t(`Официальный сайт ${st.name}`)}
                         className="text-[var(--dim)] hover:text-[var(--primary)] shrink-0 opacity-65 hover:opacity-100 transition-opacity"
                       >
                         <ExternalLink className="w-3 h-3" />
@@ -280,14 +283,14 @@ export const StationList: React.FC<StationListProps> = ({
                     )}
                   </div>
                   <div className="text-xs text-[var(--dim)] truncate flex items-center gap-1.5 mt-0.5">
-                    <span className="truncate">{st.genre || 'Прямой эфир'}</span>
+                    <span className="truncate">{st.genre || t('Прямой эфир')}</span>
                     {streamStatus === 'offline' ? (
                       <>
                         <span className="opacity-45">·</span>
                         <span
                           className="inline-flex items-center text-rose-400 shrink-0"
-                          title="Поток вещания не обнаружен"
-                          aria-label="Поток вещания не обнаружен"
+                          title={t("Поток вещания не обнаружен")}
+                          aria-label={t("Поток вещания не обнаружен")}
                         >
                           <StreamOfflineIcon className="w-3.5 h-3.5" />
                         </span>
@@ -297,7 +300,7 @@ export const StationList: React.FC<StationListProps> = ({
                         <span className="opacity-45">·</span>
                         <span
                           className="inline-flex items-center gap-1 shrink-0 font-mono text-[11px] tabular-nums"
-                          title="Проверка потока вещания..."
+                          title={t("Проверка потока вещания...")}
                         >
                           <Loader2 className="w-3 h-3 animate-spin text-[var(--primary)]" />
                           {st.bitrate > 0 && <span className="opacity-70">{st.bitrate} kbps</span>}
@@ -323,8 +326,8 @@ export const StationList: React.FC<StationListProps> = ({
                       e.stopPropagation();
                       playStation(st);
                     }}
-                    title={isStationPlaying ? `Пауза: ${st.name}` : `Слушать: ${st.name}`}
-                    aria-label={isStationPlaying ? `Пауза ${st.name}` : `Слушать ${st.name}`}
+                    title={isStationPlaying ? t(`Пауза: ${st.name}`) : t(`Слушать: ${st.name}`)}
+                    aria-label={isStationPlaying ? t(`Пауза ${st.name}`) : t(`Слушать ${st.name}`)}
                     className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                       isActive
                         ? 'bg-[var(--primary)] text-[var(--primary-ink)] shadow-xs'
@@ -348,8 +351,8 @@ export const StationList: React.FC<StationListProps> = ({
                         ? 'text-amber-400 hover:text-amber-300 bg-amber-400/10'
                         : 'text-[var(--dim)] hover:text-[var(--text)] opacity-50 group-hover:opacity-100 hover:bg-[var(--surface2)]'
                     }`}
-                    title={isFav ? 'Удалить из избранного' : 'Добавить в избранное'}
-                    aria-label="В избранное"
+                    title={isFav ? t('Удалить из избранного') : t('Добавить в избранное')}
+                    aria-label={t("В избранное")}
                   >
                     <Star className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
                   </button>
@@ -364,7 +367,7 @@ export const StationList: React.FC<StationListProps> = ({
       {isLoading && (
         <div className="py-8 flex items-center justify-center gap-2 text-xs text-[var(--dim)]">
           <Loader2 className="w-4 h-4 animate-spin text-[var(--primary)]" />
-          <span>Проверка потоков и загрузка станций...</span>
+          <span>{t("Проверка потоков и загрузка станций...")}</span>
         </div>
       )}
 
@@ -375,7 +378,7 @@ export const StationList: React.FC<StationListProps> = ({
             onClick={onLoadMore}
             className="h-10 px-6 text-xs font-bold rounded-full bg-[var(--surface)] hover:bg-[var(--surface2)] text-[var(--text)] border border-[var(--line)] hover:border-[var(--primary-line)] transition-all shadow-sm active:scale-95 cursor-pointer"
           >
-            Загрузить ещё станции
+            {t("Загрузить ещё станции")}
           </button>
         </div>
       )}
