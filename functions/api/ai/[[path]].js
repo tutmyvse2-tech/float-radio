@@ -80,26 +80,63 @@ async function callGemini(prompt, env, { jsonMode = true } = {}) {
 }
 
 const PROMPTS = {
-  "track-info": ({ station, track }) => `
+  "track-info": ({ station, track, lang }) => {
+    const isEn = String(lang || "ru").toLowerCase().startsWith("en");
+    const stationName = String(station || "").slice(0, 120);
+    const rawTrack = String(track || "").slice(0, 200);
+
+    if (isEn) {
+      return `
+You are a music reference for the internet radio site Float Radio.
+Station: ${stationName}
+Now playing (raw text from the stream): ${rawTrack}
+
+Return ONLY JSON without markdown:
+{"artist":"...","title":"...","genre":"...","year":null,"description":"1-2 sentences in English about this track","search_query":"artist title"}
+If the track is not recognised, return {"artist":"","title":"","genre":"","year":null,"description":"","search_query":""}
+Do not invent the year if unsure — use null.`;
+    }
+
+    return `
 Ты — музыкальный справочник для интернет-радио Float Radio.
-Станция: ${String(station || "").slice(0, 120)}
-Сейчас играет (сырой текст из потока): ${String(track || "").slice(0, 200)}
+Станция: ${stationName}
+Сейчас играет (сырой текст из потока): ${rawTrack}
 
 Верни ТОЛЬКО JSON без markdown:
-{"artist":"...","title":"...","genre":"...","year":null,"description_ru":"1-2 предложения на русском, что это за трек","search_query":"artist title"}
-Если трек не определён — верни {"artist":"","title":"","genre":"","year":null,"description_ru":"","search_query":""}
-Не выдумывай год, если не уверен — ставь null.`,
+{"artist":"...","title":"...","genre":"...","year":null,"description":"1-2 предложения на русском, что это за трек","search_query":"artist title"}
+Если трек не определён — верни {"artist":"","title":"","genre":"","year":null,"description":"","search_query":""}
+Не выдумывай год, если не уверен — ставь null.`;
+  },
 
-  "describe-station": ({ name, tags, country, language }) => `
+  "describe-station": ({ name, tags, country, language }) => {
+    const lang = String(language || "ru").toLowerCase().startsWith("en") ? "en" : "ru";
+    const stationName = String(name || "").slice(0, 120);
+    const stationTags = String(tags || "").slice(0, 200);
+    const stationCountry = String(country || "").slice(0, 80);
+
+    if (lang === "en") {
+      return `
+Write an SEO description of a radio station for the site Float Radio (English).
+Use English names for genres and country in the text.
+Station: ${stationName}
+Tags: ${stationTags}
+Country: ${stationCountry}
+
+Return ONLY JSON:
+{"description":"2-3 sentences, no filler, mention the genre and the country","short":"up to 80 characters for a card"}
+Do not promise anything the station does not have. Never say "best station in the world".`;
+    }
+
+    return `
 Напиши SEO-описание радиостанции для сайта Float Radio (русский язык).
-Станция: ${String(name || "").slice(0, 120)}
-Теги: ${String(tags || "").slice(0, 200)}
-Страна: ${String(country || "").slice(0, 80)}
-Язык: ${String(language || "").slice(0, 80)}
+Станция: ${stationName}
+Теги: ${stationTags}
+Страна: ${stationCountry}
 
 Верни ТОЛЬКО JSON:
-{"description_ru":"2-3 предложения, без воды, с упоминанием жанра и страны","short_ru":"до 80 символов для карточки"}
-Не обещай то, чего нет. Не пиши "лучшая станция мира".`,
+{"description":"2-3 предложения, без воды, с упоминанием жанра и страны","short":"до 80 символов для карточки"}
+Не обещай то, чего нет. Не пиши "лучшая станция мира".`;
+  },
 
   "recommend": ({ mood, favorites }) => `
 Пользователь слушает интернет-радио. Настроение: ${String(mood || "").slice(0, 80)}
