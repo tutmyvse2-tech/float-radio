@@ -635,6 +635,7 @@ function render404(T) {
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 ${CSS}
+.error-art{display:block;width:100%;max-width:960px;height:auto;aspect-ratio:1672/941;margin:24px auto;border-radius:20px;border:1px solid rgba(148,163,184,.18);background:#050B18}
 .err{font-size:clamp(64px,14vw,120px);font-weight:800;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:2px #14F1D9;margin:8px 0 0}
 .search{display:flex;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
 .search input{flex:1 1 260px;padding:13px 16px;border-radius:12px;border:1px solid rgba(148,163,184,.22);background:rgba(148,163,184,.06);color:#F1F5F9;font-size:16px;font-family:inherit}
@@ -659,6 +660,7 @@ ${CSS}
 </header>
 
 <main class="wrap">
+  <img class="error-art" src="/seo-assets/error-radio.jpg" width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
   <div class="err">404</div>
 ${ruBlock}
 ${enBlock}

@@ -132,6 +132,18 @@ try {
   /* index.html может отсутствовать на этапе до сборки */
 }
 
+// 9. Иллюстрация на обеих 404 и экране непредвиденной ошибки плеера.
+{
+  const imagePath = "/seo-assets/error-radio.jpg";
+  if (!existsSync("public" + imagePath)) fail("нет иллюстрации страниц ошибок: " + imagePath);
+  else ok("иллюстрация страниц ошибок на месте");
+  for (const page of ["public/404.html", "public/en/404.html", "src/components/ErrorBoundary.tsx"]) {
+    if (!existsSync(page) || !readFileSync(page, "utf8").includes('src="' + imagePath + '"')) {
+      fail("нет иллюстрации в " + page);
+    } else ok("иллюстрация: " + page);
+  }
+}
+
 if (failed > 0) {
   console.error(`\nСборка проверена: ${failed} проблем(ы). Исправьте перед деплоем.`);
   process.exit(0); // не роняем сборку, но пишем заметно

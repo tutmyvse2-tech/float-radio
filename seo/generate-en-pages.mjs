@@ -159,7 +159,7 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
     <div class="ocean-bg">
       <header class="topbar">
         <div class="wrap topbar-inner">
-          <a class="brand" href="/en/">
+          <a class="brand" href="/?lang=en" aria-label="Float Radio — open the player">
             <span class="brand-mark" aria-hidden="true"><img src="/logo-44.png" srcset="/logo-44@2x.png 2x, /logo-44@3x.png 3x" alt="" width="44" height="44" /></span>
             <span>Float <span class="brand-accent">Radio</span></span>
           </a>
