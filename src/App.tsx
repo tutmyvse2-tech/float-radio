@@ -7,6 +7,8 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom';
 import { RadioProvider, useRadio } from './context/RadioContext';
 import { Header } from './components/Header';
+import { I18nProvider, useI18n } from './i18n';
+import { LangNotice } from './i18n/LangNotice';
 import { SearchAndFilters } from './components/SearchAndFilters';
 import { FeaturedStations } from './components/FeaturedStations';
 import { StationList, StationStreamStatus } from './components/StationList';
@@ -15,6 +17,7 @@ import { BottomPlayerBar } from './components/BottomPlayerBar';
 import { PlayerPanel } from './components/PlayerPanel';
 import { FloatingBubble } from './components/FloatingBubble';
 import { CustomStationModal } from './components/CustomStationModal';
+import { ExtensionModal } from './components/ExtensionModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import {
   fetchCountries,
@@ -31,6 +34,8 @@ import { CountryItem, GenreItem, SourceTab, Station, ActiveView } from './types'
 import { ExternalLink, Radio, UploadCloud } from 'lucide-react';
 
 const RadioAppInner: React.FC = () => {
+  const { t } = useI18n();
+
   const {
     favorites,
     history,
@@ -86,6 +91,7 @@ const RadioAppInner: React.FC = () => {
   const catalogHeadingRef = useRef<HTMLDivElement | null>(null);
 
   const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
+  const [isExtensionModalOpen, setIsExtensionModalOpen] = useState(false);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
 
   // Load countries and top genres on mount
@@ -511,7 +517,7 @@ const RadioAppInner: React.FC = () => {
     selectedGenre
   ]);
 
-  // Whenever opening any saved list ("Избранное", "История", M3U, Свои), verify every station's stream
+  // Whenever opening any saved list (t("Избранное"), t("История"), M3U, Свои), verify every station's stream
   useEffect(() => {
     const tabChanged = lastVerifiedTabRef.current !== sourceTab;
     lastVerifiedTabRef.current = sourceTab;
@@ -705,15 +711,15 @@ const RadioAppInner: React.FC = () => {
   };
 
   const getListTitle = () => {
-    if (sourceTab === 'favorites') return 'Избранные радиостанции';
-    if (sourceTab === 'history') return 'Недавно прослушанные';
-    if (sourceTab === 'm3u') return 'Список M3U';
-    if (sourceTab === 'custom') return 'Пользовательские потоки';
+    if (sourceTab === 'favorites') return t('Избранные радиостанции');
+    if (sourceTab === 'history') return t('Недавно прослушанные');
+    if (sourceTab === 'm3u') return t('Список M3U');
+    if (sourceTab === 'custom') return t('Пользовательские потоки');
     if (selectedCountry && selectedGenre) return `${selectedCountry.nameRu} · ${getTagRussianLabel(selectedGenre)}`;
     if (selectedCountry) return `Станции: ${selectedCountry.nameRu}`;
     if (selectedGenre) return `Жанр: ${getTagRussianLabel(selectedGenre)}`;
     if (searchQuery) return `Результаты поиска "${searchQuery}"`;
-    return 'Популярный мировой эфир';
+    return t('Популярный мировой эфир');
   };
 
   const handleToggleExpandPlayer = () => {
@@ -738,6 +744,7 @@ const RadioAppInner: React.FC = () => {
       {/* Top Header */}
       <Header
         onOpenCustomStationModal={() => setIsCustomModalOpen(true)}
+        onOpenExtensionModal={() => setIsExtensionModalOpen(true)}
         activeView={activeView}
         onViewChange={setActiveView}
       />
@@ -817,16 +824,16 @@ const RadioAppInner: React.FC = () => {
               <div className="w-12 h-12 rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)] flex items-center justify-center">
                 <ExternalLink className="w-6 h-6 stroke-[2.5]" />
               </div>
-              <h3 className="text-base font-bold text-[var(--text)]">Плеер в отдельном окне</h3>
+              <h3 className="text-base font-bold text-[var(--text)]">{t("Плеер в отдельном окне")}</h3>
               <p className="text-xs text-[var(--dim)] max-w-xs leading-relaxed">
-                Плавающее окно поверх всех приложений и вкладок браузера. Вы можете закрыть его или вернуть плеер на страницу.
+                {t("Плавающее окно поверх всех приложений и вкладок браузера. Вы можете закрыть его или вернуть плеер на страницу.")}
               </p>
               <button
                 type="button"
                 onClick={restorePictureInPicture}
                 className="mt-2 h-9 px-4 text-xs font-semibold rounded-full bg-[var(--primary)] text-[var(--primary-ink)] shadow-md shadow-[var(--primary-glow)] hover:brightness-105 transition-all cursor-pointer"
               >
-                Вернуть плеер сюда
+                {t("Вернуть плеер сюда")}
               </button>
             </div>
           ) : (
@@ -855,15 +862,21 @@ const RadioAppInner: React.FC = () => {
         onClose={() => setIsCustomModalOpen(false)}
       />
 
+      {/* Browser Extension Modal */}
+      <ExtensionModal
+        isOpen={isExtensionModalOpen}
+        onClose={() => setIsExtensionModalOpen(false)}
+      />
+
       {/* Drag & Drop Overlay */}
       {isDraggingFile && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center gap-3 pointer-events-none animate-fade-in text-center p-6">
           <div className="w-16 h-16 rounded-2xl bg-[var(--primary)] text-[var(--primary-ink)] flex items-center justify-center shadow-xl shadow-[var(--primary-glow)]">
             <UploadCloud className="w-8 h-8" />
           </div>
-          <p className="text-lg font-bold text-white">Отпустите .m3u / .m3u8 файл</p>
+          <p className="text-lg font-bold text-white">{t("Отпустите .m3u / .m3u8 файл")}</p>
           <p className="text-xs text-white/70 max-w-sm">
-            Плейлист автоматически распарсится и добавится в ваш список радиостанций
+            {t("Плейлист автоматически распарсится и добавится в ваш список радиостанций")}
           </p>
         </div>
       )}
