@@ -142,8 +142,8 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:image" content="${esc(hero.image ? (hero.image.startsWith("http") ? hero.image : SITE + hero.image) : SITE + "/og-image-v2.jpg")}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="${esc(hero.imageWidth || 1200)}" />
+    <meta property="og:image:height" content="${esc(hero.imageHeight || 630)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
@@ -408,6 +408,8 @@ function main() {
           h1: t.h1,
           subtitle: t.subtitle,
           image: STYLE_CATALOG[slug]?.img || "/seo-assets/hero-radio.jpg",
+          imageWidth: STYLE_CATALOG[slug]?.imageWidth,
+          imageHeight: STYLE_CATALOG[slug]?.imageHeight,
           badges: [`${stations.length} stations in this selection`, "HTTPS candidates", "Editorial guide"],
           cta: `<a class="btn-play" href="/?genre=${encodeURIComponent(slug)}&amp;lang=en">Open this category in the player</a>`,
         },

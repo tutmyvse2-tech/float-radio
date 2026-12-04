@@ -1,6 +1,6 @@
 {
   "rock": {
-    "img": "/seo-assets/card-rock.jpg",
+    "img": "/seo-assets/styles/01_rock_vibes.jpg",
     "apiTags": [
       "rock",
       "classic rock"
@@ -28,10 +28,12 @@
     ],
     "labelRu": "Рок",
     "labelEn": "Rock",
-    "sourceTitle": "Rock Vibes"
+    "sourceTitle": "Rock Vibes",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "chillout": {
-    "img": "/seo-assets/card-chillout.jpg",
+    "img": "/seo-assets/styles/02_chill_zone.jpg",
     "apiTags": [
       "chillout",
       "chill",
@@ -58,10 +60,12 @@
     ],
     "labelRu": "Чиллаут",
     "labelEn": "Chillout",
-    "sourceTitle": "Chill Zone"
+    "sourceTitle": "Chill Zone",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "electronic": {
-    "img": "/seo-assets/card-electronic.jpg",
+    "img": "/seo-assets/styles/03_electronic_dreams.jpg",
     "apiTags": [
       "electronic",
       "electronica"
@@ -88,10 +92,12 @@
     ],
     "labelRu": "Электроника",
     "labelEn": "Electronic",
-    "sourceTitle": "Electronic Dreams"
+    "sourceTitle": "Electronic Dreams",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "jazz": {
-    "img": "/seo-assets/card-jazz.jpg",
+    "img": "/seo-assets/styles/04_jazz_lounge.jpg",
     "apiTags": [
       "jazz",
       "smooth jazz"
@@ -118,10 +124,12 @@
     ],
     "labelRu": "Джаз",
     "labelEn": "Jazz",
-    "sourceTitle": "Jazz Lounge"
+    "sourceTitle": "Jazz Lounge",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "synthwave": {
-    "img": "/seo-assets/card-synthwave.jpg",
+    "img": "/seo-assets/styles/05_neon_synthwave.jpg",
     "apiTags": [
       "synthwave",
       "retrowave"
@@ -148,10 +156,12 @@
     ],
     "labelRu": "Синтвейв",
     "labelEn": "Synthwave",
-    "sourceTitle": "Neon Synthwave"
+    "sourceTitle": "Neon Synthwave",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "lofi": {
-    "img": "/seo-assets/card-lofi.jpg",
+    "img": "/seo-assets/styles/06_lofi_beats.jpg",
     "apiTags": [
       "lofi",
       "lo-fi"
@@ -178,10 +188,12 @@
     ],
     "labelRu": "Lo-Fi",
     "labelEn": "Lo-Fi",
-    "sourceTitle": "Lo-Fi Beats"
+    "sourceTitle": "Lo-Fi Beats",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "ambient": {
-    "img": "/seo-assets/card-ambient.jpg",
+    "img": "/seo-assets/styles/07_ambient_space.jpg",
     "apiTags": [
       "ambient",
       "space"
@@ -209,10 +221,12 @@
     ],
     "labelRu": "Эмбиент",
     "labelEn": "Ambient",
-    "sourceTitle": "Ambient Space"
+    "sourceTitle": "Ambient Space",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "house": {
-    "img": "/seo-assets/card-house.jpg",
+    "img": "/seo-assets/styles/08_deep_house.jpg",
     "apiTags": [
       "house",
       "deep house"
@@ -239,10 +253,12 @@
     ],
     "labelRu": "Хаус",
     "labelEn": "House",
-    "sourceTitle": "Deep House"
+    "sourceTitle": "Deep House",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "techno": {
-    "img": "/seo-assets/card-techno.jpg",
+    "img": "/seo-assets/styles/09_techno_pulse.jpg",
     "apiTags": [
       "techno",
       "minimal"
@@ -269,10 +285,12 @@
     ],
     "labelRu": "Техно",
     "labelEn": "Techno",
-    "sourceTitle": "Techno Pulse"
+    "sourceTitle": "Techno Pulse",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "pop": {
-    "img": "/seo-assets/card-pop.jpg",
+    "img": "/seo-assets/styles/10_pop_hits.jpg",
     "apiTags": [
       "pop",
       "top 40"
@@ -299,10 +317,12 @@
     ],
     "labelRu": "Поп-хиты",
     "labelEn": "Pop",
-    "sourceTitle": "Pop Hits"
+    "sourceTitle": "Pop Hits",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "classical": {
-    "img": "/seo-assets/card-classical.jpg",
+    "img": "/seo-assets/styles/11_classic_symphony.jpg",
     "apiTags": [
       "classical",
       "symphony"
@@ -329,10 +349,12 @@
     ],
     "labelRu": "Классика",
     "labelEn": "Classical",
-    "sourceTitle": "Classic Symphony"
+    "sourceTitle": "Classic Symphony",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "blues": {
-    "img": "/seo-assets/card-blues.jpg",
+    "img": "/seo-assets/styles/12_midnight_blues.jpg",
     "apiTags": [
       "blues"
     ],
@@ -357,10 +379,12 @@
     ],
     "labelRu": "Блюз",
     "labelEn": "Blues",
-    "sourceTitle": "Midnight Blues"
+    "sourceTitle": "Midnight Blues",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "funk": {
-    "img": "/seo-assets/card-funk.jpg",
+    "img": "/seo-assets/styles/13_funk_groove.jpg",
     "apiTags": [
       "funk"
     ],
@@ -385,10 +409,12 @@
     ],
     "labelRu": "Фанк",
     "labelEn": "Funk",
-    "sourceTitle": "Funk & Groove"
+    "sourceTitle": "Funk & Groove",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "reggae": {
-    "img": "/seo-assets/card-reggae.jpg",
+    "img": "/seo-assets/styles/14_reggae_sun.jpg",
     "apiTags": [
       "reggae",
       "dub"
@@ -414,10 +440,12 @@
     ],
     "labelRu": "Регги",
     "labelEn": "Reggae",
-    "sourceTitle": "Reggae Sun"
+    "sourceTitle": "Reggae Sun",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "hip-hop": {
-    "img": "/seo-assets/card-hip-hop.jpg",
+    "img": "/seo-assets/styles/15_hiphop_flow.jpg",
     "apiTags": [
       "hip-hop",
       "hiphop",
@@ -445,10 +473,12 @@
     ],
     "labelRu": "Хип-хоп",
     "labelEn": "Hip-Hop",
-    "sourceTitle": "Hip-Hop Flow"
+    "sourceTitle": "Hip-Hop Flow",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "indie": {
-    "img": "/seo-assets/card-indie.jpg",
+    "img": "/seo-assets/styles/16_indie_waves.jpg",
     "apiTags": [
       "indie",
       "indie rock"
@@ -475,10 +505,12 @@
     ],
     "labelRu": "Инди",
     "labelEn": "Indie",
-    "sourceTitle": "Indie Waves"
+    "sourceTitle": "Indie Waves",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "oldies": {
-    "img": "/seo-assets/card-oldies.jpg",
+    "img": "/seo-assets/styles/17_retro_gold.jpg",
     "apiTags": [
       "oldies",
       "80s",
@@ -507,10 +539,12 @@
     ],
     "labelRu": "Ретро",
     "labelEn": "Oldies",
-    "sourceTitle": "Retro Gold"
+    "sourceTitle": "Retro Gold",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "metal": {
-    "img": "/seo-assets/card-metal.jpg",
+    "img": "/seo-assets/styles/18_heavy_metal.jpg",
     "apiTags": [
       "metal",
       "heavy metal"
@@ -538,10 +572,12 @@
     ],
     "labelRu": "Метал",
     "labelEn": "Metal",
-    "sourceTitle": "Heavy Metal"
+    "sourceTitle": "Heavy Metal",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "dance": {
-    "img": "/seo-assets/card-dance.jpg",
+    "img": "/seo-assets/styles/19_dance_energy.jpg",
     "apiTags": [
       "dance",
       "eurodance"
@@ -567,10 +603,12 @@
     ],
     "labelRu": "Танцевальная",
     "labelEn": "Dance",
-    "sourceTitle": "Dance Energy"
+    "sourceTitle": "Dance Energy",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "trance": {
-    "img": "/seo-assets/card-trance.jpg",
+    "img": "/seo-assets/styles/20_trance_euphoria.jpg",
     "apiTags": [
       "trance",
       "psytrance"
@@ -596,10 +634,12 @@
     ],
     "labelRu": "Транс",
     "labelEn": "Trance",
-    "sourceTitle": "Trance Euphoria"
+    "sourceTitle": "Trance Euphoria",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "drum and bass": {
-    "img": "/seo-assets/card-drum-and-bass.jpg",
+    "img": "/seo-assets/styles/21_drum_and_bass.jpg",
     "apiTags": [
       "drum and bass",
       "dnb"
@@ -626,10 +666,12 @@
     ],
     "labelRu": "Драм-н-бейс",
     "labelEn": "Drum and Bass",
-    "sourceTitle": "Drum & Bass"
+    "sourceTitle": "Drum & Bass",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "soul": {
-    "img": "/seo-assets/card-soul.jpg",
+    "img": "/seo-assets/styles/22_soul_rnb.jpg",
     "apiTags": [
       "soul",
       "rnb"
@@ -656,10 +698,12 @@
     ],
     "labelRu": "Соул и R&B",
     "labelEn": "Soul & R&B",
-    "sourceTitle": "Soul & R&B"
+    "sourceTitle": "Soul & R&B",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "country": {
-    "img": "/seo-assets/card-country.jpg",
+    "img": "/seo-assets/styles/23_country_roads.jpg",
     "apiTags": [
       "country",
       "americana"
@@ -685,10 +729,12 @@
     ],
     "labelRu": "Кантри",
     "labelEn": "Country",
-    "sourceTitle": "Country Roads"
+    "sourceTitle": "Country Roads",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "latin": {
-    "img": "/seo-assets/card-latin.jpg",
+    "img": "/seo-assets/styles/24_latin_fiesta.jpg",
     "apiTags": [
       "latin",
       "salsa"
@@ -716,10 +762,12 @@
     ],
     "labelRu": "Латина",
     "labelEn": "Latin",
-    "sourceTitle": "Latin Fiesta"
+    "sourceTitle": "Latin Fiesta",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "lounge": {
-    "img": "/seo-assets/card-chillout.jpg",
+    "img": "/seo-assets/styles/25_lounge_downtempo.jpg",
     "apiTags": [
       "lounge",
       "downtempo"
@@ -742,10 +790,12 @@
     ],
     "labelRu": "Лаунж и даунтемпо",
     "labelEn": "Lounge & Downtempo",
-    "sourceTitle": "Lounge & Downtempo"
+    "sourceTitle": "Lounge & Downtempo",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "alternative": {
-    "img": "/seo-assets/card-indie.jpg",
+    "img": "/seo-assets/styles/26_alternative.jpg",
     "apiTags": [
       "alternative",
       "alternative rock"
@@ -772,10 +822,12 @@
     ],
     "labelRu": "Альтернатива",
     "labelEn": "Alternative",
-    "sourceTitle": "Alternative"
+    "sourceTitle": "Alternative",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "disco": {
-    "img": "/seo-assets/card-dance.jpg",
+    "img": "/seo-assets/styles/27_disco_fever.jpg",
     "apiTags": [
       "disco",
       "nu disco"
@@ -801,10 +853,12 @@
     ],
     "labelRu": "Диско",
     "labelEn": "Disco",
-    "sourceTitle": "Disco Fever"
+    "sourceTitle": "Disco Fever",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "folk": {
-    "img": "/seo-assets/card-country.jpg",
+    "img": "/seo-assets/styles/28_folk_acoustic.jpg",
     "apiTags": [
       "folk",
       "folk rock"
@@ -830,10 +884,12 @@
     ],
     "labelRu": "Фолк и акустика",
     "labelEn": "Folk & Acoustic",
-    "sourceTitle": "Folk & Acoustic"
+    "sourceTitle": "Folk & Acoustic",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "world music": {
-    "img": "/seo-assets/card-latin.jpg",
+    "img": "/seo-assets/styles/29_world_music.jpg",
     "apiTags": [
       "world music",
       "world"
@@ -856,10 +912,12 @@
     ],
     "labelRu": "Мировая музыка",
     "labelEn": "World Music",
-    "sourceTitle": "World Music"
+    "sourceTitle": "World Music",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "news": {
-    "img": "/seo-assets/hero-radio.jpg",
+    "img": "/seo-assets/styles/30_news_talk.jpg",
     "apiTags": [
       "news",
       "talk"
@@ -885,10 +943,12 @@
     ],
     "labelRu": "Новости и ток-радио",
     "labelEn": "News & Talk",
-    "sourceTitle": "News & Talk"
+    "sourceTitle": "News & Talk",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "dubstep": {
-    "img": "/seo-assets/card-drum-and-bass.jpg",
+    "img": "/seo-assets/styles/31_dubstep_trap.jpg",
     "apiTags": [
       "dubstep",
       "trap"
@@ -913,10 +973,12 @@
     ],
     "labelRu": "Дабстеп и трэп",
     "labelEn": "Dubstep & Trap",
-    "sourceTitle": "Dubstep & Trap"
+    "sourceTitle": "Dubstep & Trap",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "romantic": {
-    "img": "/seo-assets/card-pop.jpg",
+    "img": "/seo-assets/styles/32_romantic_ballads.jpg",
     "apiTags": [
       "romantic",
       "romantica"
@@ -946,10 +1008,12 @@
     ],
     "labelRu": "Романтика и баллады",
     "labelEn": "Romantic & Ballads",
-    "sourceTitle": "Romantic & Ballads"
+    "sourceTitle": "Romantic & Ballads",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "psychedelic": {
-    "img": "/seo-assets/card-electronic.jpg",
+    "img": "/seo-assets/styles/33_psychedelic.jpg",
     "apiTags": [
       "psychedelic",
       "psychedelic rock"
@@ -977,10 +1041,12 @@
     ],
     "labelRu": "Психоделик",
     "labelEn": "Psychedelic",
-    "sourceTitle": "Psychedelic"
+    "sourceTitle": "Psychedelic",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "sports": {
-    "img": "/seo-assets/hero-radio.jpg",
+    "img": "/seo-assets/styles/34_sports_radio.jpg",
     "apiTags": [
       "sports",
       "sport"
@@ -1006,10 +1072,12 @@
     ],
     "labelRu": "Спорт",
     "labelEn": "Sports Radio",
-    "sourceTitle": "Sports Radio"
+    "sourceTitle": "Sports Radio",
+    "imageWidth": 1672,
+    "imageHeight": 941
   },
   "christian": {
-    "img": "/seo-assets/card-classical.jpg",
+    "img": "/seo-assets/styles/35_spiritual_gospel.jpg",
     "apiTags": [
       "christian",
       "christian music"
@@ -1037,6 +1105,8 @@
     ],
     "labelRu": "Духовная и госпел",
     "labelEn": "Spiritual & Gospel",
-    "sourceTitle": "Spiritual & Gospel"
+    "sourceTitle": "Spiritual & Gospel",
+    "imageWidth": 1672,
+    "imageHeight": 941
   }
 }

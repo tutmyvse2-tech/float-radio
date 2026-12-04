@@ -1,0 +1,322 @@
+{
+  "baseCommit": "47ad592ba6546cc6d19dc5b0f9ec82aa4217a4c3",
+  "items": [
+    {
+      "key": "rock",
+      "sourceFile": "01_rock_vibes.jpg",
+      "publicPath": "/seo-assets/styles/01_rock_vibes.jpg",
+      "sha256": "34ea1980604bed0e689c121ec089c14a22db05c39a68aed7810ff57c83170f8a",
+      "bytes": 542050,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "chillout",
+      "sourceFile": "02_chill_zone.jpg",
+      "publicPath": "/seo-assets/styles/02_chill_zone.jpg",
+      "sha256": "a3103575fb21f43770089f2e6086595917340cb036e7a42200f4fae2ccf22c99",
+      "bytes": 498007,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "electronic",
+      "sourceFile": "03_electronic_dreams.jpg",
+      "publicPath": "/seo-assets/styles/03_electronic_dreams.jpg",
+      "sha256": "0b196b2ded5fcd23ecee7e7fb7b051b5e3c4044ef88592bd0b01bf35b3cdbc4e",
+      "bytes": 595719,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "jazz",
+      "sourceFile": "04_jazz_lounge.jpg",
+      "publicPath": "/seo-assets/styles/04_jazz_lounge.jpg",
+      "sha256": "730b699816582b6c34342776ed3a39bc64bf7a51089b585489c8563072f39124",
+      "bytes": 465132,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "synthwave",
+      "sourceFile": "05_neon_synthwave.jpg",
+      "publicPath": "/seo-assets/styles/05_neon_synthwave.jpg",
+      "sha256": "4c2d1ce558ada4c991b1993930e0212ad0230903ef5c57fd18a9c2481a6ff5e8",
+      "bytes": 527610,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "lofi",
+      "sourceFile": "06_lofi_beats.jpg",
+      "publicPath": "/seo-assets/styles/06_lofi_beats.jpg",
+      "sha256": "0b878c071856beed0aae7021f7f1c4ee92d82d9897da299c3a730d87e87f5e57",
+      "bytes": 633586,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "ambient",
+      "sourceFile": "07_ambient_space.jpg",
+      "publicPath": "/seo-assets/styles/07_ambient_space.jpg",
+      "sha256": "08a85e49c0b2ee6248f2b39b39a8d7e628970a657560358ba9fd3cf5f6db0399",
+      "bytes": 673490,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "house",
+      "sourceFile": "08_deep_house.jpg",
+      "publicPath": "/seo-assets/styles/08_deep_house.jpg",
+      "sha256": "f1b212062f702766f46d779f4f729e0fd848b2b6dffd6ce4b45b930765c01798",
+      "bytes": 619917,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "techno",
+      "sourceFile": "09_techno_pulse.jpg",
+      "publicPath": "/seo-assets/styles/09_techno_pulse.jpg",
+      "sha256": "dc545277e66925e35e921908f4a783532c3b41ab801ae58ec3b8794cca1ddfc2",
+      "bytes": 596588,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "pop",
+      "sourceFile": "10_pop_hits.jpg",
+      "publicPath": "/seo-assets/styles/10_pop_hits.jpg",
+      "sha256": "b1ac5b32250c2910b9bf3ee2aeba055e255e8e5b714c16b0df6b53430807c283",
+      "bytes": 651929,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "classical",
+      "sourceFile": "11_classic_symphony.jpg",
+      "publicPath": "/seo-assets/styles/11_classic_symphony.jpg",
+      "sha256": "5b17c0d6efd463306395d4a5c4c241922df1cbb9358a0449578a1fbac091a6c3",
+      "bytes": 440114,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "blues",
+      "sourceFile": "12_midnight_blues.jpg",
+      "publicPath": "/seo-assets/styles/12_midnight_blues.jpg",
+      "sha256": "0499de1fd1eaf7145807c9849caafb3ccae5409b7922f2180f3061e1873b9a29",
+      "bytes": 587180,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "funk",
+      "sourceFile": "13_funk_groove.jpg",
+      "publicPath": "/seo-assets/styles/13_funk_groove.jpg",
+      "sha256": "6b0c17debb3f7973e971861dd1dd9b2c518aa7b197f5966ab5b86fc591ac1bb9",
+      "bytes": 500611,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "reggae",
+      "sourceFile": "14_reggae_sun.jpg",
+      "publicPath": "/seo-assets/styles/14_reggae_sun.jpg",
+      "sha256": "e738eb6a763deef9c64183864ff3893481fb67b87ae6c04e3d163bc5a166bc8e",
+      "bytes": 637350,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "hip-hop",
+      "sourceFile": "15_hiphop_flow.jpg",
+      "publicPath": "/seo-assets/styles/15_hiphop_flow.jpg",
+      "sha256": "a48b61cdd64c74d08c91bebe78b22de736a63c89fcd809b90d9ffb60ae5fa73b",
+      "bytes": 693663,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "indie",
+      "sourceFile": "16_indie_waves.jpg",
+      "publicPath": "/seo-assets/styles/16_indie_waves.jpg",
+      "sha256": "fc5779299b1f17040ce415caad151a91c13d03677f2a345d1a2ae062a14ecd5b",
+      "bytes": 650235,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "oldies",
+      "sourceFile": "17_retro_gold.jpg",
+      "publicPath": "/seo-assets/styles/17_retro_gold.jpg",
+      "sha256": "cd1d968cca7f88e2c2d2f53ddbfb135438ab3cf36388bb5469fcb9ae1581a796",
+      "bytes": 485808,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "metal",
+      "sourceFile": "18_heavy_metal.jpg",
+      "publicPath": "/seo-assets/styles/18_heavy_metal.jpg",
+      "sha256": "ca08316b04e67f657bf0ea423357c059989b9b03cb60d3624fdcf122451f7603",
+      "bytes": 652093,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "dance",
+      "sourceFile": "19_dance_energy.jpg",
+      "publicPath": "/seo-assets/styles/19_dance_energy.jpg",
+      "sha256": "181190731079f4a72ac3b9b09c0543a4cbe2ce8644c21870fde51b3e73346edb",
+      "bytes": 608061,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "trance",
+      "sourceFile": "20_trance_euphoria.jpg",
+      "publicPath": "/seo-assets/styles/20_trance_euphoria.jpg",
+      "sha256": "532ffa6709c0f3f972aebb68e14d29079e3d2159a8e2984d5960592b7e10717e",
+      "bytes": 696020,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "drum and bass",
+      "sourceFile": "21_drum_and_bass.jpg",
+      "publicPath": "/seo-assets/styles/21_drum_and_bass.jpg",
+      "sha256": "e5f251c309cffb55898a6d6f6c34488caf29b13d0b7b6c6660f138a1083e1bdc",
+      "bytes": 594888,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "soul",
+      "sourceFile": "22_soul_rnb.jpg",
+      "publicPath": "/seo-assets/styles/22_soul_rnb.jpg",
+      "sha256": "233998fae1a1f53fc5c14efac0c6ccd818525601e89a1a1da15904faf6b99b87",
+      "bytes": 410314,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "country",
+      "sourceFile": "23_country_roads.jpg",
+      "publicPath": "/seo-assets/styles/23_country_roads.jpg",
+      "sha256": "7a5062ae6464a0640efcfa3b54351fc5d904faa7cb0031f65adaec2cf3d4582a",
+      "bytes": 562459,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "latin",
+      "sourceFile": "24_latin_fiesta.jpg",
+      "publicPath": "/seo-assets/styles/24_latin_fiesta.jpg",
+      "sha256": "f5af94db6d3aaa388c514339fa30d497547b58dc8147db4f162368102ea75093",
+      "bytes": 599120,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "lounge",
+      "sourceFile": "25_lounge_downtempo.jpg",
+      "publicPath": "/seo-assets/styles/25_lounge_downtempo.jpg",
+      "sha256": "647a1f7b1ed910b69d8af96cc7dd88f8c9cb3d03e7ca25a1ba30159efde93c02",
+      "bytes": 657879,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "alternative",
+      "sourceFile": "26_alternative.jpg",
+      "publicPath": "/seo-assets/styles/26_alternative.jpg",
+      "sha256": "a0f0cd713324834c827e09d176ffebfeabe748ebe4c144f51dabaafe4e8a4ebe",
+      "bytes": 727283,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "disco",
+      "sourceFile": "27_disco_fever.jpg",
+      "publicPath": "/seo-assets/styles/27_disco_fever.jpg",
+      "sha256": "d741417e926be031098ffb5230d8d80331b4de3b924dc68153c599999f893cdb",
+      "bytes": 639064,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "folk",
+      "sourceFile": "28_folk_acoustic.jpg",
+      "publicPath": "/seo-assets/styles/28_folk_acoustic.jpg",
+      "sha256": "b4883f45bd270d13d5a9816211ee4ff61da077481456126b09df75e41f60d4de",
+      "bytes": 530148,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "world music",
+      "sourceFile": "29_world_music.jpg",
+      "publicPath": "/seo-assets/styles/29_world_music.jpg",
+      "sha256": "66c53d054f83d2a4896c838a2416e904dec5decb0abe45cd40984299e4230a8c",
+      "bytes": 588606,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "news",
+      "sourceFile": "30_news_talk.jpg",
+      "publicPath": "/seo-assets/styles/30_news_talk.jpg",
+      "sha256": "514596d5561058999849485de0f4feeb8f4a862c8e564abd3e79c56b9657789e",
+      "bytes": 531564,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "dubstep",
+      "sourceFile": "31_dubstep_trap.jpg",
+      "publicPath": "/seo-assets/styles/31_dubstep_trap.jpg",
+      "sha256": "b2f65fa60468171cd55014f248d759d8005cc31fb57c4ea7c1d9f6b6853c8f09",
+      "bytes": 566190,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "romantic",
+      "sourceFile": "32_romantic_ballads.jpg",
+      "publicPath": "/seo-assets/styles/32_romantic_ballads.jpg",
+      "sha256": "ffd4106f5044a9bec16a123d5e984a499cbc3cd2af20279eb9a779c5d94c7df6",
+      "bytes": 591742,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "psychedelic",
+      "sourceFile": "33_psychedelic.jpg",
+      "publicPath": "/seo-assets/styles/33_psychedelic.jpg",
+      "sha256": "003acb35ec6e6bdbea113204e10a4bd0ae1dda48dac8ba7deb29ed1a22be3884",
+      "bytes": 750832,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "sports",
+      "sourceFile": "34_sports_radio.jpg",
+      "publicPath": "/seo-assets/styles/34_sports_radio.jpg",
+      "sha256": "fed8d02bcd50da2900c8559403cba5d22e2e9b8ba8251ea6c5d8f8ba9a76d7b4",
+      "bytes": 632377,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "christian",
+      "sourceFile": "35_spiritual_gospel.jpg",
+      "publicPath": "/seo-assets/styles/35_spiritual_gospel.jpg",
+      "sha256": "6138cf70852dbfa40f6e55cb80491089d01dd09335f55986913a77f6cbb0e903",
+      "bytes": 677622,
+      "width": 1672,
+      "height": 941
+    }
+  ],
+  "pending": [],
+  "completionBaseCommit": "47ad592ba6546cc6d19dc5b0f9ec82aa4217a4c3"
+}

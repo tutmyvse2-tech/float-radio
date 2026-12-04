@@ -1395,7 +1395,7 @@ function langSwitchHtml(canonical) {
   return `<div class="head-right"><a class="lang" href="${esc(en)}" hreflang="en" lang="en" title="Switch to English">EN</a><a class="btn-open" href="/?lang=ru">Открыть плеер</a></div>`;
 }
 
-function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml, jsonLdList, ogImage }) {
+function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml, jsonLdList, ogImage, ogImageWidth = 1200, ogImageHeight = 520 }) {
   const crumbsHtml = breadcrumbs
     .map((b, i) =>
       i === breadcrumbs.length - 1
@@ -1425,8 +1425,8 @@ ${hreflangBlock(canonical)}
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:image" content="${esc(ogImage ? (ogImage.startsWith("http") ? ogImage : SITE + ogImage) : `${SITE}/og-image-v2.jpg`)}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="520" />
+    <meta property="og:image:width" content="${esc(ogImageWidth)}" />
+    <meta property="og:image:height" content="${esc(ogImageHeight)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
@@ -1883,6 +1883,9 @@ async function main() {
 
     const html = renderPage({
       title,
+      ogImage: cfg.imageWidth ? cfg.img : undefined,
+      ogImageWidth: cfg.imageWidth,
+      ogImageHeight: cfg.imageHeight,
       description: gInfo.description,
       canonical,
       breadcrumbs: [
