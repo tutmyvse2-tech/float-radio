@@ -12,7 +12,7 @@ export const BubbleVolume: React.FC<{ compact?: boolean }> = ({ compact = false 
   return (
     <div
       data-bubble-volume
-      className={`${compact ? 'my-0' : 'my-2'} flex items-center gap-2 w-44 max-w-full shrink-0 rounded-full border border-[var(--line)] bg-[var(--surface)]/95 px-2 py-1 text-[var(--text)]`}
+      className={`${compact ? 'my-0' : 'my-2'} flex items-center gap-2 w-44 max-w-full shrink-0 rounded-full border border-[var(--line)] bg-[var(--surface)]/45 backdrop-blur-[6px] px-2 py-1 text-[var(--text)]`}
       style={{ touchAction: 'auto' }}
       onPointerDown={e => e.stopPropagation()}
       onPointerUp={e => e.stopPropagation()}

@@ -146,7 +146,7 @@ export const BubbleClockWeather: React.FC<{ isEn: boolean }> = ({ isEn }) => {
   const names = isEn ? ['Minimal','LED','Analog','Flip','Time & date'] : ['Минимализм','LED','Аналоговые','Flip','Время и дата'];
   return (<>
     <div ref={panelRef} data-bubble-info className="h-9 w-full max-w-[260px] shrink-0 flex items-center gap-1" onContextMenu={e=>e.stopPropagation()}>
-      <div data-clock-slot className="h-9 min-w-0 flex-[1.2] flex items-center gap-0.5 px-1 rounded-xl border border-[var(--line)] bg-[var(--surface)]/95">
+      <div data-clock-slot className="h-9 min-w-0 flex-[1.2] flex items-center gap-0.5 px-1 rounded-xl border border-[var(--line)] bg-[var(--surface)]/45 backdrop-blur-[6px]">
         {clockEnabled ? <>
           <BubbleClock style={style} isEn={isEn}/>
           <select aria-label={isEn?'Clock style':'Стиль часов'} title={isEn?'Choose one of 5 clock styles':'Выбрать один из 5 стилей часов'} value={style}
@@ -157,7 +157,7 @@ export const BubbleClockWeather: React.FC<{ isEn: boolean }> = ({ isEn }) => {
           <button type="button" aria-label={isEn?'Hide clock':'Скрыть часы'} title={isEn?'Hide clock':'Скрыть часы'} className={`${buttonClass} w-4 h-6 shrink-0 text-xs`} onClick={()=>{setClockEnabled(false);save(CLOCK_KEY,'false');}}>×</button>
         </> : <button type="button" aria-pressed={false} aria-label={isEn?'Show clock':'Показать часы'} className={`${buttonClass} w-full h-7 text-[11px]`} onClick={()=>{setClockEnabled(true);save(CLOCK_KEY,'true');}}>◷ {isEn?'Clock':'Часы'}</button>}
       </div>
-      <div data-weather-slot className="h-9 min-w-0 flex-1 flex items-center gap-0.5 px-1 rounded-xl border border-[var(--line)] bg-[var(--surface)]/95">
+      <div data-weather-slot className="h-9 min-w-0 flex-1 flex items-center gap-0.5 px-1 rounded-xl border border-[var(--line)] bg-[var(--surface)]/45 backdrop-blur-[6px]">
         {!enabled ? <button type="button" data-enable-weather aria-pressed={false} title={disclosure} className={`${buttonClass} w-full h-7 text-[11px] leading-none`} onClick={e=>{noticeTrigger.current=e.currentTarget;setNoticeForEnable(true);setNoticeOpen(true);}}>☁ {isEn?'Weather':'Погода'}</button> : <>
           <div className="min-w-0 flex-1 flex flex-col items-center justify-center leading-none">
             <button type="button" disabled={loading} onClick={requestAgain} title={weatherTitle} aria-label={weatherTitle} className={`${buttonClass} w-full truncate px-0.5 text-[11px] leading-[15px] disabled:opacity-60`}>

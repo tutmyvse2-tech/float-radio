@@ -1,0 +1,57 @@
+// Offline tests: no browser installation, network, service worker registration,
+// analytics, Firebase or real station access.
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import vm from 'node:vm';
+import { transform, build } from 'esbuild';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+const source=readFileSync('src/services/appInstall.ts','utf8');
+const {code}=await transform(source,{loader:'ts',format:'cjs'});
+function environment(ua,{touch=0,coarse=false,standalone=false,appleStandalone=false}={}) {
+ const win=new EventTarget(),media=new EventTarget(),doc=new EventTarget();
+ media.matches=standalone;const registrations=[];
+ Object.assign(win,{location:{origin:'https://float-radio.com',hostname:'float-radio.com',href:'https://float-radio.com/'},matchMedia:q=>q.includes('pointer')?{matches:coarse}:media,isSecureContext:true});
+ Object.assign(doc,{readyState:'complete',querySelector:()=>null});
+ const navigator={userAgent:ua,platform:ua.includes('Mac')?'MacIntel':'',maxTouchPoints:touch,standalone:appleStandalone,serviceWorker:{register:async(...args)=>registrations.push(args)}};
+ const context={window:win,document:doc,navigator,screen:{width:390,height:844},module:{exports:{}},Event,EventTarget,Set,console};context.exports=context.module.exports;
+ vm.runInNewContext(code,context);return {api:context.module.exports,win,media,registrations,context};
+}
+for(const [ua,opts,expected] of [
+ ['Mozilla Android Mobile',{touch:5,coarse:true},true],['Mozilla iPhone',{touch:5},true],['Mozilla Macintosh',{touch:5},true],
+ ['Mozilla Linux X11',{touch:5,coarse:true},true],['Mozilla Windows NT',{},false],['Mozilla Macintosh',{},false]
+])assert.equal(environment(ua,opts).api.isMobileBrowser(),expected,ua);
+console.log('PASS mobile detection: Android, iPhone, iPadOS, touch fallback; narrow desktop is not a phone.');
+function promptEvent(outcome='accepted') {const event=new Event('beforeinstallprompt',{cancelable:true});let count=0;event.prompt=async()=>{count++;};event.userChoice=Promise.resolve({outcome});return {event,count:()=>count};}
+let e=environment('Android Mobile');let p=promptEvent();let changes=0;const unsubscribe=e.api.subscribeInstall(()=>changes++);e.win.dispatchEvent(p.event);assert(p.event.defaultPrevented);assert(e.api.hasInstallPrompt());assert.equal(await e.api.requestAppInstall(),'accepted');assert.equal(p.count(),1);assert(!e.api.hasInstallPrompt());assert.equal(await e.api.requestAppInstall(),'manual');assert(changes>=2);unsubscribe();
+p=promptEvent('dismissed');e.win.dispatchEvent(p.event);assert.equal(await e.api.requestAppInstall(),'dismissed');assert.equal(p.count(),1);
+p=promptEvent();p.event.prompt=async()=>{throw Error('blocked');};e.win.dispatchEvent(p.event);assert.equal(await e.api.requestAppInstall(),'error');
+p=promptEvent();e.win.dispatchEvent(p.event);e.win.dispatchEvent(new Event('appinstalled'));assert(e.api.isInstalledApp());assert(!e.api.hasInstallPrompt());
+console.log('PASS early install event capture, one-shot prompt, accept/dismiss/error, appinstalled, subscriptions.');
+e=environment('Windows NT');p=promptEvent();e.win.dispatchEvent(p.event);assert(!p.event.defaultPrevented);assert(!e.api.hasInstallPrompt());assert(environment('iPhone',{appleStandalone:true}).api.isInstalledApp());assert(environment('Android',{standalone:true}).api.isInstalledApp());
+e=environment('Android');e.api.registerAppWorker();assert.equal(e.registrations[0][0],'/sw.js');assert.equal(e.registrations[0][1].scope,'/');e=environment('Android');e.win.isSecureContext=false;e.api.registerAppWorker();assert.equal(e.registrations.length,0);
+e=environment('Windows NT');e.api.registerAppWorker();assert.equal(e.registrations.length,0);
+console.log('PASS desktop native promotion untouched; installed/standalone detection; HTTPS-only worker registration.');
+const manifest=JSON.parse(readFileSync('public/manifest.webmanifest','utf8'));assert.equal(manifest.id,'/');assert.equal(manifest.start_url,'/');assert.equal(manifest.scope,'/');assert.equal(manifest.display,'standalone');
+for(const icon of manifest.icons){assert(existsSync('public'+icon.src));const image=readFileSync('public'+icon.src);const [w,h]=icon.sizes.split('x').map(Number);assert.equal(image.readUInt32BE(16),w);assert.equal(image.readUInt32BE(20),h);}
+assert(existsSync('public/apple-touch-icon.png'));assert(readFileSync('index.html','utf8').includes('apple-mobile-web-app-capable'));
+console.log('PASS stable PWA identity/start URL, standalone manifest, real correctly sized icons and Apple metadata.');
+const handlers={};const self={location:{origin:'https://float-radio.com'},addEventListener:(name,handler)=>{handlers[name]=handler;},skipWaiting(){},clients:{claim:async()=>{}}};
+vm.runInNewContext(readFileSync('public/sw.js','utf8'),{self,fetch:async()=>{throw Error('offline');},URL,Response});
+for(const request of [{mode:'cors',url:'https://float-radio.com/api/weather'},{mode:'no-cors',url:'https://radio.example/stream'},{mode:'navigate',url:'https://other.example/'}]){let intercepted=false;handlers.fetch({request,respondWith(){intercepted=true;}});assert(!intercepted);}
+let response;handlers.fetch({request:{mode:'navigate',url:'https://float-radio.com/'},respondWith(value){response=value;}});response=await response;assert.equal(response.status,503);assert.equal(response.headers.get('Cache-Control'),'no-store');assert((await response.text()).includes('No internet connection'));assert(!/caches\.(open|match)|indexedDB|localStorage/.test(readFileSync('public/sw.js','utf8')));
+console.log('PASS worker ignores API/audio/cross-origin; offline navigation message only, no application caches.');
+const require=createRequire(import.meta.url);
+const bundled=await build({entryPoints:['src/components/Header.tsx'],bundle:true,write:false,platform:'node',format:'cjs',packages:'external',plugins:[{name:'offline-header-context',setup(b){
+ b.onResolve({filter:/context\/RadioContext$/},()=>({path:'context',namespace:'mock'}));
+ b.onResolve({filter:/services\/analytics$/},()=>({path:'analytics',namespace:'mock'}));
+ b.onResolve({filter:/services\/m3uParser$/},()=>({path:'m3u',namespace:'mock'}));
+ b.onResolve({filter:/\/i18n$/},()=>({path:'i18n',namespace:'mock'}));
+ b.onLoad({filter:/.*/,namespace:'mock'},args=>({contents:args.path==='context'?'export const useRadio=()=>({theme:"dark",m3uStations:[],favorites:[],status:"idle",isCollapsedToBubble:false});':args.path==='i18n'?'export const useI18n=()=>({isEn:false,lang:"ru",t:s=>s});':args.path==='analytics'?'export const trackGoal=()=>{};':'export const downloadM3U=()=>{};'}));
+}}]});
+function renderHeader(ua){const env=environment(ua);const mod={exports:{}};new Function('require','module','exports','window','navigator','screen','document',bundled.outputFiles[0].text)(require,mod,mod.exports,env.win,env.context.navigator,env.context.screen,env.context.document);return renderToStaticMarkup(React.createElement(mod.exports.Header,{activeView:'stations',onViewChange(){}}));}
+for(const ua of ['Android Mobile','iPhone']){const html=renderHeader(ua);assert(html.includes('data-mobile-install'));assert(!html.includes('aria-label="Пузырь"'));assert(!html.includes('aria-label="В окно"'));assert(html.includes('data-mobile-header="true"'));}
+const desktop=renderHeader('Windows NT');assert(!desktop.includes('data-mobile-install'));assert(desktop.includes('aria-label="Пузырь"'));assert(desktop.includes('aria-label="В окно"'));
+for(const file of ['BubbleVolume.tsx','BubbleClockWeather.tsx']){const s=readFileSync('src/components/'+file,'utf8');assert(s.includes('bg-[var(--surface)]/45'));assert(!s.includes('bg-[var(--surface)]/95'));}
+console.log('PASS real Header SSR: mobile replaces exactly two actions with install; desktop keeps both. Bubble plates use 45% background opacity.');

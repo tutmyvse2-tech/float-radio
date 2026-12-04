@@ -1,3 +1,5 @@
+import { MobileInstallButton } from './MobileInstallButton';
+import { isMobileBrowser } from '../services/appInstall';
 import { useI18n } from '../i18n';
 /**
  * @license
@@ -54,6 +56,7 @@ export const Header: React.FC<HeaderProps> = ({
     isCollapsedToBubble,
     setIsCollapsedToBubble
   } = useRadio();
+  const [mobileBrowser] = useState(isMobileBrowser);
   const [m3uMenuOpen, setM3uMenuOpen] = useState(false);
   const [shareMenuOpen, setShareMenuOpen] = useState(false);
   const [bookmarkMenuOpen, setBookmarkMenuOpen] = useState(false);
@@ -208,7 +211,7 @@ export const Header: React.FC<HeaderProps> = ({
   const encodedUrl = encodeURIComponent(shareUrl);
 
   return (
-    <header className="flex items-center justify-between gap-1 sm:gap-4 px-2 sm:px-6 py-2 sm:py-3 border-b border-[var(--line)] bg-[var(--bg)]/85 backdrop-blur-xl shrink-0 z-40 min-w-0 max-w-full">
+    <header data-mobile-header={mobileBrowser ? "true" : undefined} className={`flex items-center justify-between gap-1 sm:gap-4 px-2 sm:px-6 py-2 sm:py-3 border-b border-[var(--line)] bg-[var(--bg)]/85 backdrop-blur-xl shrink-0 z-40 min-w-0 max-w-full ${mobileBrowser ? "flex-wrap gap-y-2" : ""}`}>
       {/* Brand Zone: Flowing Cyan Soundwave + Float Radio wordmark */}
       <button
         type="button"
@@ -296,7 +299,7 @@ export const Header: React.FC<HeaderProps> = ({
       </nav>
 
       {/* Right Utility Actions */}
-      <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+      <div className={`flex items-center shrink-0 ${mobileBrowser ? "w-full justify-between gap-1 [&>button]:min-h-9 [&>button]:min-w-9 [&>a]:min-h-9 [&>a]:min-w-9 [&>div>button]:min-h-9 [&>div>button]:min-w-9" : "gap-1 sm:gap-2"}`}>
         {/* M3U button: opens file picker dialog for .m3u / .m3u8 */}
         <div className="relative flex items-center" ref={m3uRef}>
           <button
@@ -421,7 +424,7 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
 
         {/* In-page Bubble Toggle button */}
-        <button
+        {!mobileBrowser && <button
           type="button"
           onClick={async () => {
             if (isCollapsedToBubble) {
@@ -446,7 +449,7 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <Minimize2 className="w-3.5 h-3.5 stroke-[2] shrink-0" />
           <span className="hidden lg:inline">{isCollapsedToBubble ? t('Развернуть') : t('Пузырь')}</span>
-        </button>
+        </button>}
 
         {/* Переключатель языка интерфейса — настоящая ссылка, не onClick.
             Выбор сохраняется в localStorage через detectLang(). */}
@@ -647,7 +650,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Detach / PiP button */}
-        <button
+        {mobileBrowser ? <MobileInstallButton /> : <button
           type="button"
           onClick={() => {
             openPictureInPicture();
@@ -658,7 +661,7 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <ExternalLink className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
           <span className="hidden sm:inline">{t("В окно")}</span>
-        </button>
+        </button>}
       </div>
     </header>
   );
