@@ -1,3 +1,5 @@
+import STYLE_LINKS from '../data/styleLinks.json';
+import { reconcileFeaturedStyleOrder } from '../utils/featuredStyleOrder';
 import STYLE_ARTWORK from '../data/styleArtwork.json';
 import { useI18n } from '../i18n';
 import { translate } from '../i18n/core';
@@ -42,6 +44,7 @@ interface FeaturedStyleConfig {
   image: string;
   fallbackGradient: string;
   fallbackRegex: RegExp;
+  strictFallback?: boolean;
 }
 
 const STYLE_POOL: FeaturedStyleConfig[] = [
@@ -206,6 +209,176 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     image: STYLE_ARTWORK['metal'],
     fallbackGradient: 'from-red-950 via-zinc-950 to-black',
     fallbackRegex: /(рок|пост-панк|darksynth)/i
+  },
+  {
+    id: 'featured-dance',
+    tag: 'dance',
+    label: 'Dance',
+    subGenre: 'Танцевальная',
+    image: STYLE_ARTWORK['dance'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(dance|танцев)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-trance',
+    tag: 'trance',
+    label: 'Trance',
+    subGenre: 'Транс',
+    image: STYLE_ARTWORK['trance'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(trance|транс)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-drum-and-bass',
+    tag: 'drum and bass',
+    label: 'Drum and Bass',
+    subGenre: 'Драм-н-бейс',
+    image: STYLE_ARTWORK['drum and bass'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(drum.?and.?bass|drum.?n.?bass|dnb|драм)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-soul',
+    tag: 'soul',
+    label: 'Soul & R&B',
+    subGenre: 'Соул и R&B',
+    image: STYLE_ARTWORK['soul'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(soul|r&b|соул)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-country',
+    tag: 'country',
+    label: 'Country',
+    subGenre: 'Кантри',
+    image: STYLE_ARTWORK['country'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(country|кантри)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-latin',
+    tag: 'latin',
+    label: 'Latin',
+    subGenre: 'Латина',
+    image: STYLE_ARTWORK['latin'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(latin|латин)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-lounge',
+    tag: 'lounge',
+    label: 'Lounge & Downtempo',
+    subGenre: 'Лаунж и даунтемпо',
+    image: STYLE_ARTWORK['lounge'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(lounge|downtempo|лаунж|даунтемпо)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-alternative',
+    tag: 'alternative',
+    label: 'Alternative',
+    subGenre: 'Альтернатива',
+    image: STYLE_ARTWORK['alternative'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(alternative|альтернатив)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-disco',
+    tag: 'disco',
+    label: 'Disco',
+    subGenre: 'Диско',
+    image: STYLE_ARTWORK['disco'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(disco|диско)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-folk',
+    tag: 'folk',
+    label: 'Folk & Acoustic',
+    subGenre: 'Фолк и акустика',
+    image: STYLE_ARTWORK['folk'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(folk|acoustic|фолк|акустик)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-world-music',
+    tag: 'world music',
+    label: 'World Music',
+    subGenre: 'Мировая музыка',
+    image: STYLE_ARTWORK['world music'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(world|этни|народн)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-news',
+    tag: 'news',
+    label: 'News & Talk',
+    subGenre: 'Новости и ток-радио',
+    image: STYLE_ARTWORK['news'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(news|talk|новост|разговор)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-dubstep',
+    tag: 'dubstep',
+    label: 'Dubstep & Trap',
+    subGenre: 'Дабстеп и трэп',
+    image: STYLE_ARTWORK['dubstep'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(dubstep|trap|дабстеп|трэп)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-romantic',
+    tag: 'romantic',
+    label: 'Romantic & Ballads',
+    subGenre: 'Романтика и баллады',
+    image: STYLE_ARTWORK['romantic'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(romantic|ballad|романти|баллад)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-psychedelic',
+    tag: 'psychedelic',
+    label: 'Psychedelic',
+    subGenre: 'Психоделик',
+    image: STYLE_ARTWORK['psychedelic'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(psychedelic|психодел)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-sports',
+    tag: 'sports',
+    label: 'Sports Radio',
+    subGenre: 'Спорт',
+    image: STYLE_ARTWORK['sports'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(sports?|спорт)/i,
+    strictFallback: true
+  },
+  {
+    id: 'featured-christian',
+    tag: 'christian',
+    label: 'Spiritual & Gospel',
+    subGenre: 'Духовная и госпел',
+    image: STYLE_ARTWORK['christian'],
+    fallbackGradient: 'from-indigo-950 via-violet-950 to-slate-950',
+    fallbackRegex: /(christian|gospel|христиан|госпел|духовн)/i,
+    strictFallback: true
   }
 ];
 
@@ -214,7 +387,7 @@ const STYLES_ORDER_STORAGE_KEY = 'float_featured_styles_order_v2';
 function getFallbackStations(style: FeaturedStyleConfig): Station[] {
   const httpsBuiltins = BUILTIN_STATIONS.filter(s => isHttpsUrl(s.url));
   const matched = httpsBuiltins.filter(s => style.fallbackRegex.test(s.genre));
-  if (matched.length >= 4) {
+  if (style.strictFallback || matched.length >= 4) {
     return matched.slice(0, TARGET_STATIONS_PER_STYLE);
   }
   const rest = httpsBuiltins.filter(s => !matched.includes(s));
@@ -233,16 +406,7 @@ function loadInitialStyleOrder(): FeaturedStyleConfig[] {
   try {
     const raw = localStorage.getItem(STYLES_ORDER_STORAGE_KEY);
     if (raw) {
-      const ids = JSON.parse(raw) as string[];
-      if (Array.isArray(ids) && ids.length > 0) {
-        const resolved = ids
-          .map(id => STYLE_POOL.find(s => s.id === id))
-          .filter((s): s is FeaturedStyleConfig => Boolean(s));
-        // Append any missing styles from STYLE_POOL so all 18 are always present
-        const present = new Set(resolved.map(s => s.id));
-        const missing = STYLE_POOL.filter(s => !present.has(s.id));
-        return [...resolved, ...missing];
-      }
+      return reconcileFeaturedStyleOrder(STYLE_POOL, JSON.parse(raw));
     }
   } catch {
     // ignore storage errors
@@ -419,7 +583,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
     }
   }, [orderedStyles]);
 
-  // Stagger verification across all 18 styles so no card stays at 0/10
+  // Stagger verification across all 35 styles without a simultaneous request burst
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
     orderedStyles.forEach((style, idx) => {
@@ -562,7 +726,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
     });
   };
 
-  // Move style to the end of the 18-genre pool
+  // Move style to the end of the 35-genre pool
   const handleMoveStyleToEnd = (style: FeaturedStyleConfig, e: React.MouseEvent) => {
     e.stopPropagation();
 
@@ -610,7 +774,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
         </button>
       </div>
 
-      {/* 18-Genre Draggable Horizontal Carousel (single unique set) */}
+      {/* 35-Genre Draggable Horizontal Carousel (single unique set) */}
       <div
         ref={carouselRef}
         onMouseDown={handleCarouselMouseDown}
@@ -668,6 +832,8 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
               {/* Individual genre artwork (draggable={false} so mouse drag scrolls carousel cleanly) */}
               <img
                 src={style.image}
+                loading="lazy"
+                decoding="async"
                 alt={style.label}
                 draggable={false}
                 referrerPolicy="no-referrer"
@@ -740,7 +906,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                       type="button"
                       onClick={e => handleMoveStyleToEnd(style, e)}
                       className="w-5 h-5 rounded-full bg-black/55 hover:bg-[#14F1D9] text-white/90 hover:text-[#041218] border border-white/20 hover:border-[#14F1D9] backdrop-blur-md flex items-center justify-center transition-all cursor-pointer"
-                      title={t("Переместить данный стиль музыки в конец пула из 18 жанров")}
+                      title={t("Переместить стиль {0} в конец списка", style.label)}
                       aria-label={t(`Переместить стиль ${style.label} в конец списка`)}
                     >
                       <ArrowRightToLine className="w-2.5 h-2.5" />
@@ -756,7 +922,9 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                     {style.label}
                   </div>
                   <div className="text-[11px] text-slate-300/90 truncate mt-0.5 flex items-center gap-1.5">
-                    <span className="truncate">{style.subGenre}</span>
+                    <span className="truncate">{style.strictFallback
+                        ? (isEn ? STYLE_LINKS.find(item => item.slug === style.tag)?.labelEn : style.subGenre)
+                        : style.subGenre}</span>
                     <span className="opacity-50">·</span>
                     <span className="truncate font-mono text-[10.5px] text-[#14F1D9]/90">
                       {isChecking

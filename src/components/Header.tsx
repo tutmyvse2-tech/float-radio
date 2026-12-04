@@ -34,12 +34,14 @@ interface HeaderProps {
   onOpenCustomStationModal?: () => void;
   activeView: ActiveView;
   onViewChange: (view: ActiveView) => void;
+  onHome?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onOpenCustomStationModal,
   activeView,
-  onViewChange
+  onViewChange,
+  onHome
 }) => {
 
   const { t, isEn, lang } = useI18n();
@@ -215,7 +217,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Brand Zone: Flowing Cyan Soundwave + Float Radio wordmark */}
       <button
         type="button"
-        onClick={() => onViewChange('stations')}
+        onClick={onHome ?? (() => onViewChange('stations'))}
         className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink cursor-pointer text-left group"
         title={t("Float Radio — На главную")}
       >
@@ -244,7 +246,7 @@ export const Header: React.FC<HeaderProps> = ({
       >
         <button
           type="button"
-          onClick={() => onViewChange('stations')}
+          onClick={onHome ?? (() => onViewChange('stations'))}
           className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold rounded-full transition-all whitespace-nowrap cursor-pointer ${
             activeView === 'stations'
               ? 'bg-[var(--primary)] text-[var(--primary-ink)] shadow-[0_0_18px_var(--primary-glow)]'

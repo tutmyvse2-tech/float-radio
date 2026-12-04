@@ -394,6 +394,22 @@ const RadioAppInner: React.FC = () => {
     [loadApiStations, sourceTab]
   );
 
+  // A home navigation resets catalog UI, not the RadioProvider or audio element.
+  const handleHome = useCallback(() => {
+    // Only skip the search effect if one of its dependencies will actually change.
+    if (searchQuery !== '' || sourceTab !== 'all') {
+      skipNextAllEffectRef.current = true;
+    }
+    setSearchQuery('');
+    setSelectedCountry(null);
+    setSelectedGenre('');
+    setSourceTab('all');
+    setActiveView('stations');
+    window.history.replaceState({}, '', isEn ? '/?lang=en' : '/');
+    document.querySelector('.station-scroll-container')?.scrollTo({ top: 0, behavior: 'instant' });
+    loadApiStations(true, { q: '', country: null, genre: '', offset: 0 });
+  }, [searchQuery, sourceTab, isEn, loadApiStations]);
+
   // Track search goal with debounce across all tabs
   useEffect(() => {
     const trimmed = searchQuery.trim();
@@ -727,6 +743,7 @@ const RadioAppInner: React.FC = () => {
         onOpenCustomStationModal={() => setIsCustomModalOpen(true)}
         activeView={activeView}
         onViewChange={setActiveView}
+        onHome={handleHome}
       />
 
       {/* Main Content Workspace */}
