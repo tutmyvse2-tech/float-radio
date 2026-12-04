@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "node seo/generate-seo-pages.mjs && node seo/generate-en-pages.mjs && node seo/generate-static-pages.mjs && node seo/generate-en-about.mjs && node seo/generate-station-pages.mjs && node seo/generate-privacy-pages.mjs && node seo/generate-url-redirects.mjs && node seo/generate-sitemap.mjs && node seo/generate-home-shell.mjs && node seo/prepare-privacy.mjs && node seo/verify-build.mjs && node seo/verify-privacy.mjs && node seo/test-privacy-consent.mjs && node seo/test-bubble-weather.mjs && node seo/test-bubble-clock.mjs && node seo/test-mobile-install.mjs && node seo/test-style-content.mjs && vite build && node seo/generate-home-shell.mjs && node seo/prepare-privacy.mjs --dist && node seo/verify-privacy.mjs --dist",
+    "build": "node seo/generate-seo-pages.mjs && node seo/generate-en-pages.mjs && node seo/generate-static-pages.mjs && node seo/generate-en-about.mjs && node seo/generate-station-pages.mjs && node seo/generate-privacy-pages.mjs && node seo/generate-url-redirects.mjs && node seo/generate-sitemap.mjs && node seo/generate-home-shell.mjs && node seo/prepare-privacy.mjs && node seo/verify-build.mjs && node seo/verify-privacy.mjs && node seo/test-privacy-consent.mjs && node seo/test-bubble-weather.mjs && node seo/test-bubble-clock.mjs && node seo/test-mobile-install.mjs && node seo/test-style-content.mjs && node seo/test-style-artwork.mjs && vite build && node seo/generate-home-shell.mjs && node seo/prepare-privacy.mjs --dist && node seo/verify-privacy.mjs --dist",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
@@ -13,7 +13,8 @@
     "test:bubble-weather": "node seo/test-bubble-weather.mjs",
     "test:bubble-clock": "node seo/test-bubble-clock.mjs",
     "test:mobile-install": "node seo/test-mobile-install.mjs",
-    "test:style-content": "node seo/test-style-content.mjs"
+    "test:style-content": "node seo/test-style-content.mjs",
+    "test:style-artwork": "node seo/test-style-artwork.mjs"
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",

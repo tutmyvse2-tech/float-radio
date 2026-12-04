@@ -1,3 +1,4 @@
+import STYLE_ARTWORK from '../data/styleArtwork.json';
 import { useI18n } from '../i18n';
 import { translate } from '../i18n/core';
 /**
@@ -28,24 +29,6 @@ import { Station } from '../types';
 import { GenreIcon } from './GenreIcon';
 import { getStationSeoHref, getStationPlayHref, getSafeHomepageUrl } from '../utils/stationSlug';
 
-import cardRockImg from '../assets/images/card_rock_vibes_1795785327885.jpg';
-import cardChillImg from '../assets/images/card_chill_zone_1795785329864.jpg';
-import cardElectronicImg from '../assets/images/card_electronic_dreams_1795785330282.jpg';
-import cardJazzImg from '../assets/images/card_jazz_lounge_1795785330353.jpg';
-import cardSynthwaveImg from '../assets/images/card_neon_synthwave_1795788234288.jpg';
-import cardLofiImg from '../assets/images/card_lofi_beats_1795788235248.jpg';
-import cardAmbientImg from '../assets/images/card_ambient_space_1795788236110.jpg';
-import cardHouseImg from '../assets/images/card_deep_house_1795788237105.jpg';
-import cardTechnoImg from '../assets/images/card_techno_pulse_1795788236467.jpg';
-import cardPopImg from '../assets/images/card_pop_hits_1795788237347.jpg';
-import cardClassicalImg from '../assets/images/card_classic_symphony_1795788237693.jpg';
-import cardBluesImg from '../assets/images/card_midnight_blues_1795788238093.jpg';
-import cardFunkImg from '../assets/images/card_funk_groove_1795788238938.jpg';
-import cardReggaeImg from '../assets/images/card_reggae_sun_1795788238380.jpg';
-import cardHiphopImg from '../assets/images/card_hiphop_flow_1795788239770.jpg';
-import cardIndieImg from '../assets/images/card_indie_waves_1795788307523.jpg';
-import cardRetroImg from '../assets/images/card_retro_gold_1795788240120.jpg';
-import cardMetalImg from '../assets/images/card_heavy_metal_1795788241024.jpg';
 
 interface FeaturedStationsProps {
   onSeeAll: () => void;
@@ -67,7 +50,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'rock',
     label: 'Rock Vibes',
     subGenre: translate('Рок'),
-    image: cardRockImg,
+    image: STYLE_ARTWORK['rock'],
     fallbackGradient: 'from-indigo-900 via-blue-950 to-slate-950',
     fallbackRegex: /(rock|рок|инди|альтернатива)/i
   },
@@ -76,7 +59,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'chillout',
     label: 'Chill Zone',
     subGenre: translate('Чиллаут'),
-    image: cardChillImg,
+    image: STYLE_ARTWORK['chillout'],
     fallbackGradient: 'from-amber-900/80 via-rose-950 to-slate-950',
     fallbackRegex: /(эмбиент|чиллаут|лаунж|даунтемпо|lo-fi)/i
   },
@@ -85,7 +68,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'electronic',
     label: 'Electronic Dreams',
     subGenre: translate('Электроника'),
-    image: cardElectronicImg,
+    image: STYLE_ARTWORK['electronic'],
     fallbackGradient: 'from-cyan-900 via-fuchsia-950 to-slate-950',
     fallbackRegex: /(электроника|синтвейв|idm|ретровейв)/i
   },
@@ -94,7 +77,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'jazz',
     label: 'Jazz Lounge',
     subGenre: translate('Джаз'),
-    image: cardJazzImg,
+    image: STYLE_ARTWORK['jazz'],
     fallbackGradient: 'from-amber-950 via-stone-900 to-slate-950',
     fallbackRegex: /(джаз|блюз|свинг|лаунж|соул)/i
   },
@@ -103,7 +86,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'synthwave',
     label: 'Neon Synthwave',
     subGenre: translate('Синтвейв'),
-    image: cardSynthwaveImg,
+    image: STYLE_ARTWORK['synthwave'],
     fallbackGradient: 'from-fuchsia-950 via-violet-950 to-slate-950',
     fallbackRegex: /(синтвейв|ретровейв|darksynth|электроника)/i
   },
@@ -112,7 +95,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'lofi',
     label: 'Lo-Fi Beats',
     subGenre: 'Lo-Fi',
-    image: cardLofiImg,
+    image: STYLE_ARTWORK['lofi'],
     fallbackGradient: 'from-indigo-950 via-purple-950 to-slate-950',
     fallbackRegex: /(lo-fi|чиллаут|эмбиент|даунтемпо)/i
   },
@@ -121,7 +104,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'ambient',
     label: 'Ambient Space',
     subGenre: translate('Эмбиент'),
-    image: cardAmbientImg,
+    image: STYLE_ARTWORK['ambient'],
     fallbackGradient: 'from-teal-950 via-slate-900 to-slate-950',
     fallbackRegex: /(эмбиент|спейс|для сна|дрон)/i
   },
@@ -130,7 +113,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'house',
     label: 'Deep House',
     subGenre: translate('Хаус'),
-    image: cardHouseImg,
+    image: STYLE_ARTWORK['house'],
     fallbackGradient: 'from-sky-950 via-blue-950 to-slate-950',
     fallbackRegex: /(электроника|idm|синтвейв)/i
   },
@@ -139,7 +122,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'techno',
     label: 'Techno Pulse',
     subGenre: translate('Техно'),
-    image: cardTechnoImg,
+    image: STYLE_ARTWORK['techno'],
     fallbackGradient: 'from-slate-900 via-cyan-950 to-black',
     fallbackRegex: /(электроника|idm|darksynth)/i
   },
@@ -148,7 +131,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'pop',
     label: 'Pop Hits',
     subGenre: translate('Поп-хиты'),
-    image: cardPopImg,
+    image: STYLE_ARTWORK['pop'],
     fallbackGradient: 'from-rose-950 via-indigo-950 to-slate-950',
     fallbackRegex: /(инди|эклектика|рок)/i
   },
@@ -157,7 +140,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'classical',
     label: 'Classic Symphony',
     subGenre: translate('Классика'),
-    image: cardClassicalImg,
+    image: STYLE_ARTWORK['classical'],
     fallbackGradient: 'from-amber-950 via-slate-900 to-black',
     fallbackRegex: /(классика|симфони|опера|акустика)/i
   },
@@ -166,7 +149,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'blues',
     label: 'Midnight Blues',
     subGenre: translate('Блюз'),
-    image: cardBluesImg,
+    image: STYLE_ARTWORK['blues'],
     fallbackGradient: 'from-blue-950 via-slate-950 to-black',
     fallbackRegex: /(блюз|джаз|соул)/i
   },
@@ -175,7 +158,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'funk',
     label: 'Funk & Groove',
     subGenre: translate('Фанк'),
-    image: cardFunkImg,
+    image: STYLE_ARTWORK['funk'],
     fallbackGradient: 'from-purple-950 via-amber-950 to-slate-950',
     fallbackRegex: /(джаз|соул|даунтемпо|лаунж)/i
   },
@@ -184,7 +167,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'reggae',
     label: 'Reggae Sun',
     subGenre: translate('Регги'),
-    image: cardReggaeImg,
+    image: STYLE_ARTWORK['reggae'],
     fallbackGradient: 'from-emerald-950 via-amber-950 to-slate-950',
     fallbackRegex: /(лаунж|чиллаут|мировая)/i
   },
@@ -193,7 +176,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'hip hop',
     label: 'Hip-Hop Flow',
     subGenre: translate('Хип-хоп'),
-    image: cardHiphopImg,
+    image: STYLE_ARTWORK['hip-hop'],
     fallbackGradient: 'from-rose-950 via-slate-950 to-black',
     fallbackRegex: /(чилл-хоп|битс|lo-fi)/i
   },
@@ -202,7 +185,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'indie',
     label: 'Indie Waves',
     subGenre: translate('Инди'),
-    image: cardIndieImg,
+    image: STYLE_ARTWORK['indie'],
     fallbackGradient: 'from-teal-950 via-indigo-950 to-slate-950',
     fallbackRegex: /(инди|альтернатива|рок)/i
   },
@@ -211,7 +194,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'oldies',
     label: 'Retro Gold',
     subGenre: translate('Ретро'),
-    image: cardRetroImg,
+    image: STYLE_ARTWORK['oldies'],
     fallbackGradient: 'from-stone-900 via-amber-950 to-slate-950',
     fallbackRegex: /(60s|70s|80s|классический рок)/i
   },
@@ -220,7 +203,7 @@ const STYLE_POOL: FeaturedStyleConfig[] = [
     tag: 'metal',
     label: 'Heavy Metal',
     subGenre: translate('Метал'),
-    image: cardMetalImg,
+    image: STYLE_ARTWORK['metal'],
     fallbackGradient: 'from-red-950 via-zinc-950 to-black',
     fallbackRegex: /(рок|пост-панк|darksynth)/i
   }
