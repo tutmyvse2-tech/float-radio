@@ -1,7 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { BubbleClock, CLOCK_STYLES, clockStyle, type ClockStyle } from './BubbleClock';
 import { fetchBubbleWeather, weatherLabel, BubbleWeatherError, type BubbleWeather } from '../services/bubbleWeather';
 
-const KEY = 'float_radio_bubble_clock_weather_v2';
+const KEY = 'float_radio_bubble_weather_met_v1';
+const CLOCK_KEY = 'float_radio_bubble_clock_v1';
+const STYLE_KEY = 'float_radio_bubble_clock_style_v1';
+function save(key: string, value: string) { try { localStorage.setItem(key,value); } catch {} }
 const REFRESH_MS = 15 * 60 * 1000;
 type Status = 'idle' | 'locating' | 'loading' | 'ready' | 'permission' | 'denied' | 'unavailable' | 'not_configured' | 'error';
 
@@ -10,21 +14,16 @@ export const BubbleClockWeather: React.FC<{ isEn: boolean }> = ({ isEn }) => {
   const [enabled, setEnabled] = useState(() => {
     try { return localStorage.getItem(KEY) === 'true'; } catch { return false; }
   });
-  const [now, setNow] = useState(() => new Date());
+  const [clockEnabled,setClockEnabled] = useState(()=>{try{return (localStorage.getItem(CLOCK_KEY) ?? localStorage.getItem('float_radio_bubble_clock_weather_v2')) === 'true';}catch{return false;}});
+  const [style,setStyle] = useState<ClockStyle>(()=>{try{return clockStyle(localStorage.getItem(STYLE_KEY));}catch{return 'minimal';}});
   const [weather, setWeather] = useState<BubbleWeather | null>(null);
   const [status, setStatus] = useState<Status>('idle');
   const [retry, setRetry] = useState(0);
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [noticeForEnable, setNoticeForEnable] = useState(false);
   const explicitRequest = useRef(false);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const noticeTrigger = useRef<HTMLButtonElement | null>(null);
-
-  useEffect(() => {
-    if (!enabled) return;
-    setNow(new Date());
-    const timer = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(timer);
-  }, [enabled]);
 
   useEffect(() => {
     if (!enabled) { setWeather(null); setStatus('idle'); return; }
@@ -69,7 +68,7 @@ export const BubbleClockWeather: React.FC<{ isEn: boolean }> = ({ isEn }) => {
         const latitude = Number(position.coords.latitude.toFixed(2));
         const longitude = Number(position.coords.longitude.toFixed(2));
         void load(latitude, longitude);
-        refreshTimer = setInterval(() => { void load(latitude, longitude); }, REFRESH_MS);
+        refreshTimer = setInterval(() => { if (!panelRef.current?.ownerDocument.hidden) void load(latitude, longitude); }, REFRESH_MS);
       }, error => {
         if (!active || locationFinished) return;
         locationFinished = true;
@@ -103,8 +102,8 @@ export const BubbleClockWeather: React.FC<{ isEn: boolean }> = ({ isEn }) => {
   };
   const requestAgain = () => { explicitRequest.current = true; setRetry(n => n + 1); };
   const disclosure = isEn
-    ? 'Weather uses browser location permission. Coordinates rounded to 2 decimals are sent via this site and Cloudflare to WeatherAPI.com. Cloudflare caches the weather for 15 minutes; no coordinates are saved in browser storage.'
-    : 'Погода запрашивает разрешение на геолокацию. Координаты с округлением до 2 знаков передаются через сайт и Cloudflare в WeatherAPI.com. Кэш погоды на Cloudflare — 15 минут; в браузере координаты не сохраняются.';
+    ? 'Weather alone needs browser location permission. Rounded coordinates are sent via this site and Cloudflare to MET Norway. Shared server caching is at least 3 hours, or longer when required by Expires. Coordinates are not saved in browser storage. The clock does not request location.'
+    : 'Только погода запрашивает геолокацию. Округлённые координаты передаются через сайт и Cloudflare в MET Norway. Общий серверный кэш — минимум 3 часа или дольше по Expires. В браузере координаты не сохраняются. Часам геолокация не нужна.';
   const buttonClass = 'rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] hover:bg-[var(--surface2)]';
   const closeNotice = () => { setNoticeOpen(false); noticeTrigger.current?.focus(); };
   const notice = noticeOpen && (
@@ -118,10 +117,11 @@ export const BubbleClockWeather: React.FC<{ isEn: boolean }> = ({ isEn }) => {
           else if (!e.shiftKey && e.target === last) { e.preventDefault(); first?.focus(); }
         }
       }} className="w-full max-w-sm max-h-full overflow-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3 shadow-xl text-[var(--text)]">
-        <h3 id="bubble-weather-notice" className="text-xs font-bold mb-2">{isEn ? 'Clock & weather' : 'Часы и погода'}</h3>
+        <h3 id="bubble-weather-notice" className="text-xs font-bold mb-2">{isEn ? 'Weather and location' : 'Погода и геолокация'}</h3>
         <div className="max-h-[130px] overflow-y-auto text-[11px] leading-4 space-y-2 select-text" tabIndex={0}>
           <p>{disclosure}</p>
-          <p>{isEn ? 'Weather is for general information only. Conditions and forecasts are probabilistic and may be inaccurate for your location or time. Do not rely on this data alone for personal safety, aviation, marine navigation, emergencies or other safety-critical decisions. Consult official meteorological services and relevant authorities whenever accuracy is critical.' : 'Погода предоставляется только для общей справки. Условия и прогнозы вероятностны и могут быть неточны для вашего места и времени. Не используйте эти данные как единственное основание решений о личной безопасности, авиации, морской навигации, чрезвычайных ситуациях и других критических действиях. Когда точность важна, обращайтесь к официальным метеослужбам и компетентным органам.'}</p>
+          <p>Data from <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer" className="underline">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="underline">CC BY 4.0</a>. {isEn ? 'Nearest forecast hour selected; temperature rounded for display.' : 'Выбран ближайший час прогноза; температура округлена для показа.'}</p>
+          <p>{isEn ? 'MET Norway provides a forecast, not an on-site weather observation. Weather is for general information only. Conditions and forecasts are probabilistic and may be inaccurate for your location or time. Do not rely on this data alone for personal safety, aviation, marine navigation, emergencies or other safety-critical decisions. Consult official meteorological services and relevant authorities whenever accuracy is critical.' : 'MET Norway предоставляет прогноз, не измерение погоды в вашей точке. Погода предоставляется только для общей справки. Условия и прогнозы вероятностны и могут быть неточны для вашего места и времени. Не используйте эти данные как единственное основание решений о личной безопасности, авиации, морской навигации, чрезвычайных ситуациях и других критических действиях. Когда точность важна, обращайтесь к официальным метеослужбам и компетентным органам.'}</p>
         </div>
         <div className="mt-2 flex gap-2 text-[11px]">
           <button type="button" autoFocus onClick={closeNotice} className={`${buttonClass} border border-[var(--line)] px-3 py-2`}>{isEn ? 'Close' : 'Закрыть'}</button>
@@ -130,46 +130,44 @@ export const BubbleClockWeather: React.FC<{ isEn: boolean }> = ({ isEn }) => {
       </section>
     </div>
   );
-  if (!enabled) return (<>
-    <div data-bubble-info className="h-8 w-full max-w-[260px] shrink-0 flex items-center justify-center">
-      <button type="button" aria-pressed={false} onClick={e => { noticeTrigger.current = e.currentTarget; setNoticeForEnable(true); setNoticeOpen(true); }} title={disclosure}
-        className={`${buttonClass} px-3 py-0.5 flex flex-col items-center text-[10px] leading-[13px] text-[var(--dim)] border border-[var(--line)] bg-[var(--surface)]/90`}>
-        <span><span aria-hidden="true">◷ ☁ </span>{isEn ? 'Clock & weather' : 'Часы и погода'}</span>
-        <span className="text-[8px] leading-[10px]">{isEn ? 'Location → WeatherAPI.com' : 'Геолокация → WeatherAPI.com'}</span>
-      </button>
-    </div>{notice}
-  </>);
-
-  const label = weather ? weatherLabel(weather.code, weather.isDay, isEn) : null;
+  const label = weather ? weatherLabel(weather.symbol, isEn) : null;
   const stateText = status === 'locating' ? (isEn ? 'Locating…' : 'Геолокация…') :
     status === 'loading' ? (isEn ? 'Weather…' : 'Погода…') :
     status === 'denied' ? (isEn ? 'Location blocked' : 'Гео запрещена') :
     status === 'permission' || status === 'idle' ? (isEn ? 'Allow location' : 'Разрешить гео') :
-    status === 'not_configured' ? (isEn ? 'Weather not set up' : 'Погода не настроена') :
+    status === 'not_configured' ? (isEn ? 'Set up cache' : 'Настройте кэш') :
     status === 'unavailable' ? (isEn ? 'No location' : 'Нет геоданных') : (isEn ? 'No weather' : 'Нет погоды');
   const loading = status === 'loading' || status === 'locating';
   const temperature = weather ? `${Math.round(weather.temperature)}°C` : '';
   const weatherTitle = weather && label
-    ? `${label.text}, ${temperature}. ${isEn ? 'Data time' : 'Время данных'}: ${new Date(weather.observedAt).toLocaleTimeString(isEn ? 'en-GB' : 'ru-RU', { hour: '2-digit', minute: '2-digit' })}. ${isEn ? 'Click to update location and weather. Informational only; not for safety decisions.' : 'Нажмите для обновления. Справочная погода; не для решений о безопасности.'}`
-    : status === 'not_configured' ? (isEn ? 'The site owner must set the server WEATHERAPI_KEY secret and redeploy.' : 'Владельцу сайта нужно задать серверный секрет WEATHERAPI_KEY и выполнить новое развёртывание.')
-    : `${stateText}. ${disclosure} ${isEn ? 'If blocked, allow location for float-radio.com in browser settings and retry.' : 'Если доступ запрещён, разрешите геолокацию для float-radio.com в браузере и повторите.'}`;
+    ? `${label.text}, ${temperature}. ${isEn ? 'Forecast for' : 'Прогноз на'} ${new Date(weather.validAt).toLocaleTimeString(isEn?'en-GB':'ru-RU',{hour:'2-digit',minute:'2-digit'})}. ${isEn ? 'Model updated' : 'Модель обновлена'}: ${new Date(weather.updatedAt).toLocaleString(isEn?'en-GB':'ru-RU')}. ${isEn ? 'Click to refresh location; source forecast is cached at least 3 hours.' : 'Нажмите для обновления точки; исходный прогноз кэшируется минимум на 3 часа.'}`
+    : status === 'not_configured' ? (isEn ? 'The site owner must bind Cloudflare KV as WEATHER_CACHE and redeploy.' : 'Владельцу сайта нужно подключить Cloudflare KV как WEATHER_CACHE и опубликовать новый деплой.')
+    : `${stateText}. ${disclosure} ${isEn ? 'If blocked, allow location in browser settings and retry.' : 'Если доступ запрещён, разрешите геолокацию в браузере и повторите.'}`;
+  const names = isEn ? ['Minimal','LED','Analog','Flip','Time & date'] : ['Минимализм','LED','Аналоговые','Flip','Время и дата'];
   return (<>
-    <div data-bubble-info className="h-8 w-full max-w-[260px] shrink-0 flex items-center gap-2 px-2 rounded-full border border-[var(--line)] bg-[var(--surface)]/95 text-[var(--text)]"
-      onContextMenu={e => e.stopPropagation()}>
-      <time dateTime={now.toISOString()} title={now.toLocaleString(isEn ? 'en-GB' : 'ru-RU')} className="shrink-0 text-[15px] font-semibold tabular-nums leading-none">
-        {now.toLocaleTimeString(isEn ? 'en-GB' : 'ru-RU', { hour: '2-digit', minute: '2-digit', hour12: false })}
-      </time>
-      <div className="min-w-0 flex-1 flex flex-col items-center justify-center leading-none">
-        <button type="button" onClick={requestAgain} disabled={loading} title={weatherTitle} aria-label={weatherTitle}
-          className={`${buttonClass} max-w-full truncate px-1 text-[11px] leading-[14px] disabled:opacity-60`}>
-          {weather && label && !loading ? <><span aria-hidden="true">{label.icon} </span>{temperature}</> : stateText}
-        </button>
-        <span className="flex items-center gap-1"><a href="https://www.weatherapi.com/" target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer"
-          className="text-[8px] leading-[10px] text-[var(--dim)] underline" title="Weather data by WeatherAPI.com">WeatherAPI.com</a><button type="button" aria-label={isEn ? 'Weather information and terms' : 'Погода: информация и условия'} title={isEn ? 'Information and terms' : 'Информация и условия'} className="text-[10px] leading-[10px]" onClick={e => { noticeTrigger.current = e.currentTarget; setNoticeForEnable(false); setNoticeOpen(true); }}>ⓘ</button></span>
+    <div ref={panelRef} data-bubble-info className="h-9 w-full max-w-[260px] shrink-0 flex items-center gap-1" onContextMenu={e=>e.stopPropagation()}>
+      <div data-clock-slot className="h-9 min-w-0 flex-[1.2] flex items-center gap-0.5 px-1 rounded-xl border border-[var(--line)] bg-[var(--surface)]/95">
+        {clockEnabled ? <>
+          <BubbleClock style={style} isEn={isEn}/>
+          <select aria-label={isEn?'Clock style':'Стиль часов'} title={isEn?'Choose one of 5 clock styles':'Выбрать один из 5 стилей часов'} value={style}
+            onChange={e=>{const next=clockStyle(e.target.value);setStyle(next);save(STYLE_KEY,next);}}
+            className="w-[18px] shrink-0 text-[10px] bg-[var(--surface2)] text-[var(--text)] rounded focus-visible:outline focus-visible:outline-[var(--primary)]">
+            {CLOCK_STYLES.map((id,i)=><option key={id} value={id}>{i+1} · {names[i]}</option>)}
+          </select>
+          <button type="button" aria-label={isEn?'Hide clock':'Скрыть часы'} title={isEn?'Hide clock':'Скрыть часы'} className={`${buttonClass} w-4 h-6 shrink-0 text-xs`} onClick={()=>{setClockEnabled(false);save(CLOCK_KEY,'false');}}>×</button>
+        </> : <button type="button" aria-pressed={false} aria-label={isEn?'Show clock':'Показать часы'} className={`${buttonClass} w-full h-7 text-[11px]`} onClick={()=>{setClockEnabled(true);save(CLOCK_KEY,'true');}}>◷ {isEn?'Clock':'Часы'}</button>}
       </div>
-      <button type="button" onClick={() => changeEnabled(false)} aria-pressed={true}
-        aria-label={isEn ? 'Hide clock and weather' : 'Скрыть часы и погоду'} title={isEn ? 'Hide clock and weather' : 'Скрыть часы и погоду'}
-        className={`${buttonClass} w-6 h-6 shrink-0 text-[var(--dim)] flex items-center justify-center text-sm`}>×</button>
+      <div data-weather-slot className="h-9 min-w-0 flex-1 flex items-center gap-0.5 px-1 rounded-xl border border-[var(--line)] bg-[var(--surface)]/95">
+        {!enabled ? <button type="button" data-enable-weather aria-pressed={false} title={disclosure} className={`${buttonClass} w-full h-7 text-[11px] leading-none`} onClick={e=>{noticeTrigger.current=e.currentTarget;setNoticeForEnable(true);setNoticeOpen(true);}}>☁ {isEn?'Weather':'Погода'}</button> : <>
+          <div className="min-w-0 flex-1 flex flex-col items-center justify-center leading-none">
+            <button type="button" disabled={loading} onClick={requestAgain} title={weatherTitle} aria-label={weatherTitle} className={`${buttonClass} w-full truncate px-0.5 text-[11px] leading-[15px] disabled:opacity-60`}>
+              {weather&&label&&!loading?<><span aria-hidden="true">{label.icon} </span>{temperature}</>:stateText}
+            </button>
+            <span className="flex items-center gap-1"><a href="https://api.met.no/" target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="text-[8px] leading-[10px] underline text-[var(--dim)]" title="Data from MET Norway · CC BY 4.0">MET Norway</a><button type="button" aria-label={isEn?'Weather information and terms':'Погода: информация и условия'} className="text-[10px] leading-[10px]" onClick={e=>{noticeTrigger.current=e.currentTarget;setNoticeForEnable(false);setNoticeOpen(true);}}>ⓘ</button></span>
+          </div>
+          <button type="button" aria-pressed={true} aria-label={isEn?'Hide weather':'Скрыть погоду'} title={isEn?'Hide weather':'Скрыть погоду'} className={`${buttonClass} w-4 h-6 shrink-0 text-xs`} onClick={()=>changeEnabled(false)}>×</button>
+        </>}
+      </div>
     </div>{notice}
   </>);
 };

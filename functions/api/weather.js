@@ -1,85 +1,69 @@
-/** Same-origin weather gateway. WEATHERAPI_KEY must only be a Cloudflare secret. */
-const TTL = 900000;
+/** MET Norway gateway. Requires the shared WEATHER_CACHE KV binding, not an API key. */
+const MIN_INTERVAL = 3 * 3600000; // Conservative global rule, including Nordic locations.
+const KEEP_SECONDS = 172800;
+const USER_AGENT = 'FloatRadio/1.0 (https://float-radio.com/about/#contacts)';
 const pending = new Map();
-let pauseUntil = 0;
-const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' };
-function json(body, status = 200) { return new Response(JSON.stringify(body), { status, headers }); }
-function failure(code, status) { return json({ error: code }, status); }
-function valid(w) {
-  return w && typeof w.temperature === 'number' && Number.isFinite(w.temperature) && w.temperature >= -100 && w.temperature <= 70 &&
-    Number.isInteger(w.code) && w.code >= 1000 && w.code <= 1300 && typeof w.isDay === 'boolean' &&
-    typeof w.observedAt === 'number' && Number.isFinite(w.observedAt) &&
-    Date.now() - w.observedAt <= 10800000 && w.observedAt - Date.now() <= 600000;
-}
-async function input(request) {
-  if (!request.body) throw Error('Missing body');
-  const reader = request.body.getReader();
-  const parts = []; let size = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > 256) { await reader.cancel(); throw Error('Body too large'); }
-    parts.push(value);
-  }
-  const bytes = new Uint8Array(size); let offset = 0;
-  for (const p of parts) { bytes.set(p, offset); offset += p.byteLength; }
+const headers = { 'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'private, no-store', 'X-Content-Type-Options':'nosniff' };
+function json(body,status=200){return new Response(JSON.stringify(body),{status,headers});}
+function fail(error,status=503){return json({error},status);}
+async function input(request){
+  if(!request.body)throw Error('missing');
+  const reader=request.body.getReader(),parts=[];let size=0;
+  while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>256){await reader.cancel();throw Error('large');}parts.push(value);}
+  const bytes=new Uint8Array(size);let offset=0;for(const p of parts){bytes.set(p,offset);offset+=p.byteLength;}
   return JSON.parse(new TextDecoder().decode(bytes));
 }
-export async function onRequest({ request, env }) {
-  if (request.method !== 'POST') return failure('method_not_allowed', 405);
-  // Browser cross-site access is denied; this is not authentication against scripted abuse.
-  const origin = request.headers.get('Origin');
-  if ((origin && origin !== new URL(request.url).origin) || request.headers.get('Sec-Fetch-Site') === 'cross-site') return failure('forbidden', 403);
-  if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') return failure('invalid_request', 415);
-  let latitude, longitude;
-  try {
-    const p = await input(request);
-    if (typeof p.latitude !== 'number' || typeof p.longitude !== 'number' || !Number.isFinite(p.latitude) || !Number.isFinite(p.longitude) || Math.abs(p.latitude) > 90 || Math.abs(p.longitude) > 180) throw Error('Invalid coordinates');
-    latitude = p.latitude.toFixed(2); longitude = p.longitude.toFixed(2);
-  } catch { return failure('invalid_request', 400); }
-  const key = typeof env?.WEATHERAPI_KEY === 'string' ? env.WEATHERAPI_KEY.trim() : '';
-  if (!key) return failure('weather_not_configured', 503);
-  const cacheKey = new Request(new URL(`/__bubble_weather_v2/${latitude}/${longitude}`, request.url).toString());
-  const cache = globalThis.caches?.default;
-  try {
-    const cached = await cache?.match(cacheKey);
-    if (cached) {
-      const body = await cached.json();
-      if (typeof body.cachedAt === 'number' && Date.now() >= body.cachedAt && Date.now() - body.cachedAt < TTL && valid(body.weather)) return json({ version: 1, weather: body.weather });
-    }
-  } catch { /* Weather should also work without the edge cache. */ }
-  if (Date.now() < pauseUntil) return failure('weather_temporarily_unavailable', 503);
-  if (pending.has(cacheKey.url)) return (await pending.get(cacheKey.url)).clone();
-  // Bound in-flight work in this isolate. Global protection additionally needs edge rate limits.
-  if (pending.size >= 8) return failure('weather_busy', 429);
-  const task = (async () => {
-    const upstream = new URL('https://api.weatherapi.com/v1/current.json');
-    upstream.searchParams.set('key', key);
-    upstream.searchParams.set('q', `${latitude},${longitude}`);
-    upstream.searchParams.set('aqi', 'no');
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
-    try {
-      // No browser headers, cookies, IP, or referrer are forwarded to the provider.
-      const response = await fetch(upstream, { signal: controller.signal, headers: { Accept: 'application/json' }, redirect: 'error' });
-      if (!response.ok) {
-        if ([401,403,429].includes(response.status)) pauseUntil = Date.now() + 60000;
-        return failure('weather_temporarily_unavailable', 503);
-      }
-      const data = await response.json();
-      const c = data?.current;
-      const weather = { temperature: c?.temp_c, code: c?.condition?.code, isDay: c?.is_day === 1, observedAt: typeof c?.last_updated_epoch === 'number' ? c.last_updated_epoch * 1000 : NaN };
-      if ((c?.is_day !== 0 && c?.is_day !== 1) || !valid(weather)) return failure('weather_unavailable', 502);
-      if (cache) {
-        try { await cache.put(cacheKey, new Response(JSON.stringify({ cachedAt: Date.now(), weather }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${TTL/1000}` } })); } catch { /* Best-effort cache, not a quota guarantee. */ }
-      }
-      return json({ version: 1, weather });
-    } catch {
-      // Never return/log the upstream URL or exception, as it may contain the API key.
-      return failure('weather_unavailable', 502);
-    } finally { clearTimeout(timeout); }
+function model(data){
+  const p=data?.properties, updatedAt=Date.parse(p?.meta?.updated_at);
+  if(p?.meta?.units?.air_temperature!=='celsius'||!Number.isFinite(updatedAt)||Date.now()-updatedAt>172800000||updatedAt-Date.now()>600000||!Array.isArray(p?.timeseries))throw Error('invalid model');
+  const points=p.timeseries.slice(0,100).flatMap(t=>{
+    const validAt=Date.parse(t.time),temperature=t.data?.instant?.details?.air_temperature;
+    const symbol=t.data?.next_1_hours?.summary?.symbol_code||t.data?.next_6_hours?.summary?.symbol_code;
+    return Number.isFinite(validAt)&&typeof temperature==='number'&&Number.isFinite(temperature)&&temperature>=-100&&temperature<=70&&typeof symbol==='string'&&/^[a-z_]{1,64}$/.test(symbol)?[{validAt,temperature,symbol}]:[];
+  });
+  if(!points.length)throw Error('no forecast');
+  return {updatedAt,points};
+}
+function selected(record){
+  if(!record?.forecast||!Array.isArray(record.forecast.points)||typeof record.forecast.updatedAt!=='number'||Date.now()-record.forecast.updatedAt>172800000)return null;
+  const point=record.forecast.points.reduce((best,p)=>!best||Math.abs(p.validAt-Date.now())<Math.abs(best.validAt-Date.now())?p:best,null);
+  if(!point||Math.abs(point.validAt-Date.now())>5400000)return null;
+  return {...point,updatedAt:record.forecast.updatedAt,nextRefreshAt:record.notBefore};
+}
+function result(record){const weather=selected(record);return weather?json({version:3,weather}):fail('weather_unavailable');}
+function nextTime(response){const expires=Date.parse(response.headers.get('Expires')||'');return Math.max(Date.now()+MIN_INTERVAL+Math.floor(Math.random()*300000),Number.isFinite(expires)?expires:0);}
+export async function onRequest({request,env}){
+  if(request.method!=='POST')return fail('method_not_allowed',405);
+  const origin=request.headers.get('Origin');
+  if((origin&&origin!==new URL(request.url).origin)||request.headers.get('Sec-Fetch-Site')==='cross-site')return fail('forbidden',403);
+  if(request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='application/json')return fail('invalid_request',415);
+  let lat,lon;try{const p=await input(request);if(typeof p.latitude!=='number'||typeof p.longitude!=='number'||!Number.isFinite(p.latitude)||!Number.isFinite(p.longitude)||Math.abs(p.latitude)>90||Math.abs(p.longitude)>180)throw Error('coordinates');lat=p.latitude.toFixed(2);lon=p.longitude.toFixed(2);}catch{return fail('invalid_request',400);}
+  if(!env?.WEATHER_CACHE?.get||!env.WEATHER_CACHE.put)return fail('weather_cache_not_configured');
+  const key=`met-v1:${lat}:${lon}`;
+  if(pending.has(key))return (await pending.get(key)).clone();
+  if(pending.size>=4)return fail('weather_busy',429);
+  const task=(async()=>{
+    let record;
+    try{record=await env.WEATHER_CACHE.get(key,'json');}catch{return fail('weather_cache_unavailable');}
+    if(record&&typeof record.notBefore==='number'&&Date.now()<record.notBefore)return result(record);
+    // KV is shared, but eventually consistent (not a globally atomic lock).
+    // Publish a short lease before requesting; strict high-volume serialization requires a DO/gateway.
+    try{await env.WEATHER_CACHE.put(key,JSON.stringify({...record,notBefore:Date.now()+60000}),{expirationTtl:KEEP_SECONDS});}catch{return fail('weather_cache_unavailable');}
+    const url=new URL('https://api.met.no/weatherapi/locationforecast/2.0/compact');url.searchParams.set('lat',lat);url.searchParams.set('lon',lon);
+    const h={Accept:'application/json','User-Agent':USER_AGENT};
+    if(record?.lastModified&&Number.isFinite(Date.parse(record.lastModified)))h['If-Modified-Since']=record.lastModified;
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+    try{
+      const response=await fetch(url,{headers:h,signal:controller.signal,redirect:'error'});
+      let forecast;
+      if(response.status===304&&record?.forecast)forecast=record.forecast;
+      else if(response.status===200||response.status===203)forecast=model(await response.json());
+      else return fail('weather_unavailable');
+      const lm=response.headers.get('Last-Modified');
+      const next={forecast,notBefore:nextTime(response),lastModified:lm&&Number.isFinite(Date.parse(lm))?lm:record?.lastModified||null};
+      try{await env.WEATHER_CACHE.put(key,JSON.stringify(next),{expirationTtl:Math.max(KEEP_SECONDS,Math.ceil((next.notBefore-Date.now())/1000)+3600)});}catch{return fail('weather_cache_unavailable');}
+      return result(next);
+    }catch{return fail('weather_unavailable');}finally{clearTimeout(timer);}
   })();
-  pending.set(cacheKey.url, task);
-  try { return (await task).clone(); } finally { pending.delete(cacheKey.url); }
+  pending.set(key,task);try{return (await task).clone();}finally{pending.delete(key);}
 }
