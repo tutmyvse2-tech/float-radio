@@ -13,7 +13,7 @@ assert.equal(manifest.pending.length, 0);
 assert.deepEqual(Object.keys(artwork), manifest.items.map(item => item.key));
 assert.equal(new Set(Object.values(artwork)).size, 35);
 assert.deepEqual(new Set([...Object.keys(artwork), ...manifest.pending]), new Set(Object.keys(STYLE_CATALOG)));
-assert.equal((featured.match(/id: 'featured-/g) || []).length, 18, 'Do not add or remove featured slots');
+assert.equal((featured.match(/id: 'featured-/g) || []).length, 35, 'All 35 styles must be present in the carousel');
 assert(!/import card\w+Img from/.test(featured), 'Old featured artwork imports remain');
 assert(featured.includes("import STYLE_ARTWORK from '../data/styleArtwork.json'"));
 let checkedPages = 0;
@@ -35,7 +35,7 @@ for (const [index, item] of manifest.items.entries()) {
     assert(html.includes(`property="og:image:height" content="${item.height}"`));
     checkedPages++;
   }
-  if (index < 18) {
+  {
     const playerTag = item.key === 'hip-hop' ? 'hip hop' : item.key;
     const block = featured.match(new RegExp(`tag: '${playerTag}',[\\s\\S]*?image: ([^\\n]+)`));
     assert(block, item.key);
@@ -44,4 +44,4 @@ for (const [index, item] of manifest.items.entries()) {
 }
 assert.deepEqual(Object.keys(artwork), Object.keys(STYLE_CATALOG), 'Every style needs its own supplied image');
 console.log(`PASS original bytes for all 35 uploaded JPEGs; 35 matching RU/EN hero and social images (${checkedPages} pages).`);
-console.log('PASS 18 existing featured cards use matching supplied art; no featured slots changed; all 35 styles have their own supplied images; no outstanding covers.');
+console.log('PASS all 35 featured cards use matching supplied art; all 35 styles have their own supplied images; no outstanding covers.');
