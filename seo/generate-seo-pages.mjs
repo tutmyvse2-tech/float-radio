@@ -1,3 +1,4 @@
+import { STYLE_CATALOG, stylePath, renderStyleReferences, selectStyleStations } from './genre-content.mjs';
 // Генератор SEO-страниц для float-radio.com по утверждённому эталонному шаблону:
 // - 24 жанра: public/genre/{slug}/index.html
 // - 50 стран из sitemap: public/country/{code}/index.html
@@ -140,200 +141,7 @@ const TAG_RU = {
   "psybient": "Псайбиент",
 };
 
-const GENRE_META = {
-  "rock": {
-    img: "/seo-assets/card-rock.jpg",
-    apiTags: ["rock", "classic rock"],
-    exactTags: ["rock", "classic rock", "hard rock", "alternative rock", "indie rock", "punk rock", "progressive rock", "soft rock"],
-    subtitle: "Классический рок, альтернатива, хард-рок и живые гитарные сеты в круглосуточном эфире.",
-    relatedGenres: ["metal", "indie", "blues"],
-    relatedCountries: ["us", "gb", "de"],
-  },
-  "pop": {
-    img: "/seo-assets/card-pop.jpg",
-    apiTags: ["pop", "top 40"],
-    exactTags: ["pop", "europop", "synthpop", "dance pop", "adult contemporary", "top 40", "hits"],
-    subtitle: "Мировые чарты, новинки поп-сцены, европейский мейнстрим и проверенные радиохиты.",
-    relatedGenres: ["dance", "electronic", "oldies"],
-    relatedCountries: ["us", "gb", "fr"],
-  },
-  "jazz": {
-    img: "/seo-assets/card-jazz.jpg",
-    apiTags: ["jazz", "smooth jazz"],
-    exactTags: ["jazz", "smooth jazz", "smoothjazz", "vocal jazz", "acid jazz", "swing", "bebop"],
-    subtitle: "Свинг, смус-джаз, бибоп, босса-нова и живые импровизации из США, Швейцарии и Франции в прямом эфире.",
-    relatedGenres: ["blues", "soul", "chillout"],
-    relatedCountries: ["ch", "us", "fr"],
-  },
-  "electronic": {
-    img: "/seo-assets/card-electronic.jpg",
-    apiTags: ["electronic", "electronica"],
-    exactTags: ["electronic", "electronica", "electro", "idm", "edm", "breakbeat", "downtempo"],
-    subtitle: "IDM, брейкбит, электро и авторские сеты независимых электронных радиостанций мира.",
-    relatedGenres: ["house", "techno", "synthwave"],
-    relatedCountries: ["de", "fr", "nl"],
-  },
-  "house": {
-    img: "/seo-assets/card-house.jpg",
-    apiTags: ["house", "deep house"],
-    exactTags: ["house", "deep house", "tech house", "progressive house", "electro house", "soulful house", "funky house"],
-    subtitle: "Дип-хаус, тек-хаус, соулфул-хаус и нон-стоп клубные диджейские сеты без пауз.",
-    relatedGenres: ["techno", "electronic", "dance"],
-    relatedCountries: ["de", "gb", "nl"],
-  },
-  "techno": {
-    img: "/seo-assets/card-techno.jpg",
-    apiTags: ["techno", "minimal"],
-    exactTags: ["techno", "minimal techno", "detroit techno", "industrial techno", "melodic techno", "acid techno", "minimal"],
-    subtitle: "Берлинское и детройтское техно, минимал и гипнотические рейв-потоки высокого битрейта.",
-    relatedGenres: ["house", "trance", "electronic"],
-    relatedCountries: ["de", "nl", "be"],
-  },
-  "lofi": {
-    img: "/seo-assets/card-lofi.jpg",
-    apiTags: ["lofi", "lo-fi"],
-    exactTags: ["lofi", "lo-fi", "lofi hiphop", "lofi hip-hop", "chillhop", "study", "beats"],
-    subtitle: "Тёплый виниловый треск, чиллхоп и мягкие инструментальные биты для учёбы, кодинга и отдыха.",
-    relatedGenres: ["chillout", "ambient", "hip-hop"],
-    relatedCountries: ["us", "fr", "de"],
-  },
-  "chillout": {
-    img: "/seo-assets/card-chillout.jpg",
-    apiTags: ["chillout", "chill", "lounge"],
-    exactTags: ["chillout", "chill", "chill out", "lounge", "downtempo", "easy listening"],
-    subtitle: "Спокойный лаунж, даунтемпо и мелодичный чилаут без лишнего шума и суеты.",
-    relatedGenres: ["ambient", "lofi", "jazz"],
-    relatedCountries: ["us", "de", "ch"],
-  },
-  "ambient": {
-    img: "/seo-assets/card-ambient.jpg",
-    apiTags: ["ambient", "space"],
-    exactTags: ["ambient", "dark ambient", "space", "drone", "psybient", "sleep", "meditation", "new age"],
-    subtitle: "Космические звуковые ландшафты, дрон, спейс-эмбиент и атмосферные полотна для фокуса и сна.",
-    relatedGenres: ["chillout", "lofi", "classical"],
-    relatedCountries: ["us", "de", "gb"],
-  },
-  "classical": {
-    img: "/seo-assets/card-classical.jpg",
-    apiTags: ["classical", "symphony"],
-    exactTags: ["classical", "classical music", "symphony", "opera", "baroque", "chamber", "piano"],
-    subtitle: "Симфонические оркестры, камерная классика, опера и барокко в чистом студийном звучании.",
-    relatedGenres: ["jazz", "ambient", "oldies"],
-    relatedCountries: ["ch", "at", "de"],
-  },
-  "blues": {
-    img: "/seo-assets/card-blues.jpg",
-    apiTags: ["blues"],
-    exactTags: ["blues", "electric blues", "chicago blues", "delta blues", "blues rock", "rhythm and blues"],
-    subtitle: "Чикагский блюз, гитарная классика, соул-блюз и редкие записи легенд жанра.",
-    relatedGenres: ["jazz", "rock", "soul"],
-    relatedCountries: ["us", "gb", "ca"],
-  },
-  "funk": {
-    img: "/seo-assets/card-funk.jpg",
-    apiTags: ["funk"],
-    exactTags: ["funk", "funky", "nu-funk", "p-funk", "boogie", "disco funk"],
-    subtitle: "Живой грув, духовые секции, слэп-бас и классика танцевального фанка 70-х и наших дней.",
-    relatedGenres: ["soul", "jazz", "hip-hop"],
-    relatedCountries: ["us", "fr", "gb"],
-  },
-  "reggae": {
-    img: "/seo-assets/card-reggae.jpg",
-    apiTags: ["reggae", "dub"],
-    exactTags: ["reggae", "roots reggae", "dub", "dancehall", "ska", "lovers rock"],
-    subtitle: "Рутс-регги, гипнотический даб, ска и солнечные карибские ритмы круглый год.",
-    relatedGenres: ["funk", "soul", "latin"],
-    relatedCountries: ["gb", "fr", "us"],
-  },
-  "hip-hop": {
-    img: "/seo-assets/card-hip-hop.jpg",
-    apiTags: ["hip-hop", "hiphop", "rap"],
-    exactTags: ["hip-hop", "hiphop", "hip hop", "rap", "old school rap", "boom bap", "trap"],
-    subtitle: "Олдскул бум-бэп, фристайлы, свежий западный и европейский рэп и урбан-миксы.",
-    relatedGenres: ["lofi", "soul", "funk"],
-    relatedCountries: ["us", "fr", "gb"],
-  },
-  "indie": {
-    img: "/seo-assets/card-indie.jpg",
-    apiTags: ["indie", "indie rock"],
-    exactTags: ["indie", "indie rock", "indie pop", "alternative", "shoegaze", "post-punk", "college radio"],
-    subtitle: "Независимые студенческие и авторские радиостанции с гитарным инди, дрим-попом и новинками.",
-    relatedGenres: ["rock", "electronic", "lofi"],
-    relatedCountries: ["us", "gb", "fr"],
-  },
-  "metal": {
-    img: "/seo-assets/card-metal.jpg",
-    apiTags: ["metal", "heavy metal"],
-    exactTags: ["metal", "heavy metal", "thrash metal", "death metal", "black metal", "power metal", "symphonic metal", "progressive metal"],
-    subtitle: "Хеви-метал, трэш, пауэр, дум и экстремальная тяжёлая сцена без компромиссов.",
-    relatedGenres: ["rock", "indie", "punk".replace("punk", "synthwave")],
-    relatedCountries: ["de", "se", "us"],
-  },
-  "synthwave": {
-    img: "/seo-assets/card-synthwave.jpg",
-    apiTags: ["synthwave", "retrowave"],
-    exactTags: ["synthwave", "retrowave", "outrun", "darksynth", "chillwave", "vaporwave", "80s"],
-    subtitle: "Неоновые синтезаторы 80-х, аутран, дарксинт и саундтреки ночного киберпанка.",
-    relatedGenres: ["electronic", "oldies", "techno"],
-    relatedCountries: ["fi".replace("fi", "us"), "se", "de"],
-  },
-  "oldies": {
-    img: "/seo-assets/card-oldies.jpg",
-    apiTags: ["oldies", "80s", "70s"],
-    exactTags: ["oldies", "50s", "60s", "70s", "80s", "classic hits", "golden oldies", "retro"],
-    subtitle: "Золотые хиты 60-х, 70-х и 80-х, диско, соул и классика поп-музыки прошлых десятилетий.",
-    relatedGenres: ["pop", "rock", "soul"],
-    relatedCountries: ["us", "gb", "de"],
-  },
-  "dance": {
-    img: "/seo-assets/card-dance.jpg",
-    apiTags: ["dance", "eurodance"],
-    exactTags: ["dance", "eurodance", "edm", "club", "club dance", "dance pop"],
-    subtitle: "Танцевальные чарты, евродэнс, клубные ремиксы и энергичные сеты для вечеринки и тренировок.",
-    relatedGenres: ["house", "trance", "pop"],
-    relatedCountries: ["de", "nl", "ro"],
-  },
-  "trance": {
-    img: "/seo-assets/card-trance.jpg",
-    apiTags: ["trance", "psytrance"],
-    exactTags: ["trance", "uplifting trance", "progressive trance", "psytrance", "vocal trance", "goa"],
-    subtitle: "Аплифтинг-транс, прогрессив, вокал-транс и многочасовые диджейские радиошоу.",
-    relatedGenres: ["techno", "dance", "house"],
-    relatedCountries: ["nl", "de", "gb"],
-  },
-  "drum and bass": {
-    img: "/seo-assets/card-drum-and-bass.jpg",
-    apiTags: ["drum and bass", "dnb"],
-    exactTags: ["drum and bass", "drum & bass", "dnb", "liquid funk", "jungle", "neurofunk", "bass"],
-    subtitle: "Ликвид-фанк, джангл, нейрофанк и скоростные ломаные ритмы 170+ BPM в прямом эфире.",
-    relatedGenres: ["electronic", "techno", "dub".replace("dub", "house")],
-    relatedCountries: ["gb", "nl", "ru"],
-  },
-  "soul": {
-    img: "/seo-assets/card-soul.jpg",
-    apiTags: ["soul", "rnb"],
-    exactTags: ["soul", "neo soul", "motown", "rnb", "r&b", "classic soul", "northern soul"],
-    subtitle: "Мотаун, нео-соул, тёплый R&B и душевные вокальные партии от классиков и новых голосов.",
-    relatedGenres: ["funk", "jazz", "blues"],
-    relatedCountries: ["us", "gb", "fr"],
-  },
-  "country": {
-    img: "/seo-assets/card-country.jpg",
-    apiTags: ["country", "americana"],
-    exactTags: ["country", "classic country", "americana", "bluegrass", "folk", "alt-country"],
-    subtitle: "Классическое и современное кантри, американа, блюграсс и акустические баллады из Нэшвилла и Техаса.",
-    relatedGenres: ["blues", "rock", "oldies"],
-    relatedCountries: ["us", "ca", "au"],
-  },
-  "latin": {
-    img: "/seo-assets/card-latin.jpg",
-    apiTags: ["latin", "salsa"],
-    exactTags: ["latin", "salsa", "bachata", "reggaeton", "latin pop", "merengue", "cumbia", "bossa nova"],
-    subtitle: "Сальса, бачата, кумбия, реггетон и зажигательные мелодии Латинской Америки и Испании.",
-    relatedGenres: ["reggae", "pop", "dance"],
-    relatedCountries: ["es", "mx", "co"],
-  },
-};
+const GENRE_META = STYLE_CATALOG;
 
 const GENRE_SLUGS = Object.keys(GENRE_META);
 
@@ -744,7 +552,7 @@ function getFlag(cc) {
 // Флаги — SVG-картинки из public/flags/. Эмодзи-флаги на Windows и части
 // Android не рендерятся и превращаются в текст «de», поэтому не используются.
 function flagImg(cc, size = 20) {
-  if (!cc || cc.length !== 2 || !/^[A-Za-z]{2}$/.test(cc)) return "";
+  if (!cc || cc.length !== 2 || !/^[A-Za-z]{2}$/.test(cc) || !existsSync(`public/flags/${cc.toLowerCase()}.png`)) return "";
   return `<img class="flag-ico" src="/flags/${cc.toLowerCase()}.png" alt="" width="${size}" height="${size}" loading="lazy" />`;
 }
 
@@ -856,6 +664,11 @@ async function runPool(items, concurrency, fn) {
 }
 
 const SHARED_CSS = `
+@media(max-width:560px){.topbar-inner{flex-wrap:wrap;gap:10px}.head-right{max-width:100%;flex-wrap:wrap}}
+.hero-content{min-width:0;max-width:100%}.hero-content .btn-open,.hero-content .btn-play{white-space:normal;max-width:100%;text-align:center}.prose{overflow-wrap:anywhere}
+
+.editorial-references li{margin:0 0 12px;line-height:1.75}.editorial-references ul{padding-left:22px}
+
   :root {
     --bg: #050B18;
     --surface: #0A152B;
@@ -1115,6 +928,7 @@ const SHARED_CSS = `
     margin-bottom: 26px;
   }
   .st-card {
+    min-width:0;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 18px;
@@ -1225,6 +1039,7 @@ const SHARED_CSS = `
     gap: 6px;
   }
   .tag-pill {
+    max-width:100%;overflow-wrap:anywhere;
     padding: 3px 9px;
     border-radius: 999px;
     background: var(--surface2);
@@ -1428,7 +1243,7 @@ const SHARED_CSS = `
     .hero-art { width: 100%; opacity: 0.38; }
     .hero-mask { background: linear-gradient(180deg, rgba(5, 11, 24, 0.78) 0%, rgba(5, 11, 24, 0.94) 100%); }
     section.block { padding: 18px 16px; }
-    .cards-grid { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: minmax(0,1fr); }
     .section-head { flex-direction: column; align-items: flex-start; gap: 4px; }
   }
 `;
@@ -1537,19 +1352,20 @@ function renderFaqSection(faqItems) {
 }
 
 /* ── hreflang: карта русский URL ↔ английский URL (раздел /en/) ──
-   Островок английских страниц ограничен: 6 стран + 8 жанров + главная.
+   Английские жанры берутся из texts.en.json; страны ограничены существующими страницами.
    Для остальных страниц отдаём только hreflang="ru" и x-default,
    иначе Google получит пары с 404. */
 const EN_COUNTRIES = ["us", "gb", "au", "ca", "nz", "ie"];
-const EN_GENRES = ["jazz", "rock", "electronic", "lofi", "classical", "country", "indie", "oldies"];
+const EN_GENRES = Object.keys(JSON.parse(readFileSync("seo/texts.en.json", "utf8")).genres);
 
 function enUrlFor(canonical) {
   const p = String(canonical).replace(/^https:\/\/float-radio\.com/, "").replace(/\/$/, "");
   if (p === "") return "/en/";
-  const m = p.match(/^\/(country|genre)\/([a-z-]+)$/);
+  const m = p.match(/^\/(country|genre)\/([^/]+)$/);
   if (!m) return null;
   const list = m[1] === "country" ? EN_COUNTRIES : EN_GENRES;
-  return list.includes(m[2]) ? `/en/${m[1]}/${m[2]}/` : null;
+  let key; try { key = decodeURIComponent(m[2]); } catch { return null; }
+  return list.includes(key) ? `/en/${m[1]}/${encodeURIComponent(key)}/` : null;
 }
 
 function hreflangBlock(canonical) {
@@ -1807,7 +1623,10 @@ async function collectAllData(countryCodes, opts = {}) {
   const genrePools = { ...(cached?.genres || {}) };
   if (!onlyCountries) {
     await runPool(GENRE_SLUGS, 8, async (slug) => {
-      if (!forceRefresh && Array.isArray(genrePools[slug]) && genrePools[slug].length > 0) {
+      if (!forceRefresh) {
+        if (!Array.isArray(genrePools[slug]) || genrePools[slug].length === 0) {
+          genrePools[slug] = selectStyleStations(cached || {}, slug);
+        }
         return;
       }
       const cfg = GENRE_META[slug];
@@ -2035,22 +1854,23 @@ async function main() {
     // canonical со слэшем: Cloudflare Pages отдаёт /genre/jazz → 308 → /genre/jazz/,
     // и canonical без слэша указывал бы на редирект (для Google это ошибка).
     const canonical = `${SITE}/genre/${encodeURIComponent(slug)}/`;
-    const title = `${gInfo.title} — слушать бесплатно | Float Radio`;
+    const title = `${gInfo.title} | Float Radio`;
     const relatedCountries = cfg.relatedCountries.filter((c) => countryCodes.includes(c));
     const finalCountries = relatedCountries.length === 3 ? relatedCountries : countryCodes.slice(0, 3);
 
     const mainHtml = `
     <div class="section-head">
-      <h2>Топ-10 станций · ${esc(gInfo.label)}</h2>
-      <span class="section-hint">Проверенные HTTPS-потоки · Клик запускает плеер</span>
+      <h2>Станции · ${esc(gInfo.label)}</h2>
+      <span class="section-hint">HTTPS-кандидаты из каталога · Состав эфира зависит от вещателя</span>
     </div>
-    ${renderStationCardsGrid(top10)}
+    ${top10.length ? renderStationCardsGrid(top10) : `<p>В сохранённом каталоге пока нет подходящих HTTPS-кандидатов. <a href="/?genre=${encodeURIComponent(slug)}&amp;lang=ru">Искать в плеере</a>.</p>`}
 
-    <section class="block prose">
-      <h2>О жанре «${esc(gInfo.label)}»</h2>
+    <section class="block prose" data-style-editorial>
+      <h2>О направлении «${esc(gInfo.label)}»</h2>
       ${gInfo.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n      ")}
     </section>
 
+    ${renderStyleReferences(gInfo, 'ru')}
     ${renderFaqSection(gInfo.faq)}
 
     <section class="block">
@@ -2075,7 +1895,8 @@ async function main() {
         h1: gInfo.title,
         subtitle: cfg.subtitle,
         image: cfg.img,
-        badges: [`${top10.length} проверенных станций`, "128–320 кбит/с HTTPS", "Без регистрации"],
+        badges: [`${top10.length} станций в подборке`, "HTTPS-кандидаты", "Редакционный обзор"],
+        actionsHtml: `<a class="btn-open" href="/?genre=${encodeURIComponent(slug)}&amp;lang=ru">Открыть направление в плеере</a>`,
       },
       mainHtml,
       jsonLdList: [

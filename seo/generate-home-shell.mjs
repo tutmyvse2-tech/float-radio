@@ -102,7 +102,7 @@ function main() {
   const texts = JSON.parse(readFileSync(TEXTS, "utf8"));
 
   const countries = Object.keys(data.countries || {}).filter((cc) => existsSync(`public/country/${cc}/index.html`));
-  const genres = Object.keys(data.genres || {}).filter((g) => existsSync(`public/genre/${g}/index.html`));
+  const genres = Object.keys(texts.genres || {}).filter((g) => existsSync(`public/genre/${g}/index.html`));
 
   // Популярные станции для статической части главной.
   // Сортировка — по прослушиваниям (clickcount), как в плеере, поэтому карточки
@@ -144,7 +144,7 @@ function main() {
     .join("\n        ");
 
   const genreChips = genres
-    .map((g) => `<a class="chip" href="/genre/${encodeURIComponent(g)}/">${esc(GENRE_LABELS[g] || g)}</a>`)
+    .map((g) => `<a class="chip" href="/genre/${encodeURIComponent(g)}/">${esc(texts.genres[g]?.label || GENRE_LABELS[g] || g)}</a>`)
     .join("\n        ");
 
   const shell = `

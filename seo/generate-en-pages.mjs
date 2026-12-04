@@ -1,3 +1,4 @@
+import { STYLE_CATALOG, stylePath, renderStyleReferences, selectStyleStations } from './genre-content.mjs';
 // Генератор англоязычного раздела /en/ для float-radio.com
 // Запуск: node seo/generate-en-pages.mjs
 //
@@ -7,7 +8,7 @@
 // и он не может сломать 496 русских страниц.
 //
 // Выход: public/en/country/{cc}/index.html  (6 стран)
-//        public/en/genre/{slug}/index.html  (8 жанров)
+//        public/en/genre/{slug}/index.html  (all configured styles)
 //        public/en/index.html               (хаб раздела)
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
@@ -34,11 +35,16 @@ const isHttps = (u) => typeof u === "string" && /^https:\/\//i.test(u.trim());
 
 const flagImg = (cc, size = 20) => {
   const c = String(cc || "").toLowerCase();
-  if (!/^[a-z]{2}$/.test(c)) return "";
+  if (!/^[a-z]{2}$/.test(c) || !existsSync(`public/flags/${c}.png`)) return "";
   return `<img class="flag-ico" src="/flags/${c}.png" alt="" width="${size}" height="${size}" loading="lazy" />`;
 };
 
 const CSS = `
+@media(max-width:560px){.topbar-inner{flex-wrap:wrap;gap:10px}.head-right{max-width:100%;flex-wrap:wrap}}
+.hero-content{min-width:0;max-width:100%}.hero-content .btn-open,.hero-content .btn-play{white-space:normal;max-width:100%;text-align:center}.prose{overflow-wrap:anywhere}
+
+.editorial-references li{margin:0 0 12px;line-height:1.75}.editorial-references ul{padding-left:22px}
+
 *{box-sizing:border-box}
 body{margin:0;background:#050B18;color:#F1F5F9;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -257,12 +263,8 @@ function main() {
       .sort((a, b) => (b.votes || 0) - (a.votes || 0))
       .slice(0, 10);
 
-  // пул станций по жанру
-  const gpool = (slug) =>
-    (data.genres?.[slug] || [])
-      .filter((s) => s && s.name && isHttps(s.url_resolved) && s.lastcheckok !== 0)
-      .sort((a, b) => (b.votes || 0) - (a.votes || 0))
-      .slice(0, 10);
+  // Genre candidates from the same stored catalog and style rules as RU.
+  const gpool = (key) => selectStyleStations(data, key).slice(0, 10);
 
   let n = 0;
 
@@ -345,27 +347,28 @@ function main() {
     const t = en.genres[slug];
     const stations = gpool(slug);
     const pages = stationPages();
-    const canonical = `${SITE}/en/genre/${slug}/`;
-    const ruPath = `/genre/${slug}/`;
+    const canonical = SITE + stylePath(slug, "en");
+    const ruPath = stylePath(slug);
     const neighbors = genres.filter((x) => x !== slug).slice(0, 6);
 
     const mainHtml = `
       <div class="section-head">
-        <h2>Top ${stations.length} ${esc(t.label.toLowerCase())} radio stations</h2>
-        <span class="section-hint">Live streams over HTTPS</span>
+        <h2>${esc(t.label)} radio stations</h2>
+        <span class="section-hint">HTTPS candidates from the catalogue; programming is determined by each broadcaster</span>
       </div>
-      ${stationCards(stations, pages)}
+      ${stations.length ? stationCards(stations, pages) : `<p>No matching HTTPS candidates in the stored catalogue yet. <a href="/?genre=${encodeURIComponent(slug)}&amp;lang=en">Search in the player</a>.</p>`}
 
-      <section class="prose">
+      <section class="prose" data-style-editorial>
         <h2>About ${esc(t.label.toLowerCase())} radio</h2>
         ${t.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n        ")}
       </section>
 
+      ${renderStyleReferences(t, 'en')}
       ${faqBlock(t.faq)}
 
       <p class="links-sub">Other genres</p>
       <div class="chips">${neighbors
-        .map((x) => `<a class="chip" href="/en/genre/${x}/">${esc(en.genres[x].label)}</a>`)
+        .map((x) => `<a class="chip" href="${stylePath(x, 'en')}">${esc(en.genres[x].label)}</a>`)
         .join("")}</div>`;
 
     const jsonLd = [
@@ -398,16 +401,15 @@ function main() {
         breadcrumbs: [
           { name: "Home", path: "/en/" },
           { name: "Genres", path: "/en/" },
-          { name: t.label, path: `/en/genre/${slug}/` },
+          { name: t.label, path: stylePath(slug, "en") },
         ],
         hero: {
           eyebrow: `${esc(t.label)} · ${esc(t.eyebrow)}`,
           h1: t.h1,
           subtitle: t.subtitle,
-          image: existsSync(`public/seo-assets/card-${slug}.jpg`)
-            ? `/seo-assets/card-${slug}.jpg`
-            : "/seo-assets/hero-radio.jpg",
-          badges: [`${stations.length} stations`, "High bitrate HTTPS", "Floating player"],
+          image: STYLE_CATALOG[slug]?.img || "/seo-assets/hero-radio.jpg",
+          badges: [`${stations.length} stations in this selection`, "HTTPS candidates", "Editorial guide"],
+          cta: `<a class="btn-play" href="/?genre=${encodeURIComponent(slug)}&amp;lang=en">Open this category in the player</a>`,
         },
         mainHtml,
         jsonLd,
@@ -425,7 +427,7 @@ function main() {
 
       <div class="section-head"><h2>Radio by genre</h2><span class="section-hint">Pick a sound</span></div>
       <div class="chips">${genres
-        .map((x) => `<a class="chip" href="/en/genre/${x}/">${esc(en.genres[x].label)}</a>`)
+        .map((x) => `<a class="chip" href="${stylePath(x, 'en')}">${esc(en.genres[x].label)}</a>`)
         .join("")}</div>
 
       <section class="prose">

@@ -1,6 +1,5 @@
 {
-  "_note": "Английские тексты для раздела /en/. Только 6 стран и 9 жанров — те, что дают другой рынок запросов, а не дублируют русские страницы. Формат повторяет texts.json, но без genitive: в английском нет родительного падежа.",
-
+  "_note": "35 bilingual style categories. Editorial prose and representative notes revised individually according to for human text.txt. Paragraph structure and category routes retained; country content unchanged. See style-import-manifest.json for source and revision hashes.",
   "countries": {
     "us": {
       "name": "United States",
@@ -30,7 +29,6 @@
         }
       ]
     },
-
     "gb": {
       "name": "United Kingdom",
       "title": "British Radio Stations Online — Listen Free | Float Radio",
@@ -59,7 +57,6 @@
         }
       ]
     },
-
     "au": {
       "name": "Australia",
       "title": "Australian Radio Stations Online — Listen Free | Float Radio",
@@ -88,7 +85,6 @@
         }
       ]
     },
-
     "ca": {
       "name": "Canada",
       "title": "Canadian Radio Stations Online — Listen Free | Float Radio",
@@ -117,7 +113,6 @@
         }
       ]
     },
-
     "nz": {
       "name": "New Zealand",
       "title": "New Zealand Radio Stations Online — Listen Free | Float Radio",
@@ -146,7 +141,6 @@
         }
       ]
     },
-
     "ie": {
       "name": "Ireland",
       "title": "Irish Radio Stations Online — Listen Free | Float Radio",
@@ -176,238 +170,1160 @@
       ]
     }
   },
-
   "genres": {
-    "jazz": {
-      "label": "Jazz",
-      "title": "Jazz Radio Online — Smooth, Bebop & Free Jazz Stations | Float Radio",
-      "h1": "Jazz radio stations online",
-      "description": "Listen to jazz radio online free: smooth jazz, bebop, fusion and free jazz stations streaming in HTTPS. No signup, floating mini-player.",
-      "subtitle": "Smooth jazz, bebop, fusion and free jazz — live in HTTPS with no ads in the stream.",
-      "eyebrow": "Top-10 on air",
-      "paragraphs": [
-        "Jazz radio splits into two very different listening experiences. Smooth jazz stations keep a steady, unobtrusive groove designed for background listening — saxophone melodies, light funk bass, no surprises.",
-        "Straight-ahead and bebop stations do the opposite. They play the real catalogue: Blue Note sessions, live club recordings, hard bop from the 1960s, and modern players working the same language.",
-        "Free and avant-garde jazz is the third strand, and it is where online radio beats broadcast radio entirely. No commercial station would program it, but several listener-funded streams exist purely for it.",
-        "For anyone learning the music, a straight-ahead station is the fastest route in: standards are recognisable, and the same tunes come back played by different artists."
-      ],
-      "faq": [
-        {
-          "q": "What is the difference between smooth jazz and straight-ahead jazz?",
-          "a": "Smooth jazz is produced with a steady groove and polished production, built for background listening. Straight-ahead jazz is the acoustic tradition — smaller groups, improvised solos, the standard repertoire."
-        },
-        {
-          "q": "Are jazz radio stations free?",
-          "a": "Yes. Every station listed streams publicly over HTTPS and plays in the browser without registration or payment."
-        },
-        {
-          "q": "Where can I hear modern jazz?",
-          "a": "Public and listener-funded streams carry the most new releases. Campus radio in the US and UK is also a reliable source for current jazz that commercial stations ignore."
-        }
-      ]
-    },
-
     "rock": {
       "label": "Rock",
-      "title": "Rock Radio Online — Classic Rock, Alt & Indie Stations | Float Radio",
-      "h1": "Rock radio stations online",
-      "description": "Listen to rock radio online free: classic rock, alternative, indie and hard rock stations streaming in HTTPS. No signup, floating mini-player.",
-      "subtitle": "Classic rock, alternative, indie and hard rock — live in HTTPS with no ads in the stream.",
-      "eyebrow": "Top-10 on air",
+      "title": "Rock Radio Online | Float Radio",
+      "h1": "Rock radio online",
+      "description": "In rock, the electric guitar does not hide behind the singer.",
+      "subtitle": "In rock, the electric guitar does not hide behind the singer.",
+      "eyebrow": "Editorial guide",
       "paragraphs": [
-        "Classic rock radio is a known quantity: the same 500 songs, from Led Zeppelin to Guns N' Roses, sequenced by a format clock. It works because the catalogue is genuinely strong and listeners want familiarity.",
-        "Alternative and indie rock stations take the opposite approach. They play what came after the mainstream moved on — the 1990s college circuit, 2000s garage revival, and whatever is in small venues right now.",
-        "Active rock and metal stations serve the harder end, with fewer boundaries on volume but their own rigid rules about what counts as heavy enough.",
-        "Online rock radio has one advantage over broadcast: no format clock forced by advertisers. Stations funded by listeners can play a 12-minute track if they want to."
+        "In rock, the electric guitar does not hide behind the singer. It helps lead the song. You can hear the pick catch the wound string, the valve amp soften the attack, and the snare mark beats two and four. Even a carefully polished recording often keeps something of a rehearsal room, with musicians listening and responding to each other.",
+        "That can mean the rough garage sound of the sixties, a huge arena chorus, or quiet post-rock with guitars held like bowed strings. The link between riff and rhythm section matters in all of them. Bass need not simply double the root of each chord: in Fleetwood Mac it nudges the melody along, while in a denser arrangement it may leave room so distorted guitars do not merge into a blur.",
+        "Rock grew from blues, rhythm and blues, and country, then quickly made the recording studio part of its sound. Think of Queen's multitracked guitars or Led Zeppelin's shifts from acoustic passages to electric force. Compared with heavy metal, rock more often keeps a loose, blues-influenced feel and an open guitar midrange, with the pick still audible through the gain.",
+        "The distinction from pop is more a matter of priorities. Rock will make room for a long instrumental break, a rough-edged voice, or a slight movement in tempo. Sometimes that small imperfection is more convincing than a take locked to a click. A good rock chorus, though, can be every bit as memorable as a pop hook.",
+        "For one verse, leave the singer aside and follow the hi-hat and bass. Then notice what changes before the chorus. The guitarist may palm-mute the strings before letting the full chords ring. That release after a held-back passage, rather than volume alone, gives rock much of its force."
       ],
       "faq": [
         {
-          "q": "What counts as classic rock?",
-          "a": "Broadly, guitar-driven rock from the mid-1960s to the early 1990s. Stations draw the line differently, but most include the 1970s album-rock era as the core."
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
         },
         {
-          "q": "Are rock radio stations free to listen to?",
-          "a": "Yes. All streams listed are public and play directly in the browser over HTTPS with no account."
-        },
-        {
-          "q": "What is the difference between alternative and indie rock?",
-          "a": "Alternative describes the reaction against mainstream rock that peaked in the 1990s. Indie refers more to how the music is released — independent labels and self-released records — than to a specific sound."
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
         }
+      ],
+      "representatives": [
+        "The Rolling Stones - two guitars in conversation, blues roots, and a freely swinging rhythm section.",
+        "Led Zeppelin - folk acoustics alongside heavy riffs and powerful, flexible drumming.",
+        "Fleetwood Mac - melodic British and Californian pop-rock with vocal harmonies and active basslines.",
+        "Queen - layered guitar harmonies, theatrical delivery, and large shifts in dynamics.",
+        "Nirvana - sharp changes from quiet verses to distorted choruses, with punk energy and alternative songwriting.",
+        "Kino - a restrained post-punk pulse, clean guitar melodies, and a precise rhythm section."
       ]
     },
-
+    "chillout": {
+      "label": "Chillout",
+      "title": "Chillout Radio Online | Float Radio",
+      "description": "Chillout is easier to describe through the way it feels than through a fixed set of instruments.",
+      "paragraphs": [
+        "Chillout is easier to describe through the way it feels than through a fixed set of instruments. There is no required tempo, either. Gentle downtempo, Balearic pop, jazz samples, and warm electronics can all belong in the same selection. When a voice appears, it usually settles into the arrangement rather than demanding all your attention.",
+        "Listen to the drums and the top end. Sharp attacks are softened: a muted rimshot or brushes may take the place of a bright snare crack. Bass is rounded rather than aggressive, and reverb adds space without covering the other parts. Melodies tend towards smooth movement, electric-piano seventh chords, and soft synth pads rather than sudden leaps.",
+        "Chillout flourished in late twentieth-century club culture, including the side rooms where DJs played records away from the demands of the dance floor. José Padilla in Ibiza is an important reference point. That background helps explain the easy mixing of styles: Air bring analogue keyboards together with acoustic bass, while Thievery Corporation place dub delays alongside bossa nova.",
+        "Compared with lounge, chillout generally stays closer to electronic production and sampling. Lounge more often looks back to cocktail jazz and the light orchestras of the mid-century. Unlike pure ambient, chillout also tends to keep a clear, unhurried pulse that you can tap along to.",
+        "Pay attention to what fills the gaps between kick drums. A quiet shaker, an electric-piano echo, or a brief vocal sigh may barely stand out on its own. Together, those details make music that can accompany an evening without fuss and still reward a closer listen."
+      ],
+      "representatives": [
+        "Air - a French duo combining analogue synths, bass guitar, and a light cinematic sound.",
+        "Zero 7 - a British project with warm electric piano, live strings, and unhurried vocals.",
+        "Café del Mar (compilations, curated by José Padilla) - an important part of the Balearic sunset-listening tradition.",
+        "Thievery Corporation - dub bass, bossa nova, and electronic percussion brought together.",
+        "Morcheeba - relaxed trip-hop with blues guitar and conversational singing.",
+        "Röyksopp - melodic Nordic electronics, especially their quieter, more reflective side."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Chillout radio online",
+      "subtitle": "Chillout is easier to describe through the way it feels than through a fixed set of instruments.",
+      "eyebrow": "Editorial guide"
+    },
     "electronic": {
       "label": "Electronic",
-      "title": "Electronic Radio Online — House, Techno & Ambient Stations | Float Radio",
-      "h1": "Electronic radio stations online",
-      "description": "Listen to electronic radio online free: house, techno, trance, drum and bass and ambient stations streaming in HTTPS. No signup, floating mini-player.",
-      "subtitle": "House, techno, trance, drum and bass and ambient — live in HTTPS with no ads in the stream.",
-      "eyebrow": "Top-10 on air",
+      "title": "Electronic Radio Online | Float Radio",
+      "h1": "Electronic radio online",
+      "description": "Electronic music is a family of styles, not a single genre.",
+      "subtitle": "Electronic music is a family of styles, not a single genre.",
+      "eyebrow": "Editorial guide",
       "paragraphs": [
-        "Electronic music radio grew out of pirate broadcasting and never lost that structure. The best stations are still run by people who care about a specific sound rather than a demographic.",
-        "House and techno stations form the core, playing long DJ sets rather than three-minute tracks. That format only makes sense on radio — a set builds over an hour and cannot be reduced to singles.",
-        "Drum and bass and jungle stations run at a tempo and density that no commercial format would risk, which is exactly why they hold a dedicated audience.",
-        "Ambient and downtempo streams serve a different purpose entirely: they are working music, chosen to be present without demanding attention."
+        "Electronic music is a family of styles, not a single genre. Grouping it all together is rather like putting a Schubert quartet beside surf rock simply because both use strings. Synthesisers, samplers, drum machines, and computer processing do more than add colour to a band here. They can provide the whole basis of a piece.",
+        "That does not make the music less expressive. Listen to a low-pass filter gradually opening over a synth arpeggio. The notes stay the same, but a muted tone becomes bright and metallic. Tiny shifts in timing, fading delay repeats, sub-bass, and the use of stereo space can be just as important as the melody.",
+        "Nor should the whole field be reduced to festival EDM. Before the big drops came electroacoustic studios, Kraftwerk's synth minimalism, eighties synth-pop, the Detroit and UK underground scenes, and later IDM. Each showed musicians finding their own language through technology, whether restrained, playful, or deeply personal.",
+        "A broad electronic selection can therefore bring together Jean-Michel Jarre's expansive melodies, Boards of Canada's worn-tape textures, The Chemical Brothers' breakbeats, and Aphex Twin's intricate rhythms. What connects them is attention to timbre. These artists shape not just notes, but the density of a sound and the space around it.",
+        "Choose one repeating synth part and follow its tone for a couple of minutes instead of concentrating on the tune. Notice the changes in brightness and resonance. Once you hear how the sound itself moves the piece forward, a conventional chorus no longer feels essential."
       ],
       "faq": [
         {
-          "q": "Are electronic radio stations free?",
-          "a": "Yes. Every stream listed is public, plays over HTTPS and opens in the browser with no registration."
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
         },
         {
-          "q": "What is the difference between house and techno?",
-          "a": "House sits around 120–128 BPM with a soul and disco lineage and a prominent bassline. Techno is faster, more mechanical and more focused on texture and repetition than on groove."
-        },
-        {
-          "q": "Why do electronic stations play long sets?",
-          "a": "The music is built for continuous mixing — tracks are structured as layers that join and separate rather than as songs with a chorus. A set only makes sense heard across an hour."
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
         }
+      ],
+      "representatives": [
+        "Kraftwerk - synth-minimalism pioneers whose work influenced electro and synth-pop.",
+        "Jean-Michel Jarre - melodic electronics with a strong sense of space and layered synth tones.",
+        "Aphex Twin - unusual rhythms and timbres across IDM and ambient.",
+        "The Chemical Brothers - breakbeats, acid synths, and the force of rock.",
+        "Boards of Canada - analogue melodies with the nostalgic sound of worn tape.",
+        "Daft Punk - a path from French house to electro-funk with vocoders and live-band grooves."
       ]
     },
-
+    "jazz": {
+      "label": "Jazz",
+      "title": "Jazz Radio Online | Float Radio",
+      "h1": "Jazz radio online",
+      "description": "In jazz, musicians can change the course of a conversation while playing, without losing the beat.",
+      "subtitle": "In jazz, musicians can change the course of a conversation while playing, without losing the beat.",
+      "eyebrow": "Editorial guide",
+      "paragraphs": [
+        "In jazz, musicians can change the course of a conversation while playing, without losing the beat. The point is not velvet curtains or cocktail glasses, but the way an ensemble works. A written theme gives the players a direction, while harmony and rhythm leave room to answer each other, sometimes within a single bar.",
+        "Swing is central to the classic jazz feel: that springy unevenness of eighth notes which notation can only roughly describe. The upright bass walks in steady quarter notes through the harmony, and the ride cymbal keeps a light pulse above it. A pianist such as Bill Evans, or a guitarist, places a chord where the soloist needs support or an interesting challenge, rather than following a rigid pattern.",
+        "Over more than a century, jazz has moved from New Orleans brass ensembles and swing big bands to fast bebop, cool jazz, Miles Davis's modal experiments, John Coltrane's spiritual explorations, and electric fusion. Older ideas remain part of the conversation. A familiar chord progression can still sound like something being argued over in the room today.",
+        "Smooth jazz is often a neighbour on the radio, but mainstream and modern jazz are usually more willing to take risks. There is more harmonic tension, freer phrasing, and a stronger sense that an improvisation might take an unexpected turn. A dissonant note can be part of the point, not something to smooth away.",
+        "With an unfamiliar piece, you need not decode every chord substitution. Remember the opening sixteen bars and listen for the theme to return at the end. In between, notice how the drummer answers a pause from the trumpet or saxophone. Some of the sharpest exchanges happen in those small gaps."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "representatives": [
+        "Miles Davis - an innovator from bebop and cool jazz to modal music and electric fusion.",
+        "John Coltrane - expressive tenor saxophone and deep harmonic exploration.",
+        "Ella Fitzgerald - precise intonation, light swing, and freely flowing scat improvisation.",
+        "Bill Evans - lyrical piano and an equal conversation among the members of a trio.",
+        "Charles Mingus - powerful upright bass and dramatic ensemble writing on an orchestral scale.",
+        "Kamasi Washington - contemporary spiritual jazz with large ensembles and a strong horn presence."
+      ]
+    },
+    "synthwave": {
+      "label": "Synthwave",
+      "title": "Synthwave Radio Online | Float Radio",
+      "description": "Synthwave draws on memories of 1980s film scores, arcade games, and glossy pop singles, but rebuilds them with a modern studio's tools.",
+      "paragraphs": [
+        "Synthwave draws on memories of 1980s film scores, arcade games, and glossy pop singles, but rebuilds them with a modern studio's tools. It is a twenty-first-century movement that took shape in the mid-2000s, not a collection of old records. The music looks back at an era rather than coming directly from it.",
+        "The bass and snare often give it away within the first three seconds. A synth bassline pulses in sixteenth notes, played on analogue hardware or an emulation. The snare has a broad reverb tail that cuts off sharply. This is gated reverb, the eighties studio technique that made drums sound huge without letting them wash over the whole mix.",
+        "There is plenty of variety within that sound. Kavinsky offers cinematic outrun, The Midnight bring songs and saxophone into their late-night pop-rock, and Timecop1983 favour soft, wistful dreamwave. Carpenter Brut take darksynth in a harsher direction, with synth riffs that can match metal for force.",
+        "Giorgio Moroder and Vangelis, who wrote synthesiser film music in the 1980s, are not automatically synthwave artists themselves. They were making the sound of their own time. Today's producers return to that sound with hindsight and the recording and mixing tools now available.",
+        "Listen to the contrast between the dry bass in the centre and the broad pads at the edges of the stereo image. Then wait for a bridge where the drums fall away, perhaps leaving one glassy synth bell. Those changes show how clearly the music can tell a story without words."
+      ],
+      "representatives": [
+        "Kavinsky - recognisable French outrun with taut rhythms and cinematic tension.",
+        "The Midnight - vocal synthwave with saxophone and references to 1980s pop-rock.",
+        "Carpenter Brut - hard-edged darksynth with electronic aggression and metal-like force.",
+        "Perturbator - a darker side of synthwave with industrial and cyberpunk shades.",
+        "Timecop1983 - soft, romantic dreamwave with unhurried synth melodies.",
+        "College - an early French-scene artist who helped shape synthwave's sound."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Synthwave radio online",
+      "subtitle": "Synthwave draws on memories of 1980s film scores, arcade games, and glossy pop singles, but rebuilds them with a modern studio's tools.",
+      "eyebrow": "Editorial guide"
+    },
     "lofi": {
       "label": "Lo-Fi",
-      "title": "Lo-Fi Radio Online — Beats to Study and Relax | Float Radio",
-      "h1": "Lo-fi radio stations online",
-      "description": "Listen to lo-fi radio online free: instrumental hip-hop beats, chillhop and study music streaming in HTTPS. No signup, floating mini-player.",
-      "subtitle": "Instrumental hip-hop beats, chillhop and study music — live in HTTPS with no ads in the stream.",
-      "eyebrow": "Top-10 on air",
+      "title": "Lo-Fi Radio Online | Float Radio",
+      "h1": "Lo-Fi radio online",
+      "description": "Lo-fi radio today usually means chillhop and lo-fi hip-hop, not just any bedroom recording with tape hiss.",
+      "subtitle": "Lo-fi radio today usually means chillhop and lo-fi hip-hop, not just any bedroom recording with tape hiss.",
+      "eyebrow": "Editorial guide",
       "paragraphs": [
-        "Lo-fi is the only major genre that grew up entirely on the internet. It borrows the production of 1990s hip-hop — vinyl crackle, filtered drums, sampled jazz chords — and removes the vocals, leaving something built for concentration.",
-        "The sound is deliberately imperfect. Tape hiss, dropped notes and slightly off-grid drums are part of the style, not mistakes in it.",
-        "It is music with a job: most listeners put it on while studying or working and leave it running for hours. That is why lo-fi stations program continuous blocks rather than shows.",
-        "Chillhop is the closest relative, with a little more melody and a little less grit, and the two are usually played side by side."
+        "Lo-fi radio today usually means chillhop and lo-fi hip-hop, not just any bedroom recording with tape hiss. This instrumental beat scene has its own familiar sound: warm jazz chords and an unhurried hip-hop rhythm. It is quite different from the guitar-led indie lo-fi of the nineties, where rough recording was a deliberate alternative to expensive studio polish.",
+        "Much of the sound depends on carefully made imperfections. Drums sit slightly behind the beat, giving the rhythm a gentle sway. Electric-piano and acoustic-guitar samples lose their brightest frequencies, as though coming through ageing tape. Vinyl crackle or rain fills the pauses without getting in the way of the chords.",
+        "Instrumental hip-hop is the foundation. J Dilla's loose swing and the melodic jazz-hop of Japanese producer Nujabes were especially influential. They are better understood as predecessors of today's streaming scene, rather than participants in it. Producers such as Jinsang and Kupla helped shape the later wave.",
+        "Compared with chillout and downtempo, lo-fi beats tend to favour short forms. A two-minute piece may rest on a single four-bar chord loop, with no long introduction or gradual electronic build.",
+        "Listen to the meeting of snare and piano chord. The chord may arrive just before the beat, while the snare hangs back a fraction. That small difference brings the loop to life. A vintage-sounding filter alone cannot do the same job."
       ],
       "faq": [
         {
-          "q": "What exactly is lo-fi?",
-          "a": "Instrumental hip-hop built from sampled jazz and soul records, with the imperfections of tape and vinyl left in on purpose. It is designed as background music for focus."
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
         },
         {
-          "q": "Is lo-fi radio free to listen to?",
-          "a": "Yes. All listed streams are public and play over HTTPS in the browser without an account."
-        },
-        {
-          "q": "Is lo-fi good for studying?",
-          "a": "That is what it is made for. No vocals and a steady, repetitive rhythm give the brain something to occupy without competing for attention."
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
         }
+      ],
+      "representatives": [
+        "Nujabes - a Japanese producer whose melodic jazz-hop was an important precursor to modern lo-fi beats.",
+        "J Dilla - a historical precursor whose loose, unquantised swing changed hip-hop beatmaking.",
+        "Jinsang - a notable producer in the contemporary online lo-fi hip-hop scene.",
+        "Kupla - melodic chillhop with acoustic piano and strings.",
+        "eevee - a Dutch beatmaker using warm, spare textures and minimal beats.",
+        "Idealism - quiet, atmospheric records from the modern lo-fi scene."
       ]
     },
-
+    "ambient": {
+      "label": "Ambient",
+      "title": "Ambient Radio Online | Float Radio",
+      "description": "Ambient does not have to keep a steady step.",
+      "paragraphs": [
+        "Ambient does not have to keep a steady step. When the usual drums and clear bar lines fall away, space comes to the foreground. A long synth chord, a fading chime, a distant cello, or a field recording of wind and water can become the main event.",
+        "The music may seem simple, but the details matter. Timbres change slowly, without hard cuts; upper overtones emerge, then settle back into a low drone. Steve Roach's broad synth waves may meet barely audible percussion. Stars of the Lid turn orchestral strings and brass into long, slowly changing resonances.",
+        "The modern idea of ambient took shape in the late 1970s, when Brian Eno described music that could reward close listening or remain part of a room. It later branched in several directions: space ambient, the work of Biosphere and Carbon Based Lifeforms, darker ambient sounds, and Tim Hecker's dense electroacoustic pieces with distorted organ textures.",
+        "The main difference from chillout and downtempo is that a continuous beat is optional. Nothing has to lead you from one bar to the next, so time feels less tightly measured. Removing the drums is not necessarily the easy option, though. Without them, an ill-chosen tone becomes much harder to overlook.",
+        "If ambient seems to be doing nothing, follow one sound until it fades completely. As it approaches silence, you may hear harmonic beating and faint resonances that were hidden before. Those slow changes are where much of the music's movement happens."
+      ],
+      "representatives": [
+        "Brian Eno - a composer and producer who set out ambient's principles and made some of its foundational records.",
+        "Stars of the Lid - an American duo combining slow strings, brass, and long resonant drones.",
+        "Steve Roach - expansive space ambient and meditative electronic sound.",
+        "Biosphere - a Norwegian project with cool arctic tones, samples, subtle loops, and clear spatial depth.",
+        "Tim Hecker - dense, textured ambient between electronics and distorted organ.",
+        "Carbon Based Lifeforms - melodic Nordic space ambient close to downtempo."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Ambient radio online",
+      "subtitle": "Ambient does not have to keep a steady step.",
+      "eyebrow": "Editorial guide"
+    },
+    "house": {
+      "label": "House",
+      "title": "House Radio Online | Float Radio",
+      "description": "House has a familiar foundation: a kick on every quarter note, an open hi-hat between beats, and a clap or snare on two and four.",
+      "paragraphs": [
+        "House has a familiar foundation: a kick on every quarter note, an open hi-hat between beats, and a clap or snare on two and four. The pattern is simple, but it leaves plenty of room to move. Its groove comes from disco and soul, so even a drum machine can sound warm and supple.",
+        "The name took hold in Chicago's early-1980s club scene. DJs including Frankie Knuckles used affordable drum machines, samplers, and synthesisers to carry on the feel of favourite disco records. A short piano chord, as in Marshall Jefferson's music, or a repeating vocal phrase can hold a whole track together. Bass and Latin percussion add movement, as New York duo Masters At Work show so well.",
+        "House now covers many shades, and the differences are worth hearing. Compared with techno, classic house usually keeps warmer harmonies, more of a song structure, and a stronger role for the human voice.",
+        "Beside the restrained chords of deep house, classic and vocal house tend to sound brighter and more outgoing. They offer more open melody than dry, percussion-led tech house, and often a closer club feel than the long builds of progressive house. Disclosure show how naturally that rhythm also works away from a dance floor, on an everyday radio programme.",
+        "Follow the open hi-hat between the main beats, then wait for the bass to drop out for a couple of bars. Its return changes the feel of the whole track. Even with only a few parts, house can create a powerful sense of movement."
+      ],
+      "representatives": [
+        "Frankie Knuckles - a Chicago DJ and producer who played a major part in early house.",
+        "Marshall Jefferson - a maker of classic Chicago house records with piano at the centre.",
+        "Masters At Work - New York duo Louie Vega and Kenny Dope, combining house with jazz, Latin music, and soul.",
+        "Armand Van Helden - energetic, sample-built club house.",
+        "Disclosure - a British duo bringing garage and house swing back into contemporary pop.",
+        "Honey Dijon - a continuation of Chicago's house tradition with a precise feel for a dance-floor groove."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "House radio online",
+      "subtitle": "House has a familiar foundation: a kick on every quarter note, an open hi-hat between beats, and a clap or snare on two and four.",
+      "eyebrow": "Editorial guide"
+    },
+    "techno": {
+      "label": "Techno",
+      "title": "Techno Radio Online | Float Radio",
+      "description": "In techno, rhythm and texture often take the place of verses, choruses, and solos.",
+      "paragraphs": [
+        "In techno, rhythm and texture often take the place of verses, choruses, and solos. A straight kick, dense percussion, metallic echoes, and pauses become a form in their own right. Rather than a song's story, the interest lies in movement and the way it slowly changes.",
+        "Repetition does not mean standing still. Tension can grow from a gradual filter change, a new dry hi-hat, or a short acid synth phrase. In minimalist music such as Richie Hawtin's, muting one hi-hat for sixteen bars may be enough. The other parts remain, but the track feels different.",
+        "Techno took shape in 1980s Detroit. Juan Atkins, Derrick May, and other pioneers brought together European electronics, electro-funk, and the industrial city's futuristic outlook. The music later found a firm home in European clubs, especially Berlin's. Its different sides can be heard in Jeff Mills's fast, disciplined sound and Charlotte de Witte's forceful contemporary tracks.",
+        "Compared with house, techno depends less on songlike vocals and warm soul chords. A melody may be there, but it often stays restrained rather than taking centre stage. Around tech house, however, the distinction can become much less clear.",
+        "Away from a club, try listening without waiting for a chorus. Follow the space around the drums instead. Notice a short echo or the way a muted rumble clears just before the kick comes back. These small changes build the tension that makes the repetition worth following."
+      ],
+      "representatives": [
+        "Juan Atkins - a Detroit techno pioneer combining electro-funk with synth minimalism.",
+        "Derrick May - early Detroit techno with emotional melodies and string tones.",
+        "Jeff Mills - a virtuoso DJ and producer of stripped-back techno with science-fiction themes.",
+        "Richie Hawtin (Plastikman) - minimal techno with precise rhythms and hypnotic acid lines.",
+        "Carl Cox - energetic club techno and multi-deck DJ work.",
+        "Charlotte de Witte - contemporary hard, fast techno for peak-time sets."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Techno radio online",
+      "subtitle": "In techno, rhythm and texture often take the place of verses, choruses, and solos.",
+      "eyebrow": "Editorial guide"
+    },
+    "pop": {
+      "label": "Pop",
+      "title": "Pop Radio Online | Float Radio",
+      "description": "A pop song has roughly three minutes to leave you with a tune you will still be humming that evening.",
+      "paragraphs": [
+        "A pop song has roughly three minutes to leave you with a tune you will still be humming that evening. It is meant to sound easy, though making it feel that way usually takes precise work. Each sound has a place and must not distract from the main idea.",
+        "Much depends on the contrast between verse and chorus. A verse may have only bass, a dry snap of percussion, and a close, almost conversational voice. Just before the chorus comes a synth swell or a short pause. Then wide keyboards and layers of backing vocals arrive. A long introduction often has little to add.",
+        "Pop readily borrows from other music. Michael Jackson draws on disco, funk, soul, and Motown; Madonna and Robyn bring in club electronics and synth-pop. In the twenty-first century, Dua Lipa combines springy disco bass with funk grooves, while The Weeknd turns to late-night R&B and eighties synth sounds.",
+        "Setting pop against rock or indie as shallow versus serious is not especially useful. Some very inventive producers work in popular song. Their priorities differ: indie is often willing to keep rough edges and an author's particular viewpoint, while pop makes each transition clear and keeps the hook easy to hear.",
+        "With a familiar hit, try not singing along for half a minute. Listen instead to the quiet backing parts beneath the final chorus. Small harmonies and short answers to the lead voice add depth. They often explain why the same chorus feels stronger at the end, and why you want to hear it once more."
+      ],
+      "representatives": [
+        "Michael Jackson - precise rhythm, flexible vocal phrasing, and carefully made studio records.",
+        "Madonna - repeated reinvention of pop through club rhythms and electronic sound.",
+        "Robyn - Nordic electro-pop joining dance energy to vulnerable, personal lyrics.",
+        "Taylor Swift - narrative songwriting from acoustic and country-pop to synth-pop.",
+        "Dua Lipa - contemporary pop with springy disco bass and tight funk rhythms.",
+        "The Weeknd - nocturnal pop combining R&B phrasing with 1980s synth sounds."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Pop radio online",
+      "subtitle": "A pop song has roughly three minutes to leave you with a tune you will still be humming that evening.",
+      "eyebrow": "Editorial guide"
+    },
     "classical": {
       "label": "Classical",
-      "title": "Classical Radio Online — Symphony, Chamber & Opera | Float Radio",
-      "h1": "Classical radio stations online",
-      "description": "Listen to classical radio online free: symphony, chamber music, opera and contemporary classical streaming in HTTPS. No signup, floating mini-player.",
-      "subtitle": "Symphony, chamber music, opera and contemporary classical — live in HTTPS with no ads in the stream.",
-      "eyebrow": "Top-10 on air",
+      "title": "Classical Radio Online | Float Radio",
+      "h1": "Classical radio online",
+      "description": "Classical radio does not offer just one mood.",
+      "subtitle": "Classical radio does not offer just one mood.",
+      "eyebrow": "Editorial guide",
       "paragraphs": [
-        "Classical radio is the one format where public broadcasters clearly beat commercial ones. Stations like BBC Radio 3 and several European public networks carry full-length works without interruption, which no advertising-funded station can afford.",
-        "Programming usually splits three ways: the popular repertoire of Beethoven, Mozart and Tchaikovsky; deeper album repertoire; and early or contemporary music that rarely reaches a concert hall.",
-        "Opera is the hardest to broadcast well — a single act can run forty minutes — but dedicated streams exist and carry complete performances with libretto information.",
-        "For listeners new to the music, a classical station is more useful than a streaming playlist: presenters name the work, the movement and the performers, which is exactly what a beginner needs and what recommendation algorithms omit."
+        "Classical radio does not offer just one mood. The name covers several centuries of European and wider art music: Baroque counterpoint, Viennese Classical balance, Romantic drama, Impressionist colour, and chamber works from the twentieth and twenty-first centuries.",
+        "Unlike most pop and club recordings, this music usually has no fixed drum grid. Tempo follows the breath of a phrase and the movement of a bow. A phrase may stretch before a climax, a freedom known as rubato. A second of silence before a horn or piano entry can be as telling as a full orchestral tutti. One theme can pass from oboe to cellos and violas and feel different each time because of its tone.",
+        "That makes the performer important as well as the composer. Johann Sebastian Bach, Wolfgang Amadeus Mozart, Ludwig van Beethoven, and Pyotr Ilyich Tchaikovsky left the scores, but the sound also depends on who plays them. A conductor such as Claudio Abbado, a pianist such as Martha Argerich, or the Emerson String Quartet makes choices about tempo, balance, and the shape of every phrase.",
+        "With that freedom, two recordings of one sonata can differ more than two rock covers of the same song. The written notes and their values may be unchanged. What changes is how the musicians connect and deliver them.",
+        "In an orchestral or chamber piece, spend two minutes following only the low strings, the cellos and double basses. Beneath the main violin tune they often have a conversation of their own. Once you begin to hear it, the whole work gains depth."
       ],
       "faq": [
         {
-          "q": "Are classical radio stations free?",
-          "a": "Yes. Public broadcasters and independent streams listed here are free and play over HTTPS in any browser."
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
         },
         {
-          "q": "Where do I start with classical music?",
-          "a": "Start with a station that announces what it plays. Recognising a work by name and hearing it several times in different performances is the fastest way in."
-        },
-        {
-          "q": "Do classical stations play complete works?",
-          "a": "Public-service stations usually do. Commercial classical stations often cut movements to fit a format, which is one reason public broadcasters are preferred for this repertoire."
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
         }
+      ],
+      "representatives": [
+        "Johann Sebastian Bach - a Baroque composer whose rigorous counterpoint keeps a lively rhythmic flow.",
+        "Wolfgang Amadeus Mozart - clear Classical form, lively operatic dialogue, and singing melodies.",
+        "Ludwig van Beethoven - a composer who expanded the symphony's scale and the piano sonata's dramatic reach.",
+        "Pyotr Ilyich Tchaikovsky - Romantic symphonic writing with expressive orchestration and broad melodies.",
+        "Claudio Abbado - a conductor known for transparent orchestral balance and attention to score detail.",
+        "Martha Argerich - a pianist with wide dynamic freedom and vivid articulation.",
+        "Emerson String Quartet - an ensemble whose chamber repertoire spanned several centuries."
       ]
     },
-
-    "country": {
-      "label": "Country",
-      "title": "Country Radio Online — Nashville, Outlaw & Bluegrass | Float Radio",
-      "h1": "Country radio stations online",
-      "description": "Listen to country radio online free: Nashville country, outlaw country, bluegrass and Americana streaming in HTTPS. No signup, floating mini-player.",
-      "subtitle": "Nashville country, outlaw country, bluegrass and Americana — live in HTTPS with no ads in the stream.",
-      "eyebrow": "Top-10 on air",
+    "blues": {
+      "label": "Blues",
+      "title": "Blues Radio Online | Float Radio",
+      "description": "Twelve bars, three chords, and a pause at the end of a line.",
       "paragraphs": [
-        "Country radio in the United States is one of the most tightly formatted genres in broadcasting. Nashville stations follow a playlist built by a small number of labels, and a record's chart position is largely decided by how many stations add it in a single week.",
-        "Outside that system sit the alternatives. Outlaw country carries the 1970s lineage of Waylon Jennings and Willie Nelson — rougher, less produced, and generally ignored by mainstream stations.",
-        "Bluegrass is its own tradition entirely: acoustic instruments, high harmony vocals and a rhythm built around the mandolin chop. It predates commercial country and survived separately.",
-        "Americana is the modern umbrella for all of it, covering artists who work in country, folk and roots styles without fitting a commercial format."
+        "Twelve bars, three chords, and a pause at the end of a line. Blues can look simple until you hear a singer shade the pitch of one note or a guitarist bend a string. Those blue notes, moving between the usual scale pitches, make a phrase sound close to speech.",
+        "Classic blues makes much of call and response. The voice takes two bars, then guitar, harmonica, or piano answers in the next two. In Robert Johnson's acoustic Delta blues, a voice and slide guitar could carry the exchange. Muddy Waters's electric Chicago blues added valve overdrive, a full rhythm section, and a rolling shuffle.",
+        "Blues developed in the African American traditions of the American South and passed much of its vocabulary to rock, jazz, soul, and early R&B. It also contains very different characters of its own: B.B. King's expressive vibrato, Etta James's powerful, soulful voice, and Stevie Ray Vaughan's fast-moving Texas blues-rock.",
+        "Compared with rock, its handling of time is especially noticeable. Rock often pushes a riff forward on straight eighth notes. Blues is more willing to hold a phrase back slightly and let a note finish speaking before moving into the next bar.",
+        "Listen to the gap between vocal lines. The guitar may answer with only three notes and a little vibrato, yet sound sympathetic, argumentative, or amused. That short exchange often tells you more about the blues than a long solo."
+      ],
+      "representatives": [
+        "Robert Johnson - acoustic Delta blues with intricate fingerpicking and slide guitar.",
+        "Muddy Waters - a founder of electric Chicago blues who brought Delta blues into a louder club sound.",
+        "B.B. King - singing guitar phrases and expressive single-note vibrato answering the voice.",
+        "Etta James - powerful vocals between blues, soul, and early R&B.",
+        "Stevie Ray Vaughan - Texas electric blues-rock with a heavy shuffle.",
+        "Bonnie Raitt - expressive slide guitar, traditional blues, and contemporary songwriting."
       ],
       "faq": [
         {
-          "q": "Are country radio stations free to listen to online?",
-          "a": "Yes. All listed streams are public and play in the browser over HTTPS without registration."
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
         },
         {
-          "q": "What is outlaw country?",
-          "a": "A movement from the 1970s led by artists who rejected Nashville's polished production and studio system in favour of their own bands and rougher recordings."
-        },
-        {
-          "q": "What is the difference between country and Americana?",
-          "a": "Americana is broader — it covers folk, roots rock and bluegrass alongside country. In practice, artists who do not fit a commercial country format are usually described as Americana."
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
         }
-      ]
+      ],
+      "h1": "Blues radio online",
+      "subtitle": "Twelve bars, three chords, and a pause at the end of a line.",
+      "eyebrow": "Editorial guide"
     },
-
+    "funk": {
+      "label": "Funk",
+      "title": "Funk Radio Online | Float Radio",
+      "description": "One of funk's guiding ideas took shape in the late sixties: land together on beat one, then leave room for silence.",
+      "paragraphs": [
+        "One of funk's guiding ideas took shape in the late sixties: land together on beat one, then leave room for silence. Where rock often leans on the snare on two and four, a funk band comes together on «the one». Guitar, bass, and horns become percussion instruments too.",
+        "The guitarist rarely holds a long chord. Instead, there are short, dry strokes across muted strings, often in sixteenth-note patterns. Horns enter in sharp, coordinated bursts, and the bass moves through a springy, syncopated line of slaps and popped notes. Each part leaves gaps for the others.",
+        "Funk grew out of soul and rhythm and blues. In James Brown's music, long chord sequences gave way to a repeating groove. That approach led in very different directions: Sly and the Family Stone's many-voiced exuberance, Parliament-Funkadelic's expansive synth sound, Prince's precise studio minimalism, and Vulfpeck's dry, tightly focused playing.",
+        "Funk shares disco's love of dancing, but usually sounds drier and more angular. There are fewer lush orchestral strings and more audible rhythm-section work, with a strong midrange. Funk drum breaks and basslines later became some of early hip-hop's most important sample material.",
+        "Try following the short silences inside a bar rather than waiting for the chorus. Funk does not move so well because everyone plays all the time. It works when ten musicians know exactly when to stop together."
+      ],
+      "representatives": [
+        "James Brown - a founder of funk's emphasis on beat one and tightly coordinated band playing.",
+        "Sly and the Family Stone - psychedelic, socially minded funk with multiple voices and slap bass.",
+        "Parliament-Funkadelic - George Clinton's large collective combining synthesisers, heavy guitar, and deep groove.",
+        "Earth, Wind & Fire - intricate horn and vocal arrangements between funk, soul, and disco.",
+        "Prince - precise, minimal synth-driven Minneapolis funk.",
+        "Vulfpeck - contemporary independent funk with a dry, vintage studio sound."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Funk radio online",
+      "subtitle": "One of funk's guiding ideas took shape in the late sixties: land together on beat one, then leave room for silence.",
+      "eyebrow": "Editorial guide"
+    },
+    "reggae": {
+      "label": "Reggae",
+      "title": "Reggae Radio Online | Float Radio",
+      "description": "Reggae rearranges familiar accents.",
+      "paragraphs": [
+        "Reggae rearranges familiar accents. The bass comes forward, and the guitar answers with short chords between the main beats. This Jamaican music builds much of a song around the offbeat, making an ordinary pulse feel quite different.",
+        "The one-drop pattern is a clear example. The kick skips beat one and lands with the snare rim on beat three, leaving the start of the bar open. A deep, warm bass with little treble moves through that space, while organ and electric guitar play short offbeat chords. That clipped accompaniment is known as the skank.",
+        "Reggae grew in late-1960s Jamaica from fast ska and the slower movement of rocksteady. Bob Marley & The Wailers' songs and Burning Spear's horn-rich roots music reached listeners around the world. At roughly the same time, King Tubby and Lee «Scratch» Perry began treating the mixing desk as an instrument. Dub developed through reverb, delay, and the sudden removal and return of parts from an existing recording.",
+        "Reggae is not the same as reggaeton. They share Caribbean connections and some history, but reggaeton has a different rhythm, dembow, and its own Spanish-language urban song tradition.",
+        "For half a minute, put the words aside and follow only the bass guitar. In a good Jamaican recording, it often carries a lead melody of its own. It runs beside the singer's account of everyday life, faith, or freedom."
+      ],
+      "representatives": [
+        "Bob Marley & The Wailers - roots reggae with clear songwriting and a deep Caribbean groove.",
+        "Peter Tosh - a Wailers co-founder and solo writer of direct, socially pointed roots reggae.",
+        "Burning Spear - meditative roots reggae with horns, percussion, and chant.",
+        "Lee «Scratch» Perry - an experimental producer who helped create dub's studio language.",
+        "King Tubby - an engineer and dub pioneer who made the mixing desk a musical instrument.",
+        "Chronixx - a prominent participant in Jamaica's contemporary roots revival."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Reggae radio online",
+      "subtitle": "Reggae rearranges familiar accents.",
+      "eyebrow": "Editorial guide"
+    },
+    "hip-hop": {
+      "label": "Hip-Hop",
+      "title": "Hip-Hop Radio Online | Float Radio",
+      "description": "Hip-hop began with two turntables and a mixer.",
+      "paragraphs": [
+        "Hip-hop began with two turntables and a mixer. A DJ could repeat a short drum break from a funk record until it became the basis for a performance. Over that loop, words could work as storytelling, rhythm, and vocal phrasing all at once.",
+        "Two main parts are easy to hear. There is the drum pattern, with a solid kick and a clear snare on two and four. Then there is the MC's voice, dividing a bar into quick sixteenth notes or sitting slightly behind the beat. A strong verse can resemble a jazz solo: internal rhymes cross bar lines, while breaths and pauses become part of the rhythm.",
+        "The starting point was the Bronx block parties of the seventies and DJs including Grandmaster Flash. Later came jazz-sampled boom-bap, familiar from Nas and Wu-Tang Clan, OutKast's funk and live instruments, Southern trap with rattling hi-hat triplets and deep 808 bass, and Kendrick Lamar's intricate storytelling.",
+        "Sometimes a change of tone on one syllable has an effect comparable to a chord or key change in a pop song. That is why a producer does not always need a busy beat. Open space lets the voice change its inflection and rhythmic shape.",
+        "Follow one verse and notice where a stressed word lands: directly on the snare or a little to one side. The voice may pull away from the beat, then meet it exactly on the final rhyme. That small disagreement gives the performance its sense of living speech."
+      ],
+      "representatives": [
+        "Grandmaster Flash - an early innovator of turntable technique and looping drum breaks.",
+        "Nas - detailed storytelling rooted in classic New York boom-bap.",
+        "Wu-Tang Clan - stark, sample-built production and distinct individual voices.",
+        "OutKast - a Southern duo expanding hip-hop through funk, live instruments, and unusual ideas.",
+        "Kendrick Lamar - complex vocal rhythms and dramatic storytelling across songs and albums.",
+        "J Dilla - a producer who changed the use of swing and samples in beatmaking."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Hip-Hop radio online",
+      "subtitle": "Hip-hop began with two turntables and a mixer.",
+      "eyebrow": "Editorial guide"
+    },
     "indie": {
       "label": "Indie",
-      "title": "Indie Radio Online — Independent & Alternative Music | Float Radio",
-      "h1": "Indie radio stations online",
-      "description": "Listen to indie radio online free: independent labels, alternative music and college radio streaming in HTTPS. No signup, floating mini-player.",
-      "subtitle": "Independent labels, alternative music and college radio — live in HTTPS with no ads in the stream.",
-      "eyebrow": "Top-10 on air",
+      "title": "Indie Radio Online | Float Radio",
+      "h1": "Indie radio online",
+      "description": "Indie has two meanings, and they are worth keeping separate.",
+      "subtitle": "Indie has two meanings, and they are worth keeping separate.",
+      "eyebrow": "Editorial guide",
       "paragraphs": [
-        "Indie radio exists because the mainstream would not play this music. College stations, community broadcasters and online-only streams built the audience one record at a time, without advertisers to answer to.",
-        "The strongest indie stations are programmed by people rather than clocks. A presenter can play four unknown bands in a row, then a 1980s B-side, then something that arrived in the post that morning.",
-        "Indie is not one sound. It covers guitar bands, bedroom electronics, experimental folk and everything adjacent, joined only by how the music reaches listeners — through independent labels or self-releases.",
-        "That is also why indie radio is still the best place to hear something first. Algorithms recommend what already resembles what you played; a human programmer does not have to."
+        "Indie has two meanings, and they are worth keeping separate. It first described a way of releasing records: independent labels working outside the major music corporations. Later it also became a name for an aesthetic, covering indie rock, dream pop, indie folk, and more intimate or left-field synth-pop.",
+        "One meaning does not guarantee the other. A major-label act may sound deliberately rough, while a self-released musician makes polished dance-pop. Still, some features are recognisable: chiming guitars with chorus or light overdrive, vocals that are not smoothed to perfection, and melodies that value intimacy as much as a big chorus.",
+        "Different bands helped shape that taste: The Smiths' interlocking guitar lines, Pixies' sudden changes in volume, The Strokes' spare guitar interplay, and the psychedelic studio sound of Tame Impala, Kevin Parker's recording project. Each generation changes the instruments. What remains is a sense of someone choosing for themselves rather than fitting a song to a ready-made formula.",
+        "Compared with classic rock, indie more often avoids the heroic pose. In its place come irony, uncertainty, or attention to small details of everyday life. Its border with alternative is less definite still: indie often leans towards intimacy, folk, and dream pop, but the areas continually overlap.",
+        "Notice the balance between voice and guitars. The vocal often sits a little further back than in pop, rather than rising above all the instruments. When two different guitar melodies weave around it and catch against each other, a song can feel like a live rehearsal."
       ],
       "faq": [
         {
-          "q": "What does indie mean as a genre?",
-          "a": "Strictly, it refers to music released on independent labels. As a style it describes guitar-led alternative music that sits outside major-label production, though the boundary is deliberately loose."
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
         },
         {
-          "q": "Are indie radio stations free?",
-          "a": "Yes. The streams listed are public and play over HTTPS in the browser with no account."
-        },
-        {
-          "q": "Why is college radio associated with indie?",
-          "a": "Campus stations are funded by the university rather than advertisers, so their programmers face no commercial pressure. That freedom made them the first place most independent music was played."
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
         }
+      ],
+      "representatives": [
+        "The Smiths - interlocking, ringing guitars and wry lyrics from the 1980s British independent scene.",
+        "Pixies - sharp quiet-to-loud changes and surf-punk energy that influenced alternative rock.",
+        "Radiohead - a movement from guitar-led alternative rock to intricate electronic and experimental music.",
+        "The Strokes - a spare garage sound and twin-guitar interplay in the 2000s wave.",
+        "Arctic Monkeys - British indie rock moving from fast punk delivery to studio grooves and low vocals.",
+        "Tame Impala - Kevin Parker's project combining psychedelia, indie pop, and electronics."
       ]
     },
-
     "oldies": {
       "label": "Oldies",
-      "title": "Oldies Radio Online — 50s, 60s & 70s Hits | Float Radio",
-      "h1": "Oldies radio stations online",
-      "description": "Listen to oldies radio online free: 1950s rock and roll, 1960s pop and soul, 1970s classics streaming in HTTPS. No signup, floating mini-player.",
-      "subtitle": "1950s rock and roll, 1960s pop and soul, 1970s classics — live in HTTPS with no ads in the stream.",
-      "eyebrow": "Top-10 on air",
+      "title": "Oldies Radio Online | Float Radio",
+      "h1": "Oldies radio online",
+      "description": "Oldies is not a separate genre with a shared set of chords.",
+      "subtitle": "Oldies is not a separate genre with a shared set of chords.",
+      "eyebrow": "Editorial guide",
       "paragraphs": [
-        "Oldies radio covers roughly three decades — the rock and roll of the 1950s, the pop and soul of the 1960s, and the singer-songwriter and soft rock era of the 1970s.",
-        "The format relies on familiarity more than any other. Oldies stations rarely break new music at all; the catalogue is fixed, and the audience wants exactly that.",
-        "Motown and soul from the 1960s forms the emotional core for many listeners, alongside British invasion bands and the California pop of the same years.",
-        "Several oldies stations now broadcast only online. Broadcast frequencies in most cities have migrated to newer formats, while the audience for this music has moved to streaming."
+        "Oldies is not a separate genre with a shared set of chords. It is a radio format that gathers popular music from earlier decades, most often from 1950s rock and roll through the pop, soul, and rock of the sixties, seventies, and eighties. Elvis Presley's rockabilly, The Beach Boys' vocal harmonies, and The Supremes' Motown songs can all sit together.",
+        "Part of the pleasure is hearing how recording changed. Late-fifties tracks often carry the density of mono tape and the sound of a room. Upright bass hums, cymbals stay soft, and a short slapback echo sits around the voice.",
+        "Later recordings open out into a wider stereo image and more elaborate arrangements. From The Beatles to ABBA and the Bee Gees, multitracked vocal harmonies become an important part of the sound. By the seventies and eighties, analogue synthesisers, brass, and strings add further depth. Even a three-minute pop song can feel like a small orchestral piece.",
+        "The format's boundary moves as well. Once centred on the fifties and sixties, oldies now routinely includes seventies and eighties hits. It still brings different styles together, from rock and roll and soul to surf pop and disco, rather than following one required rhythm.",
+        "Compare a late-fifties recording with a late-seventies track and listen to the space around the instruments. In one, you hear an ensemble sharing a room and a few microphones. In the other, an engineer builds separate layers and distances. The change is not just in musical fashion, but in how a recording lets us hear the song."
       ],
       "faq": [
         {
-          "q": "What years count as oldies?",
-          "a": "Usually 1955 to 1979. Some stations extend into the early 1980s, but most treat the 1970s as the outer edge."
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
         },
         {
-          "q": "Are oldies radio stations free?",
-          "a": "Yes. All streams listed are public and play over HTTPS in the browser without an account."
-        },
-        {
-          "q": "Why do oldies stations play the same songs?",
-          "a": "The format is built on recognition. The audience tunes in to hear specific records, so testing new material would work against the reason they are listening."
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
         }
+      ],
+      "representatives": [
+        "Elvis Presley - early rock and roll with rockabilly rhythm, short slapback echo, and ballads.",
+        "The Beatles - a path from sixties beat songs to elaborate studio pop and rock arrangements.",
+        "The Supremes - Motown harmonies with clear lead vocals and an orchestral soul groove.",
+        "The Beach Boys - intricate vocal harmonies and new studio approaches to pop arrangement.",
+        "ABBA - 1970s Nordic pop with layered keyboards and precise melodic forms.",
+        "Bee Gees - from sixties harmony ballads to seventies falsetto-led disco and pop hits."
       ]
+    },
+    "metal": {
+      "label": "Metal",
+      "title": "Metal Radio Online | Float Radio",
+      "description": "In metal, distortion becomes a foundation rather than a decoration.",
+      "paragraphs": [
+        "In metal, distortion becomes a foundation rather than a decoration. Where rock often leaves air around a chord, metal builds a dense wall of guitar sound. Power chords, often in a lower tuning, lock closely to double-kick drum patterns.",
+        "That takes disciplined ensemble playing. In Judas Priest and Iron Maiden, two guitars may harmonise in parallel thirds. Metallica and Slayer's thrash uses fast, palm-muted picking on the lowest string. Doom moves the other way, slowing down so that each chord feels heavier. The techniques differ, but loose coordination quickly changes the result.",
+        "Metal grew around the turn of the 1970s, as heavy blues-rock became darker, louder, and rhythmically tighter. Black Sabbath's early riffs make that shift especially clear. Over the following half-century came many branches, from melodic power metal and intricate progressive music such as Opeth's to extreme death and black metal.",
+        "Compared with hard rock, metal relies less on loose blues swing. The riff, speed, and precision become more important. Minor keys and Phrygian turns add a severe harmonic colour. Even when the result sounds like a storm, little inside it is left to chance.",
+        "During a guitar solo, use headphones to follow what remains in the left and right channels. While one guitar climbs into the upper register, rhythm guitar and bass keep the pattern locked to the kick. That accuracy at speed helps separate a strong metal band from one that is simply loud."
+      ],
+      "representatives": [
+        "Black Sabbath - among the founders of early metal's dark, heavy, riff-led sound.",
+        "Judas Priest - classic heavy metal with twin guitars and wide-ranging operatic vocals.",
+        "Iron Maiden - melodic British heavy metal with galloping bass and harmonised guitars.",
+        "Metallica - thrash combining speed, heavy riffs, and extended song forms.",
+        "Slayer - fast thrash with sharp chromatic movement.",
+        "Opeth - a Swedish band combining extreme metal, progressive rock, and acoustic passages."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Metal radio online",
+      "subtitle": "In metal, distortion becomes a foundation rather than a decoration.",
+      "eyebrow": "Editorial guide"
+    },
+    "dance": {
+      "label": "Dance",
+      "title": "Dance Radio Online | Float Radio",
+      "description": "The radio category dance is broader than festival EDM.",
+      "paragraphs": [
+        "The radio category dance is broader than festival EDM. Long before huge LED stages, it included Italo disco, synth-pop, house-pop, nineties Eurodance, and club remixes. They shared a straightforward aim: let the body find a steady rhythm within a second or two of the track starting.",
+        "A four-on-the-floor kick around 120-130 beats per minute often provides the foundation. Bass moves between the beats, while sidechain compression briefly lowers synth chords with each kick. The whole mix seems to pulse together. Above it sit a bright keyboard riff and a short vocal phrase that is easy to remember.",
+        "The actual sound can vary widely. There is Daft Punk's electronic disco, Kylie Minogue's dance-pop, and hits by Calvin Harris and David Guetta. Disclosure's UK garage swing and Róisín Murphy's more theatrical club music can fit alongside them.",
+        "Compared with techno or underground deep house, dance more often uses an open melody and a song's structure. Verses, rising drums, and a clear chorus or drop guide its development. Unlike much standard pop, rhythm still has the final say: even a quiet break helps make the kick's return more effective.",
+        "Listen to the final eight bars before a chorus or drop. A filter gradually removes the low end, leaving claps or a snare roll and a rising tone. When the bass returns, it feels much stronger even if the overall level has not changed. That preparation is a large part of the release."
+      ],
+      "representatives": [
+        "Daft Punk - a path from French club house to widely heard crossover dance songs.",
+        "Kylie Minogue - dance-pop with a lasting connection to disco and club rhythms.",
+        "Calvin Harris - a producer and writer combining electro-house with radio-pop song forms.",
+        "David Guetta - a prominent figure in European dance-pop and club crossovers.",
+        "Disclosure - a British duo with live bass and UK garage rhythms.",
+        "Róisín Murphy - adventurous dance-pop rooted in house, disco, and electronic theatre."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Dance radio online",
+      "subtitle": "The radio category dance is broader than festival EDM.",
+      "eyebrow": "Editorial guide"
+    },
+    "trance": {
+      "label": "Trance",
+      "title": "Trance Radio Online | Float Radio",
+      "description": "Where techno often works through rhythmic tension, trance tends towards a long melodic rise.",
+      "paragraphs": [
+        "Where techno often works through rhythmic tension, trance tends towards a long melodic rise. Its tempo is usually faster than house, around 130-140 beats per minute. The sense of lift comes less from heavy bass than from fast, interweaving synth arpeggios.",
+        "A characteristic move is the long breakdown. Around the middle of a track, drums may disappear for a minute or more, leaving sustained pads, piano, or a voice. The lead synth melody gradually opens up, often using the broad supersaw sound made from slightly detuned waves. When the kick returns, the built-up tension finds its release.",
+        "Trance developed across German, Dutch, and British club scenes in the early-to-mid 1990s. Paul van Dyk and Ferry Corsten are early reference points. Armin van Buuren and Above & Beyond's vocal music later played a major role on radio. Alongside them came Chicane's Balearic sound and psytrance with acid basslines and hybrid approaches such as Infected Mushroom's.",
+        "Compared with house, trance tends to favour long melodic lines and openly expressed emotion over subtle swing. Compared with Eurodance, it leaves more room for instrumental passages: a synth may lead the piece for longer than a singer does.",
+        "During a long drumless passage, follow the arpeggio's tone. It may start muted, then become bright and open a couple of bars before the rhythm returns. That filter movement gives trance some of the expression listeners might wait for in a rock guitar solo."
+      ],
+      "representatives": [
+        "Paul van Dyk - a pioneer of 1990s Berlin melodic trance.",
+        "Armin van Buuren - uplifting and vocal trance, with a long-standing role in the genre's radio culture.",
+        "Ferry Corsten - recognisable supersaw leads and energetic Dutch trance.",
+        "Above & Beyond - a British trio combining progressive trance with vocal songwriting.",
+        "Chicane - atmospheric Balearic trance with soft guitar and bright melodies.",
+        "Infected Mushroom - experiments between psytrance and intricate electronic rock."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Trance radio online",
+      "subtitle": "Where techno often works through rhythmic tension, trance tends towards a long melodic rise.",
+      "eyebrow": "Editorial guide"
+    },
+    "drum and bass": {
+      "label": "Drum and Bass",
+      "title": "Drum and Bass Radio Online | Float Radio",
+      "description": "In drum and bass, the drums seem to play at double speed while the bass keeps the unhurried stride of Jamaican dub.",
+      "paragraphs": [
+        "In drum and bass, the drums seem to play at double speed while the bass keeps the unhurried stride of Jamaican dub. At around 170-175 beats per minute, breakbeats are cut up and rearranged, yet you can move at half that speed. Deep sub-bass provides a separate, slower point of reference.",
+        "Those two senses of speed make the music recognisable. Producers slice funk drum breaks, especially the famous Amen break, into small syncopated pieces. Dry, sharp snares meet long low-frequency notes that you feel in your body as well as hear.",
+        "The style grew in the UK during the early-to-mid 1990s from rave culture and jungle. The names jungle and drum and bass are closely related, but not entirely interchangeable. Early jungle more often used Jamaican ragga samples, reggae bass, and rough-cut breaks. Drum and bass gradually placed more emphasis on tightly shaped studio sound.",
+        "The approaches vary widely: Goldie's cinematic scale, LTJ Bukem's atmosphere and jazz-coloured electric piano, Calibre's liquid funk, and Roni Size's experiments with live ensembles. Pendulum add the reach of rock, while Noisia work with the intricate, hard-edged sound design of neurofunk.",
+        "If the drums seem hectic at first, do not try to follow every small hit. Nod to the bass at exactly half the main tempo instead. Behind the fast percussion, a much smoother stride becomes clear."
+      ],
+      "representatives": [
+        "Goldie - an important figure in the shift from early jungle to cinematic, orchestral drum and bass.",
+        "LTJ Bukem - atmospheric, jazz-influenced drum and bass.",
+        "Roni Size (Reprazent) - drum and bass with a live ensemble and upright bass.",
+        "Calibre - melodic, restrained liquid funk with warm basslines.",
+        "Pendulum - drum and bass joined to rock hooks and an arena-sized sound.",
+        "Noisia - heavy neurofunk with unusually precise sound design."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Drum and Bass radio online",
+      "subtitle": "In drum and bass, the drums seem to play at double speed while the bass keeps the unhurried stride of Jamaican dub.",
+      "eyebrow": "Editorial guide"
+    },
+    "soul": {
+      "label": "Soul & R&B",
+      "title": "Soul & R&B Radio Online | Float Radio",
+      "description": "In soul, a single vocal phrase can make the difference.",
+      "paragraphs": [
+        "In soul, a single vocal phrase can make the difference. A singer need not be loud or choose a difficult note. Holding a syllable back slightly and shaping it with a melisma may be enough to make the whole band seem to listen for the next word.",
+        "The classic sound brings church gospel together with studio rhythm and blues. Hammond organ supports the harmony, while bass plays a singing line rather than a mechanical pattern. Drums sit deep in the groove, and horns answer the most expressive vocal phrases. Every part has room, but the voice stays at the centre.",
+        "American soul of the 1960s and 1970s is also rich in contrasting approaches. Otis Redding's rough Southern delivery stood alongside Motown's carefully arranged orchestral sound, whose limits Marvin Gaye helped expand. Aretha Franklin combined vocal and piano power; Stevie Wonder made inventive use of funky clavinet and synthesisers.",
+        "Soul is closely tied to R&B, but the names are not identical. Rhythm and blues covers a longer history, from post-war dance music and jump blues to contemporary electronic pop-R&B. Soul more specifically suggests gospel phrasing, emotional openness, and the warmth of a live band. Erykah Badu's neo-soul and Leon Bridges's modern sound later continued those qualities in their own ways.",
+        "Listen to backing singers repeat the lead's final two words in a chorus. That response comes from the gospel tradition. It makes private joy or hurt sound less like a monologue and more like an experience others share."
+      ],
+      "representatives": [
+        "Aretha Franklin - expressive singing, gospel power, and piano-led soul rhythm.",
+        "Otis Redding - open, rough-edged Southern soul with strong horn backing.",
+        "Marvin Gaye - a path from Motown pop-soul to layered social and romantic soul arrangements.",
+        "Stevie Wonder - melodic songs, funky clavinet, and 1970s synthesiser soul.",
+        "Erykah Badu - neo-soul joining free jazz phrasing to a hip-hop beat.",
+        "Leon Bridges - a contemporary continuation of warm vintage soul."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Soul & R&B radio online",
+      "subtitle": "In soul, a single vocal phrase can make the difference.",
+      "eyebrow": "Editorial guide"
+    },
+    "country": {
+      "label": "Country",
+      "title": "Country Radio Online | Float Radio",
+      "h1": "Country radio online",
+      "description": "Country can tell a story over three or four simple chords so clearly that by the second verse you can picture the characters and their old pickup.",
+      "subtitle": "Country can tell a story over three or four simple chords so clearly that by the second verse you can picture the characters and their old pickup.",
+      "eyebrow": "Editorial guide",
+      "paragraphs": [
+        "Country can tell a story over three or four simple chords so clearly that by the second verse you can picture the characters and their old pickup. It shares roots in British ballads and Appalachian music with folk. Over time, though, it became a distinct professional tradition with its own sound and radio culture.",
+        "A few tones make it easy to recognise. The voice is open, slightly nasal, and close to speech. A Telecaster gives a bright snap, the familiar twang. Pedal steel slides smoothly between notes, almost like a second singer. In traditional songs, bass often moves between root and fifth in a steady «boom-chick» pattern.",
+        "The tradition includes Hank Williams's honky-tonk and Johnny Cash's restrained baritone, then Dolly Parton's clear melodies, Willie Nelson's loose, jazz-influenced outlaw phrasing, Chris Stapleton's Southern soul weight, and Kacey Musgraves's quiet wit.",
+        "Compared with folk, country is more closely tied to commercial song forms, honky-tonk dance rhythms, and precise band recording. Folk more often preserves acoustic simplicity and regional or protest traditions. Contemporary Americana freely mixes the two. Attention to an ordinary detail, sometimes in the very first line, remains one of country's great strengths.",
+        "Follow the pedal steel between vocal phrases. As the singer finishes a line, a gliding chord may gently rise beneath it. The instrument does not interrupt the story; it picks up the feeling of the voice. Those small answers make the band's craft especially easy to hear."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "representatives": [
+        "Hank Williams - a honky-tonk writer who helped shape the concise country song.",
+        "Johnny Cash - restrained baritone, a «boom-chick» pulse, and direct, austere storytelling.",
+        "Dolly Parton - a melodist and storyteller joining Appalachian delivery to pop clarity.",
+        "Willie Nelson - loose, jazz-influenced phrasing over nylon-string guitar in the outlaw tradition.",
+        "Chris Stapleton - contemporary country with strong blues and soul weight.",
+        "Kacey Musgraves - clear, wry songwriting with subtly warm arrangements."
+      ]
+    },
+    "latin": {
+      "label": "Latin",
+      "title": "Latin Radio Online | Float Radio",
+      "description": "Latin is not one genre with a required beat.",
+      "paragraphs": [
+        "Latin is not one genre with a required beat. It is a broad musical map of Latin America and the Caribbean, bringing together Cuban son, New York and Colombian salsa, Brazilian bossa nova and samba, Mexican ranchera, Colombian cumbia, reggaeton, and Latin pop-rock.",
+        "Polyrhythm and clave matter in many Afro-Caribbean and Spanish-language traditions. The two-bar clave pattern uses groups of three and two strokes, arranged 3-2 or 2-3. Even when the wooden sticks are not clearly audible, that pattern helps connect bass, piano montuno, congas, and horns. Accents can cross a bar line without breaking the rhythm.",
+        "The actual tones are very different. Antônio Carlos Jobim's bossa nova uses nylon-string guitar and jazz seventh chords. Buena Vista Social Club's Cuban son brings tres and warm trumpets; Celia Cruz's salsa opens out in bright brass. Santana join rock guitar to timbales, while Bad Bunny works with the dembow beat and trap bass of the contemporary urban scene.",
+        "Calling all this simply a «hot Latin sound» says very little about the music. The same broad category includes a quiet, intimate song and the sound of a carnival procession. Each tradition has its own history, instruments, and sense of movement.",
+        "In many Caribbean and Latin American grooves, listen to where bass and piano enter. They may leave beat one empty but anticipate it on the offbeat just before, the «and» of four. That anticipation makes the music feel as though it is moving forward even at an easy tempo."
+      ],
+      "representatives": [
+        "Buena Vista Social Club - Cuban son and bolero with tres, upright bass, and unhurried horns.",
+        "Celia Cruz - one of the most recognisable voices of salsa and Afro-Cuban popular music.",
+        "Antônio Carlos Jobim - a composer whose harmonies helped define Brazilian bossa nova.",
+        "Santana - rock guitar alongside Afro-Latin congas and timbales.",
+        "Shakira - Latin pop and rock combining Colombian rhythms with mainstream song forms.",
+        "Bad Bunny - contemporary urban Latin music based in reggaeton and trap."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Latin radio online",
+      "subtitle": "Latin is not one genre with a required beat.",
+      "eyebrow": "Editorial guide"
+    },
+    "lounge": {
+      "label": "Lounge & Downtempo",
+      "title": "Lounge & Downtempo Radio Online | Float Radio",
+      "description": "Lounge is defined more by the way music is selected than by strict genre rules.",
+      "paragraphs": [
+        "Lounge is defined more by the way music is selected than by strict genre rules. It suits a room's acoustics, unhurried conversation, and low evening light. The rhythm does not push as it would on a dance floor, but it rarely disappears altogether as it can in ambient.",
+        "Soft, carefully recorded tones matter here. Fifties and sixties cocktail jazz, warm electric organ, vibraphone, nylon-string bossa nova, and modern downtempo can sit comfortably together. Astrud Gilberto's restrained delivery gives a good sense of the mood. There is no required tempo; even dynamics matter more, with no sudden loud hits or harsh top end.",
+        "The decades mix just as easily. Henry Mancini's orchestral themes sit beside Burt Bacharach's pop harmonies, flugelhorn colour, and changes of metre. Later music includes Pink Martini's «little orchestra», Dimitri from Paris's club records, and Nouvelle Vague's bossa nova versions of post-punk songs.",
+        "Compared with chillout, lounge usually has a stronger jazz and retro-orchestral accent. Chillout more readily suggests electronic club backrooms and a sampler. Lounge looks back more often to mid-century records, exotica, and elegant popular song.",
+        "Listen to a vibraphone, electric piano, or muted trumpet as its sound fades. Those rounded overtones do not compete with the surroundings; they settle into them. A well-chosen lounge selection depends on that sense of restraint."
+      ],
+      "representatives": [
+        "Henry Mancini - a composer of cinematic jazz-pop themes important to vintage lounge.",
+        "Burt Bacharach - pop arrangements with flugelhorn, changing metres, and a light groove.",
+        "Astrud Gilberto - a restrained, intimate bossa nova delivery that became part of lounge radio.",
+        "Pink Martini - a contemporary «little orchestra» mixing mid-century jazz, classical colour, and Latin rhythms.",
+        "Dimitri from Paris - a French DJ and producer linking vintage lounge with contemporary club craft.",
+        "Nouvelle Vague - post-punk and new wave in light bossa nova and lounge versions."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Lounge & Downtempo radio online",
+      "subtitle": "Lounge is defined more by the way music is selected than by strict genre rules.",
+      "eyebrow": "Editorial guide"
+    },
+    "alternative": {
+      "label": "Alternative",
+      "title": "Alternative Radio Online | Float Radio",
+      "description": "In the late twentieth century, alternative described scenes looking for a route away from polished arena rock and mainstream pop.",
+      "paragraphs": [
+        "In the late twentieth century, alternative described scenes looking for a route away from polished arena rock and mainstream pop. Many of those bands eventually filled arenas themselves. The music's character remained recognisable, though, even when it was no longer small or underground.",
+        "Alternative rock often sounds sharper and more restless than classic rock. There are angular post-punk basslines, guitar noise, chiming layers, and sudden shifts from a quiet verse to a distorted chorus. The voice need not sound heroic or flawless. Roughness, directness, doubt, and dry humour all belong here.",
+        "The scene contains several waves and approaches: R.E.M.'s ringing guitars, The Cure's dark melodies, and Sonic Youth's unusual tunings. Then come The Smashing Pumpkins' dense layers, Blur's art-pop and Britpop, and Muse's theatrical mix of electronics and stadium scale.",
+        "The border with indie is open. Indie first described independent releases, then also became associated with a more intimate sound. Alternative more often takes in the heavier guitar line from post-punk and nineties grunge to large-scale art-rock. Many important records comfortably fit both categories.",
+        "Before a chorus, listen for guitar chords with a slightly abrasive edge. Those deliberately awkward intervals might have been smoothed out in 1970s radio rock. Here they keep the tension in place and stop the song becoming too comfortable."
+      ],
+      "representatives": [
+        "R.E.M. - ringing folk-rock and post-punk important to American college and alternative radio.",
+        "The Cure - a path from dark post-punk to layered, melodic alternative rock and gothic pop.",
+        "Sonic Youth - unusual guitar tunings and avant-garde noise that influenced the alternative scene.",
+        "The Smashing Pumpkins - heavy distortion, dream-pop textures, and broad dynamic reach.",
+        "Blur - British art-pop and alternative rock with wit and guitar experiments.",
+        "Muse - theatrical alternative rock with classical arpeggios, heavy riffs, and forceful electronics."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Alternative radio online",
+      "subtitle": "In the late twentieth century, alternative described scenes looking for a route away from polished arena rock and mainstream pop.",
+      "eyebrow": "Editorial guide"
+    },
+    "disco": {
+      "label": "Disco",
+      "title": "Disco Radio Online | Float Radio",
+      "description": "Disco is easy to remember by its mirrorballs, but behind the shine was some very precise studio playing in the 1970s.",
+      "paragraphs": [
+        "Disco is easy to remember by its mirrorballs, but behind the shine was some very precise studio playing in the 1970s. Before drum machines became widespread, a full live orchestra had to work together closely enough to keep a dance rhythm feeling light.",
+        "A four-on-the-floor kick holds the steady pace, while a half-open hi-hat on the offbeat and quick octave bass leaps create movement. Orchestral strings, handclaps, and clean, short guitar chords sit above them. There are many parts, but none should get in another's way.",
+        "You can hear that in Chic, through Nile Rodgers and Bernard Edwards, and in Sister Sledge's vocal exchanges. Other sides of disco emerge in the Bee Gees' falsetto, Earth, Wind & Fire's horns, Boney M.'s European pop melodies, and the synthesiser sequences in Donna Summer's records.",
+        "Compared with funk, disco is usually smoother and more orchestral, with a continuous, bright sense of movement. Compared with house, which it helped inspire, classic disco gives a more audible role to live drummers, strings, and percussionists sharing a studio. Pop producers still return to that interplay when a song needs a springy bassline and a feeling of lightness.",
+        "Follow a quick bass leap from a low note to the octave above. Then notice how the strings may enter at the end of the fourth bar. Those carefully coordinated details create disco's celebratory sound. Its ease is anything but accidental."
+      ],
+      "representatives": [
+        "Chic - Nile Rodgers and Bernard Edwards's precise rhythm section, with clean funk guitar and mobile bass.",
+        "Donna Summer - a disco voice whose records brought orchestral sound together with early synth sequences.",
+        "Bee Gees - falsetto harmonies and a tight dance rhythm from disco's peak years.",
+        "Earth, Wind & Fire - disco and soul with precisely played horns.",
+        "Boney M. - European pop-disco with memorable group choruses.",
+        "Sister Sledge - closely coordinated vocal harmonies over Chic's carefully made arrangements."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Disco radio online",
+      "subtitle": "Disco is easy to remember by its mirrorballs, but behind the shine was some very precise studio playing in the 1970s.",
+      "eyebrow": "Editorial guide"
+    },
+    "folk": {
+      "label": "Folk & Acoustic",
+      "title": "Folk & Acoustic Radio Online | Float Radio",
+      "description": "Not every song played on acoustic guitar is folk.",
+      "paragraphs": [
+        "Not every song played on acoustic guitar is folk. Steel-string guitar is only one of the tradition's instruments. At its heart are oral song, regional culture, and an author's own storytelling, where words, phrasing, and natural acoustic sound matter more than studio shine.",
+        "Folk often uses fingerpicking and open guitar tunings such as DADGAD, along with fiddle, mandolin, banjo, concertina, and bouzouki. Rhythm may follow the verse rather than a strict click. A singer can hold the end of a stanza back by half a beat, giving the last line time to settle into silence.",
+        "The 1960s folk revival brought Bob Dylan's ambitious lyrics, Joni Mitchell's harmonies and open tunings, and Nick Drake's quiet British songs. Fairport Convention developed electric folk-rock alongside them. Fleet Foxes' vocal layers and Laura Marling's contemporary songwriting later continued those threads in their own ways.",
+        "Compared with country, folk is less tied to Nashville's commercial sound, pedal steel, and honky-tonk rhythm. Country more often chooses a full band and a clear pop form. Folk is more inclined to keep Celtic, European, and Appalachian modes and a close, direct style of storytelling. Even the silence after the last note can feel part of a song.",
+        "In a guitar or fiddle part, listen for small ornaments: a quick grace note, a slide between pitches, or a change in the picking hand or bow. These details give a simple melody its character without synthesiser effects."
+      ],
+      "representatives": [
+        "Bob Dylan - a major writer of the 1960s folk revival who expanded what song lyrics could do.",
+        "Joni Mitchell - open guitar tunings, complex harmonies, and personal stories between folk and jazz.",
+        "Nick Drake - quiet British acoustic music with intricate fingerpicking and warm restraint.",
+        "Fairport Convention - British folk-rock pioneers combining traditional ballads with an electric band.",
+        "Fleet Foxes - contemporary indie folk with dense choral harmonies and layered acoustics.",
+        "Laura Marling - contemporary British songwriting in the acoustic folk tradition."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Folk & Acoustic radio online",
+      "subtitle": "Not every song played on acoustic guitar is folk.",
+      "eyebrow": "Editorial guide"
+    },
+    "world music": {
+      "label": "World Music",
+      "title": "World Music Radio Online | Float Radio",
+      "description": "World music is more a way of finding things in a catalogue than the name of a single style.",
+      "paragraphs": [
+        "World music is more a way of finding things in a catalogue than the name of a single style. Radio programmers use it to bring together regional traditions and contemporary crossovers that sit outside the familiar Anglo-American pop canon.",
+        "A selection might move from the West African kora, a harp-lute with twenty-one strings, to Tuareg desert blues on electric guitar. It might also include an Indian raga with sitar and tabla, a Balkan brass band, Anatolian psychedelic rock, or Portuguese fado. They have no single set of instruments in common.",
+        "The musicians make those differences clear. Ali Farka Touré connects Malian guitar traditions with blues; Youssou N'Dour performs Senegalese mbalax. Anoushka Shankar works with classical and contemporary sitar music, and Buena Vista Social Club with acoustic Cuban son. Tinariwen build hypnotic Saharan riffs, while Mariza sings dramatic fado.",
+        "Each scene has its own scales and rhythmic cycles: Balkan 7/8 or 9/8, for example, or the microtonal ornaments of Middle Eastern and South Asian music. Treating all of it as an «exotic background» misses too much. Behind an unfamiliar instrument may stand centuries of theory; behind a familiar electric guitar, a bold twenty-first-century urban crossover.",
+        "Start with the rhythm. In a Balkan or Turkish piece, try counting the beats. Where an ear used to four-square pop expects an even continuation, a shorter step may appear. Once you hear that unevenness, the phrase stops seeming arbitrary and takes on a movement of its own."
+      ],
+      "representatives": [
+        "Ali Farka Touré - a Malian guitarist showing the kinship of West African string traditions and blues.",
+        "Youssou N'Dour - Senegalese mbalax and collaborations across countries.",
+        "Anoushka Shankar - a sitar player combining North Indian classical music with contemporary fusion.",
+        "Buena Vista Social Club - Cuban son and bolero in Havana's live acoustic tradition.",
+        "Tinariwen - a Tuareg collective with the hypnotic electric guitars of Saharan desert blues.",
+        "Mariza - a contemporary interpreter of Portuguese fado."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "World Music radio online",
+      "subtitle": "World music is more a way of finding things in a catalogue than the name of a single style.",
+      "eyebrow": "Editorial guide"
+    },
+    "news": {
+      "label": "News & Talk",
+      "title": "News & Talk Radio Online | Float Radio",
+      "description": "In news and talk radio, as in sports radio, the main instrument is the voice.",
+      "paragraphs": [
+        "In news and talk radio, as in sports radio, the main instrument is the voice. The presenter's phrasing and the pace of journalism matter more than a guitar or synthesiser. Set the headlines aside for a minute and listen to the sound itself: a good station has a clear way of organising its airtime.",
+        "Speech needs to be easy to understand. A close microphone captures the voice's tone, while short jingles and stings divide a programme into clear sections. Then studio sound gives way to a phone conversation or a reporter on the street. You can hear the broadcast leave the room before taking in the words.",
+        "This is an information and conversation format, not a musical genre. It includes different editorial traditions: BBC World Service's international bulletins, multilingual programmes from Radio France Internationale and Deutsche Welle, NPR's long interviews, and CBC Radio One's extended conversations.",
+        "Conversation has its own pauses too. An experienced interviewer may wait three seconds after an evasive reply rather than rush into another question. Sometimes that silence says more than another sentence, much as a rest can in a blues guitar phrase.",
+        "Listen not only to the subject, but to the way a presenter changes the pace. When a discussion slips into rehearsed generalities, one short follow-up can make it precise again. Moments like that reveal the craft of a spoken-word station."
+      ],
+      "representatives": [
+        "BBC World Service - international news, field reports, and documentary programmes.",
+        "NPR (National Public Radio) - a US public network with long interviews and cultural journalism.",
+        "Radio France Internationale (RFI) - a multilingual network for international news and current affairs.",
+        "Deutsche Welle (DW) - an international broadcaster analysing European and global events.",
+        "CBC Radio One - a Canadian news and talk network with long interviews, features, and live conversation."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "News & Talk radio online",
+      "subtitle": "In news and talk radio, as in sports radio, the main instrument is the voice.",
+      "eyebrow": "Editorial guide"
+    },
+    "dubstep": {
+      "label": "Dubstep & Trap",
+      "title": "Dubstep & Trap Radio Online | Float Radio",
+      "description": "In dubstep, a steady four-on-the-floor kick gives way to gaps and heavy bass.",
+      "paragraphs": [
+        "In dubstep, a steady four-on-the-floor kick gives way to gaps and heavy bass. The style emerged in early-2000s south London under the influence of Jamaican dub and UK garage. At around 140 beats per minute it feels half as fast, with a clear snare landing on beat three.",
+        "Bass takes the main role within that open pattern. Benga, Skream, and Mala put the emphasis on pure, deep sub-bass and dark percussion echoes. You feel the low frequencies as much as hear them. Burial's nocturnal tracks add vinyl crackle and fragments of soul vocals to that sense of space.",
+        "Later, the North American and festival branch, associated in part with Skrillex, pushed harsh midrange sounds forward. Growling FM tones and rapidly changing wobble bass became prominent. Music made for smaller sound-system spaces took on a much louder, stadium-sized form.",
+        "Radio catalogues often place dubstep beside electronic trap, including records by RL Grime. They share some techniques: a half-time feel, deep sub-bass, and a tense pause before the drop. Trap, though, draws more clearly on rattling hi-hats, triplets, and Southern hip-hop rhythms.",
+        "Listen to the snare on beat three and the echo fading behind it. It remains a clear point of reference while bass timbres change and synthesisers move around it. Holding on to that hit makes the shifting low end easier to follow."
+      ],
+      "representatives": [
+        "Benga - an early south London maker of the half-time dubstep rhythm.",
+        "Skream - a Croydon producer moving from restrained sub-bass to a broader club sound.",
+        "Burial - nocturnal UK bass and dubstep with vinyl noise and vocal fragments.",
+        "Mala - deep, meditative sub-bass and dubstep's early sound-system tradition.",
+        "Skrillex - a prominent figure in the loud, synth-heavy North American festival wave.",
+        "RL Grime - cinematic electronic trap and heavy bass music."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Dubstep & Trap radio online",
+      "subtitle": "In dubstep, a steady four-on-the-floor kick gives way to gaps and heavy bass.",
+      "eyebrow": "Editorial guide"
+    },
+    "romantic": {
+      "label": "Romantic & Ballads",
+      "title": "Romantic & Ballads Radio Online | Float Radio",
+      "description": "Romantic and ballads is not a separate genre with its own rhythm.",
+      "paragraphs": [
+        "Romantic and ballads is not a separate genre with its own rhythm. It is a radio format joined by mood, gathering unhurried, lyrical songs from soft rock, adult-contemporary pop, classic soul, traditional popular song, and slow R&B.",
+        "A ballad gives a phrase time and keeps the rhythm section from hurrying the singer. Tempos often sit around 60-85 beats per minute. Drums move to brushes or sparse, deep hits. Acoustic or electric piano and soft strings support a voice placed close to the listener.",
+        "It is interesting to hear different generations approach that task. Frank Sinatra relies on orchestral phrasing; Elton John on the piano-led song. Sade choose a restrained, smooth groove, Adele an open soul delivery, and Celine Dion a broad vocal range. Ed Sheeran's simpler acoustic ballads can sit alongside them.",
+        "A lyrical song can easily become too sweet, which makes restraint especially valuable. A strong singer need not start at full force. A conversational opening leaves the upper register or a key change for the final third, when it can make a real difference.",
+        "Listen to the short pause before the last chorus, sometimes only half a bar. The strings may fall silent just long enough to leave the singer's quiet breath. The returning chord then convinces through its timing rather than its volume."
+      ],
+      "representatives": [
+        "Sade - a British band with a restrained, smooth rhythm and Sade Adu's warm contralto.",
+        "Celine Dion - large-scale adult-contemporary ballads with a broad, controlled vocal range.",
+        "Adele - contemporary piano-led pop and soul ballads with direct vocal phrasing.",
+        "Elton John - soft-rock piano ballads with clear chord progressions.",
+        "Frank Sinatra - intimate mid-century orchestral song with precise phrasing and timing.",
+        "Ed Sheeran - contemporary acoustic and pop ballads in a restrained, close setting."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Romantic & Ballads radio online",
+      "subtitle": "Romantic and ballads is not a separate genre with its own rhythm.",
+      "eyebrow": "Editorial guide"
+    },
+    "psychedelic": {
+      "label": "Psychedelic",
+      "title": "Psychedelic Radio Online | Float Radio",
+      "description": "Psychedelic music invited the studio to do more than reproduce a concert.",
+      "paragraphs": [
+        "Psychedelic music invited the studio to do more than reproduce a concert. It could create spaces that did not exist in an ordinary room. In the mid-to-late 1960s, the approach brought together rock, folk, Asian modal influences, early electronics, and tape experiments. Guitar and synth acts gave it a new life in the twenty-first century.",
+        "Slowly changing effects often reveal the sound. A guitar or organ passes through a phaser or flanger and its tone seems to shimmer. Tape runs backwards; a voice trails into echo and reverb. The mixing desk shapes a song as much as wah-wah and feedback do in The Jimi Hendrix Experience, or organ does in early Pink Floyd.",
+        "Instead of changing chords often, a piece may stay over one bass note, a pedal tone or drone. Partly influenced by Indian classical music, that leaves the melody more freedom. Different sides of the tradition appear in The Doors, King Gizzard & The Lizard Wizard's garage, krautrock, and microtonal experiments, Tame Impala's studio records, and Khruangbin's unhurried instrumentals.",
+        "Compared with progressive rock, psychedelia values continuous, almost hypnotic movement more than complicated changes of uneven metre. Shifting the feeling of time and the colour of a sound matters more than displaying rhythmic difficulty.",
+        "On headphones, follow a guitar or percussion part moving from the left channel to the right. That movement is not just decoration. The stereo image becomes part of the composition and changes the way the piece is heard."
+      ],
+      "representatives": [
+        "Pink Floyd (early era) - organ, extended guitar passages, and studio effects.",
+        "The Jimi Hendrix Experience - new possibilities for guitar feedback, wah-wah, and stereo panning.",
+        "The Doors - dark psychedelic rock with Vox/Gibson organ and a hypnotic pulse.",
+        "Tame Impala - contemporary neo-psychedelia combining sixties sounds with disco and synth-pop.",
+        "King Gizzard & The Lizard Wizard - a prolific Australian band between garage psychedelia, krautrock, and microtonal experiments.",
+        "Khruangbin - an instrumental trio combining Thai funk, surf guitar, and a soft psychedelic groove."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Psychedelic radio online",
+      "subtitle": "Psychedelic music invited the studio to do more than reproduce a concert.",
+      "eyebrow": "Editorial guide"
+    },
+    "sports": {
+      "label": "Sports Radio",
+      "title": "Sports Radio Radio Online | Float Radio",
+      "description": "On sports radio, the commentator's voice holds the tension against the sound of the stadium.",
+      "paragraphs": [
+        "On sports radio, the commentator's voice holds the tension against the sound of the stadium. It is a spoken-word format, not a musical genre, but a good broadcast also has pace, a build-up, and release. The end of a match can sound as dramatic as a concert finale.",
+        "During live coverage, the voice stays clear above the crowd. While the ball is in midfield, commentary is measured and almost everyday. As an attack nears the penalty area, the voice rises and the words come faster. Pauses and stadium noise begin to matter as much as the speech itself.",
+        "Between matches, the sound changes to studio debate, tactical analysis, and supporter calls. Broadcasting styles differ too. BBC Radio 5 Live often has a restrained, wry delivery; talkSPORT gives much of its time to fan discussion. ESPN Radio brings broad American analysis, RMC Sport an emotional French style, and Radio Marca a brisk Spanish pace.",
+        "Radio commentary remains a distinct craft alongside streamed video. The listener has no picture, so words and intonation must explain where players are, the distance to goal, and the mood in the stands. Simply reporting the score is not enough.",
+        "Try listening for two minutes even if the result does not matter to you. Notice how the crowd sometimes begins to rise a fraction of a second before the commentator raises their voice. In that short gap, it is especially clear that the event is happening now."
+      ],
+      "representatives": [
+        "BBC Radio 5 Live - a British national network with live sports commentary and discussion.",
+        "talkSPORT - round-the-clock British sports talk with pundit debates and supporter calls.",
+        "ESPN Radio - a US sports network with live coverage and analytical conversation.",
+        "RMC Sport - French sports broadcasting with emotional football discussion and live reports.",
+        "Radio Marca - a Spanish all-sports station with fast-paced news and match coverage."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Sports Radio radio online",
+      "subtitle": "On sports radio, the commentator's voice holds the tension against the sound of the stadium.",
+      "eyebrow": "Editorial guide"
+    },
+    "christian": {
+      "label": "Spiritual & Gospel",
+      "title": "Spiritual & Gospel Radio Online | Float Radio",
+      "description": "Spiritual and gospel radio brings together different traditions connected by faith, community, and contemplation.",
+      "paragraphs": [
+        "Spiritual and gospel radio brings together different traditions connected by faith, community, and contemplation. It may include African American gospel choirs, contemporary Christian pop-rock, organ liturgy, and traditional sacred chant. Their musical forms need not be alike.",
+        "In gospel, the choir's answer to the soloist is especially important. A singer begins with strong dynamics and agile melismas, and the choir responds in rich four-part harmony. Hammond organ, piano, handclaps, or an unhurried rhythm section supports the voices. This church tradition strongly influenced twentieth-century soul and R&B. Mahalia Jackson or Aretha Franklin's gospel recordings make that connection clear.",
+        "Contemporary musicians develop the tradition in different ways. Kirk Franklin combines choir with R&B and hip-hop rhythms; CeCe Winans keeps a warm, lyrical gospel delivery. Elevation Worship bring congregational singing into a soft-rock form with broad guitar delays, close to CCM. Arvo Pärt works in sacred concert music, finding expression in transparent, restrained choral harmonies.",
+        "The words' devotional focus is the main distinction from secular soul and pop. In the gospel part of this category, the relationship between voices matters too: the soloist does not stand apart from the choir, but keeps returning to the shared song.",
+        "Towards the end of a gospel arrangement, listen for a possible rise of a semitone. The voices remain familiar, but the choir suddenly seems to have fresh energy. That small shift often creates the climax."
+      ],
+      "representatives": [
+        "Mahalia Jackson - a traditional gospel voice whose phrasing influenced soul.",
+        "Aretha Franklin - a singer whose gospel records keep the connection between church music and soul.",
+        "Kirk Franklin - contemporary urban gospel combining choir with R&B and hip-hop rhythms.",
+        "CeCe Winans - contemporary gospel with a warm, restrained lyrical delivery.",
+        "Arvo Pärt - a sacred concert composer whose tintinnabuli style creates a spare, luminous choral sound.",
+        "Elevation Worship - an ensemble making contemporary congregational Christian pop-rock."
+      ],
+      "faq": [
+        {
+          "q": "What do the names mentioned in the review represent?",
+          "a": "They are editorial reference points, not a promise that a performer, project or programme is currently broadcast by a listed station."
+        },
+        {
+          "q": "How should I choose a station in this category?",
+          "a": "Compare its focus, language and schedule. Catalogue metadata may become outdated; availability, programming and regional restrictions are determined by the broadcaster."
+        }
+      ],
+      "h1": "Spiritual & Gospel radio online",
+      "subtitle": "Spiritual and gospel radio brings together different traditions connected by faith, community, and contemplation.",
+      "eyebrow": "Editorial guide"
     }
   }
 }

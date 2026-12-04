@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "rock",
+    "label": "Рок",
+    "labelEn": "Rock"
+  },
+  {
+    "slug": "chillout",
+    "label": "Чиллаут",
+    "labelEn": "Chillout"
+  },
+  {
+    "slug": "electronic",
+    "label": "Электроника",
+    "labelEn": "Electronic"
+  },
+  {
+    "slug": "jazz",
+    "label": "Джаз",
+    "labelEn": "Jazz"
+  },
+  {
+    "slug": "synthwave",
+    "label": "Синтвейв",
+    "labelEn": "Synthwave"
+  },
+  {
+    "slug": "lofi",
+    "label": "Lo-Fi",
+    "labelEn": "Lo-Fi"
+  },
+  {
+    "slug": "ambient",
+    "label": "Эмбиент",
+    "labelEn": "Ambient"
+  },
+  {
+    "slug": "house",
+    "label": "Хаус",
+    "labelEn": "House"
+  },
+  {
+    "slug": "techno",
+    "label": "Техно",
+    "labelEn": "Techno"
+  },
+  {
+    "slug": "pop",
+    "label": "Поп-хиты",
+    "labelEn": "Pop"
+  },
+  {
+    "slug": "classical",
+    "label": "Классика",
+    "labelEn": "Classical"
+  },
+  {
+    "slug": "blues",
+    "label": "Блюз",
+    "labelEn": "Blues"
+  },
+  {
+    "slug": "funk",
+    "label": "Фанк",
+    "labelEn": "Funk"
+  },
+  {
+    "slug": "reggae",
+    "label": "Регги",
+    "labelEn": "Reggae"
+  },
+  {
+    "slug": "hip-hop",
+    "label": "Хип-хоп",
+    "labelEn": "Hip-Hop"
+  },
+  {
+    "slug": "indie",
+    "label": "Инди",
+    "labelEn": "Indie"
+  },
+  {
+    "slug": "oldies",
+    "label": "Ретро",
+    "labelEn": "Oldies"
+  },
+  {
+    "slug": "metal",
+    "label": "Метал",
+    "labelEn": "Metal"
+  },
+  {
+    "slug": "dance",
+    "label": "Танцевальная",
+    "labelEn": "Dance"
+  },
+  {
+    "slug": "trance",
+    "label": "Транс",
+    "labelEn": "Trance"
+  },
+  {
+    "slug": "drum and bass",
+    "label": "Драм-н-бейс",
+    "labelEn": "Drum and Bass"
+  },
+  {
+    "slug": "soul",
+    "label": "Соул и R&B",
+    "labelEn": "Soul & R&B"
+  },
+  {
+    "slug": "country",
+    "label": "Кантри",
+    "labelEn": "Country"
+  },
+  {
+    "slug": "latin",
+    "label": "Латина",
+    "labelEn": "Latin"
+  },
+  {
+    "slug": "lounge",
+    "label": "Лаунж и даунтемпо",
+    "labelEn": "Lounge & Downtempo"
+  },
+  {
+    "slug": "alternative",
+    "label": "Альтернатива",
+    "labelEn": "Alternative"
+  },
+  {
+    "slug": "disco",
+    "label": "Диско",
+    "labelEn": "Disco"
+  },
+  {
+    "slug": "folk",
+    "label": "Фолк и акустика",
+    "labelEn": "Folk & Acoustic"
+  },
+  {
+    "slug": "world music",
+    "label": "Мировая музыка",
+    "labelEn": "World Music"
+  },
+  {
+    "slug": "news",
+    "label": "Новости и ток-радио",
+    "labelEn": "News & Talk"
+  },
+  {
+    "slug": "dubstep",
+    "label": "Дабстеп и трэп",
+    "labelEn": "Dubstep & Trap"
+  },
+  {
+    "slug": "romantic",
+    "label": "Романтика и баллады",
+    "labelEn": "Romantic & Ballads"
+  },
+  {
+    "slug": "psychedelic",
+    "label": "Психоделик",
+    "labelEn": "Psychedelic"
+  },
+  {
+    "slug": "sports",
+    "label": "Спорт",
+    "labelEn": "Sports Radio"
+  },
+  {
+    "slug": "christian",
+    "label": "Духовная и госпел",
+    "labelEn": "Spiritual & Gospel"
+  }
+]

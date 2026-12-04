@@ -1,0 +1,2341 @@
+{
+  "sourceFile": "float-radio-styles.md",
+  "sourceSha256": "a6162d311be0f27fb0e484d20c3210f26600e73dad159bd89d89474111dcb641",
+  "baseCommit": "7b92fe8cfd2d0fb78071e64366cc86c61c91ec90",
+  "items": [
+    {
+      "number": 1,
+      "sourceTitle": "Rock Vibes",
+      "sourceTag": "rock",
+      "key": "rock",
+      "existedRu": true,
+      "existedEn": true,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "fa604aa90c523c8ba0f908e5eb40ab7743a40b6f5985a092e71246f6ea2afc0a",
+      "contentHashEn": "afb3e5339a295cdb4b3fa0e2cd40fe653e87e2faf4ac04d739639d0a846ced81",
+      "paragraphHashesBeforeRu": [
+        "2733b1bd2da0c6d706dc08101de10ebd5d6a13f9e11328b544fc8269e7e3bda0",
+        "4b1ca522e176a870c92e837ef79d089a2a326a1908cf9a718bc32cc899b08d01",
+        "7ba369b207bbaced09a1c81fe7a5b15b3ee2b91f0d05627b34bc91bb100015eb",
+        "34b7fd3c33e2044c5b3e81cf89732a5fdb74b7bdf505830405026d5f199ee848",
+        "bf4100d86f0b94ca2b69ef4f8e744090d1f788553c63247d802045a2b1ee362d"
+      ],
+      "representativeHashesBeforeRu": [
+        "44df597ddc23a74917c3fde900a42c945f2ef7fdd9f7ba6a83098e437518d569",
+        "7f692c1846379bec937d562dcc414847d3ab3de24b35a6127c6a7db9376ee2a3",
+        "b5379733c426bfd88a037ea2df1bbd78625a65113d30908df55506adef56cb9c",
+        "0a6ac313fb20b2a3c0484cd3223c3727ea793e091984fb69958d2d3800423381",
+        "89b66643e015800c8f6d8c40eca05cd6ac51f439c7ae6090eac9dfc06cb61b6b",
+        "7b8bff371ab9e1c34b49b4e59da237c3ef9217e7f0ec8f51e632614858522b28"
+      ],
+      "representativeNamesRu": [
+        "The Rolling Stones",
+        "Led Zeppelin",
+        "Fleetwood Mac",
+        "Queen",
+        "Nirvana",
+        "Кино"
+      ],
+      "publishedContentHashRu": "37a60719486f1aea24c31752af5edb5e9e096fd4df861422a441567c8dd367a1",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "f7082dd46c097d387637f05112aaf7764c4b7bf1c53cd36e29e5cd23852e4663",
+        "37abee3574afb5571ce08f7c4ac5660237c16836edd4ebd92fa88ed274bdf4cb",
+        "ed3b1f08756ee4544ac860bd67ca65d35b119b620dabf20d797dd489da0227e1",
+        "87be05594285a8675f0dd8bf10cbc8039a8f39940fb1501f1e32364e2cba763b",
+        "84971d1f112c368741f4b5a7c67a5767ddc3c70c1752e7c30fb7b9fd2e8d39f6"
+      ],
+      "representativeHashesBeforeEn": [
+        "4ff5d5d756b63901ed79481f7347b797f161efd7a0e0c797fcec1496370b5c9d",
+        "9ddec0c44a840a4e02472f60a2513d3cbacdbb7dd94b110da4d29c4fcb167a78",
+        "6d84a19f37a51d236b51e1424e45aa21f03732feb78e8127efecbc02dec201da",
+        "47505e6547af04de8cf1e6a4fe989aca5ad1659ff023ff5fc4559b853c3b6810",
+        "e38b223140803ac08de90b08485e3e4ac65865fe31fbc30819de943144a1b9f3",
+        "63416d75f9205e95f0ebb406069da065a546c6933d7dc2d92410c5bac1cc8681"
+      ],
+      "representativeNamesEn": [
+        "The Rolling Stones",
+        "Led Zeppelin",
+        "Fleetwood Mac",
+        "Queen",
+        "Nirvana",
+        "Kino"
+      ],
+      "publishedContentHashEn": "a2395c0769e40ae44e2ac6a587d3f1cb7123bf251855447ad9d0cca7fcbb69a4",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 2,
+      "sourceTitle": "Chill Zone",
+      "sourceTag": "chillout",
+      "key": "chillout",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "6dd206e7672f5a8fe8bdfe1fc54731af923fdd305a7dd8fba17ce388c019e18b",
+      "contentHashEn": "b648c8e872fde39e83bdfc2125315d73a8d32e697299df317466a2ddbcf9b19c",
+      "paragraphHashesBeforeRu": [
+        "813baf6b3ab69ea7019d386eb048d070c5c9c6a52b7ba43e62c42a4d2c9d0034",
+        "3eede1086e549799c21a9711f0d282999e49f6f01ee34d63c07dc23aa9661eea",
+        "f6b99bffaf5057211e9f12e40f0d9c71bcd13aa330aff8e71f52a1ef0a7c9503",
+        "76c2921a963096c78665c54cfffecaa7b0c3062b121d66ff5e24d6a639a535a2",
+        "8da79ec1dd042cd7d1cb824eeb30794cfffa0fe4f6edfe32558d55ee40dcf796"
+      ],
+      "representativeHashesBeforeRu": [
+        "8d01e1666e8bec7c2bbae4a7070ea22a28eec6b203788abf861c5727a781aab5",
+        "bfce9b53c59d07be77159a92b68e3f4f0c18666a00315989b109d12d378fdb9b",
+        "66eff32c3f0fa22882a916c5449781c015d64a563689d50c01d6da8062bd3661",
+        "65073850ced4d7bc46cce34358f2c6fb3f991e27bc55ffac9b477b8d6f64a94b",
+        "786026a2ea4e3cef56ea9d26ea6fa5d0155bdd243df88409d38460bf5dd91cec",
+        "097a0b9e54537700f805d0d5e7ee17aaa35d9503945a26a99263af37b120477b"
+      ],
+      "representativeNamesRu": [
+        "Air",
+        "Zero 7",
+        "Café del Mar (компиляции, куратор José Padilla)",
+        "Thievery Corporation",
+        "Morcheeba",
+        "Röyksopp"
+      ],
+      "publishedContentHashRu": "8753d49c62de46083e90b48d1b9d07d93f2ae6e4f910939bc121456972a9a157",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "b9c6d31db149cbbd01e186d156fe5eb6001c5a14fadd2672b36daf3429567be0",
+        "b5cfeb6025f2300e71d6b254c49966f02a001502ac75590daf3350806ca8380a",
+        "409063f0fc76005b0a8ce7182fef2940320ebdbc7c718ef0c40d787cf575693f",
+        "e53a645122813da28cb8a70db3498e8d5c4c85d39b06a63f5db8056fd58209a9",
+        "cee650be70d061f6219e21af089759d1658f1ed9a7cb537557abe43125b767bd"
+      ],
+      "representativeHashesBeforeEn": [
+        "afce4943c8180e3a0c8e84346944e69b294296d480a80814b41b9528610f9b50",
+        "ab1acb681338a042f654215d132cdca7bbb0851dbc49c81ed9686c31285f30ac",
+        "4462a98bca2d7cc4b24bc58ff4b3ab7930da7c40fa40d154d9059f160694f3d8",
+        "322001191907561bfbc009211fd997ca5cd44c070bd8998caf743e4d78fc9bea",
+        "6023040b5ce47841f48f69de67cea5083c0e8ba67b9549a1506276de8f53505a",
+        "e68f9972b5558a6c0665625b7f4264d327d2b167df0175a078657991602d8ec5"
+      ],
+      "representativeNamesEn": [
+        "Air",
+        "Zero 7",
+        "Café del Mar (compilations, curated by José Padilla)",
+        "Thievery Corporation",
+        "Morcheeba",
+        "Röyksopp"
+      ],
+      "publishedContentHashEn": "106e17f0de8df857d281e3e1ecd543710b178920c0bfbd11ec0be33badec8363",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 3,
+      "sourceTitle": "Electronic Dreams",
+      "sourceTag": "electronic",
+      "key": "electronic",
+      "existedRu": true,
+      "existedEn": true,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "a1a0d2be8d7cafff9ee270372802338d2b6ecfeb5ef2c72bde0e348e5fff7b7e",
+      "contentHashEn": "ccdad8d99d4c2bcf9ebc6b60ee99e61377856c422b0e4a7c7c16d951aef83621",
+      "paragraphHashesBeforeRu": [
+        "190c753445a815231aa76210605f014db57147a0d9025a7c9fce1d66eb411d69",
+        "8e4bf3a2be6ba3867889be99d6c5880bab7df406ad802d0efc467062c0eccb71",
+        "1b6c6fd9394806086f4bbe77f4356b9c326208e1a058dc4311da4ba1f342b8ad",
+        "3f38c1db85fd90fbd22d4a8792aad4b3bbdcf879edc1dd1733765313e6b0293d",
+        "a753bd6d821020a5eb81abee821edbc139c4c7f18243eb3efdffd25eedfe4c42"
+      ],
+      "representativeHashesBeforeRu": [
+        "07f2bbaa9209f15383b4a753fae2ff287e635140195631bcf348ce129c02c282",
+        "89ce1828b0bbd0412f7fc1daa6a13a66d0b595f5f20f94c1344981a6c0474525",
+        "34701ad5679a87c10660e36324397e88c2555eeba22ade85333c69d84ccf9405",
+        "e219a2ef0cfab2b6458330275a8a46cb340e499b59852f808a2df6fe8ce5e3da",
+        "6df3fb96fc08823c8b1c8afa28df8ebf8a263df51c7d889647d4d80feba7c16d",
+        "ac601d2dd57eaf019335aab814b5d51012a73ce224cfeb4e9caa53092aeb9050"
+      ],
+      "representativeNamesRu": [
+        "Kraftwerk",
+        "Jean-Michel Jarre",
+        "Aphex Twin",
+        "The Chemical Brothers",
+        "Boards of Canada",
+        "Daft Punk"
+      ],
+      "publishedContentHashRu": "8396dcdf0bde8a1ca00b0b38407bed8a20a9ada9d4ac04c977f86013d41b7922",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "76882a90d81b612e7fb4713bd6a7c8c44b6951cd72254092bdd279fc5c38dde2",
+        "90ca84a9723245364aa0edcae11598d1c5dd50486575da8b693a480d5a39583d",
+        "3d58f0839bf7d64d03289ba20c1833c050e6a3ed5429fa86a161abb58a82a21f",
+        "ff33c05304f2de64ad755c64c0ced430d161415dfff0252e9303cf575fcce264",
+        "46cf40c1647f75fe526eb725b64a37aecaa2a9f7ceae78e87356700f071f3641"
+      ],
+      "representativeHashesBeforeEn": [
+        "432d6b561c70c0fb8cfdd8cb906663d5e2b5edad53b7d3dcf31237b83fe9df7b",
+        "c26479b1ec9596cc2852967a20401a43c84ac4348b0bb469c59752a97dc18260",
+        "1ad2339d77d9389a1e25e8826d230056292bb59141d54cb46b7e354fe55af02f",
+        "beb128d98095a287236ac68c4761ff395cc67cdaed69b135d0667e2414000fd3",
+        "6c4889d2f4c4741a322de731f12026935f839a18b4c5a648eb5c42e735c4c447",
+        "148b13e707b54fcf5ce1dfb1ff604d7fe806f03ac8b162be67a5112bd9ff8c87"
+      ],
+      "representativeNamesEn": [
+        "Kraftwerk",
+        "Jean-Michel Jarre",
+        "Aphex Twin",
+        "The Chemical Brothers",
+        "Boards of Canada",
+        "Daft Punk"
+      ],
+      "publishedContentHashEn": "0ba6df19163941a9325e387c68084ec4b33f1695af7cbb41eac2c034957e881d",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 4,
+      "sourceTitle": "Jazz Lounge",
+      "sourceTag": "jazz",
+      "key": "jazz",
+      "existedRu": true,
+      "existedEn": true,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "ebc6735fe6478ed531b6b5050d7dd3b1e04284c58177cc4fee5070481ab06422",
+      "contentHashEn": "db7f0b340d723671c080083f6385953e1cdfa33ac69092fbb57f3ae70f51dd9f",
+      "paragraphHashesBeforeRu": [
+        "17cc45dab049690ca35b104ea020b6e70616b1dcba482c8601d170b7bd60c235",
+        "a1a1ef88bafb545119b1016d92c162496ae6557aa080da19ded0d2bc904c94f0",
+        "a8d4a944fff89f1bdfe52ae0753bb82e9ce279bfdcf3ad8a89ddb8a13ef617b6",
+        "090f3a338c3bd0d2a929e6613bf68d20856b080bc618600a3024986b4b230922",
+        "3f7e8a8dafa89666cde0d0a1a8f08e43df8a5ba5d3afa874c577fd369de17fbc"
+      ],
+      "representativeHashesBeforeRu": [
+        "9e9780e8899be71d3c6c0b8566a3fea858e110343aea2b33823737586453564b",
+        "87c386b06c9597bf22bb9adfe25924729c73e681cb964a0837af26e5593fd218",
+        "cfd9d36d72a6b2893f6da26668a0e5ff040413652846c5fde41f0fe2ab4fea6c",
+        "5035c5f0009feaf957de0e5d02b552c00bb8c2ee836913aaffb545503aa84e7a",
+        "7c45823ca1b908cf61589547c53896faf1d6f43046c801d73190cba0b74175c4",
+        "dbfb8d3d442fc9aa3bcb55f0bb442aa7126ba3247012c2d4df716a5c880cef6c"
+      ],
+      "representativeNamesRu": [
+        "Miles Davis",
+        "John Coltrane",
+        "Ella Fitzgerald",
+        "Bill Evans",
+        "Charles Mingus",
+        "Kamasi Washington"
+      ],
+      "publishedContentHashRu": "591db5d4c5cbae21db1df941fe8cc519c0ccb8ccf6e3ea8ad1bd24468a1b1a45",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "18025ea82b42480e886c2d804e09dd97d3faf727642008d5dc71f67cc7f29858",
+        "209df35021c4dc2e1f876a498c332ab04badce018fc2e968b596693393594d5c",
+        "fe10a250cd0b86f6e951f1c22883274a6284523e9373cd22393ea7a4d2f1aa56",
+        "f5cd768ead2937bfbe51948976c92f2aacdce207d60610b53cd94186adb46e23",
+        "789c2c6d422f966eee3c982b0cea751aa634b811691a8cb315fdf03ce17d5932"
+      ],
+      "representativeHashesBeforeEn": [
+        "36782a2a65f2057f836608d400e445e14422d2012bae5dd1332f8f708ae64098",
+        "984508da5237badc135d47a422e0fcdff008992941acb442d7302f2bcbdb10fc",
+        "4fc152ad5e1b5871e0c31bf52374d821fc9d5d151093708e195a5a832a6eb77d",
+        "202663031e7a182d187fa721c254afe52d90eb8139b9e477b9757b5749df1771",
+        "00b43a8e4164740a05b653404e7be7e25d32a896a5ef1450747643cf361fb90b",
+        "2265dbf3996708d8c11dac482098ded5606293a6048d37a08a0fc675223ba399"
+      ],
+      "representativeNamesEn": [
+        "Miles Davis",
+        "John Coltrane",
+        "Ella Fitzgerald",
+        "Bill Evans",
+        "Charles Mingus",
+        "Kamasi Washington"
+      ],
+      "publishedContentHashEn": "2876f542f92b81afff3b20d499f563b807d3e31e72980e9a7e94aed1b6c5682c",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 5,
+      "sourceTitle": "Neon Synthwave",
+      "sourceTag": "synthwave",
+      "key": "synthwave",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "5e08bd172ada5056fa94f79f4108a1b124c493729c5b5e8ca8800c3c5563f221",
+      "contentHashEn": "164e2e585d0cb6241e829a70f7850ae8d83095f1a9844c344a08cee1f247b7ee",
+      "paragraphHashesBeforeRu": [
+        "2315f16df9778549ec5057ed807e08d03b3a997f745af016f20aaa8668f4cc5e",
+        "dcb7c20d392995b8675661ae31175b107d3e84cfae4b7868de79764198c65ad1",
+        "2261e3f57dc1871486a9298a09fbb24b22a01a439e5de340293ac848ddeebce5",
+        "598a8b0d4726ba946309905716f15c4e397fedd3e5268d5f61f89eb108f21970",
+        "3040925f3c48f89577afe8830d66504f6a67865dc0fe9f245a5a5a6facb61177"
+      ],
+      "representativeHashesBeforeRu": [
+        "b4f9438859fed10c0ee134f3aa71622ab5d30ffd376e5ccede46dbd17b50101c",
+        "d5977a461b281707f31658c12c63920b2efdb37266d075777ba391a6ffe25c41",
+        "ace4dc67008068d085bd1dd9baa7477439a48d82200423f08f9a71b495298d2c",
+        "5b3527eeccc2fe2228ab71b1135a56fdd2a96cf6067a5605645595519af91fc2",
+        "9614628e972a394c5efd1b3e38635edefbc89c35fe2a4544d2c65c19e598ee79",
+        "684eb54fc24290fa15f07ebbbd5baffd54f97937961e32ceaf209020c18fd677"
+      ],
+      "representativeNamesRu": [
+        "Kavinsky",
+        "The Midnight",
+        "Carpenter Brut",
+        "Perturbator",
+        "Timecop1983",
+        "College"
+      ],
+      "publishedContentHashRu": "0fc0eae681dd2d7f72e3a7087bb750182ad1bd4a6a4c763f261b5104d34ffbdc",
+      "expectedNumericTokensRu": [
+        "1980",
+        "2000"
+      ],
+      "paragraphHashesBeforeEn": [
+        "6a1f983f097b76946f891b15ea7b345867131deb6d9edbf8471551bad948d8a6",
+        "8cc6c00f914c7365ef876cca6c4bd9f0e9d321570b711ef021f9e4df841a81c7",
+        "c05157d224a4419bc1b2508b832a5d6bb9172d80770121b4fae9b4f0db10093b",
+        "c28a1ac0002a1c5e3ca2cc035552138a409bd71d51748671391fe8c7b1449700",
+        "021b28f0127bc481a77f5bf81783a141a11f20949accc09e56ee6cd10d0eac5d"
+      ],
+      "representativeHashesBeforeEn": [
+        "296481fedbbd42c023db66802b3894c1dc8d8dee00522f12fe8eb2c2e0f2b60d",
+        "1fd1a20f5e22f522da9ed0bd24f788416e9d64f537b4bd5279ac5b921568f04e",
+        "d9a9207d8a98e7853a470ff2c2e71e7d0c1ea079a31a93b43e0b1f58d2ab9717",
+        "795d51a69fc2bc846d28d8da3147545a88bbcc25a0ccc7c089f4fe23a746bab8",
+        "f35f672006860d4fa6030470c4db7d541212f1d8f6e5020d78b523b2828212b7",
+        "62bf188fb3b12a71a111a4544f4cc52227d4c876818fcd45053027c46cd7cd05"
+      ],
+      "representativeNamesEn": [
+        "Kavinsky",
+        "The Midnight",
+        "Carpenter Brut",
+        "Perturbator",
+        "Timecop1983",
+        "College"
+      ],
+      "publishedContentHashEn": "0960d93aa6ded529a18b467dba322ac27c35b42c2b620295f276dfcadc0dcc9f",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 6,
+      "sourceTitle": "Lo-Fi Beats",
+      "sourceTag": "lofi",
+      "key": "lofi",
+      "existedRu": true,
+      "existedEn": true,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "7c702092d3256eb0a410cad8e2f214d90ea0176047f3e3fe0bcabe3db380e424",
+      "contentHashEn": "1b3fa2a95131ca2ffbc22557f206efcbe1fca2f4c704e3903dac033ccc50ae6f",
+      "paragraphHashesBeforeRu": [
+        "c3d0b2f571e40710803c25955f1456c85c514381b85a1dea9b9fe160572fdfc0",
+        "559ae52147b5dc8c9c06fc0f188dec46d328dd24be5873caa6424a5b33c76be4",
+        "ac46302dea8b85a55253dcff028dc4db7148bb796aaa8cc3bdec91137ea12458",
+        "064212a28bd09421bd76c18e2ecbfcffd10a0bb504ef665c6bf1189401c42e32",
+        "790dbcca5b9459e41e32a0711dc0fdbaeb9e5e6eba5637d194b4dbcd29e5dc17"
+      ],
+      "representativeHashesBeforeRu": [
+        "db1efd4ffd204c49b8e520a1f9835314def9034b45f5536658ea7ada6694f5a2",
+        "f4516f8bb81b141f29eafd8d1176e1a36f0544e5345907d6b94132c99bc4dbdc",
+        "41518f000d9cd98be2146e06c894529c51c434159f53cca663dd7ce5a5b86f7c",
+        "38f8496c0dd27046c7bb589318a5e724fa19ad5b2ac9c3335cc56869ab960b09",
+        "64edb4f7014f083b7c582500da9a55e994f45beb048e7d88db1ef3d1d41e5f6e",
+        "3f6129a7016f732d335dc38d02c9a2593eb8ecee135d063f0346a2427ad7e9fe"
+      ],
+      "representativeNamesRu": [
+        "Nujabes",
+        "J Dilla",
+        "Jinsang",
+        "Kupla",
+        "eevee",
+        "Idealism"
+      ],
+      "publishedContentHashRu": "1f4f46e4f3f0860956907a71ca0e0b0169dc1c97273d8979212a79e16f3dff89",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "f51288c2171fc62dfe930507d0f5516a6ca7dbe43171a711f95221334d760b3a",
+        "6cc2a07ca8d2b9712c886b34a484821714426b67f4250b5735a8fb7668770284",
+        "cad973085867070e9326a48f945f8b66fae1f4232352ab4f59a9aa6fd9e29b54",
+        "eaee8bc30e4d04099a667de18c559edad7fec970bc6ff7a59515ca5d9795d495",
+        "834df1a2a773d01a20cb5a6b237fe7b3892172d0df74adb7a36f5a81283b67f8"
+      ],
+      "representativeHashesBeforeEn": [
+        "0d4b258584470570242ddf1e07493ed1b13c33eeac4d1059b015e90ce4a2ef49",
+        "745cd911ca2b7fa64ccdfef492caf88a7029faccde402b40472e2539e9863c70",
+        "cde6b761b968deecaa6174694c62e78145bface314cfc18b1976ab5850edc18a",
+        "63e31b34b6269dfb9578550212c92dfdb916d8bc8cc375f50a0d74d7f0a8c646",
+        "47afdf9e988c1fa2c691a11f916b21f62737998f7b20989833805e18da88adfe",
+        "d5525657f3ad587d3b93bc53a7de9fce82a2aac4e19a3bfb5061efb6bf9bee57"
+      ],
+      "representativeNamesEn": [
+        "Nujabes",
+        "J Dilla",
+        "Jinsang",
+        "Kupla",
+        "eevee",
+        "Idealism"
+      ],
+      "publishedContentHashEn": "e0019c473ff8cca2a77882526f3626158dd766e87929b4e466e2d4dc494721fa",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 7,
+      "sourceTitle": "Ambient Space",
+      "sourceTag": "ambient",
+      "key": "ambient",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "8d2cb94bc26f534265332a7935136b19f8f75ed7fee4f43932b9d8d0ed036b6e",
+      "contentHashEn": "f769437797d4dd61247f8056e95168a28e11728ac2e68681ce0cf2c1e18f9bf0",
+      "paragraphHashesBeforeRu": [
+        "57264882e8b9b8fb2f16a22e338d5fa0529a255fb0db7ed0d49bb72ac36adf2b",
+        "4e1d798d4d4d770594a3c88f60341b4ec420d750a726553e091a2ad8c77b8bf0",
+        "b4b7d61c94d808d060f94d31b52477474777592f409b07063102ad431e15eb5c",
+        "329d8b943316a63116a6746b5ac253ad992f389f26ff2584ed117fb68ce04c4a",
+        "ee75d1ea8d1cbb677e0299b5103a13552b85661e4d932d86f1a20af071da8e45"
+      ],
+      "representativeHashesBeforeRu": [
+        "0c5b0cfb77969f5c0d70cdcbb4c9ee4efd30cfd89f586294a5a0ff58671f8f9e",
+        "ebf5d7b8e492f763aca788849e49dacf03bdce6cbfcda572e3eae01f340c1d84",
+        "4e7a8ee2eae14fe87c71473c6eee1f3b8236e2a064427c8b6ba8c4a8d94d5895",
+        "6324233d23c88ebbd15e514863ca63e3ec821626cbb28f3e75aaee74291c2238",
+        "53a7739fbdaf843a841c0d971a7f740ae18031d9686518f87452e88249933734",
+        "94d02ef74ac835f3093e81f27de1d6291ec37ef27bdf3489e19406d90029a8cc"
+      ],
+      "representativeNamesRu": [
+        "Brian Eno",
+        "Stars of the Lid",
+        "Steve Roach",
+        "Biosphere",
+        "Tim Hecker",
+        "Carbon Based Lifeforms"
+      ],
+      "publishedContentHashRu": "22e79c5949174b5dca3717b6cc1bcc08e7abac4348550dea5fc83ce07951c80f",
+      "expectedNumericTokensRu": [
+        "1970"
+      ],
+      "paragraphHashesBeforeEn": [
+        "5ead94f888d7092ded9105d7535012e4b7aaf77ce5e2b7a95c3a845c74d9524f",
+        "5e43bb86c842945cf929e6b2c6f876b3745ff229dd00edc9694c5cc6abf63b18",
+        "c3729270e90d0a18d6c95c286c2c951d57bc8a5820bd4c4ce8cfbe1a7acdef71",
+        "ed821b0e295d33763dbf53d3c76745db08f94f7763e429ecda1a6d67aecb8659",
+        "380c3ae8a8173275f93df12bc0404a13a3faee93ea907b93500eb7a4348f9fff"
+      ],
+      "representativeHashesBeforeEn": [
+        "94b87880a011326ab8cad63b60538cbd402efcc3184998070a1e1349c106ede6",
+        "eedd418a9773a2ef907accc4d4920795cda0c86079db5cc9d1d0e4b6850afc22",
+        "6492e07d162db59f4ef7408eb9d0f7e3b21230adc99289c4daf55ab663680c6b",
+        "cef52b9af2712185b623992e64b8d6108bae606e951ab114b73891807cc2d85b",
+        "87c4568ffdababf00ebfc30b67e9fcf756137438ad249c96b76472102a533799",
+        "788ea780e6124c113858e95de6d6526a5930551ba0fea807b319528d767b313a"
+      ],
+      "representativeNamesEn": [
+        "Brian Eno",
+        "Stars of the Lid",
+        "Steve Roach",
+        "Biosphere",
+        "Tim Hecker",
+        "Carbon Based Lifeforms"
+      ],
+      "publishedContentHashEn": "2c052c7ecf106800f6e8402890041ec20f020e7c0a5d59df81c45c9374ecb4cb",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 8,
+      "sourceTitle": "Deep House",
+      "sourceTag": "house",
+      "key": "house",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "135e2be558a68f8c65cdc906824c82eacd7d212bad8bd558c903b21a766f1692",
+      "contentHashEn": "6114c2cde9f226089570d2d9cc07113745cf6b7267153e14bd367ec6f337a18e",
+      "paragraphHashesBeforeRu": [
+        "e81bfe65c613baf96b247ea30fb7dd9fa2c4eb54067d902947fd0f4afec265e5",
+        "fec77ab30bf776a6c71c8f09728103c1a9ba3fe2c7ab27bd106b1e7bdcfd1606",
+        "0c4384127cd457540f29a1706a38802efc38b553756602047348208d0b88ff04",
+        "c592ecd56f007621dcff9ef5a01be73c214557c285b940d036b2968e5d2945ae",
+        "f1a1dba58b5a9b77bbaf2fc98a220588d35109c5d5ebc0c6e98eddcd708309e6"
+      ],
+      "representativeHashesBeforeRu": [
+        "cc67304946f3ad58cc353936acb48c07d0be9c275e4fb356fd5d6c300e9be1d6",
+        "a60cf850b060c4a61e317d9d53dad1aafc5d1e2a2ec06e27b7dd0fbf66122c41",
+        "403b23a7000fe90e0bf927c6c4cdf1f8c9884d65f4c10f04614ebbe15585ad5b",
+        "4a8cabb688d886e81964d0b2aa038168a88e52a8f93f9cfae100e66bde66a324",
+        "0b84b41b51d15af32c8ef984b85e44e2bacb27fc8d66f5a2a983251edbbcd75f",
+        "67cf31851f35957ab3d10107cd3c7a54c7f14321b449a81a2792bc8f9f6dd34d"
+      ],
+      "representativeNamesRu": [
+        "Frankie Knuckles",
+        "Marshall Jefferson",
+        "Masters At Work",
+        "Armand Van Helden",
+        "Disclosure",
+        "Honey Dijon"
+      ],
+      "publishedContentHashRu": "6429ce866123dc85a915a87a7d0d3a4137a0d7ae0470741820fd2a35792ec81b",
+      "expectedNumericTokensRu": [
+        "1980"
+      ],
+      "paragraphHashesBeforeEn": [
+        "b4376c50f9d7d60a125cce4b2b91c5478b8e640ba4255b0e3708fc0f6e42c2f2",
+        "6bf32ee36193264f737b55b5baf1993366b7599c0c21d20478a08deb6c1f5daa",
+        "2167a67a95fa0c585ef27e427ad40a14c02b48c25cc69251e78023f6f5705566",
+        "30941d140d55dff4fac557af5e0ee245652a2f13b9dac417c58927088ebc4bc3",
+        "a314ff7118ee5739447a77aa582a8e943034339b0bf77eb0b14545efff0cd9c0"
+      ],
+      "representativeHashesBeforeEn": [
+        "5ff9ffbb7fe0a44ae0f59d864860ce05116df772dfdc40d61956cda0070a9ad7",
+        "da1b3631d1e0d31123e29ffc830771e931d7ea469b9aef8546f0c9bb20e09ffe",
+        "05342dbe49a70977b87be8cd989a3a07f54a41fc18decd73714f0fa3d686105c",
+        "265ee2113283e2f0c552b4959953675484a9f1d7db6bc22c2105982b0c312e3d",
+        "ab76b2b8cd9af153953f8292238030ca539fab534095159c76ea0528d059f829",
+        "9b8c96274d47793bc8376e50c5662f4e221b70ea3e4fb268385d33c9b5207ea6"
+      ],
+      "representativeNamesEn": [
+        "Frankie Knuckles",
+        "Marshall Jefferson",
+        "Masters At Work",
+        "Armand Van Helden",
+        "Disclosure",
+        "Honey Dijon"
+      ],
+      "publishedContentHashEn": "c8f638b5428d1716fa79f8a899e9d852e01e9a3b1c222488f3747724ddf19c34",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 9,
+      "sourceTitle": "Techno Pulse",
+      "sourceTag": "techno",
+      "key": "techno",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "bee9a97539d96323159f6c743ce37bd95dcb25e36a96a1ef40050c3bbaed3c80",
+      "contentHashEn": "baf553116b8363b15c2fb20c269f3979b7849c4dedb6de886b2dea8bab9239bc",
+      "paragraphHashesBeforeRu": [
+        "237a9b556c02b22f610f259d60bef0e05258da702c753d3eab27e1bcc053ec6b",
+        "a183e13e09cd4e7729f87a5631b5b6862d936522f3f7634581c3ea7045715077",
+        "419ec2388b115689b57def76d15ef2942cbbfc03c0318ce8470fac30f7a4ea9d",
+        "b26b7af645666ee17469df8f8558918a76de763b0168f23ef5350a82dda91bb6",
+        "2062ae129a5d7915a98e3fec2dbc62f8bce347cc64f677e00783ef4f9c8c08f6"
+      ],
+      "representativeHashesBeforeRu": [
+        "68269c716731f5582f5eb5c026d22591ef9ff2e791ecc8df01ca34241c6b30e8",
+        "2bd231d9de0533d2c16a211c9a0ae40d5a28a8ffaa2554a7c21cc6da62939bfd",
+        "bb20601c8cf373a913a20b6f26cd4acc20b45002961cf1699f0d8b8cb474b919",
+        "f6c6be57eaa534aa62ae383a11f94563c47d20329259a2d385656e1753eececd",
+        "4709f0d7bd22677ae13406fa4285777d91f0312d6ab58d8d26a7d97fdef94963",
+        "2a963f80987025ee3e856008901398ce7f5fc87373bbb098cc20bf4a4934be84"
+      ],
+      "representativeNamesRu": [
+        "Juan Atkins",
+        "Derrick May",
+        "Jeff Mills",
+        "Richie Hawtin (Plastikman)",
+        "Carl Cox",
+        "Charlotte de Witte"
+      ],
+      "publishedContentHashRu": "3216843e4ffe67fea7c3044351d63c788f727f2a2a3a5334b69b7cd51984e4cf",
+      "expectedNumericTokensRu": [
+        "1980"
+      ],
+      "paragraphHashesBeforeEn": [
+        "01461bf9a95eedde6f20f0d5eb175dec23d1655457f2887d0716e2b040d8bfa6",
+        "e3f8660f460a03479cde526364d6db5d76bd180325b50228a79e37398ad93279",
+        "26f65d5eb4826ff1ff8f8a249e305eddd0c2090c63b439787781cea5f07a7f17",
+        "1c3795a183615628822d47b0eb6b1f7c51127af04239ade879ed62bf0ebced32",
+        "50c0cedc5c3854ee3c03d358268b2b19f4f13390bf3371fd6c1de1e683463321"
+      ],
+      "representativeHashesBeforeEn": [
+        "7bfa3e3f9bb428f502813d678bcd30d1e0a77b91930204521c479fddeebd53c8",
+        "16699abe6f3ae686dbae2e016b16b49d5b00a0c66acd7b70dc50e21f1204c48a",
+        "9eb7b7e2a9c5fe0a9b389fcf3770868c41d47f7aa10dd0e56d44111167c0902b",
+        "3258709de5ca7d00d3e4162d5c9559638691c0b36fd9a8526af48827ed218914",
+        "6d4dbadd6179ae1264ea7de64b3bc5931df0fbc27dda52a22ff96507db7675c8",
+        "1e9eb18c8f148a029e1ce14514f2c06abcd2fbf9514737a8bc47ee85d37cba8a"
+      ],
+      "representativeNamesEn": [
+        "Juan Atkins",
+        "Derrick May",
+        "Jeff Mills",
+        "Richie Hawtin (Plastikman)",
+        "Carl Cox",
+        "Charlotte de Witte"
+      ],
+      "publishedContentHashEn": "963e96d5b6349a2ec4fe8eabdacb4a723ae0763ae1e950e4ead229621a0af321",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 10,
+      "sourceTitle": "Pop Hits",
+      "sourceTag": "pop",
+      "key": "pop",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "167d303f1e261dae72f93368dd41be6567c4caf0ce54e60cb205f1e43dde077a",
+      "contentHashEn": "a020bfba55654299b7038803bba915ce591db1df410b41296499d87e40fa4e44",
+      "paragraphHashesBeforeRu": [
+        "9a8531fe9e9b9cae520b6de7dc88ed313af0353e12855631d0c78d5f040f0cbd",
+        "a4336f4a9417daa6664215add2274c93a4059f5c52accaf09dcc69b5fefb0fb5",
+        "1f4f9ef2e04259a3abfbc928fc30809ea633233c6c3613645898102969e2818a",
+        "5a275d2b4fb965234f3adf65910649a8b12aadfa04ce7e80a7d135357d9342be",
+        "4960303a7eff2ea0bf4d3d413be3f34355528199850f005394ca13d93fa37634"
+      ],
+      "representativeHashesBeforeRu": [
+        "76e596a031d9bd02a58535b74352b25352c405e0564665c02624995d6f3fb984",
+        "87f913990ad320745ce48d2f73bbd064e219bd93a0d3db4c7802ee688ffc489a",
+        "99d68cf10b70bd62d3bff2a5c3a5947eae2a84647a8972b1fde1ff2988438964",
+        "28584f43978e6fa45c781401b88dfa5e71650dad8c767a3108cbe2d69125ae26",
+        "7cf1700c53ee9abba1df88ca57d928880c7ca05b56341159a2271f005bc1afc5",
+        "fda8e7449fc2426ed24f599099634431f80ef961d044bdfb0f6df779648f5b12"
+      ],
+      "representativeNamesRu": [
+        "Michael Jackson",
+        "Madonna",
+        "Robyn",
+        "Taylor Swift",
+        "Dua Lipa",
+        "The Weeknd"
+      ],
+      "publishedContentHashRu": "9689437a7b13d0dc82a8bd8ae9f4692a529d086f6e814e2c886d7605b4f4d225",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "8af3fc8a251803149d1e5d8a49d5d852ee7fb09587d176e2a736a8c0e5b0e758",
+        "6998bc9f2794aa68100aa1b54324fa412f78ff53fc44b19fa2d29a93c8b9b9d4",
+        "c026487a29b76e8952c3b7b0127d3cce16e7aa3d874806e40c53ade5d4f68992",
+        "34db36e0e91b0badf2d85fb139aee00494e229ff66d6c76d4bcf3b98dcc64544",
+        "cb765aa7e02692383f25229978ebf7b74552306c29c2ff6f9f4df6db920c4594"
+      ],
+      "representativeHashesBeforeEn": [
+        "13ad7f6aa6e6add2dbbd9f4fd48c39a7a7a9eef73e9152ff8c5af47ee00851bb",
+        "7c6abd00752f42c576ac25ca2a726fb4e4f899ecc864a63af837738a1766d1e0",
+        "a2f09d6fbee0b784bb4140ae121ead7ad4c0ebe3ae1b3a8f6adc87815db782cd",
+        "690d518663d6fd319578e15268e4f9ecc09d30301cb0a160bf122504d84bc6f7",
+        "e11c57608c44e6fa11e75eeff4542bf08cbce7f99acc460c69305dae791a8685",
+        "f2d7f8be1c005800e12a58e87c12f64c44cab6f6ec14f2bdafaa6eb111435521"
+      ],
+      "representativeNamesEn": [
+        "Michael Jackson",
+        "Madonna",
+        "Robyn",
+        "Taylor Swift",
+        "Dua Lipa",
+        "The Weeknd"
+      ],
+      "publishedContentHashEn": "6cedd28be7a46e4baf32b89131ed4e3726d82abc0ac812af17c3b15dcad19a18",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 11,
+      "sourceTitle": "Classic Symphony",
+      "sourceTag": "classical",
+      "key": "classical",
+      "existedRu": true,
+      "existedEn": true,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 7,
+      "representativesEn": 7,
+      "contentHashRu": "491b8c5ed3020fd6196ee5b626e0ac8788e1a6c3fe6698aae8f734bd8626e068",
+      "contentHashEn": "c66b77f5b5195e22e469f48cd30aecffa63852607b6fe27a0f13ce539bf6fe56",
+      "paragraphHashesBeforeRu": [
+        "4ff45a64c6bc2007edfe434a430e540df0811f978d6bf874a872dbb63711d4c1",
+        "9b3a956fa81cca3d0cb6d6551ac1200d0edbf117b0cd4b8d8fcdffd9f6ad1406",
+        "ed8fb69fdcc5cbf846ccac91bfcea2316625fdd09f48a61c1667cb32e69ecef4",
+        "fec8614a1451692a596319f6b7bcfb37c0364421eced05ae48fa5a6e950da21d",
+        "3819e4056d332b0f4033cc20ad4c6dabcf9846446fd6d98eaacaf6ef796e9a95"
+      ],
+      "representativeHashesBeforeRu": [
+        "e50e2de9fb048ce0d1222cb0ab315aa0b2b694d0bf07950da6573b10bf9b5246",
+        "7d7e87713cda14244bac729ae0aa910d836ec454e55703e6b5e6de6f5726b4b2",
+        "722f0912d7e1991bda7d699a1798952f590c6bc3444ec74a7c29b8938c46c410",
+        "eb6e9398ac3b51b171d7b35be75658528e9ecd75ec78be46831c4e488dca2693",
+        "2cba192bf4e1fb60807bc67bd4bbd6b666334d5ae8d4ef033ae98700a42d1e9b",
+        "caa54fe698a8cc9b7fa700975e79d3cc22866d84ad09bfdddb715f074df339e0",
+        "f237dbc6ece71a33015d727d8204eba08bde7818ce02e54d2de8fd4fc68cb3c8"
+      ],
+      "representativeNamesRu": [
+        "Johann Sebastian Bach",
+        "Wolfgang Amadeus Mozart",
+        "Ludwig van Beethoven",
+        "Пётр Ильич Чайковский",
+        "Claudio Abbado",
+        "Martha Argerich",
+        "Emerson String Quartet"
+      ],
+      "publishedContentHashRu": "bedebd620a7c8a23094728810be7a24ce9c5ce642980352237aa28bc3ed983f1",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "05e2285a84e3add4b5833165f715809c2e26238646b118c21de9ebdb67b68faa",
+        "0a51d8c3c400c4cd6e2cd08f4511e2ca63384f2a196733ebb3c24803b5bec8b7",
+        "aaf88404fda6a1dece7a3c3216ca492b8c6be7c4969be7986f2bf58b1eb34390",
+        "cb156e144eaa2efc0d3d30c3b26059e5b0db92953d32414aa44bef0839b5e196",
+        "83f86fba6050c28a3c10adecaa8837623827527a85232a4d3cce33d9fbc602ee"
+      ],
+      "representativeHashesBeforeEn": [
+        "09640ff335156934336f47d7f947791707a25bc3bd1f67a229db9761541a8945",
+        "37f355af351c9cf2ab0bafa43acafd085b6d004fc70ee0fc3418af2b5691430e",
+        "6a24ea09d19910eb816e51bff9015a8e9afb3c8ce5274247cbb4d25a19ed7ef2",
+        "33e60fbb78d94fb65c951b11152504d53b6d4fc0d6375136425213ca9f404461",
+        "e3c408f6ecbee7476e3e1a30fff79ecc1694f29e4237b9b37c3b0e846d7b8fd3",
+        "87d645db063e9cb52183bca978ae54216986fc3b35baddd538c95750755ab1a4",
+        "b7ccdfecadae16ad0c4ea2aba89ccf21c97350d4242ecc0de90e2c0240130ab7"
+      ],
+      "representativeNamesEn": [
+        "Johann Sebastian Bach",
+        "Wolfgang Amadeus Mozart",
+        "Ludwig van Beethoven",
+        "Pyotr Ilyich Tchaikovsky",
+        "Claudio Abbado",
+        "Martha Argerich",
+        "Emerson String Quartet"
+      ],
+      "publishedContentHashEn": "3d67fa92ab97a59c589f3866d9987907fa3a63bd6459e6c3837dec3629605a2b",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 12,
+      "sourceTitle": "Midnight Blues",
+      "sourceTag": "blues",
+      "key": "blues",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "35d3e6d82115e4a299e9ef16004f8a4d8351ced4949263aeb9977cd0cb82c38e",
+      "contentHashEn": "f14c72bc3646d653978498c19f8b79eb4349fb1e09c8ed99bf6b580c4b7606d0",
+      "paragraphHashesBeforeRu": [
+        "130e60140cf67cfb8676c75403b40b9c8f85320c46fb53dfc4d5d16274294d16",
+        "93ca2d98f969dbabe4a7030936313f3c1ddcf31f929f0217f78449ed9acf3119",
+        "5872db7345b8c934279ecd24cf0aeece1a7da05e8da5bde95ad5cc30e1afeb2d",
+        "07e4643878dd2759c86e2559e520ec661e13d3a4d29cbed250b07b5f3a34a923",
+        "545ff2c6c4757727a49811cd320575a319f6817ecbb4e19c400cb4831969136b"
+      ],
+      "representativeHashesBeforeRu": [
+        "119b7740a872a75079d96359925bb2365033f4c5cbe46666399c1a216fce8b98",
+        "654470b7275bafaca277f1e8c5a9b70c3b193f408f2b4ba0846914faab81f511",
+        "eda58a835be14dfdf902638cebcc9f18bc393347738e7759411afa20d0a056ee",
+        "24bc2d070a82c676933e0d60c66e8d213b2fd3a9317e00fba79b166c4a864b14",
+        "a371e1a5bc9a751064b14a28825d33feb353450e4d3c90b86834297bf9e44f4b",
+        "08cb72a5f4445838178cce9eebf190768896d1d9c31c18611afc452bd81ed7e9"
+      ],
+      "representativeNamesRu": [
+        "Robert Johnson",
+        "Muddy Waters",
+        "B.B. King",
+        "Etta James",
+        "Stevie Ray Vaughan",
+        "Bonnie Raitt"
+      ],
+      "publishedContentHashRu": "8b035e7bad55b7bd7fcebc749f15af52621ffc59f9fef7fd37963e2e306783a4",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "5ca9e2e7c242327165158597a63fbd4f1da151aab4504e6702a8ba3764e83d2b",
+        "1d9635455c78ded0e8aad2ca16df6281dbfd62eba42d3ebc650b9e6264b0fcb7",
+        "de65031a7db84409f8fc2b75f95d0ca9e0ff8a78d19c643e6a81228b24dd2a4f",
+        "2bc8581e8cb5c94f56f55162d323f815f3bf6b827fa5d5683f8d08188448fcfc",
+        "bd0ed902a85c486c1aa9b86a5fa77d33c57be69be6c93ee451e9e77fccdeb1a6"
+      ],
+      "representativeHashesBeforeEn": [
+        "9fda955f4707fe80757b3c37b718923e0006d99077082d9eddd99659a96c676b",
+        "94fb29b2acec9b0a813c7afee63e886083c5ac98eaf7b036669bee25dba2ede5",
+        "29a799a816a54b668ec70b7cc809c0d0cb079db1f4a57de87dab6a8b14b1e07f",
+        "7cdf18790fd52c8bfddcdcfbeebb2eff7848e59344975abd8cb3079e14a8ffac",
+        "9fdaea9eac5edfa27c09d7319350d14957126a8d8314a2489f155e5490033c3e",
+        "5a6ee931ceb3b607f95a8bd19165276a42314b8583c3953599000c586862a53b"
+      ],
+      "representativeNamesEn": [
+        "Robert Johnson",
+        "Muddy Waters",
+        "B.B. King",
+        "Etta James",
+        "Stevie Ray Vaughan",
+        "Bonnie Raitt"
+      ],
+      "publishedContentHashEn": "952db745cd26a3bc0849d161eb98997e78b284faef11ddf1b4b85a07ea7b835a",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 13,
+      "sourceTitle": "Funk & Groove",
+      "sourceTag": "funk",
+      "key": "funk",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "54c2e0e0bcac2e5144d01568d02a8a4d0d03aa9ed66d5ee777d11ab2808f73bb",
+      "contentHashEn": "d1cb4abe9fcd8f571981db46942cd43e6a084185b30764c3f71dd6f6e17a2d3c",
+      "paragraphHashesBeforeRu": [
+        "d42a2762ff56937acbfed272e0b336b24d13a241ec18116435e88e25e0e0afbd",
+        "2b951c80aaa53a0fb7a602b6ce1f3cc00e530a325a7e73b67e17a86c1176ab9f",
+        "47fe26fc25a2149be6a76e2741e26ef7ca54fa3cd3c4aa555b569a817d35accd",
+        "a134742862d05b68abf4e8509f16f4ce4f75ee71b6b74754c1b1609e30c8c7b5",
+        "d70d3a4a01b70c8f482631431a03a37341ae79eaa4c6241e6d12c31a354f21f8"
+      ],
+      "representativeHashesBeforeRu": [
+        "bd17ff59cf582b0423a28667d4e2fea8109f1323d260a81447c1410b064bf8ce",
+        "7e845edce5d1027e304775cdb5c465f6a71c16c7be843e4600cdf6b853c205d5",
+        "7d2a6ce3f0ed6dbc483f1246fc710bd4b20dda5239b99e7668edf07581123381",
+        "6ae851d76236e8f783d98f702b99cb2ba5e73042a4f8ffeec659530ee11f0729",
+        "2507a9f55a872b3588eb52ba18624c7b2761d5a6848c2462de8f82532bbc70e7",
+        "e4115338fc62988d71202f41afd1bf4e8e1d02a8abc70fbfb6de6d29a4463e91"
+      ],
+      "representativeNamesRu": [
+        "James Brown",
+        "Sly and the Family Stone",
+        "Parliament-Funkadelic",
+        "Earth, Wind & Fire",
+        "Prince",
+        "Vulfpeck"
+      ],
+      "publishedContentHashRu": "8a2f0f70838071cfee0a8e556780b8a7c49285415fa6fe9b81811f65967c269f",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "189c0a61b2449ae31090083badb1d92fa79cfd581dd98d76f2520c4b8b8f0912",
+        "2025fe3c9fc465fe7db0f4433d1d6cc1598b95a397b6bc2ee4b09ca32498074b",
+        "308d788ab92e7ad340bd544a843f3a9501e84a717078b99ffaebe779af2a3641",
+        "38cd947da1d71ad86bc3dc6d229436e3113c9130f548ddcf22151d761483e165",
+        "a098bca061cf07c79f4f6cf56e4af122707e134439e73902d7399e51bf01b4ab"
+      ],
+      "representativeHashesBeforeEn": [
+        "37682d3f2bd32808711d622f1c93cabc9cbfb294e9f88869d06f932b9e045c8d",
+        "fb926f713da7e3f6a765887b2323d7c833e4b193f083ba4201bffbef3510758d",
+        "d494564879487c45224d3420dd0a10c15ca0f9f40be1c0b60071715d1535b7a8",
+        "8af237a28cd087c60aad8550d685280e6664c1fb7119d7875c9809611123cd32",
+        "b91431885716b29d6fa404b8ace5af381a941e603d72c909c9e52ba41246dc5c",
+        "e574506c71034dfcbda200ea695b42f5cd0acdc36691b1ec7afa4d2b0d15ef67"
+      ],
+      "representativeNamesEn": [
+        "James Brown",
+        "Sly and the Family Stone",
+        "Parliament-Funkadelic",
+        "Earth, Wind & Fire",
+        "Prince",
+        "Vulfpeck"
+      ],
+      "publishedContentHashEn": "8d3d21a0e48ef9ee171f46c603bdf796805d0f4c2f413d9ed64e7658de624cbf",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 14,
+      "sourceTitle": "Reggae Sun",
+      "sourceTag": "reggae",
+      "key": "reggae",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "e1a8853feca46af71552b9536a37272996ab77dfdd6e8246ccdd922455121116",
+      "contentHashEn": "0802bc1355795b2f1d85e74be83c4ee80ea1a07962fef88aaeb8c3a8244c8836",
+      "paragraphHashesBeforeRu": [
+        "a69e2da1a1c2e3e106751671a87f8031b025a63c17e7379a52a1331a609b40ce",
+        "eda51fe50bea5ca50751abeecc7c6b2848807fcf01fb4ef5547db727b6d9b564",
+        "5b54f5bc46ad90643c4e54e3b5c51736328ba5ea2b69c7b1f26e44acb9e14dd7",
+        "4efe7bdc9e00d86fcf08e43179f0a02ed09acc1cdd94c9602566219afa3ba560",
+        "d3d9d21a608216c6a79c1d193efa8ce6ad3457de2e44e20cc759d4ab797de709"
+      ],
+      "representativeHashesBeforeRu": [
+        "be566c2115cfe9b758d4c78025543e459fa51ae968e536610f05963658a3e957",
+        "af1dd4c3ac32b594829353e4d9547a06b9446c23d53856485b2bac18b5dfae7b",
+        "eb2f22f3c2f1fc9f9d4aeefcf442edcfe231be0cc457921c7da2069fecfa20ae",
+        "9ec72434b6aeae9ebaa5fca2d7228613e0711896aaba78cc3aa4a7dd8c6343f0",
+        "8f07fea178f4abdbf95f361c2af89049e0ef0febcca69134852bbc54c39e8926",
+        "8dcdceb9f884011d1952852fe775535fef68d49c31d8a2e57c301c9f1d04942b"
+      ],
+      "representativeNamesRu": [
+        "Bob Marley & The Wailers",
+        "Peter Tosh",
+        "Burning Spear",
+        "Lee «Scratch» Perry",
+        "King Tubby",
+        "Chronixx"
+      ],
+      "publishedContentHashRu": "d47881736e1b8297e2b1c2fc4f99958f096ea76e0044c159209de95e5ddadba0",
+      "expectedNumericTokensRu": [
+        "1960"
+      ],
+      "paragraphHashesBeforeEn": [
+        "08b2df742d3f55ee3177c4d9a7cbc674d0db0d8cc80acd4ee39c865504b38bb3",
+        "c0270af6ff147310d34720a1b446ddb4824ca50238c56549d6699896d0aca613",
+        "ba983ed4ff6d78f9021ed5be45a0b79f3a29dd2a2d80741be44d351312a62722",
+        "ca7e9dbed53cb5769fe3db14226feeab18603aabc5956bd64f25ee27d9e01ac0",
+        "2a54966acf24a45a6facd9c1bfa58e7dcd2ef818add2303b1d36013e2e349b57"
+      ],
+      "representativeHashesBeforeEn": [
+        "ad0b4edc3415094a2f3745ff04c68530473d984e75e7231a1e0538aa216f9720",
+        "27f9794b9151e2e1dea66afca28ca63d4406e55f42a3586b7365e693aba1f5de",
+        "d6f3366f6dd1a6e4f6a51f958b51a7781296730e8f8c23ee344bfb262bf779c0",
+        "cc8512973ec14bc12ec128b3f36f13c7d054161751d5e605a912297b3e74e7b5",
+        "01361b7b49ddce34d0ef915958f362f5c7a3fb87bdd21e0b9728c37b789a4c01",
+        "8ebb85fcfec810de323fb6a16f3e208c328ad0e754c44b89a113c909b2e8154f"
+      ],
+      "representativeNamesEn": [
+        "Bob Marley & The Wailers",
+        "Peter Tosh",
+        "Burning Spear",
+        "Lee «Scratch» Perry",
+        "King Tubby",
+        "Chronixx"
+      ],
+      "publishedContentHashEn": "2b383f674c5317bf2cbb62d7037f2c6cb8d2d555dc8105306e351bd5e6c81514",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 15,
+      "sourceTitle": "Hip-Hop Flow",
+      "sourceTag": "hip hop",
+      "key": "hip-hop",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "7ece3e34931547d867db05109e3213e212eadcb163599e45474c46d6bc454ece",
+      "contentHashEn": "6cf5cac1cd2e853d38c66b673d6d7f3560d2900215c9aa920ca184d809fa0264",
+      "paragraphHashesBeforeRu": [
+        "b2926cce3a807eb669409c780a01aeb507bac961ec2f31947fdd32ea1e03d8aa",
+        "bdf03b53219b7260d3dca09b68a455da8d233f1169dad2950f880b4f12063815",
+        "d3efd419a20ecf6cd6da85881850faa1a6d484af7302b8c6117257d1f209929c",
+        "f75db305a58442ff281d2f3976af44082bfea9123bd9d69e89a69fd38348ee9b",
+        "448f173bec48a140d9440519e93f98e13fdaefac0b1aad80bc2ff26cc1dd119e"
+      ],
+      "representativeHashesBeforeRu": [
+        "26bc2c791e0992ec0ac91702884a79fd5af87582620970f8d7f291e9a7bf2894",
+        "a6f85336d68b879091c736d216aab57408b6b94fea6917fb97407fd8577b8b79",
+        "a6e639c7fd4090a061954239029ee7d5e627a18d5e9423f95c65460efb3b2770",
+        "ef527215a0382c65ee748345a356ca89b6737bd34efe300bff8c38babaea7431",
+        "cc7370190f044a15585f12acb8046513d292fa46ab0143819b8a09e52baec91f",
+        "40753353d29b8c800d2f6cb0a38e9ae02c9eee054d3fbbeaeafcff7fcc18e786"
+      ],
+      "representativeNamesRu": [
+        "Grandmaster Flash",
+        "Nas",
+        "Wu-Tang Clan",
+        "OutKast",
+        "Kendrick Lamar",
+        "J Dilla"
+      ],
+      "publishedContentHashRu": "e507cf44b008da26a0b7e9e39ee5b5a8a94bbc79763a174c2dbbb2a270a630e8",
+      "expectedNumericTokensRu": [
+        "808"
+      ],
+      "paragraphHashesBeforeEn": [
+        "90e3d4d1d982d80450746519b0c3881c1389fa6cf59afa29465f6394b6405b99",
+        "8746964d1e87f151e1bcdcefe03b10d19641f00d650d834b851106723bf51bf2",
+        "bc08122a941ca4dfd03031d631b66e602282247bf771c6b24a6803c70249fc3c",
+        "4ac92026402b070c83a6597f929a0fdee42fe0368ba044bbdab148cc61b152c1",
+        "aca60d4b3ebd27d3b850a0066eb0094a7b967b0fd9d37bab7e88e7ab36766d30"
+      ],
+      "representativeHashesBeforeEn": [
+        "831a3afb4fbd650d05102c2d3428c460a4e206938622cde99522ac864111a784",
+        "16c54a335e57b8a7cfc7058384df4b517760e85845c382f5eec406efa683cdfe",
+        "a2b35c6f91579be1f230e43c3a43a1684af720ca8bb0faa1630a30385227b9b3",
+        "3e990679feaba3e23bfd7c700ace00800fb7ce3c872f4d72e3624044a7b8d5a4",
+        "a29a76211b3f1bf4875e8441e543a20fbff9dd7860fcb31184252d06ad412e13",
+        "b165e2c9438671958a73c58aa705740c400265f71787c30158732f12c8410c8f"
+      ],
+      "representativeNamesEn": [
+        "Grandmaster Flash",
+        "Nas",
+        "Wu-Tang Clan",
+        "OutKast",
+        "Kendrick Lamar",
+        "J Dilla"
+      ],
+      "publishedContentHashEn": "e3e82521d01ac1135404185d900ac5c301c193696aa1a096acbd38d1a655d026",
+      "expectedNumericTokensEn": [
+        "808"
+      ]
+    },
+    {
+      "number": 16,
+      "sourceTitle": "Indie Waves",
+      "sourceTag": "indie",
+      "key": "indie",
+      "existedRu": true,
+      "existedEn": true,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "b5060913892f1a76471ae4ec9781fbaeaa62909c99b248bc040444a40fa25074",
+      "contentHashEn": "d6cee12f9879909b5f6a904e2b0b125381f593cea3d7663cd8b771343f34bb7e",
+      "paragraphHashesBeforeRu": [
+        "69a396c2f5fa0677f3a52c7619daff075e7054436ebb9673882e531a547ecc16",
+        "6f51fa991042bedcb049a9af43b49fa39372c56871284e039232cd32b773b706",
+        "d5feb920cb5a617781adb77ec3a8d555a67a58be0fc8f837cd8f631029c6dc0d",
+        "e47c879ae15dda4c53f94918a3f5d2818cb49bfb03ca5ce68a028b13ecc83578",
+        "1cb202b2315e7f8582829d1c420cfad5fe435312a7610efa644a6ba2e85aeeac"
+      ],
+      "representativeHashesBeforeRu": [
+        "0596d400d0cdc7c734376672b82c7a12903eb591323ada8174048a913c05c481",
+        "89776a39f5e7f3812beba9336ead148f8d06ef376fab680108e815ee565c3455",
+        "04f08c171100ba8ddf55d7051c6b730d0c434593719b0b7bd25944beb3224d8b",
+        "20f89a81439166960fdeca0aa68a2bd036b54553e85249918b2cb6fbe69a2934",
+        "f695dc8ba9c2c80d128b47f20f6f618c85abfc2da186a3169a26cb2db8627afa",
+        "114369ce73ee1f84a54cde447da7162fe549cac612e5e040f9fe6d1ecfe3fa12"
+      ],
+      "representativeNamesRu": [
+        "The Smiths",
+        "Pixies",
+        "Radiohead",
+        "The Strokes",
+        "Arctic Monkeys",
+        "Tame Impala"
+      ],
+      "publishedContentHashRu": "f09790d4a74e0ddca467cc12813754fe21683a34c6528624351595ef96d33ad1",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "df6d7a7c41914f28e308ab974808850d0b75178551d1bf2436c3dff3399bf24a",
+        "584fcd4fbe26b19af1e6f2a859f2014150133be033eec66f71518e35747a7ec1",
+        "71e10352871bec923e17a6fc4c4d3e72c7f32856b68874e7b917c07fc6652f55",
+        "347e38f2dacfff0174d5c1e6b7b8c6a14415ba29daf82dfd83b940b748672804",
+        "1c02d6cb18e01159c21028c00b37dfba4578cc065400132bfb7ccffb6fb7acb8"
+      ],
+      "representativeHashesBeforeEn": [
+        "ac436bb21ee7aebbfbe47d999619d1f9a0f5e946c55d02b7b480264ce2821e75",
+        "1d37174fdb5d200f195ab58bc1429ec16174e0cdd46b3184b84a63da7a006173",
+        "c36b024ea138cabec3c3ebe2b227d3b21a5c74d86986d90b1e46a1656de8b4cc",
+        "3dab0a77fccb8ccffd9b4167e3d20e2de037fb667f84d3861eaa476f4b05085b",
+        "ec4fdf1aec84ac5a3729d346c8825a6799a03cf80ee12f23c682917747f97f95",
+        "6f3fb508bdf4387c32a0422da179c35eacccf5dc2dc756a13149528514e68187"
+      ],
+      "representativeNamesEn": [
+        "The Smiths",
+        "Pixies",
+        "Radiohead",
+        "The Strokes",
+        "Arctic Monkeys",
+        "Tame Impala"
+      ],
+      "publishedContentHashEn": "70d59bfc98710f980d1c464030474ef83f398ec333579055eaf9497f7b47c903",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 17,
+      "sourceTitle": "Retro Gold",
+      "sourceTag": "oldies",
+      "key": "oldies",
+      "existedRu": true,
+      "existedEn": true,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "731e100ad18db62173396431f580549459c266ab4242d5cbd030630f12d9b3ec",
+      "contentHashEn": "3a31e991e697f1c27988413dec14c88b818f7968fc55ea52498b751ddad46587",
+      "paragraphHashesBeforeRu": [
+        "567cf7b6d839e32d7fb6e96ae46f0576a2372459443046ef5cad889a6421a0d4",
+        "fd5c3a996a163f87959d2fbbb1c70756159d955d332689ab16037d81fb8235d0",
+        "ee7c2c154eb1071bae207d5f25945be4200bf9e7fb1816427a239499d6dbb7ba",
+        "263cabf66641d844885d50681dfed9224c227b85b8003edaf311409d51f8c874",
+        "d8cd5c1f196c8f0a5483ebaaf1d1fca2510c67da1aedd3f6ec0a6913e59900d9"
+      ],
+      "representativeHashesBeforeRu": [
+        "6db534ce2d0b67a0482f97f83710bcfb8d09465d9da470d4a48e2fbdbe056d81",
+        "ac38c39b1510a81cac897492fc79a7c49adb6677935ce996570fd5396d277076",
+        "ea299c69c38f2b72e0eee10626d4c13c50ea778095c46d831999ab1746f5ec5a",
+        "aefc35e161e910eab9f500b619b71938447eb1022d7187cc8fa73ccc9f4f6204",
+        "819250c8aec731a3daa4dbf54076aed33226cde374081ee3b7864c3072df0bcc",
+        "8e23ba64a890f59d341188bc358faafc1bc2e491ed624c4b298f5adff2f90b68"
+      ],
+      "representativeNamesRu": [
+        "Elvis Presley",
+        "The Beatles",
+        "The Supremes",
+        "The Beach Boys",
+        "ABBA",
+        "Bee Gees"
+      ],
+      "publishedContentHashRu": "51fa1f7d302e6c7f06a0816536af12e3dcf6aeea7d18eae033ce5f30949d283c",
+      "expectedNumericTokensRu": [
+        "1950",
+        "1960",
+        "1980"
+      ],
+      "paragraphHashesBeforeEn": [
+        "6e230c9b4b2b0067ebd4c831acf20dc2b97b2372d650a45bc23053fce9f343fb",
+        "88fe62337c911b1542a9ba9e54a07ebcd0ad855c0cc89f92cd06e1ddaf700957",
+        "672423697ce7d44e675ca22bef0356c65469c29443d5f281c6f862ae53994727",
+        "78deda7e2127b2e5274291051e7f32fe65417c86c8e7dac3ff72c032ce38ad8d",
+        "3ba13db2f0bbcdf5851a22562d51e435914b760bc1170e174d10767d85795587"
+      ],
+      "representativeHashesBeforeEn": [
+        "2feefa0688853dc5b4244f8d1d63cde4ef2bd2add751c1f675102475f5569931",
+        "b1bdbb79dcc98e6a2f42be93d6a21e0c0238e86c43b120e284d51f63ef7c0573",
+        "bb31c5017656233d3717a1620d3bce1d9068fea34a2e31ac10cd2841fae859fd",
+        "68b11471a54991b04deb069a07ba2c01b7ec33784c3725df975b4ed6c0a9a734",
+        "c55c4641c886e89595446e9fdbe800e7d748f562cb4d19c29d67c3521e1ff93e",
+        "bda27e98fab567d84cae62d0062261d39c3b4ea69b7bbb932a02a9133c05eb33"
+      ],
+      "representativeNamesEn": [
+        "Elvis Presley",
+        "The Beatles",
+        "The Supremes",
+        "The Beach Boys",
+        "ABBA",
+        "Bee Gees"
+      ],
+      "publishedContentHashEn": "b0d630112ce8ea0627351724ef5d73c07ae28481f0536eddb6a4438c92530d76",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 18,
+      "sourceTitle": "Heavy Metal",
+      "sourceTag": "metal",
+      "key": "metal",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "583e3bd8c903ed4a931bd59fc9163567224bbbc85a1cc0ce835dabd6591d873f",
+      "contentHashEn": "abffd7469e9431c1ec85bc429846578e0722d3edb4e64bd42ce530fab34967f0",
+      "paragraphHashesBeforeRu": [
+        "56b2668e7ff30c82da5decc039d7c1d10ae513a9dd9f83e93fde8c73322948a0",
+        "8fc03a0a4d786e10eb877729fb66cbbaf67199a0f34784f10f3198f3a1bf7004",
+        "fd664585d0cb7f7ec6778562a32ac408e8d414fd5ab9a00ec952ac925aaff0ca",
+        "9499ce1ba296f6f87a4581843a94b35de790a1af7daf5320ed3078ed6b2d55df",
+        "45c43b0b6ce60ee6886722b81614c19cbf75d85a4b89ae49a4cbc0bb948240ee"
+      ],
+      "representativeHashesBeforeRu": [
+        "8264bd540febf4a917dde776c0a416a72b8df25dff7c8c887995bc3b214671e9",
+        "f97644c8c7a0bafc7c1003628a63162d5e22dff60d65249a8511eb3df14ce49a",
+        "76314f461b561f151d120bdf951ec94bc890f381ff13d06ff2667c7644078ee3",
+        "a1b8b18753937ca369bce65d778d017e6b46ff78a0d562472732a56cec5836de",
+        "8985892c221212198276caca23f404f1190ab84e9968145b2e95971baa82269b",
+        "bcf97c66ffeee9106c0454b0bb952e7ccee3fa1935fa0cdc97783f3092d6cb11"
+      ],
+      "representativeNamesRu": [
+        "Black Sabbath",
+        "Judas Priest",
+        "Iron Maiden",
+        "Metallica",
+        "Slayer",
+        "Opeth"
+      ],
+      "publishedContentHashRu": "25a18f5bff5c5dc963766fab793ca567dd1ce36a5684f63c596c878299f0cebf",
+      "expectedNumericTokensRu": [
+        "1960",
+        "1970"
+      ],
+      "paragraphHashesBeforeEn": [
+        "7842921aedc9eddcf7580a6d1a8b51c9c81ccdf8e2f41b0f7cbbe057c5f9a737",
+        "50fedeae7d10990c47c0a24db3ed2de37fb15e29e68a9faab4b22ab06769505a",
+        "7d6721448e04a402c11cca5702ab32f28a3bfc4b7efcd3917e552ef5d23e4f06",
+        "43b09f6550c87a0cc915a533903c23c662d6e06ed5ee6f0d98daa16cf2988e40",
+        "3f00fa0ae69c05ca7c71f4b26b6ba7f175e2bd4add9ad61110dd4a85b172cbe9"
+      ],
+      "representativeHashesBeforeEn": [
+        "ebfb0f471d97afa035040aba7b1eb58afe1e01a64486f8ea2568cb5b380bd07e",
+        "3a1df09f2df7124ae380726bef0c9abf95a5af34478faaa797e7c2326d7b6767",
+        "61bcb705b1e9867ca37d8956a17d792ca32215ac788e54ab0ff50d15b5d5c69f",
+        "bbb032ee66acf195ff4ba5d8a4f08873df46e8248c0b508c060d4f2ed4aad8ae",
+        "f05653c002df7c7da34c6c461418529a9e5114142a5014fff9a386cbca633f6f",
+        "0b9d639d42da3efdec2957c473b9c26e734c3eac64d6e1caf102c9cc5270c9a6"
+      ],
+      "representativeNamesEn": [
+        "Black Sabbath",
+        "Judas Priest",
+        "Iron Maiden",
+        "Metallica",
+        "Slayer",
+        "Opeth"
+      ],
+      "publishedContentHashEn": "ac60f69f5b7ec8e97643f31446d162652329e816ebf3d2e90465f10095ef3dca",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 19,
+      "sourceTitle": "Dance Energy",
+      "sourceTag": "dance",
+      "key": "dance",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "68ae53d98f203cb305af83693f7cac4b4b97a229df4a8f6ba1dd476fa27e9a83",
+      "contentHashEn": "9ac06e9d0bc065ef725510f35f15c0378d25d842b2f85408bc2e8c38c444a369",
+      "paragraphHashesBeforeRu": [
+        "aeed47372a909566a063d3b00548f663d33a11fef86debe5c613d1b200248a01",
+        "b48ffa6735dc143d78daf3939d58693ce26462f1e0b821322a0f7c1e193f15c3",
+        "77a6a032c0748378b6cdc2c6c2344387ab9c286bc35ed02d7675e902257c1b7c",
+        "19a50dc8b0a5891fdf9242a2aeb6e6e15c94a7cc0a85157e44b2a9638c90fed9",
+        "88cf9b9a5a90e9cdac0443d8999d176b286e2f507c0a7afddc5a3fdb9bc56912"
+      ],
+      "representativeHashesBeforeRu": [
+        "f8c6005a4c33495bea2979e00532520abb0002f9d4586985dc55447a485ba8fd",
+        "3d4ce2970057f8df5f612002cf385f707420f8b57a090e9ee926fee920c0860c",
+        "c4f381fc98c647fde7ec7bd18718656d256c35ab6aea13021d31b231621dd6e9",
+        "c4799e688af54de75a2a18fe496b875450e9ce39035bb069a87b7a5fae7f5de2",
+        "f8170add8cc1e17ae3efd13ffb6f4ab7c353671f06e8fab5139584893b03951f",
+        "d64379414c55af817f08e497b90842b849a4a090fc360ca11676fce42e0b8d65"
+      ],
+      "representativeNamesRu": [
+        "Daft Punk",
+        "Kylie Minogue",
+        "Calvin Harris",
+        "David Guetta",
+        "Disclosure",
+        "Róisín Murphy"
+      ],
+      "publishedContentHashRu": "b2d9ac84673b5dee45634fdf9d6f7cb6fa752d0d758f49a658d46ed1e80bdaa9",
+      "expectedNumericTokensRu": [
+        "120",
+        "130"
+      ],
+      "paragraphHashesBeforeEn": [
+        "1ef05ace32c3f6ecd53a4f68c2ac55b56edf35e01167472dcac087e9111c2385",
+        "25930e0c7e65289f102e177419137b4803c704c88312c43463d77fbb8667ef81",
+        "704bd2813a465bbe5828d67b376f084c5e8f86849a05a2724a802f1500732a8e",
+        "24ee95af6d8cd232fca5ae29abd23f3d0d31193deba2d11591639a87a679e58b",
+        "3d8ab2fcacb59261bbcdd846bfd043f479d2b09eabb1b30201b861f62d0b1325"
+      ],
+      "representativeHashesBeforeEn": [
+        "0912de46ac667bd6ca8471c22eec28b2a74d4c95219f28c961265cfb141ee716",
+        "43ec49c38ad6d4142f78291dfb4bf38b755cbc9c69c372af9fd2f213bba60d0d",
+        "0b2e7c82841a71b6c07536c73d0f3851bfe942f7c1daf9b6415e046ef0f88163",
+        "5a6e3db982f4280df6a2c0b8d63e2d0b03972e4eb4e68eab9e7b4260914c0513",
+        "01c3bfc072eb15d1c24ed8a278b0f88b6fe57c1c6582978e04fdcaa36e900a94",
+        "c1d85a75fc174ec6d09bfcfb19822cc0ffa7635a60b993139a16be42c6f10b4f"
+      ],
+      "representativeNamesEn": [
+        "Daft Punk",
+        "Kylie Minogue",
+        "Calvin Harris",
+        "David Guetta",
+        "Disclosure",
+        "Róisín Murphy"
+      ],
+      "publishedContentHashEn": "d9a69a87b95a0fd011510c013c07adcd8cf98b0b66ccac45e15d7f88dc882e74",
+      "expectedNumericTokensEn": [
+        "120",
+        "130"
+      ]
+    },
+    {
+      "number": 20,
+      "sourceTitle": "Trance Euphoria",
+      "sourceTag": "trance",
+      "key": "trance",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "9dbbbbdeaa99e2683f18bd1ab1504ff117d4e84dab5df462764b881f7ae375fe",
+      "contentHashEn": "78c6bf442bdd382591b5ef01e4cc0a631301ad152e004a41ae0c7e8c0ce7befc",
+      "paragraphHashesBeforeRu": [
+        "dd72b1b1733c7fcea1a4d643540d10e6224f7e35299f7c28c1b8e8b0dd1746cb",
+        "dfd941d0bc4f93d6d17a8df990546fa0e4b265a6181ac5ed65d5776872611fb7",
+        "b0f648b1bf6bfbd7cbbe6ef0a68c07dfeef89d42df8429518bd752ea9ed16383",
+        "03ec0b5d4ed09f4a638fc2950857a23ffd455d4aac09e76abb0dd93fa8bf9d08",
+        "e647345bafc659db0f0f50e78b5bc0d91df736895d99f091f75018093555543f"
+      ],
+      "representativeHashesBeforeRu": [
+        "6033a8d955b2912f0343520c2c3d1cb30cda5dd0033023232408d1c736cfbc62",
+        "289ea3f6038fbb9dc75d7225a3d6c91a6b6593363c7657a7bdbb9aee67421999",
+        "5e5dbc568a25701509812462a36c1d5fc8890484144e0e5159dee916baaf0cb6",
+        "c1ac246b4898c68ef2bbe806eeb912f03e54602415490f54d2ea95f09a9801fa",
+        "ab8ffc4a7bc2e0fe3a2672d7c589f435ac7b43be59aa55cde3cd873dec5064f9",
+        "6c2214ea1661a81e45f9b253a0e336b0de18e382014f17d4915dc33ca33b3a96"
+      ],
+      "representativeNamesRu": [
+        "Paul van Dyk",
+        "Armin van Buuren",
+        "Ferry Corsten",
+        "Above & Beyond",
+        "Chicane",
+        "Infected Mushroom"
+      ],
+      "publishedContentHashRu": "d9112d44ec7cb836a73b0f85b3cb1a17f27b7774474b07f28251d84b80b9066d",
+      "expectedNumericTokensRu": [
+        "130",
+        "140",
+        "1990"
+      ],
+      "paragraphHashesBeforeEn": [
+        "efc9af009571284ce19b82e34ce401bd7046e90384f9dde0d5e27135070f75dc",
+        "563ba6b74c9d6c84228eaed472ac132fb0a7bb21cfe7eca32267e93d919e953b",
+        "8fed8ead2b4898419199908f6f35102ab10645fd96f73e7649457eead56c100e",
+        "91387e45dba0d15816f98b72e8d85cfc7245bb73a6c2d0a8aa8242eff4ec4bbb",
+        "cee1094af27995fbe32de4fdf3a7f8a081d6264a102d8195a2e01f21cba95287"
+      ],
+      "representativeHashesBeforeEn": [
+        "ae4dd429d51c41580392d1a62808a7e488c3ee7ec6247a6b85741a6f0b8ced64",
+        "887628b61dea8da3fc251fd8d62a745a23515a8f59a31d76ba7a265c2495fcea",
+        "fdf948f61e8cc3f19de734ca3b7ca8be2bc33fdea6094861b3a4961e72a0130b",
+        "1611213b1a22ad5a8d0b980282a233f137e1505534ec54656aca6be5bb8d9a0d",
+        "be232f15419361b6e2ab8ea6801c61927d000c65b786d458df4e1eed21ede58b",
+        "708b6bd514fe99120b2d63a43cf2ebc38f72e376ccf2e18e8bee7f705608093d"
+      ],
+      "representativeNamesEn": [
+        "Paul van Dyk",
+        "Armin van Buuren",
+        "Ferry Corsten",
+        "Above & Beyond",
+        "Chicane",
+        "Infected Mushroom"
+      ],
+      "publishedContentHashEn": "a5ce39ffd2c1b28f48620bc6a49c32a9bfb48c82ecefed56505ec328c238d822",
+      "expectedNumericTokensEn": [
+        "130",
+        "140"
+      ]
+    },
+    {
+      "number": 21,
+      "sourceTitle": "Drum & Bass",
+      "sourceTag": "drum and bass",
+      "key": "drum and bass",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "fb32dba92631a01c76ea7bbc20dc46598c25021d71a3dae31e96afdd49ab53fd",
+      "contentHashEn": "639f8c86cc7ca1166b05eac9a5a8ceece7dd22824e59b6acb38969a829739429",
+      "paragraphHashesBeforeRu": [
+        "2be1a92acaf7873572f7cddaa7232d279df6fde2f2f838adc09ea942c11be019",
+        "824ab800980bff05c94778cd3bc4510cb1d9138d66e2b846cc9840ec00bbcfaa",
+        "91db0d7386ca69673576bbb267664fe9b7dafad5bcf6b9536953aa6846bf4929",
+        "364e008429cd6b99d65e0f3d34705e29ca45f153a0f6d13e0614fb648328886e",
+        "8200f6e3db3015ba1501ea38931c74508dc32f65ffb7cf799aef299307675595"
+      ],
+      "representativeHashesBeforeRu": [
+        "e39019658bdaf29f858d3fce82ac8d6823f06d95db8904a054a8c56b2082a3b7",
+        "cafb316645fab3c88791ab0c8ea88d68febc9684b874e803b3c607a2dc5312ff",
+        "edc58fb9eb378d66c8cdee4ae38adeccc8357e854162876d1167001675be6952",
+        "4c798222ecc0e86a9ea4e4ab003ecded4d580f3766e961d58d4963e2ad248ca6",
+        "f35b2033910393751a61115898681fbb29b65408d38f9a8cf69733e5fde5f281",
+        "336e5d8bdd63aef90b1f4e0cf9405f7fe44fa4596b12216a990e98914204f52f"
+      ],
+      "representativeNamesRu": [
+        "Goldie",
+        "LTJ Bukem",
+        "Roni Size (Reprazent)",
+        "Calibre",
+        "Pendulum",
+        "Noisia"
+      ],
+      "publishedContentHashRu": "1dd4b1632e12bfb68553d471104d7dc45bddf012923726f76a09baf24de2324c",
+      "expectedNumericTokensRu": [
+        "170",
+        "175",
+        "1990"
+      ],
+      "paragraphHashesBeforeEn": [
+        "279df3276bf81c9bd087e86ff4e6df9d452b45ad624f2ea7a4ee782e939e338f",
+        "95ab0e54af19e0038615b8fd30d449b478c81d2c06c7089a0a311fd41c3e42bf",
+        "5b9b43fcf0a07f7083fbe95ba6346f13c644418b153e6aaeaf30a04801fac364",
+        "07e19c47517f72c1c67015039f82243e0e4e6a6ce22db939ca372b8690850809",
+        "9408882dc2cb7050123a485d784b8283ad3b6e232fa882b50ddbeed54fbb8b57"
+      ],
+      "representativeHashesBeforeEn": [
+        "15ab0258f1a1522eb499c74035011f984156920a182046df576652635f02e37f",
+        "f96aec554668cb8ca821531092416f081a79c586fa0089d45b5b89bc6426937e",
+        "447ad0e8fb0d108fa516c7720fd25a1824002954326e23977f33382a74cecaa7",
+        "b2e5d94cb08843ab056fdfedeed96d3aaac90f3767207c40a4e01f8e10f6ce2b",
+        "a3f521963d2ad6d73792a2695ef58bdee1eaf70ce5686770c0e8414634603f62",
+        "8d5cce45363ac36b746471c7c070ba4a9aaf0ab1233962612a37be4b2273629b"
+      ],
+      "representativeNamesEn": [
+        "Goldie",
+        "LTJ Bukem",
+        "Roni Size (Reprazent)",
+        "Calibre",
+        "Pendulum",
+        "Noisia"
+      ],
+      "publishedContentHashEn": "77098c3821a12e2901da4a2823a21cdd473dbd793ff9a08ade43cd8470af9ba1",
+      "expectedNumericTokensEn": [
+        "170",
+        "175"
+      ]
+    },
+    {
+      "number": 22,
+      "sourceTitle": "Soul & R&B",
+      "sourceTag": "soul",
+      "key": "soul",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "400c83e96c91803cae936d40e53f1ef6fec3450d21c867ac1fadd4e260075bb7",
+      "contentHashEn": "dc2fbe6721325d8cc244fbe1f90f4e91a9d88ff618a530a3ea7afce4839e1b6e",
+      "paragraphHashesBeforeRu": [
+        "d8491f5d3ef78687dcdfd455e5c887a082066b72682dfb232c67790b5696423d",
+        "5eb9eb8ae9a2c765fd841fce2206fd407ae808f82239797a368c2d9bd41eab16",
+        "5de00220e8277e43e2bcd4d94919007366a9de57ad825ad0e410c524fdfe2a0d",
+        "97ffa4f741d4865fd9b1321460ec4e6a82457fa7e1cfc52f2c833ace94d37315",
+        "62ad4bb2fa06c75b034fb75b94499134b19a272a92146a0977d492bb863fe296"
+      ],
+      "representativeHashesBeforeRu": [
+        "4a75fe3433cc2d99346459e5f9282104eadbd4719a268181d799602a6817c980",
+        "aa78de6543bcc80f0d16486710c74a3cf7ce19911111bd662d5002a1f2ef3edd",
+        "eef61c923074e8f9de3ca808e2577da6e0c2085b844783b8c9c0a68608bf6b6e",
+        "3799fe664f63df129f6a0510686a7cc921336ab9c71d60d00a5513ced9f0f4ea",
+        "7d0478884d6592e99d735e570f5ae41539ba40be335c8e6da486458da2d77496",
+        "07da67c2d1fe6450e7c83d69fde6dbd7fc0d143d645126620ffbee17bc9b3234"
+      ],
+      "representativeNamesRu": [
+        "Aretha Franklin",
+        "Otis Redding",
+        "Marvin Gaye",
+        "Stevie Wonder",
+        "Erykah Badu",
+        "Leon Bridges"
+      ],
+      "publishedContentHashRu": "7531602d9e6123cca3bc7e80864391363116303ccceadee7a377175094453337",
+      "expectedNumericTokensRu": [
+        "1960",
+        "1970"
+      ],
+      "paragraphHashesBeforeEn": [
+        "ff219fc61b410d090968d5d81cb2a3342c2ac9d77a4955993f0ab18f5ed21c59",
+        "540823b473e18038c2808063d29bb1ac0bfb7309e025a4f7e77967a2c4b8c6de",
+        "935f9c97e4224bc0798e7d7d821633392679769c8b7cbc519d899258cde810ea",
+        "34c50c785b032f21ef143563a8601a5fb5b48efc36d9588dd114646a51ce199b",
+        "e41f7d6821936b9e359debd6e976aeb7ec7a9b935acdbcd6ea7b22cdd4708fc3"
+      ],
+      "representativeHashesBeforeEn": [
+        "213d32fbc77b2ef49a4d46d17e5b86b3533c69c7096efec23da2f6e9fd0476a6",
+        "79acb8c7980dd0b73a9bb7965ec7e463c99531ca6d3d90ed007802b22853af97",
+        "823b0b8a3ec4324f43b6a9b85799f7375d8712ebcd7de37678ebc3c9b4b5dcb6",
+        "ae6c78fcd3fa1bd1b0ea2ed2c2045debad50ff97cef7315ed9c3ceec63ec2e4b",
+        "46e78834a5d4e9a19758aa9bb9c9082058b745841912019f49b4537b710739d9",
+        "87f087922948ecb118e49780a5c1bceb8ab06ad0f2f49fac6486e1af03ca8884"
+      ],
+      "representativeNamesEn": [
+        "Aretha Franklin",
+        "Otis Redding",
+        "Marvin Gaye",
+        "Stevie Wonder",
+        "Erykah Badu",
+        "Leon Bridges"
+      ],
+      "publishedContentHashEn": "b313fffbb3faeb45299e880a15919e20a21703a9a13d61fadf541880ba5d7b54",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 23,
+      "sourceTitle": "Country Roads",
+      "sourceTag": "country",
+      "key": "country",
+      "existedRu": true,
+      "existedEn": true,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "3202c74b587d1eeb8f761c37630e972995adb4bde3deb4190fed36015267bf59",
+      "contentHashEn": "00917aa10a3c4d77c6343f3063cde79af5e425b965775fdd2404497c7bf8f049",
+      "paragraphHashesBeforeRu": [
+        "4f051a4a25a723ffc9ad90b04d54b1a2378ce7326ca6b9ce0afec1a0836a7e04",
+        "6c8fc6a2dade990a1e2d97029e3516d22ac4d205ae1b5f770f96713a4cd9eff2",
+        "b16f6c9b6a92a511324685551c2d2107b48fc7012067e64ab8d8616edcd57710",
+        "c9808311c4828601ccf5359bd505033e1f7edf0980ee708009bd14cf508a986e",
+        "34f9248effaf05aaaa39d746be37df4d9bf1ff1effd8335f7e14e635b96c7833"
+      ],
+      "representativeHashesBeforeRu": [
+        "455b545914089b8bda8922afebc304f2e9b86f9d1ffb1e0bc5f7be231e9e33d3",
+        "27087bb333e7586bb4fd8e1f811d9119434001d02b4fdbf7426ffdcd3f4ba012",
+        "498623eeb01ca12081a30c6d5de6f31854d14a82de1fa2cbb8a17eca5f96661a",
+        "d24050f44bbb83a3f731fca1a9d42c2788c6b27a2eb6a1a7d3a9f0aca1f3c1b4",
+        "a807088f1e0458ae87b2245421e5d17b4fc0856c60fdc5622514ca7a20f2f13a",
+        "e5b22b9e8e4e0a333f6c8eb587568fda9132ca744388fe1aa1b6d86aa79d75d8"
+      ],
+      "representativeNamesRu": [
+        "Hank Williams",
+        "Johnny Cash",
+        "Dolly Parton",
+        "Willie Nelson",
+        "Chris Stapleton",
+        "Kacey Musgraves"
+      ],
+      "publishedContentHashRu": "b8d26a3d728b865fbe5b104a06cbb67c7d1b930a2384f4faaf6629fb9440d55f",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "5efd0d304dececb42ade2fa38a1bfd3ab1db5d98ecf1b3cd0f9cc8ba4317e3ba",
+        "64a3a70f4fdbde2db3ce196d21571a4acf5dd8133c1ebe9491b58f30dc8efb6d",
+        "88170e0fb01c6623ccbf52893d392b4c17abda4aefb7b4cc8d1403b38313f844",
+        "4d4c643377e9d7aecc07a60198fa102685aa88efd38f668cecc9f9f670ace0a2",
+        "703967a434994ecefe3616e488685cae7daee3590d471cc3be0dc0ab2361b110"
+      ],
+      "representativeHashesBeforeEn": [
+        "a28e6fa4827f8b5a411e017752009d5c58c33230547d1096e2223581a165d31a",
+        "8a26692be83ae9ac0cd6e3697ebe62a2685629ad3f95e4a354c3a7f898fc1322",
+        "c62a69bff74407110b027b2f91ad5fed9d97ff0069f0eba5bbb3c4e4e94580ea",
+        "5c4ebfc43585541addc72430dfe3ec12e3c8bfcb7f4dffdfdb70b03f76b9e798",
+        "1b6b9a09becd2f5e6ded84ceafba63a3856261e684613e2be8501f5dbbdba76c",
+        "f525556cb619c570d34029342ff8ad6f321986123e720e636336a98a21dcfdda"
+      ],
+      "representativeNamesEn": [
+        "Hank Williams",
+        "Johnny Cash",
+        "Dolly Parton",
+        "Willie Nelson",
+        "Chris Stapleton",
+        "Kacey Musgraves"
+      ],
+      "publishedContentHashEn": "48401501be0d1bb175c6d18865220c4439dbb4d945d71a8c9eb7e2f2ec19d7bf",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 24,
+      "sourceTitle": "Latin Fiesta",
+      "sourceTag": "latin",
+      "key": "latin",
+      "existedRu": true,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "1fb691da81ec3cb7f6bc08b4b987feefb37fb709d6534c0e73971b7faba5b73f",
+      "contentHashEn": "921d2f329f2c368ce8f17df0c75866077365013cacc8fc6d8cbdf8e5ed68773c",
+      "paragraphHashesBeforeRu": [
+        "cfbb8a999d3108b14a9fc6bb2c6cedf8194b4ec310b3156d5a5b41bb9de650aa",
+        "d11a918f5e2002fe6f98df983b82923586ac43377fc86c4bce2063bb56736095",
+        "6113ac6923227f12baca392e98da79468ee73d7d71a9690ca6a71d5bcf2cea05",
+        "025dee1ed6bfed70c7e07d9eb0704aa61368a68866c71ecb9a919925efa9e17d",
+        "7032fa62f9d7a640643f02cfbafdbda38fb09097e705311040a2e18ab8fe0d95"
+      ],
+      "representativeHashesBeforeRu": [
+        "f17560a151e43c210190906a3d66270eebe15f7c9095dc14843bc6017fd5311f",
+        "cf8c30211faa1e5a25620ff6a5fecc8087d52655b847970aaa408c8ec196f2f0",
+        "ecb3b52aee302f5b4957eb4e6d8c107c341f20c5376797c11cfb6bb7e8952238",
+        "49950828215c3ed1725765421fb45df4613b93d9694c39025b6ad97fe13320b4",
+        "68bdcaf14efcf3e94e733529c37c8095dbe1a5905605093d9faf76df9d200a24",
+        "e0adb95659ad93347c063a0b7cf6182ee882aaeee25a416a00393e6bde3fda34"
+      ],
+      "representativeNamesRu": [
+        "Buena Vista Social Club",
+        "Celia Cruz",
+        "Antônio Carlos Jobim",
+        "Santana",
+        "Shakira",
+        "Bad Bunny"
+      ],
+      "publishedContentHashRu": "b2cc828710de5bc12d3506f57466cb65fa88362cab28dfe4c1c18f3fe1920880",
+      "expectedNumericTokensRu": [
+        "2",
+        "3"
+      ],
+      "paragraphHashesBeforeEn": [
+        "61b8905a5e8eaab5f2b6ae493f9dc2c8b655495c709fb2215d9e2e1f9869f128",
+        "b4024f0a3131ae3090da337ab2760165c6b23260f3efbd6afcf162a60edb647d",
+        "76375db21d8691e102e661cb48d630762d058ab33546be74813044d85ea6ff1d",
+        "922ff3f6b2b7766fef36b4ade78d93af02c5de463dc1e0aebfb37c5491d97de0",
+        "4c4be309de390ac6cadffba1dfd7b9f504e5f6f0c9b73fdf894d808a4dd99391"
+      ],
+      "representativeHashesBeforeEn": [
+        "b89c9d7139edeb85c7ac8881ff244e706db78b1a3b0d5f4c09ffce78bee3bc15",
+        "43dd8d23fb5e88c62ccc5e8bc8ad1fc499fd0069e524d0595585b610e15d5ed0",
+        "5a8bce0c4ec6e39c02921486ea5052bdde5b5adcf12e5ad546fa8c9125d669d1",
+        "e7805e70dd00159ef78415feccb83629a6cd8de87276d1162f5b263a57baf195",
+        "90f80cc707f759f1587ec15d96e5d2c68a87c98e3c13c68cf62cf34dce0cfaf5",
+        "a4def1377ad234d85ff9c36d6c7fe7b74b9519d3dc6b18a33303fa5cae6aa1d6"
+      ],
+      "representativeNamesEn": [
+        "Buena Vista Social Club",
+        "Celia Cruz",
+        "Antônio Carlos Jobim",
+        "Santana",
+        "Shakira",
+        "Bad Bunny"
+      ],
+      "publishedContentHashEn": "5b459c7fa134c0a7c216f62a6da8d4d6011fa6afb3646430c7b84bb23e6fdeab",
+      "expectedNumericTokensEn": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "number": 25,
+      "sourceTitle": "Lounge & Downtempo",
+      "sourceTag": "lounge",
+      "key": "lounge",
+      "existedRu": false,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "6eeec1e7d25e3543d664367007e955c9a7760864ca53972f6a5adac800ccf7c2",
+      "contentHashEn": "8f8c5fe27c2ce268184dadfcadf87ac33eabc87ca490b427eb320ed9f3080594",
+      "paragraphHashesBeforeRu": [
+        "3b5d3c5ed59c16b756c68c42502ce23c76727985c874ca161a90fc999c1a691c",
+        "aa6fc7014bb533d699a0f57e9910682c4ae2f0ce49d1a93d0bc31c800add6c85",
+        "bfe10acd818bed302938f7b30a3dfed1610a91461b7377795c9922406652f9fe",
+        "3bb8a88908a88b97d802242f3c9b7e608e9f48924709a0db0f7da30416162808",
+        "51b718bfe62c21d520869c860c8e98e01bd3b425f7cf6cb91663a2c19167a348"
+      ],
+      "representativeHashesBeforeRu": [
+        "6ebdeae1a9832109eb6cf05f6b81deddcb2af6075c5b93f3a46798987959c5c6",
+        "3a2d702157b2bec07cb0d0ea053bff639201061e2970eef91cca901a3047a72c",
+        "3cf9cacc4cea83c81df84cdc44ac4b37c0993284a7267621e813ac89248f507e",
+        "c61f4e5fba2369fee59e71ead7f30156feaa2b2425285ac1f23882214c4eaa85",
+        "6001532035aea9f4e6bfc332f929800ef0d4ee7ce37b86bf0a357cbd56183f53",
+        "32f0867d30c4504d5d392d54720ecf882b80b54a16803b9fb681c9e0ff7bdb17"
+      ],
+      "representativeNamesRu": [
+        "Henry Mancini",
+        "Burt Bacharach",
+        "Astrud Gilberto",
+        "Pink Martini",
+        "Dimitri from Paris",
+        "Nouvelle Vague"
+      ],
+      "publishedContentHashRu": "9ec5ce42b93872324dad16739ba988af65a3af4ecf0f11658912633bd69dc008",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "f62e2d5802bb2b792ee3b2e4c340a854ed0c426b6de9c91b538bd09ead265cd8",
+        "7424bd21afdb1bab592c0d2521e9b55217ff352a3cbfc11e0e77529d5c7c1337",
+        "cf5a7b1013ed0b594c00be76d630b060c0e3a0d99a07043c82dde2b083bce3b5",
+        "8b2e5879f94d20176af06c52048f91c46df88c7f0d2c78eacde1cf2eec8ffa96",
+        "28bd797b5e49d8eb24a1824b5b48ccd02cba6a9066dfb58db93c4b514f2591b5"
+      ],
+      "representativeHashesBeforeEn": [
+        "c19fc5a0cf32f4e6241ecb40dd7f3606a1fb44412d783ad1fd92552bf71fbf8a",
+        "f957940dd3a3f7395e9e8743e372a141a6c38742bc34fc37d9ef3a7872d17aa8",
+        "a39334ce6cc93579e0f7758e4e257245225f2e37c79173e5d57c049c7aabceca",
+        "7e2714092ad2a9dd0309d3802d13594589d2992e359b06f281aa960cf72e281a",
+        "213c712a6420fc7f0ccfb388dac872f0ce06ff96b81d522228ac3aa357125cd0",
+        "97666a2ed3ad7cafbfbf94af3a5b26ea2e0e71c0e26e9f1e6615978afce617d2"
+      ],
+      "representativeNamesEn": [
+        "Henry Mancini",
+        "Burt Bacharach",
+        "Astrud Gilberto",
+        "Pink Martini",
+        "Dimitri from Paris",
+        "Nouvelle Vague"
+      ],
+      "publishedContentHashEn": "72adeeea34c7132d97ed69f0cff1bd6d02071e71a3e32b365179fd695d9be1ca",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 26,
+      "sourceTitle": "Alternative",
+      "sourceTag": "alternative",
+      "key": "alternative",
+      "existedRu": false,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "cf8c0849310e6b0d29d29d5b6fef402006572a5bbbbfd567311ce7b6aa0aeef7",
+      "contentHashEn": "bd76550c0ce1990ad59e57927617927e25b006fe45f9a41552d14fcd83ffa46a",
+      "paragraphHashesBeforeRu": [
+        "37e279cba48a266b2f41e65e0da00b8a704bcb55d154a68b91097772e31bdd9a",
+        "811afc814a9a022cc658dcea368cde592fce158dda3ae221e6751e2e187b0188",
+        "6e15b5c4b3aa31bd51c773956c38ac1c3eb081e7491e0bf1b49c1b22826020ce",
+        "4382bc6f2375b6646cc6adc7207cd8840edbc138e68eed0f68c3e94d9239027b",
+        "d938974a5045560bac2c3e6e18b1d921b4b8828222802fdeba5b6919092aa9b8"
+      ],
+      "representativeHashesBeforeRu": [
+        "506e47294e63fdcd76c194e52d4013a7c98ce4ac90063608118c25a7ca12277f",
+        "10f6f2ca3963d66e4043640d5d07fd813dbcc475150df9a25fb218b0d40c9b26",
+        "32a344de8cc0664fce48497a4f7205b352589e3e4e90c619b1cbc67052d634dc",
+        "ccdba132bd6d2ca67f005c6d5877a4815f2d826ed7a0c38e148c025bb091f2ca",
+        "c52fce481ca153c3f702a439860541ba9e623d793300e1cc979404808cdb10aa",
+        "4cc4e17eb16a11ee79e02921e4113cd6aa4c9ae2f55c588138c6acb5be3f36fa"
+      ],
+      "representativeNamesRu": [
+        "R.E.M.",
+        "The Cure",
+        "Sonic Youth",
+        "The Smashing Pumpkins",
+        "Blur",
+        "Muse"
+      ],
+      "publishedContentHashRu": "e46243be91e4729344b33bdb85d305ffbde5fc10653541f0850aa12ca000c205",
+      "expectedNumericTokensRu": [
+        "1970"
+      ],
+      "paragraphHashesBeforeEn": [
+        "0041fe45366176d68e8d6b0edb74e9380024a9e16e41b25b2d8741c80ce4211a",
+        "4209d49a8469cf53b745681e5b9670ac0105fc8c1a03d78c9fce21ce8bc56dc0",
+        "3fe5f4d136916cbee7605ab834e046aaacaec0e8e87b6c80b882504a175e6483",
+        "067b12f76efea63b8d6b50b2a6b6957d3716accddc0ec4fa821ec51fc7ba9824",
+        "586f399b7d9e34420bc615a3d2727ceb06667ba81cebbbf386e0c7aef420af6c"
+      ],
+      "representativeHashesBeforeEn": [
+        "a288dc0f3f816f078ed5b48e356f5850eb1571417b2c2cb969413d79490734c2",
+        "9532eb9ad0c05f1d3166d8fd2525a58421872851adcd82a81ce61920bf8916f1",
+        "08e3b8ae6c313da967a523022317f8042447fc284b046ebdd3cf93a18e5caffe",
+        "e8c32ef06d27da7a43567118cc67daa42a91c4f63c0cf7e45391f394f3a5596b",
+        "d48844759e112d4b594c6832ba0ae6e109a306f394b5c6cceccb00c95299a74d",
+        "466beda2733bfe75b0c3b70a3ea609660236d983c5c0a0b866cc828ae70a65fd"
+      ],
+      "representativeNamesEn": [
+        "R.E.M.",
+        "The Cure",
+        "Sonic Youth",
+        "The Smashing Pumpkins",
+        "Blur",
+        "Muse"
+      ],
+      "publishedContentHashEn": "19f3eb114ae2aecc569921c06e9475cb059b198a5e0d28faec8bb2d70b9e3a6c",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 27,
+      "sourceTitle": "Disco Fever",
+      "sourceTag": "disco",
+      "key": "disco",
+      "existedRu": false,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "1fbde1c4ac632ec974ebe0f3e5de8afa76a9df48338701fe734742ed383cb2a1",
+      "contentHashEn": "f4f260cd04e7a1a0d6fa18e20251acc752974962cb99825e98004a86c8c284d9",
+      "paragraphHashesBeforeRu": [
+        "88341b934297580acddd51135d13ae6783725daecf4513e27abd1d64302b8cd8",
+        "ad063e7180912ebe687033b9be1c5c30a51526cf9477b2d3559f9c3e388fabbc",
+        "c5649530eb0376ba6f1c9abd9db56ddef155791894ccf7374648085213869ce2",
+        "e654e754dd7246e8f77f3fbeffb116fd0510dee49d7e54a7c9ad179b98d5c971",
+        "04a2f0c386dbfe73070731d6dbb00a1481b0b192145c9a6b89e31c35839d9730"
+      ],
+      "representativeHashesBeforeRu": [
+        "35b09f311f316334d94612a7d98fbefb348d60a91c372a0b25c647fd5cc21c31",
+        "f1e691f67b84eb119031579b96a567dc07f27caa919f367995bfcfd74ce57d67",
+        "dbd415c9ea43678282064d7a330252cb9844cebe98b99779dcee4f244c072fbb",
+        "1b95e6341d16570f1a69b33bc8fbcdb7490e31b660f6ec7bb820a62d2d5c3d53",
+        "9111905b915f080703966f4e154e1f68889d88f43dd5a68dc89fce164336987e",
+        "361b15485673b6c43bec2b16f6e8fb437479d0313aea59cd40236917b9f6fee6"
+      ],
+      "representativeNamesRu": [
+        "Chic",
+        "Donna Summer",
+        "Bee Gees",
+        "Earth, Wind & Fire",
+        "Boney M.",
+        "Sister Sledge"
+      ],
+      "publishedContentHashRu": "0141d6694302a8c0ddd9b53bb0ad932884e0cdccbed7bedb1f0b1d71b405c35f",
+      "expectedNumericTokensRu": [
+        "1970"
+      ],
+      "paragraphHashesBeforeEn": [
+        "35dd461eec9f96f527371719f638c96bb4e1f7f3fe8a08a2bb5d5e00e8db6838",
+        "4effd90b4ccd18ea719e731d649759832d05764dac9d0889e65f65af2fdd186b",
+        "851e848f782b38060e4bc3edd35473e3efd84dcaf201169544d10cac45e33208",
+        "0e18620b503dae335bb2c24246a8dc49cac36af556020531985a2d3cd32ea11c",
+        "b8a5bd960866ef679d5ced78a36f25132807134f0e41bee1d8edbec46d2f8de8"
+      ],
+      "representativeHashesBeforeEn": [
+        "181905ca879384ecc867f3d91586ed6a60c651d415931fcc06325f7f906e37a4",
+        "b135e7b924fd9b21d84a830a00461b0032a84af48c1497ccf6ab70a027654a20",
+        "a2a1de7c436ade0b715dd4637d967ac65172025a78a0cd11107b4a181b0a8b69",
+        "99306cd638bc09717ed93c24e84186a314436d19fc5fa729a4a69240292a9169",
+        "6f2b714d053397f80ccf0eecca563952fb89baaa73c76350bc6ec8dfe0357351",
+        "7f09a43abc185bc902ac384ac4c117891dfd156f28d69d48b1a7a5d3f42571f7"
+      ],
+      "representativeNamesEn": [
+        "Chic",
+        "Donna Summer",
+        "Bee Gees",
+        "Earth, Wind & Fire",
+        "Boney M.",
+        "Sister Sledge"
+      ],
+      "publishedContentHashEn": "040f5c9f7ae07fd8fa44158a1d654acd9679940082eb2b7b16dea227f3be2378",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 28,
+      "sourceTitle": "Folk & Acoustic",
+      "sourceTag": "folk",
+      "key": "folk",
+      "existedRu": false,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "52be5cf5c3b5eca4c4b97b51155da092870dd5bfe5fe9dd1dff359f773a4f6c1",
+      "contentHashEn": "99aebbe612a3da52d3550ee4b5845be2e9b783d65e115cd6c116f2e749db4425",
+      "paragraphHashesBeforeRu": [
+        "1f7b3cbf34e63969834dad0fbdb5803727c0e6a7a778d1ee81d612fb16904786",
+        "f646698726f57ee00aecfd310dd66ef3d02fd4cbd359a58176f49ac4f4be9533",
+        "fde2dc2527dc0e14b8056d93605c99569c00a671c9f0ef3f6ef18ed7bdfa922c",
+        "d41143279eebad36689d2fb6289a6177a096aacce7b96c6c4056aa931f9445ed",
+        "b14f64dc6978f8df786963bf7893ecac3dc8aad86a5c67a5806ee6850816a39e"
+      ],
+      "representativeHashesBeforeRu": [
+        "d12881f9b680e3f1f7c5789589f47c1f9e0e06b4a35cd7cea66c78d5be13f45d",
+        "442b6d46036cbca22b48dfc320b7dda6f98e535e7b240191e1be99400e8229e1",
+        "9bd9dbabd0d4eb999ccac1cd56bdd468d2d3a9f2d3435dc700cfa26639374fff",
+        "f48ea868ce28f9322cb13034e85b28da76a57833d755915b82cc39c2ea7866d3",
+        "07a18d42a4459da1f287abe87852559b2124c2dfbcc64b6fe84a95928dbd14e3",
+        "6745fee0ad1c7158b1885b7cedeb01ec805f401616c8e448c7fac8655e55bcf4"
+      ],
+      "representativeNamesRu": [
+        "Bob Dylan",
+        "Joni Mitchell",
+        "Nick Drake",
+        "Fairport Convention",
+        "Fleet Foxes",
+        "Laura Marling"
+      ],
+      "publishedContentHashRu": "3d25c35141159422da20b49735cc036a4f392249ebfc3bd505311394b5a522fe",
+      "expectedNumericTokensRu": [
+        "1960"
+      ],
+      "paragraphHashesBeforeEn": [
+        "04f6d6580b964ba974787ecbeb1ee4f6a4ceb72cf8f6806fbd97e3aaf6f7a14d",
+        "1dc9035e1f05a57d3b9e48b183e89a4b002ed15ef6e0a28ea75f02c298eb1752",
+        "eb854fb596452767f75ee838752eb74e27aa423ecb4cf598b2cf8a270d756cca",
+        "cffb645e6780ab51419a025b8a4dc8bccfb544d068e6bf520d3be83ca197f6ba",
+        "6ae1ed07184cea5eef3398a547d46b1a5381b41339bbdb4e4198a40df806d3da"
+      ],
+      "representativeHashesBeforeEn": [
+        "74e4a2bd8e6817c85f2165a02fc500f2275d4047fe457d39d18951adda88ac8b",
+        "9038ddb07e0b65333c4815dc4476b828b62796c5c41af55e6e440c24143d777f",
+        "8a9f2934e88afe304da1319a3d0a41630bc953dd245a94a23df60051cd971a92",
+        "17a8cab5f57935a815d3af9690df11164afa18056858b5f541ddb274c29b03e2",
+        "db9607f413f0fc2b8ba47facba672a239b9d81e13812306b4fa407f6841a28f0",
+        "a2ea072d70ba24c113ec1eeaab09734ca7006c94b362df636cbc440a445b7435"
+      ],
+      "representativeNamesEn": [
+        "Bob Dylan",
+        "Joni Mitchell",
+        "Nick Drake",
+        "Fairport Convention",
+        "Fleet Foxes",
+        "Laura Marling"
+      ],
+      "publishedContentHashEn": "7f2e7933a4a4d5c275fd14ac2ce52d60a47fcb6aeb751848b219120ea8ae8e46",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 29,
+      "sourceTitle": "World Music",
+      "sourceTag": "world music",
+      "key": "world music",
+      "existedRu": false,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "21c4821c55ede95c43d7b9a833d0ff6d8ff4b7944829fe18d4af7cc39bed296d",
+      "contentHashEn": "e15c7825171cc9c5793374fae77e293576d791d97e95929765af6342bb0f318c",
+      "paragraphHashesBeforeRu": [
+        "0bdea54d3ba0c3655e236c75ab990a4078561ece733acd25f52429068e5a0a15",
+        "651e5c6c2e24c5c9b367454ab2134c426ed11a59724752b57c85a78c811b673c",
+        "2825cb3d6e859dd471c5117b3e9d5b75ad230b0ed1349141402bbce85fa4d868",
+        "390f63f88958af0bb0269a377e6b929a64bf8980e10436b7b23e7e6414929e8f",
+        "cc366f67363cfaa760b6ceabcc2c556570814899c983b1926a6cb432bf0aa7da"
+      ],
+      "representativeHashesBeforeRu": [
+        "90ad368abc71910448ef7cdb1eaafe0a05d74c5565a811000204102f4d914cc4",
+        "d898a4461a94e4a0c1bbf4964f7c5f90cd4a312b4b7a64b1a7839ae621ea572b",
+        "56e2aa8f8e8bdf039e66b79056ebba077fed4a8fcf15250f15519cd5a43b6691",
+        "09d3f2515a81abb94d9fd5cc7f31498501a31d1d664c79812178107511f13425",
+        "3bebd3a92cc23ad5cfbe252049a635c4db682d998f1572ea8f41f0f039f2ec51",
+        "34529ac55dc66afe7367465213e2df700021d99d073e3e9c829cebf9bd73c6b2"
+      ],
+      "representativeNamesRu": [
+        "Ali Farka Touré",
+        "Youssou N'Dour",
+        "Anoushka Shankar",
+        "Buena Vista Social Club",
+        "Tinariwen",
+        "Mariza"
+      ],
+      "publishedContentHashRu": "748304b5b4214c0b442d75219e04945a4204fd5028232a3da83707e5164c7fde",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "4a4d7e1af29e2a1a481ca383431db9d6ce1a92ff0d2dc002da949dcd4492325b",
+        "37a7524064067de674ec825271491094b072bcdf56afd8a79846d401785b63ad",
+        "2aec9394b11ee20f5c593837deddfc715f89c9de4c14d8d5f3371296e6ddb051",
+        "c486a00c72180333bbb3d47a7e5da2a7cc0ad0b7f267a8b94f425a507094b89e",
+        "052b5ad388af31fdd7e55395401e2f19b157447489d2321afbbbc45a8893ca08"
+      ],
+      "representativeHashesBeforeEn": [
+        "a34bd95b301eb70582cc4e2bf87ee58da8bd29a797c806edaf8e640975730ab3",
+        "a23f430d987e0abe99d3e057b4eb9d1f6c93791b19e37cd5c9b9b9264b57e64a",
+        "9691a0a455380f396ca44bd13bf792a8a26a4370931713cf5c14b44e082f8294",
+        "b43c94fe87f3d2e4e5e4527e51bcad2f9f24f70a694a09a86a874000339fae6d",
+        "c9f98d815fbba72c31e9ee69ec43a7338440dabc4faba43d91d473349f0ce8d8",
+        "41523401410135293539a0cafb459cb8cee0694df4eabc7ca7e2cd31e3772e02"
+      ],
+      "representativeNamesEn": [
+        "Ali Farka Touré",
+        "Youssou N'Dour",
+        "Anoushka Shankar",
+        "Buena Vista Social Club",
+        "Tinariwen",
+        "Mariza"
+      ],
+      "publishedContentHashEn": "b43b54bd73afd0d8ee7df1e7d45d278c5627668cec73f9b5e382e9cfbdf0fde6",
+      "expectedNumericTokensEn": [
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "number": 30,
+      "sourceTitle": "News & Talk",
+      "sourceTag": "news",
+      "key": "news",
+      "existedRu": false,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 5,
+      "representativesEn": 5,
+      "contentHashRu": "8845c373e6eb0cf4407fc0dc8da18b2060d7fe8de3d6c9bad86825dafe534d50",
+      "contentHashEn": "dd20fbff1383c6aa9d18b1f44df3885cfb1dfe96620a101ac53e69d14276e471",
+      "paragraphHashesBeforeRu": [
+        "04d9ce4683a6803c5974ff95f91805753fb9777f362636aa35bee94ced70b66c",
+        "ccbf9be4613bdc208aa82656350668bfff653c310b0f6480dd2d8a635a9af81f",
+        "b8b8735a41e0a48e90a7010eaa2ad0e5b3b7bd12b37bd0b5baa74aca7433c73b",
+        "e734f2e8ed3e2fac9bab9692b129a22f5838c80303aff57fcc64653d1b870c6d",
+        "905bef40e50965868c221127f89ea7cb4564aa40979fd16112a51f7504949bf5"
+      ],
+      "representativeHashesBeforeRu": [
+        "0238ba0da307eb48b3601d846f9a019076c5e948418291d04641b97f14a68348",
+        "1740bbc793bcdd196a8d8ddb1146841a69ae6c7b7edaa1ebd02f3ad154a66b76",
+        "9a3a5c8e4da4541c7038d374a4d861ec5ed8dcf8fca6b327ea419f63c39b40bd",
+        "ce2e22f3f0285b95c00c902a0fdfd5a88b2ab52e35469c6e691780c971796a2b",
+        "1dc72dadabde66584be2b3fe903ec58017fc8ee92806258914505ece791e030f"
+      ],
+      "representativeNamesRu": [
+        "BBC World Service",
+        "NPR (National Public Radio)",
+        "Radio France Internationale (RFI)",
+        "Deutsche Welle (DW)",
+        "CBC Radio One"
+      ],
+      "publishedContentHashRu": "65d71e14ff9b9c486cf5bf9b31c7d320f0d1d3f25e2d5be9e25b92696cfd5faa",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "05bc819b77b4f22284f2f4279f65dddfe82f40c613b36f4cd2b74a0fc767e968",
+        "7325388391110d2f2582ada3c259e54a3edca96b4b32afb2710cc50e57aef9f5",
+        "b4c7b755ce893c73078d406cb8b89ec791e238c7392dd08f5574f70f4ee0fdd3",
+        "79b6f04ebf7aa2040dab6555d93b5478393ee31bff6789e36787ce2fc8a31226",
+        "97a2bd96f8b59490ca980d5d969838eddb5c765afdb7b382f937519174ad578b"
+      ],
+      "representativeHashesBeforeEn": [
+        "58cb7c73e2bf2167df724b4138bfcf7d77c32bb2e60ddfd635e27fbf59d0fe18",
+        "7236d76f7682b5b00af15acbdb399ba4207afdf71ceb19f28a907282747d05d8",
+        "a5b0e575831b07eb1f28f3a8eff1d1493d6c91db754aca9822f945acb49ef400",
+        "bdfbf9d50291dc69bab41320cfe713551f9be6c90342c2e856e37eff17d88a1f",
+        "65b77d3f5361bb38d5ccd26574f2aeaf4692e494dfad385fc1a526994613459f"
+      ],
+      "representativeNamesEn": [
+        "BBC World Service",
+        "NPR (National Public Radio)",
+        "Radio France Internationale (RFI)",
+        "Deutsche Welle (DW)",
+        "CBC Radio One"
+      ],
+      "publishedContentHashEn": "346f06da773db67451bba578bcb8c153f7f325b8aa0c6ba456dfc17c5f4b8725",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 31,
+      "sourceTitle": "Dubstep & Trap",
+      "sourceTag": "dubstep",
+      "key": "dubstep",
+      "existedRu": false,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "36b24de0187ab60e547803e2ababe028152058b62bf88e4f7d36cf7eacce4a81",
+      "contentHashEn": "df8b9a72fc8b5c19b2a49cca52c84b27a67396998f3065f070dfeeb34748fad3",
+      "paragraphHashesBeforeRu": [
+        "e0e21f40fa6f2f8f5b22a192bd19d4980568253c913dbee841caf5b0e7e07400",
+        "201a841b292e22af11617dad29eff8562629506a8e3d81b2c9d5b0c8aff56019",
+        "7c50525ac8d0951e927bd164d590a4923566746cd21cf198e1e32249a2670763",
+        "23d4f90bea32e3e366f10e5e26d11723d1cbe64c168b18f805e66fbe9b90b744",
+        "be7116ce77a357e4ddb1648282983811454e85dc2f0d2a92eb77fc3ad234bbca"
+      ],
+      "representativeHashesBeforeRu": [
+        "bf92ab3e63ae397854c9035ee016cf3f619b514759c8f6fcc89dc9ec29c75fc4",
+        "afa6666ae0cfab7c0a26c9353dbc1c2ca76812dc77cbaf47dd156042ef125f88",
+        "c978167ba1d324c5c443c966aad34a8f23dad55d8d2a3da076815b7151d694ff",
+        "b73402222cbfc8098ef200631229b3375a5d0a039a2daa3ff5eaffaceaafa751",
+        "6d17549dc7c27cbbaaf2c6d8966f4c7cb65dfc847b9cd7ce0b81accb06406b8d",
+        "c527431eb3ea972a1d5157d6af9822c0b28980645c2c460a59c3a5c861939a11"
+      ],
+      "representativeNamesRu": [
+        "Benga",
+        "Skream",
+        "Burial",
+        "Mala",
+        "Skrillex",
+        "RL Grime"
+      ],
+      "publishedContentHashRu": "cbcadd537aebfbabc68cdef736aa4721e50053a4dd78267a57bbe76f3dab66c3",
+      "expectedNumericTokensRu": [
+        "140",
+        "2000"
+      ],
+      "paragraphHashesBeforeEn": [
+        "4b6507b63d5c9d53351c5e403f8b81a6df6396c2e3c3f8e566c2c14b3b7d8fbb",
+        "3fabfba7d5eafc3e07b3e14a1ab8378ca1c997a528d4ab50ff983db85144bf01",
+        "15e6df53a766c7b0a7748e851b2b77e12d7014f4fce0087d17b143f3bb6a9826",
+        "60db60514f343b1042d03a066de99112f9f7f64c284b2178edb9feaa1958cbc5",
+        "dc8aa4251c0bd5f75cafb6a7c943c9e3932fe7437920edd1b81203e7d2eb3b22"
+      ],
+      "representativeHashesBeforeEn": [
+        "c07b9e5ea9b90008ca5686d1cd81a6c527f44745ef461d0ac967b3052155de49",
+        "f210989422d376d48fe8f16fed024818bbd0ef89c9f39340ba2f3de4de013cb2",
+        "9c2b2e4fed7fedc8d493889909b38f500e494a71d7a71ecfdd6e3cbf2c11c7bd",
+        "328180b9db5d67cc0007423ef9f6373f4c4b61de7cc5f88d2b77518d79628c14",
+        "6b56b42249559efa9dbefe8ddcba5583987abd96578df3d0710bf32f6084399f",
+        "bc0ad65ed05191eb42e959eca90887c8920892fe8b42d9ea43e459abe40cc245"
+      ],
+      "representativeNamesEn": [
+        "Benga",
+        "Skream",
+        "Burial",
+        "Mala",
+        "Skrillex",
+        "RL Grime"
+      ],
+      "publishedContentHashEn": "e1dd73fc0073ff551c3161bf153d6022c5c846894990cbe4e3298843b3a57b69",
+      "expectedNumericTokensEn": [
+        "140"
+      ]
+    },
+    {
+      "number": 32,
+      "sourceTitle": "Romantic & Ballads",
+      "sourceTag": "romantic",
+      "key": "romantic",
+      "existedRu": false,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "90cc454edebaed1dfa2c964c3872516e31a171ed3ef5a056dc54a7ecb0286517",
+      "contentHashEn": "c887ec118dc77ee482bca24c4b818e336e48a7f06f186ddda8a9e63d59651d60",
+      "paragraphHashesBeforeRu": [
+        "5c6136dd74729f2f5457676a7d85e4dff9937e0c2a014d6226cf93679c49afb2",
+        "fa0e34fe300a363f84e64391c6ff7d03c5def530e256fa9027979ffa187f9d65",
+        "5afe02c0bca8e7618d9b1775c841fb6df74b3c64a9d47e6bf8c92b143fec67ff",
+        "1ba15c6fabfce6fd89a0e06c3954daf3f8b8d560bb9ab2258377c672857e01c5",
+        "a025fde0dc59abf4cbc272e47005d3349a16af7560418e0522120e7a4fbec2fe"
+      ],
+      "representativeHashesBeforeRu": [
+        "504781827a1f6885951d8e12daa60f98a68396fc39f08dfe5e8e4f74a48542d8",
+        "5320009f150c6301b0edf4b5f675a24dd2ae5b58502566392cda4770042dff99",
+        "f258cac4227222b6ff8a639d480783918d3f57eca74244159eb0b8380983f440",
+        "0f16be931878851c5de41b58835a77e5f879b9a343f57548bba4212a0876ffbe",
+        "7d69be67f2321fbc3fbd7068ff8ffb4fbb5ff6cd0ee408566b0b030a56942096",
+        "20b2c79095847f74d1a6bec0d80f892fb88d6fcedeae5627d000f79bf3f11641"
+      ],
+      "representativeNamesRu": [
+        "Sade",
+        "Celine Dion",
+        "Adele",
+        "Elton John",
+        "Frank Sinatra",
+        "Ed Sheeran"
+      ],
+      "publishedContentHashRu": "6f9ab4b223928277648b0a05a55509ba54fe24fd675ff436c5bd1c557dc1bae5",
+      "expectedNumericTokensRu": [
+        "60",
+        "85"
+      ],
+      "paragraphHashesBeforeEn": [
+        "aac02f5857872d5db825752a2328fbcfc741b126c32262e59b834dda47a7fbec",
+        "6783c570c110055d1aa735f0f6e002fbb628ff9bb90d531b9b8cd316332e4bdb",
+        "39a6734faf34db2b74f4aaf61d4fc068b7f5aa60a9bb966ec81b3b61f06d2b41",
+        "8a81e91ca8f372a7cd2add6e37e8f96e313c7b65880df0453fdbb36140312e66",
+        "787b3923234c5613f24c95a1b4e3b3687463c7e7df882ff1aa25a3df5a659652"
+      ],
+      "representativeHashesBeforeEn": [
+        "ac52d54df4437390c1293602ee8023dd87238ef1879b8772937dfeaa22bb9e0f",
+        "1326a5f829541fef5e3c1680123d586033d953b48e2c04b144e689fb6cd28e88",
+        "6084f393681eb293cf8b29c0a057fdfffa68c03c6a3fb733fb755b3545561203",
+        "b2ae3120d78c68d1c7d2a154f9ac60cb42a4ba29745f957863cd003f6994f34a",
+        "2f36216a9d3ecf65f0c2c10c0e41619e0ddf94072689161c2bc9da159d44a234",
+        "85b812ce27510b8e423cf344087e1df4899fb6b10c89bce8483003306f6402f1"
+      ],
+      "representativeNamesEn": [
+        "Sade",
+        "Celine Dion",
+        "Adele",
+        "Elton John",
+        "Frank Sinatra",
+        "Ed Sheeran"
+      ],
+      "publishedContentHashEn": "d8fb356805061ea9450b2836094bfd6d0117ea68d0f0a87455925b08f68f36de",
+      "expectedNumericTokensEn": [
+        "60",
+        "85"
+      ]
+    },
+    {
+      "number": 33,
+      "sourceTitle": "Psychedelic",
+      "sourceTag": "psychedelic",
+      "key": "psychedelic",
+      "existedRu": false,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "40f776d8eeb6002a0ad89f701f5bc18f0cdce62b30e9025d910aeba0fda99e83",
+      "contentHashEn": "d004f04cbbfdb8c0ea46ec4e0a740ff95fc94cedbb9a45ff748c9ddbf7f898d1",
+      "paragraphHashesBeforeRu": [
+        "ccacaf2eee3b992e2e548471cb7263c853d372d6602eabf5e5abade1c8a24c33",
+        "693659410871f96bfb485d14b05ea25e906e3183757e7a962a5e86b807560948",
+        "483cdcfc81999c4a72b3b6d17cff88af266f2ba9b7962975bb3dad60a5b2d64b",
+        "d1984f43dfd3b66d6be91bc56757f5ff41f9d90a587db2d8874c8bc284d06ec6",
+        "05699c2bf252879eeffbea42a46396892b57dbf646925bd2d06e7735acf1788b"
+      ],
+      "representativeHashesBeforeRu": [
+        "4370639a1a25ec023526fab89dbc546645f6b366b9d6cfe7139aea5834cf91cb",
+        "00170354975b1d2f98ac6602deda094bb669c3311cba3c404c03fa7b51c7e8a5",
+        "72e522e3acd881135dfe0f9a1cd3c41c8b3bcb216089fae22f59e2320f79550e",
+        "bfacdab410e03694881348a0259f2147e10ee4100f82b830958ba56f4d57ba2a",
+        "52b942559ca36be92980dfa83f35fc98af5a8edd969618be0cf43a7b6d4f3c04",
+        "f9706cd7c89f336236b6efcee1df85abfdab76d2b7864166bebbf6a00c0be015"
+      ],
+      "representativeNamesRu": [
+        "Pink Floyd (ранний период)",
+        "The Jimi Hendrix Experience",
+        "The Doors",
+        "Tame Impala",
+        "King Gizzard & The Lizard Wizard",
+        "Khruangbin"
+      ],
+      "publishedContentHashRu": "b471e7016d676039a76972183020c35b85b8ca63ad1c82b58833cf625f6818f3",
+      "expectedNumericTokensRu": [
+        "1960"
+      ],
+      "paragraphHashesBeforeEn": [
+        "dfe95bfc9539319fbbc28bc1660cd221ffbd019b0d936728757f9b88a5a6b216",
+        "04f6d47ceb8fd54bb125ea6980029d159fd6ddc2e4ef630c93430545de730042",
+        "47c6fde5db0d1f6f99d96fc62a525a96e60c5e259d9a1c202973f922e020bf6d",
+        "75b50eca9c7327d4019144aa919a70f8d51dbed11998e668e9d2498a909944b2",
+        "99f9f11671c76c684eaa07766473312ab7d92e839639c9df85abfce148ec2e56"
+      ],
+      "representativeHashesBeforeEn": [
+        "76b440f8e83d5fb52703aa6bdfc518d403cd6c5e7b92817b769d87f69f4c52e6",
+        "ac4e1ea913d0c7c1b58d80a3f125da3a9c95db3156ddab8cd539f7c4e7abdae9",
+        "9cf8fbc31903c239ad23bdce2ed87d14d6d97ce4438274f88583d27a6a49f684",
+        "699d6f861f317f2849c12a790e88d06f670291aea326d79361a62ea3b5168673",
+        "8488ca5eed56b7d4c6146bb49d5e5eb94dcc3cc01315c10e124f4b0b55d8a386",
+        "f0e1898c40197eb0397a858ff3d1f5c68cc6ce26ee997fc7193c1becf6dcf732"
+      ],
+      "representativeNamesEn": [
+        "Pink Floyd (early era)",
+        "The Jimi Hendrix Experience",
+        "The Doors",
+        "Tame Impala",
+        "King Gizzard & The Lizard Wizard",
+        "Khruangbin"
+      ],
+      "publishedContentHashEn": "0b003635796ce788e088af702587d88d3fd673ceacca3eab2166d094c3e186cc",
+      "expectedNumericTokensEn": []
+    },
+    {
+      "number": 34,
+      "sourceTitle": "Sports Radio",
+      "sourceTag": "sports",
+      "key": "sports",
+      "existedRu": false,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 5,
+      "representativesEn": 5,
+      "contentHashRu": "7b151e3cc53b3539d7fc9e410c2ba9195f996857c165446693e62bb3433846ca",
+      "contentHashEn": "6065a4ed62215fb299355d0a0bc5d2524d846e7072184e456426d5062c77e5b6",
+      "paragraphHashesBeforeRu": [
+        "bd77fa3d6d331b9ad92dd1499526cfcdbc2f85d8b7534b663908618468f2e0f5",
+        "3b0df848d73d4063613829b31ec4ad70f12b79c0a01b6054dd67505ced9a3e9c",
+        "3211300623d2b2fdf1ff35ed4bdecb77da26807801037346cb8d0d1967af05d4",
+        "a78fd7f3070db1331c2df6a94ddc820cd55585de10e4407fac51f7c20382bbe6",
+        "b3126c8e6847e24ddf9dd58aab2bd46b3e629bb9b581b3ee2239258f01e85298"
+      ],
+      "representativeHashesBeforeRu": [
+        "675d6cf4e43b2a9f53d01f023168f4ffa16f0ceb6efa59712fec94789dc3a1d4",
+        "ebb1b2331b1e3906f796b52260f214d0fac185818ada02ca7cf9ef5aa714af23",
+        "a6be37cee056763f261e8178d5895ada63b318a7a8af61803901ef3ea589b404",
+        "7f84b3b0be77a37a34618919a3d500f7e34ce6d601c81c52fad0f27da76794d7",
+        "64a3e81c11107d2d45176a08eb08c04444b659fee420b675cb9b8ef9212c5ead"
+      ],
+      "representativeNamesRu": [
+        "BBC Radio 5 Live",
+        "talkSPORT",
+        "ESPN Radio",
+        "RMC Sport",
+        "Radio Marca"
+      ],
+      "publishedContentHashRu": "f4ba5be7c66869cf13efe78232b0e437bec4635385d98601ba0e506453a5e5a9",
+      "expectedNumericTokensRu": [
+        "5"
+      ],
+      "paragraphHashesBeforeEn": [
+        "f9af2a6279626cedd037af5b01d0840ae9ec410c6d8f9a44e2272c8a3a8c1967",
+        "4338300ed3a069ca78969f004a652ec97483c2165e10295625397455da0c4344",
+        "d41758ca4144a6a8a4bda77e67b175c5703822dcefef61c4f8bcf2a8540db0b9",
+        "5de45f8c2fc5ac7e367758d3134bc80dd5776fd7e4b98628469e5d27f2a394f1",
+        "3b986e40a17d72a37d959c390e59f33c745acd4a4bc136f2496ec28825fb0150"
+      ],
+      "representativeHashesBeforeEn": [
+        "e800839046f74be954b2b9f68b5b4a1cc64573fda10d829a737376b753256671",
+        "75c6fa1fad78bbc7dc6d0d56cd7ee8857689e986de17c7d2dbe26370e6dde583",
+        "6c9ab1e21214f467d254e0920c7c0cabec9f01f36f20f219ba0a58a2424a9192",
+        "ccd0a33023eb72e9cd9fcabefb005e73323ab5b73eac46f35c439e23e2c72ff8",
+        "60908de90fe1bdfe6b4595f659f2f985fa9358d5af4071dc660f480a91ec140e"
+      ],
+      "representativeNamesEn": [
+        "BBC Radio 5 Live",
+        "talkSPORT",
+        "ESPN Radio",
+        "RMC Sport",
+        "Radio Marca"
+      ],
+      "publishedContentHashEn": "7e74549aff0d28f55f4e52afa9690d2bb48de9f8a7e81111a4c3abba59246f1d",
+      "expectedNumericTokensEn": [
+        "5"
+      ]
+    },
+    {
+      "number": 35,
+      "sourceTitle": "Spiritual & Gospel",
+      "sourceTag": "christian",
+      "key": "christian",
+      "existedRu": false,
+      "existedEn": false,
+      "paragraphCountRu": 5,
+      "paragraphCountEn": 5,
+      "representativesRu": 6,
+      "representativesEn": 6,
+      "contentHashRu": "caba547f875eb849fcd8443307404310a66b08e3f93aef5c145112ff7a8ba930",
+      "contentHashEn": "741105265c9acb6af5608a662eaa62ae768bdedb40b8327db292f10df647a810",
+      "paragraphHashesBeforeRu": [
+        "ffbea9127eb5ad84480933395883885f0db21c5676067f745b4b245202a7c7bc",
+        "4346f0bebd458ad8754e4bf9b0178a0b2a75a2487c370cc1362c16fce3bbdd88",
+        "e6433c198c34bd5277e020e7685c13550decb50bcea72dcb0903d00d7c17ee79",
+        "069fc4bbff5efcf61a2cc436c4d44ac7ed60245cf6d469bd2350a3daa75f79c9",
+        "46a38f4629289a8043a3bfc388ef2034eb49dad73cefa1d225bd0d5df71532c4"
+      ],
+      "representativeHashesBeforeRu": [
+        "4394b075287a0140f9ea6f3b769f55291ce7cae3aabeea63f54a90727114ace1",
+        "5921e88b807cbbe752e1b011d3e1501b7f7ac246dca2792cba2b61594b46b1ad",
+        "3680c14f255202f543aa1f9d024b055382da1fe8ddef8bfb6baa354cdc0eff07",
+        "4d987b07d792fb0142d7f7df3ee5a41b0f93045e95657797085c703f11714429",
+        "322bae250fe7ed81656dc0a829369a7137c066bb4dc7d21660aee24000d9cbe3",
+        "070fa363d8acfcd150333073771a60b6c68f8136c0337292b198615db9348087"
+      ],
+      "representativeNamesRu": [
+        "Mahalia Jackson",
+        "Aretha Franklin",
+        "Kirk Franklin",
+        "CeCe Winans",
+        "Arvo Pärt",
+        "Elevation Worship"
+      ],
+      "publishedContentHashRu": "a2f97466e6bdc38721be12b77fe065959c045c4709b92467e2cd50d3193b1b4e",
+      "expectedNumericTokensRu": [],
+      "paragraphHashesBeforeEn": [
+        "b33256704c42935ec9b5203cb5054ad7c2a34517c168beff20cbcd5fcdb9f33c",
+        "0073bd9deb6792e4f61cb16dc41c63eb81c97bc3c1178abb1cd8e9a03bb92a8c",
+        "075d7755526845e35983957f182d16d252afb9cb37d07b3a4c1aff2e6fcd91bf",
+        "b4d22a9dca1f00c5b506c05ceee2326b8c0d7fbffec851e371e91c64b637e03a",
+        "f67ea09a52d237821eb4ca8f71b28dec3447e4b205aba36da2ed1e9151300b45"
+      ],
+      "representativeHashesBeforeEn": [
+        "c76332484f5e1efccb52d719fc285fb1ff8b760065da47081d5fec62f8d87321",
+        "7c1c88266f8a383cef05c20891ce8c18a09ee6a6f38912104fccf5df932e2d63",
+        "454bfa17b57fbe4b2bd1abb68d3b8676d1cbbb1f53da5623b2f152833b12d407",
+        "4f2fb9ee9d44024808e52b603dd40d0208d99d581a64b59cfb570315952870d7",
+        "7d81d5d653d7c0785930c83c07fb3ff69e7733b7579d90b17b9d59319b7a219d",
+        "1d0b7fadb671ad5b5d5212615712be03bf40c091a8083ee5404f57748f7e4b6b"
+      ],
+      "representativeNamesEn": [
+        "Mahalia Jackson",
+        "Aretha Franklin",
+        "Kirk Franklin",
+        "CeCe Winans",
+        "Arvo Pärt",
+        "Elevation Worship"
+      ],
+      "publishedContentHashEn": "f5408c61604a3796c9543cf0ba6474d03aace8b8688c250ebb0f96f84a359d8f",
+      "expectedNumericTokensEn": []
+    }
+  ],
+  "countryHashRu": "dd92035d6c9264ab7ca15675d2179cb906c30be02606de5f79cb14d8b4d5da11",
+  "countryHashEn": "e02d76ebc53ed83e7914aecbf3e968c9e25b9bc04c7ad1c4f7b196eb50f34fb8",
+  "editorialRevision": {
+    "id": "natural-editorial-ru-en-v1",
+    "promptFile": "for human text.txt",
+    "promptSha256": "f85e322a99e2f76779a8fa3cb24af88acbce64a2a9b32d50cd8d4223ded392ba",
+    "baseCommit": "7b92fe8cfd2d0fb78071e64366cc86c61c91ec90",
+    "previousArchiveSha256": "2afda98e997545223e1eb6294b6fe22a070286349f0e8234c2bee82319d929ac",
+    "method": "Individual editorial rewrite of each paragraph and representative note in both languages, preserving five-paragraph order, category keys and representative sequence. Original import hashes retained; publishedContentHash fields identify the revised text.",
+    "scope": {
+      "styles": 35,
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "paragraphs": 350,
+      "representativeLines": 418
+    },
+    "factCheck": "Editorial comparison with the previous supplied texts, not an independent external verification of every historical or musicological statement."
+  }
+}

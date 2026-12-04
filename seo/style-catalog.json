@@ -1,0 +1,1042 @@
+{
+  "rock": {
+    "img": "/seo-assets/card-rock.jpg",
+    "apiTags": [
+      "rock",
+      "classic rock"
+    ],
+    "exactTags": [
+      "rock",
+      "classic rock",
+      "hard rock",
+      "alternative rock",
+      "indie rock",
+      "punk rock",
+      "progressive rock",
+      "soft rock"
+    ],
+    "subtitle": "В роке электрогитара не прячется за вокалом, а ведёт песню наравне с ним.",
+    "relatedGenres": [
+      "metal",
+      "indie",
+      "blues"
+    ],
+    "relatedCountries": [
+      "us",
+      "gb",
+      "de"
+    ],
+    "labelRu": "Рок",
+    "labelEn": "Rock",
+    "sourceTitle": "Rock Vibes"
+  },
+  "chillout": {
+    "img": "/seo-assets/card-chillout.jpg",
+    "apiTags": [
+      "chillout",
+      "chill",
+      "lounge"
+    ],
+    "exactTags": [
+      "chillout",
+      "chill",
+      "chill out",
+      "lounge",
+      "downtempo",
+      "easy listening"
+    ],
+    "subtitle": "Чиллаут проще описать через ощущение от музыки, чем через список инструментов.",
+    "relatedGenres": [
+      "ambient",
+      "lofi",
+      "jazz"
+    ],
+    "relatedCountries": [
+      "us",
+      "de",
+      "ch"
+    ],
+    "labelRu": "Чиллаут",
+    "labelEn": "Chillout",
+    "sourceTitle": "Chill Zone"
+  },
+  "electronic": {
+    "img": "/seo-assets/card-electronic.jpg",
+    "apiTags": [
+      "electronic",
+      "electronica"
+    ],
+    "exactTags": [
+      "electronic",
+      "electronica",
+      "electro",
+      "idm",
+      "edm",
+      "breakbeat",
+      "downtempo"
+    ],
+    "subtitle": "Электроника не один жанр, а целое семейство музыки, объединённое способом работы со звуком.",
+    "relatedGenres": [
+      "house",
+      "techno",
+      "synthwave"
+    ],
+    "relatedCountries": [
+      "de",
+      "fr",
+      "nl"
+    ],
+    "labelRu": "Электроника",
+    "labelEn": "Electronic",
+    "sourceTitle": "Electronic Dreams"
+  },
+  "jazz": {
+    "img": "/seo-assets/card-jazz.jpg",
+    "apiTags": [
+      "jazz",
+      "smooth jazz"
+    ],
+    "exactTags": [
+      "jazz",
+      "smooth jazz",
+      "smoothjazz",
+      "vocal jazz",
+      "acid jazz",
+      "swing",
+      "bebop"
+    ],
+    "subtitle": "В джазе музыканты могут менять ход разговора прямо во время игры, не теряя ритма.",
+    "relatedGenres": [
+      "blues",
+      "soul",
+      "chillout"
+    ],
+    "relatedCountries": [
+      "ch",
+      "us",
+      "fr"
+    ],
+    "labelRu": "Джаз",
+    "labelEn": "Jazz",
+    "sourceTitle": "Jazz Lounge"
+  },
+  "synthwave": {
+    "img": "/seo-assets/card-synthwave.jpg",
+    "apiTags": [
+      "synthwave",
+      "retrowave"
+    ],
+    "exactTags": [
+      "synthwave",
+      "retrowave",
+      "outrun",
+      "darksynth",
+      "chillwave",
+      "vaporwave",
+      "80s"
+    ],
+    "subtitle": "В синтвейве легко узнать память о киносаундтреках, игровых автоматах и блестящих поп-синглах 1980-х.",
+    "relatedGenres": [
+      "electronic",
+      "oldies",
+      "techno"
+    ],
+    "relatedCountries": [
+      "us",
+      "se",
+      "de"
+    ],
+    "labelRu": "Синтвейв",
+    "labelEn": "Synthwave",
+    "sourceTitle": "Neon Synthwave"
+  },
+  "lofi": {
+    "img": "/seo-assets/card-lofi.jpg",
+    "apiTags": [
+      "lofi",
+      "lo-fi"
+    ],
+    "exactTags": [
+      "lofi",
+      "lo-fi",
+      "lofi hiphop",
+      "lofi hip-hop",
+      "chillhop",
+      "study",
+      "beats"
+    ],
+    "subtitle": "Под lo-fi-радио сегодня обычно понимают chillhop и lo-fi hip-hop, а не любую домашнюю запись с плёночным шумом.",
+    "relatedGenres": [
+      "chillout",
+      "ambient",
+      "hip-hop"
+    ],
+    "relatedCountries": [
+      "us",
+      "fr",
+      "de"
+    ],
+    "labelRu": "Lo-Fi",
+    "labelEn": "Lo-Fi",
+    "sourceTitle": "Lo-Fi Beats"
+  },
+  "ambient": {
+    "img": "/seo-assets/card-ambient.jpg",
+    "apiTags": [
+      "ambient",
+      "space"
+    ],
+    "exactTags": [
+      "ambient",
+      "dark ambient",
+      "space",
+      "drone",
+      "psybient",
+      "sleep",
+      "meditation",
+      "new age"
+    ],
+    "subtitle": "Эмбиенту не обязательно держать ровный шаг.",
+    "relatedGenres": [
+      "chillout",
+      "lofi",
+      "classical"
+    ],
+    "relatedCountries": [
+      "us",
+      "de",
+      "gb"
+    ],
+    "labelRu": "Эмбиент",
+    "labelEn": "Ambient",
+    "sourceTitle": "Ambient Space"
+  },
+  "house": {
+    "img": "/seo-assets/card-house.jpg",
+    "apiTags": [
+      "house",
+      "deep house"
+    ],
+    "exactTags": [
+      "house",
+      "deep house",
+      "tech house",
+      "progressive house",
+      "electro house",
+      "soulful house",
+      "funky house"
+    ],
+    "subtitle": "У хауса узнаваемая основа: бочка на каждую четверть, открытый хай-хэт между ударами и хлопок или малый барабан на вторую и четвёртую доли.",
+    "relatedGenres": [
+      "techno",
+      "electronic",
+      "dance"
+    ],
+    "relatedCountries": [
+      "de",
+      "gb",
+      "nl"
+    ],
+    "labelRu": "Хаус",
+    "labelEn": "House",
+    "sourceTitle": "Deep House"
+  },
+  "techno": {
+    "img": "/seo-assets/card-techno.jpg",
+    "apiTags": [
+      "techno",
+      "minimal"
+    ],
+    "exactTags": [
+      "techno",
+      "minimal techno",
+      "detroit techno",
+      "industrial techno",
+      "melodic techno",
+      "acid techno",
+      "minimal"
+    ],
+    "subtitle": "В техно ритм и фактура часто занимают место куплетов, припевов и соло.",
+    "relatedGenres": [
+      "house",
+      "trance",
+      "electronic"
+    ],
+    "relatedCountries": [
+      "de",
+      "nl",
+      "be"
+    ],
+    "labelRu": "Техно",
+    "labelEn": "Techno",
+    "sourceTitle": "Techno Pulse"
+  },
+  "pop": {
+    "img": "/seo-assets/card-pop.jpg",
+    "apiTags": [
+      "pop",
+      "top 40"
+    ],
+    "exactTags": [
+      "pop",
+      "europop",
+      "synthpop",
+      "dance pop",
+      "adult contemporary",
+      "top 40",
+      "hits"
+    ],
+    "subtitle": "У поп-песни есть примерно три минуты, чтобы оставить в памяти мелодию, которую захочется напевать до вечера.",
+    "relatedGenres": [
+      "dance",
+      "electronic",
+      "oldies"
+    ],
+    "relatedCountries": [
+      "us",
+      "gb",
+      "fr"
+    ],
+    "labelRu": "Поп-хиты",
+    "labelEn": "Pop",
+    "sourceTitle": "Pop Hits"
+  },
+  "classical": {
+    "img": "/seo-assets/card-classical.jpg",
+    "apiTags": [
+      "classical",
+      "symphony"
+    ],
+    "exactTags": [
+      "classical",
+      "classical music",
+      "symphony",
+      "opera",
+      "baroque",
+      "chamber",
+      "piano"
+    ],
+    "subtitle": "Классическая музыка в эфире не сводится к одному настроению.",
+    "relatedGenres": [
+      "jazz",
+      "ambient",
+      "oldies"
+    ],
+    "relatedCountries": [
+      "ch",
+      "at",
+      "de"
+    ],
+    "labelRu": "Классика",
+    "labelEn": "Classical",
+    "sourceTitle": "Classic Symphony"
+  },
+  "blues": {
+    "img": "/seo-assets/card-blues.jpg",
+    "apiTags": [
+      "blues"
+    ],
+    "exactTags": [
+      "blues",
+      "electric blues",
+      "chicago blues",
+      "delta blues",
+      "blues rock",
+      "rhythm and blues"
+    ],
+    "subtitle": "Двенадцать тактов, три аккорда и пауза в конце строки.",
+    "relatedGenres": [
+      "jazz",
+      "rock",
+      "soul"
+    ],
+    "relatedCountries": [
+      "us",
+      "gb",
+      "ca"
+    ],
+    "labelRu": "Блюз",
+    "labelEn": "Blues",
+    "sourceTitle": "Midnight Blues"
+  },
+  "funk": {
+    "img": "/seo-assets/card-funk.jpg",
+    "apiTags": [
+      "funk"
+    ],
+    "exactTags": [
+      "funk",
+      "funky",
+      "nu-funk",
+      "p-funk",
+      "boogie",
+      "disco funk"
+    ],
+    "subtitle": "Один из главных принципов фанка сложился ещё в конце шестидесятых: всем вместе подчеркнуть первую долю, а дальше оставить место паузам.",
+    "relatedGenres": [
+      "soul",
+      "jazz",
+      "hip-hop"
+    ],
+    "relatedCountries": [
+      "us",
+      "fr",
+      "gb"
+    ],
+    "labelRu": "Фанк",
+    "labelEn": "Funk",
+    "sourceTitle": "Funk & Groove"
+  },
+  "reggae": {
+    "img": "/seo-assets/card-reggae.jpg",
+    "apiTags": [
+      "reggae",
+      "dub"
+    ],
+    "exactTags": [
+      "reggae",
+      "roots reggae",
+      "dub",
+      "dancehall",
+      "ska",
+      "lovers rock"
+    ],
+    "subtitle": "В регги привычные акценты меняются местами.",
+    "relatedGenres": [
+      "funk",
+      "soul",
+      "latin"
+    ],
+    "relatedCountries": [
+      "gb",
+      "fr",
+      "us"
+    ],
+    "labelRu": "Регги",
+    "labelEn": "Reggae",
+    "sourceTitle": "Reggae Sun"
+  },
+  "hip-hop": {
+    "img": "/seo-assets/card-hip-hop.jpg",
+    "apiTags": [
+      "hip-hop",
+      "hiphop",
+      "rap"
+    ],
+    "exactTags": [
+      "hip-hop",
+      "hiphop",
+      "hip hop",
+      "rap",
+      "old school rap",
+      "boom bap",
+      "trap"
+    ],
+    "subtitle": "Хип-хоп начинался с двух вертушек и микшера.",
+    "relatedGenres": [
+      "lofi",
+      "soul",
+      "funk"
+    ],
+    "relatedCountries": [
+      "us",
+      "fr",
+      "gb"
+    ],
+    "labelRu": "Хип-хоп",
+    "labelEn": "Hip-Hop",
+    "sourceTitle": "Hip-Hop Flow"
+  },
+  "indie": {
+    "img": "/seo-assets/card-indie.jpg",
+    "apiTags": [
+      "indie",
+      "indie rock"
+    ],
+    "exactTags": [
+      "indie",
+      "indie rock",
+      "indie pop",
+      "alternative",
+      "shoegaze",
+      "post-punk",
+      "college radio"
+    ],
+    "subtitle": "У слова «инди» два значения, и полезно их различать.",
+    "relatedGenres": [
+      "rock",
+      "electronic",
+      "lofi"
+    ],
+    "relatedCountries": [
+      "us",
+      "gb",
+      "fr"
+    ],
+    "labelRu": "Инди",
+    "labelEn": "Indie",
+    "sourceTitle": "Indie Waves"
+  },
+  "oldies": {
+    "img": "/seo-assets/card-oldies.jpg",
+    "apiTags": [
+      "oldies",
+      "80s",
+      "70s"
+    ],
+    "exactTags": [
+      "oldies",
+      "50s",
+      "60s",
+      "70s",
+      "80s",
+      "classic hits",
+      "golden oldies",
+      "retro"
+    ],
+    "subtitle": "Oldies не отдельный жанр с общими аккордами, а радиоформат, в котором собирают популярную музыку прошлых десятилетий.",
+    "relatedGenres": [
+      "pop",
+      "rock",
+      "soul"
+    ],
+    "relatedCountries": [
+      "us",
+      "gb",
+      "de"
+    ],
+    "labelRu": "Ретро",
+    "labelEn": "Oldies",
+    "sourceTitle": "Retro Gold"
+  },
+  "metal": {
+    "img": "/seo-assets/card-metal.jpg",
+    "apiTags": [
+      "metal",
+      "heavy metal"
+    ],
+    "exactTags": [
+      "metal",
+      "heavy metal",
+      "thrash metal",
+      "death metal",
+      "black metal",
+      "power metal",
+      "symphonic metal",
+      "progressive metal"
+    ],
+    "subtitle": "В метале перегруз становится не украшением, а основой звучания.",
+    "relatedGenres": [
+      "rock",
+      "indie",
+      "synthwave"
+    ],
+    "relatedCountries": [
+      "de",
+      "se",
+      "us"
+    ],
+    "labelRu": "Метал",
+    "labelEn": "Metal",
+    "sourceTitle": "Heavy Metal"
+  },
+  "dance": {
+    "img": "/seo-assets/card-dance.jpg",
+    "apiTags": [
+      "dance",
+      "eurodance"
+    ],
+    "exactTags": [
+      "dance",
+      "eurodance",
+      "edm",
+      "club",
+      "club dance",
+      "dance pop"
+    ],
+    "subtitle": "Радиокатегория dance шире фестивального EDM.",
+    "relatedGenres": [
+      "house",
+      "trance",
+      "pop"
+    ],
+    "relatedCountries": [
+      "de",
+      "nl",
+      "ro"
+    ],
+    "labelRu": "Танцевальная",
+    "labelEn": "Dance",
+    "sourceTitle": "Dance Energy"
+  },
+  "trance": {
+    "img": "/seo-assets/card-trance.jpg",
+    "apiTags": [
+      "trance",
+      "psytrance"
+    ],
+    "exactTags": [
+      "trance",
+      "uplifting trance",
+      "progressive trance",
+      "psytrance",
+      "vocal trance",
+      "goa"
+    ],
+    "subtitle": "Если техно часто держится на ритмическом напряжении, транс больше стремится к долгому мелодическому подъёму.",
+    "relatedGenres": [
+      "techno",
+      "dance",
+      "house"
+    ],
+    "relatedCountries": [
+      "nl",
+      "de",
+      "gb"
+    ],
+    "labelRu": "Транс",
+    "labelEn": "Trance",
+    "sourceTitle": "Trance Euphoria"
+  },
+  "drum and bass": {
+    "img": "/seo-assets/card-drum-and-bass.jpg",
+    "apiTags": [
+      "drum and bass",
+      "dnb"
+    ],
+    "exactTags": [
+      "drum and bass",
+      "drum & bass",
+      "dnb",
+      "liquid funk",
+      "jungle",
+      "neurofunk",
+      "bass"
+    ],
+    "subtitle": "В драм-н-бейсе ударные будто играют вдвое быстрее, а бас сохраняет неторопливый шаг ямайского даба.",
+    "relatedGenres": [
+      "electronic",
+      "techno",
+      "house"
+    ],
+    "relatedCountries": [
+      "gb",
+      "nl",
+      "ru"
+    ],
+    "labelRu": "Драм-н-бейс",
+    "labelEn": "Drum and Bass",
+    "sourceTitle": "Drum & Bass"
+  },
+  "soul": {
+    "img": "/seo-assets/card-soul.jpg",
+    "apiTags": [
+      "soul",
+      "rnb"
+    ],
+    "exactTags": [
+      "soul",
+      "neo soul",
+      "motown",
+      "rnb",
+      "r&b",
+      "classic soul",
+      "northern soul"
+    ],
+    "subtitle": "В соуле многое решает одна вокальная фраза.",
+    "relatedGenres": [
+      "funk",
+      "jazz",
+      "blues"
+    ],
+    "relatedCountries": [
+      "us",
+      "gb",
+      "fr"
+    ],
+    "labelRu": "Соул и R&B",
+    "labelEn": "Soul & R&B",
+    "sourceTitle": "Soul & R&B"
+  },
+  "country": {
+    "img": "/seo-assets/card-country.jpg",
+    "apiTags": [
+      "country",
+      "americana"
+    ],
+    "exactTags": [
+      "country",
+      "classic country",
+      "americana",
+      "bluegrass",
+      "folk",
+      "alt-country"
+    ],
+    "subtitle": "Кантри умеет рассказать историю на трёх-четырёх простых аккордах так, что ко второму куплету уже представляешь героев и их старый пикап.",
+    "relatedGenres": [
+      "blues",
+      "rock",
+      "oldies"
+    ],
+    "relatedCountries": [
+      "us",
+      "ca",
+      "au"
+    ],
+    "labelRu": "Кантри",
+    "labelEn": "Country",
+    "sourceTitle": "Country Roads"
+  },
+  "latin": {
+    "img": "/seo-assets/card-latin.jpg",
+    "apiTags": [
+      "latin",
+      "salsa"
+    ],
+    "exactTags": [
+      "latin",
+      "salsa",
+      "bachata",
+      "reggaeton",
+      "latin pop",
+      "merengue",
+      "cumbia",
+      "bossa nova"
+    ],
+    "subtitle": "Latin не один жанр с обязательным ритмом, а большая музыкальная карта Латинской Америки и Карибского бассейна.",
+    "relatedGenres": [
+      "reggae",
+      "pop",
+      "dance"
+    ],
+    "relatedCountries": [
+      "es",
+      "mx",
+      "co"
+    ],
+    "labelRu": "Латина",
+    "labelEn": "Latin",
+    "sourceTitle": "Latin Fiesta"
+  },
+  "lounge": {
+    "img": "/seo-assets/card-chillout.jpg",
+    "apiTags": [
+      "lounge",
+      "downtempo"
+    ],
+    "exactTags": [
+      "lounge",
+      "downtempo",
+      "easy listening"
+    ],
+    "subtitle": "Лаунж скорее определяется подбором музыки, чем строгими правилами жанра.",
+    "relatedGenres": [
+      "chillout",
+      "jazz",
+      "ambient"
+    ],
+    "relatedCountries": [
+      "us",
+      "de",
+      "ch"
+    ],
+    "labelRu": "Лаунж и даунтемпо",
+    "labelEn": "Lounge & Downtempo",
+    "sourceTitle": "Lounge & Downtempo"
+  },
+  "alternative": {
+    "img": "/seo-assets/card-indie.jpg",
+    "apiTags": [
+      "alternative",
+      "alternative rock"
+    ],
+    "exactTags": [
+      "alternative",
+      "alternative rock",
+      "alt rock",
+      "post-punk",
+      "grunge",
+      "shoegaze",
+      "indie rock"
+    ],
+    "subtitle": "В конце XX века альтернативой называли сцены, которые искали путь в стороне от отполированного стадионного рока и массового попа.",
+    "relatedGenres": [
+      "rock",
+      "indie",
+      "metal"
+    ],
+    "relatedCountries": [
+      "us",
+      "gb",
+      "de"
+    ],
+    "labelRu": "Альтернатива",
+    "labelEn": "Alternative",
+    "sourceTitle": "Alternative"
+  },
+  "disco": {
+    "img": "/seo-assets/card-dance.jpg",
+    "apiTags": [
+      "disco",
+      "nu disco"
+    ],
+    "exactTags": [
+      "disco",
+      "nu disco",
+      "nu-disco",
+      "italo disco",
+      "boogie",
+      "disco funk"
+    ],
+    "subtitle": "Диско легко вспоминается по зеркальному шару, но за внешним блеском стояла очень точная студийная работа 1970-х.",
+    "relatedGenres": [
+      "funk",
+      "dance",
+      "oldies"
+    ],
+    "relatedCountries": [
+      "us",
+      "de",
+      "fr"
+    ],
+    "labelRu": "Диско",
+    "labelEn": "Disco",
+    "sourceTitle": "Disco Fever"
+  },
+  "folk": {
+    "img": "/seo-assets/card-country.jpg",
+    "apiTags": [
+      "folk",
+      "folk rock"
+    ],
+    "exactTags": [
+      "folk",
+      "folk rock",
+      "acoustic",
+      "singer-songwriter",
+      "traditional folk",
+      "contemporary folk"
+    ],
+    "subtitle": "Не всякая песня под акустическую гитару становится фолком.",
+    "relatedGenres": [
+      "country",
+      "world music",
+      "indie"
+    ],
+    "relatedCountries": [
+      "us",
+      "gb",
+      "ie"
+    ],
+    "labelRu": "Фолк и акустика",
+    "labelEn": "Folk & Acoustic",
+    "sourceTitle": "Folk & Acoustic"
+  },
+  "world music": {
+    "img": "/seo-assets/card-latin.jpg",
+    "apiTags": [
+      "world music",
+      "world"
+    ],
+    "exactTags": [
+      "world music",
+      "world",
+      "worldbeat"
+    ],
+    "subtitle": "«Мировая музыка» скорее помогает ориентироваться в каталоге, чем называет единый стиль.",
+    "relatedGenres": [
+      "folk",
+      "latin",
+      "jazz"
+    ],
+    "relatedCountries": [
+      "fr",
+      "gb",
+      "us"
+    ],
+    "labelRu": "Мировая музыка",
+    "labelEn": "World Music",
+    "sourceTitle": "World Music"
+  },
+  "news": {
+    "img": "/seo-assets/hero-radio.jpg",
+    "apiTags": [
+      "news",
+      "talk"
+    ],
+    "exactTags": [
+      "news",
+      "talk",
+      "news talk",
+      "talk & speech",
+      "local news",
+      "noticias"
+    ],
+    "subtitle": "В новостном и разговорном радио, как и в спортивном, главным становится голос.",
+    "relatedGenres": [
+      "sports",
+      "world music",
+      "oldies"
+    ],
+    "relatedCountries": [
+      "us",
+      "gb",
+      "de"
+    ],
+    "labelRu": "Новости и ток-радио",
+    "labelEn": "News & Talk",
+    "sourceTitle": "News & Talk"
+  },
+  "dubstep": {
+    "img": "/seo-assets/card-drum-and-bass.jpg",
+    "apiTags": [
+      "dubstep",
+      "trap"
+    ],
+    "exactTags": [
+      "dubstep",
+      "trap",
+      "brostep",
+      "future bass",
+      "uk dubstep"
+    ],
+    "subtitle": "В дабстепе частая прямая бочка уступает место паузам и тяжёлому басу.",
+    "relatedGenres": [
+      "drum and bass",
+      "electronic",
+      "hip-hop"
+    ],
+    "relatedCountries": [
+      "gb",
+      "us",
+      "de"
+    ],
+    "labelRu": "Дабстеп и трэп",
+    "labelEn": "Dubstep & Trap",
+    "sourceTitle": "Dubstep & Trap"
+  },
+  "romantic": {
+    "img": "/seo-assets/card-pop.jpg",
+    "apiTags": [
+      "romantic",
+      "romantica"
+    ],
+    "exactTags": [
+      "romantic",
+      "romantica",
+      "romántica",
+      "ballads",
+      "baladas",
+      "love songs",
+      "soft pop",
+      "musica romantica",
+      "música romántica",
+      "baladas en español"
+    ],
+    "subtitle": "«Романтика и баллады» не отдельный жанр с собственным ритмом, а радиоформат, объединённый настроением.",
+    "relatedGenres": [
+      "pop",
+      "soul",
+      "lounge"
+    ],
+    "relatedCountries": [
+      "fr",
+      "us",
+      "it"
+    ],
+    "labelRu": "Романтика и баллады",
+    "labelEn": "Romantic & Ballads",
+    "sourceTitle": "Romantic & Ballads"
+  },
+  "psychedelic": {
+    "img": "/seo-assets/card-electronic.jpg",
+    "apiTags": [
+      "psychedelic",
+      "psychedelic rock"
+    ],
+    "exactTags": [
+      "psychedelic",
+      "psychedelic rock",
+      "psytrance",
+      "goa",
+      "psychedelic trance",
+      "acid rock",
+      "space rock",
+      "psychedelic folk"
+    ],
+    "subtitle": "Психоделическая музыка предложила студии не копировать концерт, а создавать пространства, которых в обычном зале не бывает.",
+    "relatedGenres": [
+      "rock",
+      "trance",
+      "electronic"
+    ],
+    "relatedCountries": [
+      "gb",
+      "us",
+      "de"
+    ],
+    "labelRu": "Психоделик",
+    "labelEn": "Psychedelic",
+    "sourceTitle": "Psychedelic"
+  },
+  "sports": {
+    "img": "/seo-assets/hero-radio.jpg",
+    "apiTags": [
+      "sports",
+      "sport"
+    ],
+    "exactTags": [
+      "sports",
+      "sport",
+      "sports talk",
+      "sports news",
+      "deportes",
+      "live sports"
+    ],
+    "subtitle": "На спортивном радио напряжение держит голос комментатора на фоне стадиона.",
+    "relatedGenres": [
+      "news",
+      "rock",
+      "pop"
+    ],
+    "relatedCountries": [
+      "us",
+      "gb",
+      "es"
+    ],
+    "labelRu": "Спорт",
+    "labelEn": "Sports Radio",
+    "sourceTitle": "Sports Radio"
+  },
+  "christian": {
+    "img": "/seo-assets/card-classical.jpg",
+    "apiTags": [
+      "christian",
+      "christian music"
+    ],
+    "exactTags": [
+      "christian",
+      "christian music",
+      "gospel",
+      "contemporary christian",
+      "praise and worship",
+      "worship",
+      "sacred",
+      "spiritual"
+    ],
+    "subtitle": "Радиокатегория духовной музыки и госпела объединяет разные традиции, связанные с верой, общиной и созерцанием.",
+    "relatedGenres": [
+      "soul",
+      "classical",
+      "folk"
+    ],
+    "relatedCountries": [
+      "us",
+      "gb",
+      "fr"
+    ],
+    "labelRu": "Духовная и госпел",
+    "labelEn": "Spiritual & Gospel",
+    "sourceTitle": "Spiritual & Gospel"
+  }
+}

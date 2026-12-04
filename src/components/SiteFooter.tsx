@@ -1,9 +1,10 @@
+import STYLE_LINKS from '../data/styleLinks.json';
 import { useI18n } from '../i18n';
 /**
  * SiteFooter — SEO-подвал приложения Float Radio.
  *
  * Зачем нужен:
- *  - внутренние ссылки с главной на 24 страницы жанров и 50 стран
+ *  - внутренние ссылки с главной на все настроенные страницы стилей и страны
  *    (без них эти страницы «сиротские» — Google их не ценит);
  *  - ссылка на /about/, /m3u/ и sitemap.xml;
  *  - блок «Источники данных» с честным указанием Radio Browser.
@@ -15,35 +16,9 @@ import { useI18n } from '../i18n';
 import React from 'react';
 import { Radio, Github, Mail } from 'lucide-react';
 
-/** 24 жанра — слаги совпадают с папками public/genre/ */
-const GENRES: Array<{ slug: string; label: string }> = [
-  { slug: 'pop', label: 'Поп' },
-  { slug: 'rock', label: 'Рок' },
-  { slug: 'jazz', label: 'Джаз' },
-  { slug: 'electronic', label: 'Электроника' },
-  { slug: 'chillout', label: 'Chillout' },
-  { slug: 'lofi', label: 'Lo-Fi' },
-  { slug: 'house', label: 'Хаус' },
-  { slug: 'techno', label: 'Техно' },
-  { slug: 'trance', label: 'Транс' },
-  { slug: 'dance', label: 'Танцевальная' },
-  { slug: 'hip-hop', label: 'Хип-хоп' },
-  { slug: 'indie', label: 'Инди' },
-  { slug: 'metal', label: 'Метал' },
-  { slug: 'classical', label: 'Классика' },
-  { slug: 'blues', label: 'Блюз' },
-  { slug: 'soul', label: 'Соул' },
-  { slug: 'funk', label: 'Фанк' },
-  { slug: 'reggae', label: 'Регги' },
-  { slug: 'latin', label: 'Латина' },
-  { slug: 'country', label: 'Кантри' },
-  { slug: 'oldies', label: 'Ретро' },
-  { slug: 'ambient', label: 'Эмбиент' },
-  { slug: 'synthwave', label: 'Synthwave' },
-  // ВАЖНО: у этого жанра в URL пробелы (папка называется "drum and bass").
-  // Так исторически сложилось в генераторе; оставлено для совместимости.
-  { slug: 'drum and bass', label: 'Drum & Bass' },
-];
+/** All style pages have RU and EN counterparts. */
+const GENRES = STYLE_LINKS;
+const GENRE_SPLIT = Math.ceil(GENRES.length / 2);
 
 /** 50 стран из sitemap — только те, для которых реально есть страница */
 const COUNTRIES: Array<{ code: string; label: string }> = [
@@ -92,13 +67,10 @@ const headCls =
 
 export const SiteFooter: React.FC = () => {
   const { t, isEn } = useI18n();
-  // Английский подвал ведёт на английские страницы: для 6 стран и 8 жанров
-  // они сгенерированы статически. Для остальных такого URL нет — тогда
-  // ссылка ведёт в плеер с фильтром на нужном языке.
+  // All configured styles have bilingual pages; countries retain the existing coverage.
   const EN_COUNTRY_CODES = ['us', 'gb', 'au', 'ca', 'nz', 'ie'];
-  const EN_GENRE_SLUGS = ['jazz', 'rock', 'electronic', 'lofi', 'classical', 'country', 'indie', 'oldies'];
   const genreHref = (slug: string) =>
-    isEn ? (EN_GENRE_SLUGS.includes(slug) ? `/en/genre/${encodeURIComponent(slug)}/` : `/?lang=en`) : `/genre/${encodeURIComponent(slug)}/`;
+    `${isEn ? "/en" : ""}/genre/${encodeURIComponent(slug)}/`;
   const countryHref = (code: string) =>
     isEn ? (EN_COUNTRY_CODES.includes(code) ? `/en/country/${code}/` : `/?lang=en`) : `/country/${code}/`;
   return (
@@ -127,9 +99,9 @@ export const SiteFooter: React.FC = () => {
         <div>
           <div className={headCls}>{t("Жанры")}</div>
           <div className="grid grid-cols-1 gap-1.5">
-            {GENRES.slice(0, 12).map((g) => (
+            {GENRES.slice(0, GENRE_SPLIT).map((g) => (
               <a key={g.slug} href={genreHref(g.slug)} className={linkCls}>
-                {t(g.label)}
+                {isEn ? g.labelEn : g.label}
               </a>
             ))}
           </div>
@@ -139,9 +111,9 @@ export const SiteFooter: React.FC = () => {
         <div>
           <div className={`${headCls} sm:mt-0`}>&nbsp;</div>
           <div className="grid grid-cols-1 gap-1.5">
-            {GENRES.slice(12).map((g) => (
+            {GENRES.slice(GENRE_SPLIT).map((g) => (
               <a key={g.slug} href={genreHref(g.slug)} className={linkCls}>
-                {t(g.label)}
+                {isEn ? g.labelEn : g.label}
               </a>
             ))}
           </div>

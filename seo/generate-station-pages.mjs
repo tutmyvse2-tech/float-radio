@@ -488,7 +488,7 @@ function render404(T) {
     <h2>Популярные жанры</h2>
     <div class="chips">
       ${[["pop","Поп"],["rock","Рок"],["jazz","Джаз"],["electronic","Электроника"],["chillout","Chillout"],["classical","Классика"],["hip-hop","Хип-хоп"],["dance","Танцевальная"],["lounge","Лаунж"],["blues","Блюз"],["reggae","Регги"],["ambient","Эмбиент"]]
-        .map(([slug, label]) => `<a class="chip" href="${slug === "lounge" ? "/?genre=lounge&amp;lang=ru" : `/genre/${encodeURIComponent(slug)}/`}">${esc(label)}</a>`)
+        .map(([slug, label]) => `<a class="chip" href="/genre/${encodeURIComponent(slug)}/">${esc(label)}</a>`)
         .join("\n      ")}
     </div>
     <h2>Популярные страны</h2>
