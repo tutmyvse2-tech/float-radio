@@ -38,6 +38,7 @@ import {
 } from 'lucide-react';
 import { useRadio } from '../context/RadioContext';
 import { BubbleVolume } from './BubbleVolume';
+import { PlayerBackdrop } from './PlayerBackdrop';
 import { searchStations, verifyStationsProgressive } from '../services/radioApi';
 import { Station } from '../types';
 import { getCountryFlag, getEnglishTagFromRussian, BUILTIN_STATIONS } from '../data/builtinStations';
@@ -749,12 +750,13 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
   if (isDetached && isPipBubble) {
     return (
       <div
-        className="h-full w-full flex flex-col items-center justify-between p-2 sm:p-3 bg-[var(--bg)] text-[var(--text)] select-none overflow-hidden relative"
+        className="h-full w-full flex flex-col items-center justify-between p-2 sm:p-3 bg-[var(--surface)]/85 text-[var(--text)] select-none overflow-hidden relative isolate"
         onContextMenu={e => {
           e.preventDefault();
           togglePipBubble(false);
         }}
       >
+        <PlayerBackdrop mood={activeMood} stationImage={currentStation?.favicon} />
         {/* Top micro toolbar */}
         <div className="w-full flex items-center justify-between px-1 text-[11px] text-[var(--dim)] shrink-0 z-10">
           <button
@@ -946,40 +948,12 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
           <div className="flex flex-col gap-3.5 w-full min-w-0">
             {/* Atmospheric Oceanic Station Hero Card */}
             <div
-              className={`relative w-full min-w-0 rounded-2xl border border-[var(--line)] bg-[var(--surface)]/85 backdrop-blur-xl shadow-[var(--shadow)] overflow-hidden ${
+              className={`relative isolate w-full min-w-0 rounded-2xl border border-[var(--line)] bg-[var(--surface)]/85 backdrop-blur-xl shadow-[var(--shadow)] overflow-hidden ${
                 isDetached ? 'p-3' : 'p-4 sm:p-5'
               }`}
             >
-              {/* Selected Mood Backdrop or Blurred Cover */}
-              {activeMood.image ? (
-                <img
-                  key={activeMood.id}
-                  src={activeMood.image}
-                  alt={activeMood.label}
-                  aria-hidden="true"
-                  referrerPolicy="no-referrer"
-                  className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-75 transition-opacity duration-500"
-                />
-              ) : (
-                currentStation?.favicon && (
-                  <img
-                    src={currentStation.favicon}
-                    alt=""
-                    aria-hidden="true"
-                    referrerPolicy="no-referrer"
-                    className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.14] blur-2xl scale-125"
-                    onError={e => {
-                      (e.target as HTMLElement).style.display = 'none';
-                    }}
-                  />
-                )
-              )}
-              <div
-                className={`pointer-events-none absolute inset-0 bg-gradient-to-b ${activeMood.tintGradient}`}
-              />
-              {activeMood.image && (
-                <div className="pointer-events-none absolute inset-0 bg-[var(--bg)]/25" />
-              )}
+              {/* Same backdrop as the detached Bubble; follows the shared player mood. */}
+              <PlayerBackdrop mood={activeMood} stationImage={currentStation?.favicon} />
 
               {/* Translucent Country Flag Watermark on top-right matching station cards */}
               {flagCode && (
