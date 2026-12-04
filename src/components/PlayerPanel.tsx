@@ -38,6 +38,7 @@ import {
 } from 'lucide-react';
 import { useRadio } from '../context/RadioContext';
 import { BubbleVolume } from './BubbleVolume';
+import { BubbleClockWeather } from './BubbleClockWeather';
 import { PlayerBackdrop } from './PlayerBackdrop';
 import { searchStations, verifyStationsProgressive } from '../services/radioApi';
 import { Station } from '../types';
@@ -750,7 +751,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
   if (isDetached && isPipBubble) {
     return (
       <div
-        className="h-full w-full flex flex-col items-center justify-between p-2 sm:p-3 bg-[var(--surface)]/85 text-[var(--text)] select-none overflow-hidden relative isolate"
+        className="h-full w-full flex flex-col items-center justify-center gap-1 p-2 sm:p-3 bg-[var(--surface)]/85 text-[var(--text)] select-none overflow-hidden relative isolate"
         onContextMenu={e => {
           e.preventDefault();
           togglePipBubble(false);
@@ -785,7 +786,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
         </div>
 
         {/* Center Cluster: Prev Button + Main Circular Bubble + Next Button */}
-        <div className="flex-1 flex items-center justify-center my-auto py-1">
+        <div className="shrink-0 flex items-center justify-center py-1">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -875,7 +876,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
           </div>
         </div>
 
-        <BubbleVolume />
+        <BubbleVolume compact />
+        <BubbleClockWeather isEn={isEn} />
 
         {/* Station Name Badge */}
         <div
