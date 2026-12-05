@@ -9,3 +9,17 @@ export function playerWindowLayout(bubble: boolean, screen: { availWidth?: numbe
     top: Math.round((screen.availTop || 0) + 12)
   };
 }
+
+/** Browser/OS positioning is best effort. A resize rejection must not skip moveTo. */
+export function applyPlayerWindowLayout(target: Pick<Window, 'resizeTo' | 'moveTo'>, layout: ReturnType<typeof playerWindowLayout>) {
+  try { target.resizeTo(layout.width, layout.height); } catch { /* OS minimum size */ }
+  try { target.moveTo(layout.left, layout.top); } catch { /* native PiP can forbid movement */ }
+}
+
+/** In-page bubble has no OS restriction and starts at the top, below the header. */
+export function floatingBubblePosition(width: number, height: number, bubbleWidth: number, bubbleHeight: number, headerBottom: number) {
+  return {
+    x: Math.max(12, width - bubbleWidth - 12),
+    y: Math.min(Math.max(16, headerBottom + 12), Math.max(12, height - bubbleHeight - 12))
+  };
+}

@@ -78,7 +78,7 @@ export type PlayerMoodId = 'ocean' | 'night_chill' | 'aurora' | 'pulse' | 'sunse
 declare global {
   interface Window {
     documentPictureInPicture?: {
-      requestWindow: (options?: { width?: number; height?: number }) => Promise<Window>;
+      requestWindow: (options?: { width?: number; height?: number; preferInitialWindowPlacement?: boolean }) => Promise<Window>;
       window?: Window;
     };
     ym?: (id: number, action: string, ...args: unknown[]) => void;

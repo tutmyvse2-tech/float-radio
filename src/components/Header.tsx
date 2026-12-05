@@ -46,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenM3U
 }) => {
 
-  const { t, isEn, lang } = useI18n();
+  const { t, isEn, lang, setLang } = useI18n();
   const {
     theme,
     setTheme,
@@ -455,10 +455,14 @@ export const Header: React.FC<HeaderProps> = ({
           <span className="hidden lg:inline">{isCollapsedToBubble ? t('Развернуть') : t('Пузырь')}</span>
         </button>}
 
-        {/* Переключатель языка интерфейса — настоящая ссылка, не onClick.
-            Выбор сохраняется в localStorage через detectLang(). */}
+        {/* Real links for new tabs; an ordinary click updates the mounted app. */}
         <a
-          href={isEn ? '/?lang=ru' : '/?lang=en'}
+          href={(() => { const url = new URL(window.location.href); url.searchParams.set('lang', isEn ? 'ru' : 'en'); return url.pathname + url.search + url.hash; })()}
+          data-language-switch
+          onClick={e => {
+            if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+            e.preventDefault(); setLang(isEn ? 'ru' : 'en');
+          }}
           hrefLang={isEn ? 'ru' : 'en'}
           lang={isEn ? 'ru' : 'en'}
           title={isEn ? 'Переключить на русский' : 'Switch to English'}

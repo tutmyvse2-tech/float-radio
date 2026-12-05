@@ -1,10 +1,11 @@
+import { floatingBubblePosition } from '../utils/playerWindowLayout';
 import { useI18n } from '../i18n';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useLayoutEffect, useMemo } from 'react';
 import { Play, Pause, SkipBack, SkipForward, Loader2, ExternalLink } from 'lucide-react';
 import { useRadio } from '../context/RadioContext';
 import { BubbleVolume } from './BubbleVolume';
@@ -47,7 +48,7 @@ export const FloatingBubble: React.FC = () => {
   const isLongPressTriggeredRef = useRef(false);
 
   // Keep entire cluster inside bounds on window resize
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleResize = () => {
       setPosition(prev => ({
         x: Math.max(12, Math.min(prev.x, window.innerWidth - (clusterRef.current?.offsetWidth || 180) - 12)),
@@ -55,7 +56,7 @@ export const FloatingBubble: React.FC = () => {
       }));
     };
     if (isCollapsedToBubble) {
-      setPosition({ x: Math.max(12, window.innerWidth - (clusterRef.current?.offsetWidth || 180) - 12), y: Math.max(16, (document.querySelector('header')?.getBoundingClientRect().bottom || 0) + 12) });
+      setPosition(floatingBubblePosition(window.innerWidth, window.innerHeight, clusterRef.current?.offsetWidth || 180, clusterRef.current?.offsetHeight || 188, document.querySelector('header')?.getBoundingClientRect().bottom || 0));
     } else handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -146,6 +147,7 @@ export const FloatingBubble: React.FC = () => {
   return (
     <div
       ref={clusterRef}
+      data-floating-bubble
       style={{
         left: `${position.x}px`,
         top: `${position.y}px`

@@ -1,4 +1,4 @@
-import { playerWindowLayout } from '../utils/playerWindowLayout';
+import { playerWindowLayout, applyPlayerWindowLayout } from '../utils/playerWindowLayout';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -702,11 +702,13 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       try {
         const pipWin = await window.documentPictureInPicture.requestWindow({
           width: layout.width,
-          height: layout.height
+          height: layout.height,
+          // Keep the user's manually chosen corner when the browser supports it.
+          preferInitialWindowPlacement: false
         });
 
         // Best effort only: browser/OS may reject sizing or positioning native PiP.
-        try { pipWin.resizeTo?.(layout.width, layout.height); pipWin.moveTo?.(layout.left, layout.top); } catch {}
+        applyPlayerWindowLayout(pipWin, layout);
 
         // Copy styles
         document.querySelectorAll('style, link[rel="stylesheet"]').forEach(el => {
@@ -807,8 +809,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (pipWindowRef.current && !pipWindowRef.current.closed) {
         try {
           const layout = playerWindowLayout(next, window.screen);
-          pipWindowRef.current.resizeTo(layout.width, layout.height);
-          pipWindowRef.current.moveTo(layout.left, layout.top);
+          applyPlayerWindowLayout(pipWindowRef.current, layout);
         } catch {
           // ignore resize restriction if any
         }

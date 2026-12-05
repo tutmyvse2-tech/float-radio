@@ -15,16 +15,17 @@
  */
 
 import { useEffect, useState } from 'react';
-import { detectLang } from './core';
+import { useI18n } from './index';
 
 const STORAGE_KEY = 'fr_lang_notice_dismissed';
 
 export function LangNotice() {
   const [visible, setVisible] = useState(false);
+  const { lang, setLang } = useI18n();
 
   useEffect(() => {
     // 1. Пользователь уже сделал выбор языка — не мешаем.
-    if (detectLang() === 'en') return;
+    if (lang === 'en') { setVisible(false); return; }
     if (window.location.search.includes('lang=')) return;
 
     // 2. Плашку уже показывали или её закрыли — второй раз не показываем.
@@ -49,7 +50,7 @@ export function LangNotice() {
       .catch(() => { /* нет функции — молча живём дальше */ });
 
     return () => { cancelled = true; clearTimeout(timer); };
-  }, []);
+  }, [lang]);
 
   const dismiss = () => {
     setVisible(false);
@@ -57,8 +58,8 @@ export function LangNotice() {
   };
 
   const goEnglish = () => {
-    try { localStorage.setItem('fr_lang', 'en'); } catch { /* приватный режим */ }
-    window.location.href = '/?lang=en';
+    dismiss();
+    setLang('en');
   };
 
   if (!visible) return null;
