@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "node seo/generate-seo-pages.mjs && node seo/generate-en-pages.mjs && node seo/generate-static-pages.mjs && node seo/generate-en-about.mjs && node seo/generate-station-pages.mjs && node seo/generate-privacy-pages.mjs && node seo/generate-url-redirects.mjs && node seo/generate-sitemap.mjs && node seo/generate-home-shell.mjs && node seo/prepare-privacy.mjs && node seo/verify-build.mjs && node seo/verify-privacy.mjs && node seo/test-privacy-consent.mjs && node seo/test-bubble-weather.mjs && node seo/test-bubble-clock.mjs && node seo/test-mobile-install.mjs && node seo/test-style-content.mjs && node seo/test-style-artwork.mjs && node seo/test-home-navigation.mjs && node seo/test-app-viewport.mjs && node seo/test-accumulated-fixes.mjs && node seo/test-language-playback.mjs && node seo/test-station-requests.mjs && vite build && node seo/generate-home-shell.mjs && node seo/prepare-privacy.mjs --dist && node seo/verify-privacy.mjs --dist",
+    "build": "node seo/generate-seo-pages.mjs && node seo/generate-en-pages.mjs && node seo/generate-static-pages.mjs && node seo/generate-en-about.mjs && node seo/generate-station-pages.mjs && node seo/generate-privacy-pages.mjs && node seo/generate-url-redirects.mjs && node seo/generate-sitemap.mjs && node seo/generate-home-shell.mjs && node seo/prepare-privacy.mjs && node seo/verify-build.mjs && node seo/verify-privacy.mjs && node seo/test-privacy-consent.mjs && node seo/test-bubble-weather.mjs && node seo/test-bubble-clock.mjs && node seo/test-mobile-install.mjs && node seo/test-style-content.mjs && node seo/test-style-artwork.mjs && node seo/test-home-navigation.mjs && node seo/test-app-viewport.mjs && node seo/test-accumulated-fixes.mjs && node seo/test-language-playback.mjs && node seo/test-station-requests.mjs && node seo/test-loading-policy.mjs && vite build && node seo/generate-home-shell.mjs && node seo/prepare-privacy.mjs --dist && node seo/verify-privacy.mjs --dist",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
@@ -19,7 +19,8 @@
     "test:app-viewport": "node seo/test-app-viewport.mjs",
     "test:accumulated": "node seo/test-accumulated-fixes.mjs",
     "test:language-playback": "node seo/test-language-playback.mjs",
-    "test:station-requests": "node seo/test-station-requests.mjs"
+    "test:station-requests": "node seo/test-station-requests.mjs",
+    "test:loading-policy": "node seo/test-loading-policy.mjs"
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",

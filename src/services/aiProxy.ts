@@ -62,53 +62,8 @@ async function postAiProxy(
   payload: Record<string, unknown>,
   options?: { signal?: AbortSignal; timeoutMs?: number }
 ): Promise<Record<string, unknown> | null> {
-  const controller = new AbortController();
-  const timeoutMs = options?.timeoutMs ?? 6000;
-  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
-
-  const externalSignal = options?.signal;
-  const onExternalAbort = () => controller.abort();
-  if (externalSignal) {
-    if (externalSignal.aborted) {
-      window.clearTimeout(timeoutId);
-      return null;
-    }
-    externalSignal.addEventListener('abort', onExternalAbort, { once: true });
-  }
-
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json'
-      },
-      body: JSON.stringify(payload),
-      signal: controller.signal
-    });
-
-    if (!res.ok) return null;
-
-    const contentType = res.headers.get('content-type') || '';
-    if (!contentType.includes('application/json')) return null;
-
-    const json = (await res.json()) as Record<string, unknown>;
-    if (!json || json.available === false || json.ok === false || json.error) {
-      return null;
-    }
-
-    // Support both `{ ok: true, data: { ... } }` (Cloudflare Pages Function) and flat JSON objects
-    const inner = json.data;
-    if (inner && typeof inner === 'object' && !Array.isArray(inner)) {
-      return inner as Record<string, unknown>;
-    }
-    return json;
-  } catch {
-    return null;
-  } finally {
-    window.clearTimeout(timeoutId);
-    externalSignal?.removeEventListener('abort', onExternalAbort);
-  }
+  // Public AI is paused pending an approved editorial model/budget. No automatic fetches.
+  return null;
 }
 
 function extractTextField(obj: Record<string, unknown>, keys: string[]): string {

@@ -4,11 +4,11 @@
  */
 
 import { PlayerMoodId } from '../types';
-import moodOceanImg from '../assets/images/mood_ocean_luminous_1795991944387.jpg';
-import moodNightChillImg from '../assets/images/mood_night_chill_bright_1795991945269.jpg';
-import moodAuroraImg from '../assets/images/mood_aurora_vivid_1795991944793.jpg';
-import moodPulseImg from '../assets/images/mood_sonic_wave_bright_1795991946117.jpg';
-import moodSunsetImg from '../assets/images/mood_sunset_glow_1795991946893.jpg';
+import moodOceanImg from '../assets/images/mood_ocean_luminous_1795991944387.webp';
+import moodNightChillImg from '../assets/images/mood_night_chill_bright_1795991945269.webp';
+import moodAuroraImg from '../assets/images/mood_aurora_vivid_1795991944793.webp';
+import moodPulseImg from '../assets/images/mood_sonic_wave_bright_1795991946117.webp';
+import moodSunsetImg from '../assets/images/mood_sunset_glow_1795991946893.webp';
 
 export interface PlayerMoodOption {
   id: PlayerMoodId;

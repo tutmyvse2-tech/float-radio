@@ -365,6 +365,16 @@ export function probeAudioStream(url: string, timeoutMs = 5000): Promise<boolean
 const STREAM_CACHE_TTL_MS = 3 * 60 * 1000;
 const streamProbeCache = new Map<string, { ok: boolean; checkedAt: number }>();
 const inFlightProbes = new Map<string, Promise<boolean>>();
+let activeProbes = 0;
+const probeWaiters: Array<() => void> = [];
+async function limitedProbe(url: string, timeoutMs: number): Promise<boolean> {
+  await new Promise<void>(resolve => {
+    const start = () => { activeProbes++; resolve(); };
+    if (activeProbes < 4) start(); else probeWaiters.push(start);
+  });
+  try { return await probeAudioStream(url, timeoutMs); }
+  finally { activeProbes--; probeWaiters.shift()?.(); }
+}
 
 export function getCachedStreamStatus(url: string): 'ok' | 'offline' | undefined {
   const entry = streamProbeCache.get(url);
@@ -396,7 +406,7 @@ export function probeAudioStreamCached(
   const existing = inFlightProbes.get(url);
   if (existing) return existing;
 
-  const promise = probeAudioStream(url, timeoutMs)
+  const promise = limitedProbe(url, timeoutMs)
     .then(ok => {
       streamProbeCache.set(url, { ok, checkedAt: Date.now() });
       return ok;

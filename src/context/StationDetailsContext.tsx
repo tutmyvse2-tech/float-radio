@@ -8,7 +8,7 @@ import { fetchStationByUuid, isHttpsUrl } from '../services/radioApi';
 import { stationGenre, localizeCountryName } from '../utils/localize';
 
 type Selection = { name: string; href: string; station: Station | null };
-const Context = createContext<{ open: (station: Station, href: string) => void }>({ open() {} });
+const Context = createContext<{ open: (station: Station | null, href: string, name?: string) => void }>({ open() {} });
 export const useStationDetails = () => useContext(Context);
 const safePath = (value: string) => /^\/(?:en\/)?station\/[a-z0-9-]+\/$/.test(value);
 
@@ -62,7 +62,7 @@ export function StationDetailsProvider({ children }: { children: React.ReactNode
 
   const close = () => setSelected(null);
   const homepage = getSafeHomepageUrl(station?.homepage);
-  return <Context.Provider value={{ open: (st, href) => { if (safePath(href)) setSelected({ name: st.name, href, station: st }); } }}>
+  return <Context.Provider value={{ open: (st, href, name) => { if (safePath(href)) setSelected({ name: st?.name || name || (isEn ? "Station" : "Станция"), href, station: st }); } }}>
     <div style={{ display: 'contents' }} inert={active || undefined}>{children}</div>
     {selected && createPortal(<div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onClick={e => { if (e.target === e.currentTarget) close(); }}>
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="station-details-title" data-station-details className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] p-5 shadow-2xl" onKeyDown={e => {

@@ -1,3 +1,4 @@
+import type { GenreSelection } from './GenreDetails';
 import STYLE_LINKS from '../data/styleLinks.json';
 import { useI18n } from '../i18n';
 /**
@@ -65,7 +66,7 @@ const linkCls =
 const headCls =
   'text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]/70 mb-2.5';
 
-export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestGenre?: () => void }> = ({ onUploadM3U, onSuggestGenre }) => {
+export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestGenre?: () => void; onOpenGenre?: (genre: GenreSelection) => void }> = ({ onUploadM3U, onSuggestGenre, onOpenGenre }) => {
   const { t, isEn } = useI18n();
   // All configured styles have bilingual pages; countries retain the existing coverage.
   const EN_COUNTRY_CODES = ['us', 'gb', 'au', 'ca', 'nz', 'ie'];
@@ -101,7 +102,11 @@ export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestGenre?: (
           <div className={headCls}>{t("Жанры")}</div>
           <div className="grid grid-cols-1 gap-1.5">
             {GENRES.slice(0, GENRE_SPLIT).map((g) => (
-              <a key={g.slug} href={genreHref(g.slug)} className={linkCls}>
+              <a key={g.slug} href={genreHref(g.slug)} className={linkCls} onClick={e => {
+                if (onOpenGenre && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault(); onOpenGenre({ slug: g.slug, name: isEn ? g.labelEn : g.label, href: genreHref(g.slug) });
+                }
+              }}>
                 {isEn ? g.labelEn : g.label}
               </a>
             ))}
@@ -113,7 +118,11 @@ export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestGenre?: (
           <div className={`${headCls} sm:mt-0`}>&nbsp;</div>
           <div className="grid grid-cols-1 gap-1.5">
             {GENRES.slice(GENRE_SPLIT).map((g) => (
-              <a key={g.slug} href={genreHref(g.slug)} className={linkCls}>
+              <a key={g.slug} href={genreHref(g.slug)} className={linkCls} onClick={e => {
+                if (onOpenGenre && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault(); onOpenGenre({ slug: g.slug, name: isEn ? g.labelEn : g.label, href: genreHref(g.slug) });
+                }
+              }}>
                 {isEn ? g.labelEn : g.label}
               </a>
             ))}

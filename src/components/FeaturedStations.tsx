@@ -465,6 +465,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
 
   const [expandedStyleId, setExpandedStyleId] = useState<string | null>(null);
   const [isGrabbing, setIsGrabbing] = useState(false);
+  const [artworkReady, setArtworkReady] = useState<Set<string>>(() => new Set());
 
   const { ref: carouselRef, normalize: normalizeCarousel } = useLoopingCarousel(orderedStyles.map(style => style.id).join('|'));
   const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
@@ -578,6 +579,15 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
     [showToast]
   );
 
+  // Leaving the catalogue must not leave genre diagnostics running in the background.
+  useEffect(() => () => {
+    controllersRef.current.forEach((controller, id) => {
+      controller.abort();
+      if (styleDiagnosticsCache.get(id)?.isChecking) styleDiagnosticsCache.delete(id);
+    });
+    controllersRef.current.clear();
+  }, []);
+
   // Sync order to cache + localStorage
   useEffect(() => {
     styleOrderCache = orderedStyles;
@@ -588,53 +598,34 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
     }
   }, [orderedStyles]);
 
-  // Stagger verification across all 35 styles without a simultaneous request burst
+  // Viewport-aware artwork and diagnostics; no timer wave over all 35 genres.
   useEffect(() => {
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    orderedStyles.forEach((style, idx) => {
-      if (!startedStylesRef.current.has(style.id)) {
-        const waveDelay = idx < 4 ? idx * 180 : 900 + Math.floor((idx - 4) / 2) * 750;
-        const timer = setTimeout(() => {
-          if (!styleDiagnosticsCache.get(style.id)) {
-            runDiagnosticsForStyle(style);
-          }
-        }, waveDelay);
-        timers.push(timer);
+    if (typeof IntersectionObserver === 'undefined') {
+      setArtworkReady(new Set(orderedStyles.slice(0, 4).flatMap(s => [0,1,2].map(i => `${i}-${s.id}`))));
+      return; // Explicit card/list actions still run diagnostics.
+    }
+    const art = new IntersectionObserver(entries => {
+      const keys = entries.filter(e => e.isIntersecting).map(e => (e.target as HTMLElement).dataset.artworkKey!);
+      if (keys.length) setArtworkReady(prev => {
+        if (keys.every(k => prev.has(k))) return prev;
+        return new Set([...prev, ...keys]);
+      });
+    }, { rootMargin: '120px 260px', threshold: 0 });
+    const diagnostics = new IntersectionObserver(entries => {
+      const connection = (navigator as Navigator & {connection?: {saveData?: boolean}}).connection;
+      if (document.hidden || connection?.saveData) return;
+      for (const entry of entries) {
+        const styleId = (entry.target as HTMLElement).dataset.styleId;
+        if (!entry.isIntersecting || !styleId || startedStylesRef.current.has(styleId)) continue;
+        const style = STYLE_POOL.find(s => s.id === styleId);
+        if (style) runDiagnosticsForStyle(style);
       }
-    });
-    return () => {
-      timers.forEach(clearTimeout);
-    };
-  }, [orderedStyles, runDiagnosticsForStyle]);
-
-  useEffect(() => {
-    const rootEl = carouselRef.current;
-    if (!rootEl || typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          const styleId = (entry.target as HTMLElement).dataset.styleId;
-          if (!styleId || startedStylesRef.current.has(styleId)) return;
-
-          const styleObj = STYLE_POOL.find(s => s.id === styleId);
-          if (styleObj) {
-            runDiagnosticsForStyle(styleObj);
-          }
-        });
-      },
-      {
-        root: rootEl,
-        threshold: 0.25
-      }
-    );
-
-    cardRefs.current.forEach(el => {
-      observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+    }, { threshold: 0.25 });
+    const observe = () => cardRefs.current.forEach(el => {art.observe(el);diagnostics.observe(el)});
+    observe();
+    const resume = () => {if (!document.hidden) {diagnostics.disconnect();cardRefs.current.forEach(el => diagnostics.observe(el));}};
+    document.addEventListener('visibilitychange', resume);
+    return () => {art.disconnect();diagnostics.disconnect();document.removeEventListener('visibilitychange', resume)};
   }, [orderedStyles, runDiagnosticsForStyle]);
 
   // Global mouse drag handlers for smooth horizontal carousel grabbing
@@ -817,6 +808,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
             <div
               key={`${copyIndex}-${style.id}`}
               data-style-id={style.id}
+              data-artwork-key={`${copyIndex}-${style.id}`}
               data-loop-copy={copyIndex}
               aria-hidden={copyIndex !== 1 || undefined}
               ref={el => {
@@ -846,18 +838,16 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
               }`}
             >
               {/* Individual genre artwork (draggable={false} so mouse drag scrolls carousel cleanly) */}
-              <img
-                src={style.image}
-                loading="lazy"
-                decoding="async"
-                alt={style.label}
-                draggable={false}
+              {artworkReady.has(`${copyIndex}-${style.id}`) && <img
+                src={style.image.replace(/\.jpg$/, '-360.webp').replace('/styles/', '/styles/thumbs/')}
+                srcSet={`${style.image.replace(/\.jpg$/, '-360.webp').replace('/styles/', '/styles/thumbs/')} 360w, ${style.image.replace(/\.jpg$/, '-720.webp').replace('/styles/', '/styles/thumbs/')} 720w`}
+                sizes="(min-width: 1024px) 260px, 258px"
+                width={720} height={405}
+                loading="lazy" decoding="async" alt={style.label} draggable={false}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 pointer-events-none"
-                onError={e => {
-                  (e.target as HTMLElement).style.display = 'none';
-                }}
-              />
+                onError={e => { const img=e.currentTarget; if(img.dataset.original) {img.style.display='none';return;} img.dataset.original='true';img.removeAttribute('srcset');img.src=style.image; }}
+              />}
 
               {/* Bottom dark contrast gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#040914]/95 via-[#040914]/45 to-black/25 pointer-events-none" />
