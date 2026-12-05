@@ -5,7 +5,7 @@ const dist = process.argv.includes('--dist');
 function walk(dir) {
   return existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? walk(path.join(dir,d.name)) : [path.join(dir,d.name)]) : [];
 }
-const files = dist ? walk('dist').filter((f) => f.endsWith('.html')) : ['index.html', ...walk('public').filter((f) => f.endsWith('.html'))];
+const files = dist ? walk('dist').filter((f) => f.endsWith('.html') && !/[\\/]admin[\\/]/.test(f)) : ['index.html', ...walk('public').filter((f) => f.endsWith('.html') && !/[\\/]admin[\\/]/.test(f))];
 let count = 0;
 for (const file of files) {
   let html = readFileSync(file, 'utf8');

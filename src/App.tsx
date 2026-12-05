@@ -1,3 +1,4 @@
+import { withoutFrequency, normalizedStationName } from './utils/stationSearch';
 import { StationDetailsProvider } from './context/StationDetailsContext';
 import { CatalogSuggestion } from './components/CatalogSuggestion';
 import { scrollWithinContainer } from './utils/scrollWithinContainer';
@@ -170,7 +171,7 @@ const RadioAppInner: React.FC = () => {
         const hayGenre = s.genre.toLowerCase();
         const hayCountry = `${s.country} ${s.countryName}`.toLowerCase();
         const matchesQuery =
-          !qLower || hayName.includes(qLower) || hayGenre.includes(qLower) || hayCountry.includes(qLower);
+          !qLower || hayName.includes(qLower) || [s.name, ...(s.searchAliases || [])].some(name => normalizedStationName(name).includes(normalizedStationName(qLower))) || hayGenre.includes(qLower) || hayCountry.includes(qLower);
         const matchesCountry = !cc || s.country.toUpperCase() === cc.toUpperCase();
         const matchesGenre =
           !tagLower || hayGenre.includes(tagLower) || (tagRuLower && hayGenre.includes(tagRuLower));
@@ -824,7 +825,9 @@ const RadioAppInner: React.FC = () => {
           )}
 
           {catalogError && sourceTab === 'all' && <div role="status" data-catalog-error className="mx-4 my-3 p-3 rounded-xl border border-amber-400/40 text-sm">{isEn ? 'The station catalogue is temporarily unavailable. Any stations shown below are local fallback entries, not a complete search result.' : 'Каталог временно недоступен. Если ниже показаны станции, это локальный резерв, а не полный результат поиска.'}<button className="underline ml-3" onClick={() => loadApiStations(true)}>{isEn ? 'Retry' : 'Повторить'}</button></div>}
+          {sourceTab === 'all' && displayStations.some(s => s.searchMatch === 'similar') && <p data-similar-search role="status" className="mx-4 my-3 p-3 rounded-xl border border-[var(--line)] text-sm">{isEn ? 'Perhaps you meant: similar entries found using a simplified name. Check the station before listening; playback has not changed.' : 'Возможно, вы искали: похожие записи по упрощённому названию. Проверьте станцию перед прослушиванием; текущий эфир не изменён.'}</p>}
           <StationList
+            hideEmptyMessage
             stations={displayStations}
             isLoading={isLoading && sourceTab === 'all'}
             hasMore={hasMore && sourceTab === 'all'}
@@ -837,13 +840,15 @@ const RadioAppInner: React.FC = () => {
             isVerifyingStreams={((isLoading || isVerifyingCatalog) && sourceTab === 'all') || isVerifyingSaved}
           />
 
-          {!isLoading && (!catalogError || sourceTab !== 'all') && displayStations.length === 0 && <section data-empty-search className="mx-4 my-4 p-4 rounded-xl border border-[var(--line)] text-sm space-y-3">
-            <p>{isEn ? 'No matching playable HTTPS entries were found here. This does not mean the station does not exist in another catalogue.' : 'Здесь не найдено подходящих записей с HTTPS-потоком. Это не означает, что станции нет в других каталогах.'}</p>
+          {!isLoading && (!catalogError || sourceTab !== 'all') && displayStations.length === 0 && <section data-empty-search className="mx-4 my-4 p-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)]/60 text-sm space-y-4">
+            <h3 className="text-xl font-bold">{isEn ? `We could not find “${searchQuery || 'a matching station'}”` : `Не нашли «${searchQuery || 'подходящую станцию'}»`}</h3>
+            <p className="text-[var(--dim)]">{isEn ? 'No matching entry was found. Try a shorter name or remove the frequency. The station may be missing from this catalogue or offer only an HTTP stream.' : 'Не нашли подходящую запись. Попробуйте сократить название или убрать частоту. Станция может отсутствовать в нашем каталоге либо иметь только HTTP-поток.'}</p>
             {(selectedCountry || selectedGenre || sourceTab !== 'all') && <button onClick={searchWithoutFilters} className="underline mr-4">{isEn ? 'Search without filters' : 'Искать без фильтров'}</button>}
-            {searchQuery.replace(/\b\d+(?:[.,]\d+)?\s*(?:f\.?m\.?|a\.?m\.?)\b/gi, '').trim() !== searchQuery.trim() && <button className="underline mr-4" onClick={() => setSearchQuery(searchQuery.replace(/\b\d+(?:[.,]\d+)?\s*(?:f\.?m\.?|a\.?m\.?)\b/gi, '').replace(/\s+/g, ' ').trim())}>{isEn ? 'Try the name without frequency' : 'Искать название без частоты'}</button>}
+            {withoutFrequency(searchQuery) && withoutFrequency(searchQuery) !== searchQuery.trim() && <button className="underline mr-4" onClick={() => setSearchQuery(withoutFrequency(searchQuery))}>{isEn ? 'Search without frequency' : 'Искать без частоты'}</button>}
             <button className="underline mr-4" onClick={() => setSuggestion('station')}>{isEn ? 'Suggest a station' : 'Предложить станцию'}</button>
             <button className="underline" onClick={() => setSuggestion('genre')}>{isEn ? 'Suggest a genre' : 'Предложить жанр'}</button>
           </section>}
+          {sourceTab === 'all' && <section className="mx-4 my-4 p-5 rounded-2xl border border-[var(--primary)]/20 bg-[var(--surface)] flex flex-col sm:flex-row gap-4 sm:items-center justify-between"><div><h3 className="font-bold mb-1">{isEn ? 'Know a station that is missing?' : 'Знаете станцию, которой здесь нет?'}</h3><p className="text-sm text-[var(--dim)]">{isEn ? 'Suggest it for the public catalogue. A name and website link are enough — no stream URL required.' : 'Предложите её для общего каталога. Достаточно названия и ссылки на сайт — адрес потока знать не обязательно.'}</p></div><button onClick={() => setSuggestion('station')} className="shrink-0 rounded-xl px-4 py-2 bg-[var(--primary)] text-[var(--primary-ink)] font-bold text-sm">{isEn ? 'Suggest a station' : 'Предложить станцию'}</button></section>}
           <SiteFooter onUploadM3U={() => m3uFileRef.current?.click()} onSuggestGenre={() => setSuggestion('genre')} />
         </section>
 

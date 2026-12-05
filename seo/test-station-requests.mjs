@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { build, transform } from 'esbuild';
+import { createRequire } from 'node:module';
+import { onRequest as submit } from '../functions/api/suggestions.js';
+import { onRequest as admin } from '../functions/api/admin/requests.js';
+import { onRequest as guard } from '../functions/admin/_middleware.js';
+import { authorized, validateSuggestion } from '../functions/_shared/requests.js';
+const db = new DatabaseSync(':memory:'); db.exec(fs.readFileSync('sql/001-station-requests.sql','utf8'));
+const REQUESTS_DB={prepare(sql){let args=[];return {bind(...values){args=values;return this},async first(){return db.prepare(sql).get(...args)||null},async all(){return {results:db.prepare(sql).all(...args)}},async run(){return db.prepare(sql).run(...args)}}}};
+const env={REQUESTS_DB,SUGGESTION_RATE_SALT:'test-salt-only-'.repeat(4),CF_ACCESS_TEAM_DOMAIN:'unit-test.cloudflareaccess.com',CF_ACCESS_AUD:'test-audience'};
+const origin='https://float-radio.test';
+const body={type:'station',name:'Radio Roland FM 96.1',country:'Germany',website:'https://example.com/station',stream:'',comment:'Test only'};
+function post(data=body,ip='203.0.113.1',headers={}){return new Request(origin+'/api/suggestions',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-Connecting-IP':ip,...headers},body:JSON.stringify(data)})}
+assert.equal((await submit({request:post(),env:{}})).status,503);
+assert.equal((await submit({request:post(body,'203.0.113.1',{Origin:'https://other.test'}),env})).status,403);
+assert.equal((await submit({request:post({...body,stream:'http://example.com/stream'}),env})).status,400);
+assert.equal((await submit({request:post({...body,website:'javascript:alert(1)'}),env})).status,400);
+assert.equal((await submit({request:post({...body,name:'x'.repeat(18000)}),env})).status,400);
+assert.equal((await submit({request:post({...body,company:'bot'}),env})).status,400);
+const first=await submit({request:post(),env});assert.equal(first.status,201);const saved=await first.json();assert(saved.ok&&/^FR-/.test(saved.id));
+const twice=await(await submit({request:post(),env})).json();assert.equal(twice.id,saved.id);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM station_requests').get().n,1);
+for(let i=0;i<6;i++)assert.equal((await submit({request:post({...body,name:'Rate '+i},'203.0.113.2'),env})).status,i<5?201:429);
+assert.equal((await submit({request:post({type:'genre',name:'Dream pop',website:''},'203.0.113.3'),env})).status,201);
+assert.throws(()=>validateSuggestion({...body,website:'https://user:secret@example.com/'}));
+const broken={...env,REQUESTS_DB:{prepare(){throw Error('DB unavailable')}}};assert.equal((await submit({request:post(),env:broken})).status,503);
+assert.equal((await admin({request:new Request(origin+'/api/admin/requests'),env})).status,403);
+assert.equal((await guard({request:new Request(origin+'/admin/requests/'),env,next(){throw Error('must not serve assets')}})).status,403);
+const keys=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);const jwk=await crypto.subtle.exportKey('jwk',keys.publicKey);jwk.kid='test-key';
+const oldFetch=globalThis.fetch;let certFetches=0;globalThis.fetch=async url=>{assert.equal(url,'https://'+env.CF_ACCESS_TEAM_DOMAIN+'/cdn-cgi/access/certs');certFetches++;return Response.json({keys:[jwk]})};
+const b64=value=>Buffer.from(typeof value==='string'?value:JSON.stringify(value)).toString('base64url');
+async function jwt(overrides={}){const h=b64({alg:'RS256',kid:jwk.kid}),p=b64({iss:'https://'+env.CF_ACCESS_TEAM_DOMAIN,aud:[env.CF_ACCESS_AUD],iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+3600,...overrides});const sig=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',keys.privateKey,new TextEncoder().encode(h+'.'+p));return h+'.'+p+'.'+Buffer.from(sig).toString('base64url')}
+const token=await jwt();const headers={'Cf-Access-Jwt-Assertion':token};
+assert(await authorized(new Request(origin,{headers}),env));
+for(const overrides of [{aud:['wrong']},{iss:'https://evil.test'},{exp:1},{iat:Math.floor(Date.now()/1000)+1000}])assert.equal(await authorized(new Request(origin,{headers:{'Cf-Access-Jwt-Assertion':await jwt(overrides)}}),env),false);
+assert.equal(await authorized(new Request(origin,{headers:{'Cf-Access-Jwt-Assertion':token.slice(0,-20)+'aaaaaaaaaaaaaaaaaaaa'}}),env),false);
+assert.equal(await authorized(new Request(origin,{headers}),{...env,CF_ACCESS_AUD:''}),false);
+let allowed=await admin({request:new Request(origin+'/api/admin/requests',{headers}),env});assert.equal(allowed.status,200);const listing=await allowed.json();assert.equal(listing.items.length,7);assert.equal(listing.nextCursor,null);assert(!('fingerprint' in listing.items[0]));
+const protectedPage=await guard({request:new Request(origin+'/admin/requests/',{headers}),env,next:async()=>new Response('<html>private</html>')});assert.equal(protectedPage.status,200);assert.equal(await protectedPage.clone().text(),'<html>private</html>');assert(protectedPage.headers.get('Cache-Control').includes('no-store'));assert(protectedPage.headers.get('Content-Security-Policy').includes("frame-ancestors 'none'"));
+function patch(changes={},extraHeaders={}){return new Request(origin+'/api/admin/requests',{method:'PATCH',headers:{...headers,Origin:origin,'Content-Type':'application/json',...extraHeaders},body:JSON.stringify({id:saved.id,status:'reviewed',note:'Owner-only <note> =not-a-formula',version:1,...changes})})}
+assert.equal((await admin({request:patch({}, {Origin:'https://evil.test'}),env})).status,403);
+assert.equal((await admin({request:patch(),env})).status,200);assert.equal((await admin({request:patch(),env})).status,409);
+assert.equal((await admin({request:patch({status:'published',version:2}),env})).status,400);
+assert.equal(db.prepare('SELECT status FROM station_requests WHERE id=?').get(saved.id).status,'reviewed');
+// Pagination must not silently truncate an export at the first 200 records.
+const template=db.prepare('SELECT * FROM station_requests LIMIT 1').get();const insert=db.prepare('INSERT INTO station_requests (id,type,name,created,updated,fingerprint) VALUES (?,?,?,?,?,?)');for(let i=0;i<205;i++)insert.run('page-'+i,'station','Page '+i,template.created,template.updated,'page-'+i);
+let cursor=null,total=0;do{const response=await admin({request:new Request(origin+'/api/admin/requests'+(cursor?'?cursor='+cursor:''),{headers}),env});const page=await response.json();total+=page.items.length;cursor=page.nextCursor}while(cursor!==null);assert.equal(total,212);
+assert(certFetches>=1);globalThis.fetch=oldFetch;db.close();
+const require=createRequire(import.meta.url);const {code}=await transform(fs.readFileSync('src/utils/stationSearch.ts','utf8'),{loader:'ts',format:'cjs'});const mod={exports:{}};new Function('module','exports',code)(mod,mod.exports);const {withoutFrequency,normalizedStationName,stationSearchVariants}=mod.exports;
+for(const name of ['Radio Roland FM 96.1','Radio Roland 96,1 FM','Radio Roland 96.1','Radio Roland92FM'])assert.equal(withoutFrequency(name).replace(/\s/g,''),'RadioRoland');
+assert.equal(normalizedStationName('Radio - ROLAND 96,1'),'radioroland961');assert.equal(withoutFrequency('181.FM'),'181.FM');assert(stationSearchVariants('Radio Roland FM 96.1').includes('Radio Roland'));
+const service=await build({entryPoints:['src/services/radioApi.ts'],bundle:true,write:false,platform:'node',format:'cjs',packages:'external'});const api={exports:{}};new Function('require','module','exports',service.outputFiles[0].text)(require,api,api.exports);
+const names=[];globalThis.fetch=async url=>{const q=new URL(url).searchParams.get('name');names.push(q);return Response.json(q==='Radio Roland'?[{stationuuid:'test',name:'Radio Roland',url:'https://example.com/stream',tags:'pop'}]:[])};
+const found=await api.exports.searchStations({name:'Radio Roland FM 96.1'});assert.equal(found.length,1);assert.equal(found[0].searchMatch,'similar');assert(names.includes('Radio Roland'));globalThis.fetch=oldFetch;
+const html=fs.readFileSync('public/admin/requests/index.html','utf8');assert(!/const seed=|restoreDemo|privacy-consent\.js|mc\.yandex/.test(html));assert(html.includes("fetch('/api/admin/requests'"));assert(fs.readFileSync('functions/admin/_middleware.js','utf8').includes('authorized'));
+console.log('PASS real SQLite schema/atomic rate/duplicate/DB failure; signed Access JWT + expiry/issuer/audience/tamper denial; HTML/API guards, CSRF, version conflict, 212-row pagination; tolerant search and admin without demo/analytics.');

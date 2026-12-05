@@ -8,6 +8,7 @@ export interface Station {
   stationuuid?: string;
   name: string;
   searchAliases?: string[];
+  searchMatch?: 'similar';
   url: string;
   homepage?: string;
   language?: string;

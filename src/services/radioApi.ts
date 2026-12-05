@@ -1,3 +1,4 @@
+import { stationSearchVariants, normalizedStationName, withoutFrequency } from '../utils/stationSearch';
 import CURATED_STATIONS from '../data/curatedStations.json';
 /**
  * @license
@@ -89,7 +90,16 @@ export async function searchStations(options: SearchStationParams): Promise<Stat
   if (options.tag?.trim()) queryParams.tag = options.tag.trim();
   if (options.countrycode?.trim()) queryParams.countrycode = options.countrycode.trim();
 
-  const raw = await fetchFromMirrors<RawStation[]>('/json/stations/search', queryParams);
+  let raw = await fetchFromMirrors<RawStation[]>('/json/stations/search', queryParams);
+  let simplified = false;
+  if (options.name?.trim() && raw.length === 0 && !options.offset) {
+    const wanted = normalizedStationName(withoutFrequency(options.name) || options.name);
+    for (const variant of stationSearchVariants(options.name).slice(1)) {
+      const candidates = await fetchFromMirrors<RawStation[]>('/json/stations/search', { ...queryParams, name: variant });
+      raw = candidates.filter(s => { const n = normalizedStationName(withoutFrequency(s.name) || s.name); return n.includes(wanted) || (n.length >= 5 && wanted.includes(n)); });
+      if (raw.length) { simplified = true; break; }
+    }
+  }
 
   const stations: Station[] = [];
   for (const s of raw || []) {
@@ -105,6 +115,7 @@ export async function searchStations(options: SearchStationParams): Promise<Stat
     stations.push({
       id: s.stationuuid || `station-${Math.random().toString(36).slice(2, 9)}`,
       stationuuid: s.stationuuid || undefined,
+      searchMatch: simplified ? 'similar' : undefined,
       name: s.name ? s.name.trim() : 'Радиостанция',
       url: streamUrl,
       homepage: s.homepage?.trim() || undefined,
@@ -132,6 +143,10 @@ export async function searchStations(options: SearchStationParams): Promise<Stat
     });
   }
 
+  if (options.name?.trim()) {
+    const exact = normalizedStationName(options.name);
+    stations.sort((a,b) => Number(normalizedStationName(b.name) === exact) - Number(normalizedStationName(a.name) === exact));
+  }
   return stations;
 }
 

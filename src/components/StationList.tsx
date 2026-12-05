@@ -17,6 +17,7 @@ export type StationStreamStatus = 'checking' | 'ok' | 'offline';
 
 interface StationListProps {
   stations: Station[];
+  hideEmptyMessage?: boolean;
   isLoading: boolean;
   hasMore: boolean;
   onLoadMore: () => void;
@@ -58,6 +59,7 @@ const StreamOfflineIcon: React.FC<{ className?: string }> = ({ className = 'w-3.
 
 export const StationList: React.FC<StationListProps> = ({
   stations,
+  hideEmptyMessage = false,
   isLoading,
   hasMore,
   onLoadMore,
@@ -130,7 +132,7 @@ export const StationList: React.FC<StationListProps> = ({
       </div>
 
       {/* Station Cards Grid / List */}
-      {stations.length === 0 && !isLoading ? (
+      {stations.length === 0 && !isLoading ? (hideEmptyMessage ? null : (
         <div className="py-14 text-center flex flex-col items-center justify-center text-[var(--dim)] gap-2 rounded-2xl bg-[var(--surface)]/50 border border-[var(--line)]">
           <Signal className="w-10 h-10 opacity-30 stroke-[1.5]" />
           <p className="text-sm font-semibold text-[var(--text)]">{t("Станции не найдены")}</p>
@@ -138,7 +140,7 @@ export const StationList: React.FC<StationListProps> = ({
             {t("Попробуйте изменить запрос, выбрать другой жанр или страну, либо переключите вкладку источника.")}
           </p>
         </div>
-      ) : (
+      )) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {stations.map(st => {
             const isActive = currentStation?.url === st.url;
@@ -288,6 +290,7 @@ export const StationList: React.FC<StationListProps> = ({
                       </span>
                     )}
                   </div>
+                  {st.searchMatch === 'similar' && <p className="text-[10px] text-[var(--primary)] mt-1">{isEn ? 'Similar name — check before listening' : 'Похожее название — проверьте перед прослушиванием'}</p>}
                   <div className="text-xs text-[var(--dim)] truncate flex items-center gap-1.5 mt-0.5">
                     <span className="truncate">{stationGenre(st, isEn) || t('Прямой эфир')}</span>
                     {streamStatus === 'offline' ? (

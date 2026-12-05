@@ -1,29 +1,49 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 
-// No collection endpoint has been approved. Export a real local draft instead
-// of displaying a fake successful submission or transmitting visitor data.
 export function CatalogSuggestion({ kind, initialName, onClose }: { kind: 'station' | 'genre'; initialName: string; onClose: () => void }) {
   const { isEn } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
-  const [saved, setSaved] = useState(false);
-  useEffect(() => { dialog.current?.showModal(); return () => dialog.current?.close(); }, []);
-  return <dialog ref={dialog} onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }} className="w-[min(92vw,480px)] max-h-[90dvh] overflow-y-auto rounded-2xl p-5 border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] shadow-2xl backdrop:bg-black/70" aria-labelledby="suggestion-title">
-    <form className="flex flex-col gap-3" onSubmit={e => {
-      e.preventDefault();
-      const data = new FormData(e.currentTarget);
-      const draft = { type: kind, name: String(data.get('name') || '').trim(), country: String(data.get('country') || '').trim(), website: String(data.get('website') || '').trim(), genre: String(data.get('genre') || '').trim(), stream: String(data.get('stream') || '').trim() };
-      const blob = new Blob([JSON.stringify(draft, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob), link = document.createElement('a');
-      link.href = url; link.download = `float-radio-${kind}-suggestion.json`; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); setSaved(true);
+  const pending = useRef(false);
+  const controller = useRef<AbortController | null>(null);
+  const [busy, setBusy] = useState(false), [saved, setSaved] = useState(''), [error, setError] = useState('');
+  useEffect(() => { dialog.current?.showModal(); return () => { controller.current?.abort(); dialog.current?.close(); }; }, []);
+  const text = (ru: string, en: string) => isEn ? en : ru;
+  return <dialog ref={dialog} onCancel={e => { if (pending.current) e.preventDefault(); else onClose(); }} className="w-[min(94vw,560px)] max-h-[90dvh] overflow-y-auto rounded-2xl p-5 border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] shadow-2xl backdrop:bg-black/70" aria-labelledby="suggestion-title">
+    <form className="flex flex-col gap-3" onSubmit={async e => {
+      e.preventDefault(); if (pending.current) return;
+      const form = e.currentTarget, fields = new FormData(form);
+      const data = Object.fromEntries(['name','country','website','genre','stream','comment','company'].map(key => [key, String(fields.get(key) || '').trim()]));
+      pending.current = true; setBusy(true); setError('');
+      const abort = new AbortController(); controller.current = abort;
+      const timer = setTimeout(() => abort.abort(), 20000);
+      try {
+        const response = await fetch('/api/suggestions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ ...data, type: kind }), signal: abort.signal });
+        if (!response.ok) {
+          setError(response.status === 429 ? text('Слишком много заявок. Попробуйте через час.', 'Too many suggestions. Please try again in an hour.') : response.status === 400 ? text('Проверьте название, сайт и адрес HTTPS-потока.', 'Please check the name, website and HTTPS stream URL.') : text('Приём заявок временно недоступен. Данные остались в форме — попробуйте позже.', 'Suggestions are temporarily unavailable. Your entries remain in the form; please retry later.'));
+          return;
+        }
+        const result = await response.json();
+        if (result.ok !== true || typeof result.id !== 'string' || !/^FR-[a-f0-9-]{36}$/.test(result.id)) throw Error('Invalid acknowledgement');
+        setSaved(result.id);
+      } catch {
+        if (controller.current === abort) setError(text('Нет подтверждения сохранения. Поля сохранены в открытой форме. Сервер проверяет повторные заявки.', 'Saving could not be confirmed. Entries remain in this open form. The server checks for duplicate suggestions.'));
+      } finally { clearTimeout(timer); pending.current = false; setBusy(false); }
     }}>
-      <div className="flex justify-between items-start gap-3"><h2 id="suggestion-title" className="text-lg font-bold">{kind === 'station' ? (isEn ? 'Suggest a station' : 'Предложить станцию') : (isEn ? 'Suggest a genre' : 'Предложить жанр')}</h2><button type="button" onClick={onClose} aria-label={isEn ? 'Close' : 'Закрыть'} className="px-2">×</button></div>
-      <p className="text-sm text-[var(--dim)]">{isEn ? 'Online submission is not connected yet. Save a draft file on your device; nothing is sent or automatically added to the public catalogue.' : 'Онлайн-отправка пока не подключена. Сохраните файл заявки на своём устройстве; данные никуда не отправляются и не добавляются в общий каталог автоматически.'}</p>
-      <label>{isEn ? 'Name' : 'Название'}<input name="name" required maxLength={200} defaultValue={initialName} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label>
-      <label>{isEn ? 'Official website or catalogue page (optional)' : 'Официальный сайт или страница каталога (необязательно)'}<input name="website" type="url" pattern="https?://.*" maxLength={1000} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label>
-      {kind === 'station' && <><label>{isEn ? 'Country (optional)' : 'Страна (необязательно)'}<input name="country" maxLength={100} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label><label>{isEn ? 'Genre (optional)' : 'Жанр (необязательно)'}<input name="genre" maxLength={100} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label><label>{isEn ? 'Direct HTTPS stream (optional)' : 'Прямой HTTPS-поток (необязательно)'}<input name="stream" type="url" pattern="https://.*" maxLength={1000} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label></>}
-      <button type="submit" className="rounded-lg px-4 py-2 bg-[var(--primary)] text-[var(--primary-ink)] font-bold">{isEn ? 'Download suggestion draft' : 'Скачать файл заявки'}</button>
-      {saved && <p role="status">{isEn ? 'The draft file was prepared for download. It was not submitted to the site.' : 'Файл заявки подготовлен для скачивания. На сайт заявка не отправлена.'}</p>}
+      <div className="flex justify-between items-start gap-3"><div><p className="text-xs text-[var(--primary)] mb-2">{text('В общий каталог · после проверки', 'Public catalogue · reviewed first')}</p><h2 id="suggestion-title" className="text-xl font-bold">{kind === 'station' ? text('Предложить радиостанцию', 'Suggest a radio station') : text('Предложить жанр', 'Suggest a genre')}</h2></div><button type="button" disabled={busy} onClick={onClose} aria-label={text('Закрыть', 'Close')} className="px-2 disabled:opacity-40">×</button></div>
+      {saved ? <div role="status" className="py-5 space-y-4"><h3 className="text-lg font-bold">{text('Спасибо! Заявка принята на проверку', 'Thank you! Your suggestion is awaiting review')}</h3><p className="text-sm text-[var(--dim)]">{text('Сведения сохранены. Перед добавлением в каталог владелец проверит запись и доступность потока.', 'The details have been saved. The catalogue owner will review the entry and stream availability before adding it.')}</p><p className="text-xs break-all">{saved}</p><button type="button" className="rounded-xl px-4 py-2 bg-[var(--primary)] text-[var(--primary-ink)] font-bold" onClick={onClose}>{text('Вернуться к поиску', 'Back to search')}</button></div> : <>
+        <p className="text-sm text-[var(--dim)]">{text('Достаточно названия и ссылки на сайт или страницу станции. Адрес потока знать необязательно. Регистрация и email не нужны.', 'A name and website or station-page link are enough. You do not need to know the stream URL. No account or email is required.')}</p>
+        <fieldset disabled={busy} className="flex flex-col gap-3 disabled:opacity-60">
+          <label>{text('Название *', 'Name *')}<input name="name" required minLength={2} maxLength={200} defaultValue={initialName} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label>
+          <label>{kind === 'station' ? text('Официальный сайт или страница станции *', 'Official website or station page *') : text('Ссылка на описание жанра · необязательно', 'Genre reference link · optional')}<input name="website" type="url" required={kind === 'station'} pattern="https?://.*" maxLength={1000} placeholder="https://…" className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label>
+          {kind === 'station' && <><div className="grid sm:grid-cols-2 gap-3"><label>{text('Страна · необязательно', 'Country · optional')}<input name="country" maxLength={100} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label><label>{text('Жанр · необязательно', 'Genre · optional')}<input name="genre" maxLength={100} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label></div><label>{text('Прямой HTTPS-поток · если знаете', 'Direct HTTPS stream · if known')}<input name="stream" type="url" pattern="https://.*" maxLength={1000} placeholder="https://…/stream" className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label></>}
+          <label>{text('Комментарий · необязательно', 'Comment · optional')}<textarea name="comment" maxLength={1000} rows={3} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label>
+          <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}><label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label></div>
+        </fieldset>
+        <p className="text-xs text-[var(--dim)]">{text('Заявку увидит только владелец каталога. Не указывайте личные или конфиденциальные сведения. Добавление — после проверки.', 'Only the catalogue owner can view the suggestion. Do not include personal or confidential information. Entries are added only after review.')} <a className="underline" href={isEn ? '/en/privacy/' : '/privacy/'} target="_blank" rel="noopener noreferrer">{text('Приватность', 'Privacy')}</a></p>
+        {error && <p role="alert" className="text-sm rounded-lg border border-amber-400/40 p-3">{error}</p>}
+        <button disabled={busy} type="submit" className="rounded-xl px-4 py-3 bg-[var(--primary)] text-[var(--primary-ink)] font-bold disabled:opacity-50">{busy ? text('Сохраняем…', 'Saving…') : text('Отправить на проверку', 'Submit for review')}</button>
+      </>}
     </form>
   </dialog>;
 }

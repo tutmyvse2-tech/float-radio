@@ -2,7 +2,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 const dist = process.argv.includes('--dist');
 function walk(dir) { return existsSync(dir) ? readdirSync(dir,{withFileTypes:true}).flatMap(d => d.isDirectory()?walk(path.join(dir,d.name)):[path.join(dir,d.name)]) : []; }
-const files = dist ? walk('dist').filter(f=>f.endsWith('.html')) : ['index.html',...walk('public').filter(f=>f.endsWith('.html'))];
+const files = dist ? walk('dist').filter(f=>f.endsWith('.html') && !/[\\/]admin[\\/]/.test(f)) : ['index.html',...walk('public').filter(f=>f.endsWith('.html') && !/[\\/]admin[\\/]/.test(f))];
 const errors = [];let count=0;
 for (const file of files) {
   const html = readFileSync(file,'utf8');
@@ -28,3 +28,9 @@ const xml=readFileSync(base+'/sitemap.xml','utf8');
 if(/<loc>[^<]*\/privacy\//.test(xml))errors.push('Pending-owner privacy drafts must not be listed in sitemap');
 if(errors.length)throw new Error(errors.slice(0,20).join('\n'));
 console.log(`Privacy release gate passed: ${count} HTML files, no unconditional Metrica, legal links/anchors and draft exclusions valid.`);
+
+for (const file of walk((dist?'dist':'public')+'/admin').filter(f=>f.endsWith('.html'))) {
+ const html=readFileSync(file,'utf8');
+ if(/privacy-consent\.js|mc\.yandex|\bym\(/.test(html)||!html.includes('noindex,nofollow')) errors.push(file+': admin privacy violation');
+}
+if(errors.length) { console.error(errors.join('\n')); process.exit(1); }
