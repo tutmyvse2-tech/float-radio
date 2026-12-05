@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
-import { suggestionIssue, type SuggestionField } from '../utils/suggestionValidation';
+import { suggestionIssue, normalizeSuggestionWebsite, type SuggestionField } from '../utils/suggestionValidation';
 
 export function CatalogSuggestion({ kind, initialName, onClose }: { kind: 'station' | 'genre'; initialName: string; onClose: () => void }) {
   const { isEn } = useI18n();
@@ -21,8 +21,8 @@ export function CatalogSuggestion({ kind, initialName, onClose }: { kind: 'stati
       if (issue) {
         const messages = {
           name: text('Введите название: не менее 2 символов.', 'Enter a name with at least 2 characters.'),
-          websiteRequired: text('Укажите ссылку на сайт или страницу станции, начиная с https:// или http://.', 'Enter a website or station-page URL starting with https:// or http://.'),
-          websiteUrl: text('Введите полный адрес сайта, начиная с https:// или http://, без логина и пароля.', 'Enter a full website URL starting with https:// or http://, without a username or password.'),
+          websiteRequired: text('Укажите сайт или страницу станции, например www.example.com.', 'Enter a website or station page, for example www.example.com.'),
+          websiteUrl: text('Проверьте адрес сайта, например www.example.com. Логин и пароль в ссылке не нужны.', 'Check the website address, for example www.example.com. Do not include a username or password.'),
           streamUrl: text('Введите полный адрес потока, начиная с https://, или оставьте поле пустым. Логин и пароль в ссылке недопустимы.', 'Enter a full stream URL starting with https://, or leave this field empty. Do not include a username or password.'),
           tooLong: text('Слишком длинное значение. Сократите текст в выделенном поле.', 'This entry is too long. Shorten the text in the highlighted field.'),
           invalidCharacters: text('Удалите недопустимые управляющие символы из выделенного поля.', 'Remove invalid control characters from the highlighted field.'),
@@ -31,6 +31,7 @@ export function CatalogSuggestion({ kind, initialName, onClose }: { kind: 'stati
         (form.elements.namedItem(issue.field) as HTMLElement | null)?.focus();
         return;
       }
+      data.website = normalizeSuggestionWebsite(data.website);
       setInvalidField(null);
       pending.current = true; setBusy(true); setError('');
       const abort = new AbortController(); controller.current = abort;
@@ -53,7 +54,8 @@ export function CatalogSuggestion({ kind, initialName, onClose }: { kind: 'stati
         <p className="text-sm text-[var(--dim)]">{text('Достаточно названия и ссылки на сайт или страницу станции. Адрес потока знать необязательно. Регистрация и email не нужны.', 'A name and website or station-page link are enough. You do not need to know the stream URL. No account or email is required.')}</p>
         <fieldset disabled={busy} className="flex flex-col gap-3 disabled:opacity-60">
           <label>{text('Название *', 'Name *')}<input name="name" aria-invalid={invalidField === 'name'} aria-describedby={invalidField === 'name' ? 'suggestion-error' : undefined} required minLength={2} maxLength={200} defaultValue={initialName} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label>
-          <label>{kind === 'station' ? text('Официальный сайт или страница станции *', 'Official website or station page *') : text('Ссылка на описание жанра · необязательно', 'Genre reference link · optional')}<input name="website" aria-invalid={invalidField === 'website'} aria-describedby={invalidField === 'website' ? 'suggestion-error' : undefined} type="url" required={kind === 'station'} pattern="https?://.*" maxLength={1000} placeholder="https://…" className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label>
+          <label>{kind === 'station' ? text('Официальный сайт или страница станции *', 'Official website or station page *') : text('Ссылка на описание жанра · необязательно', 'Genre reference link · optional')}<input name="website" aria-invalid={invalidField === 'website'} aria-describedby={invalidField === 'website' ? 'suggestion-error' : undefined} type="text" inputMode="url" autoCapitalize="none" spellCheck={false} required={kind === 'station'} maxLength={1000} placeholder="www.example.com" className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label>
+          <p className="text-xs text-[var(--dim)] -mt-1">{text('Можно без http:// и https:// — добавим https:// автоматически.', 'You can omit http:// or https:// — we will add https:// automatically.')}</p>
           {kind === 'station' && <><div className="grid sm:grid-cols-2 gap-3"><label>{text('Страна · необязательно', 'Country · optional')}<input name="country" aria-invalid={invalidField === 'country'} aria-describedby={invalidField === 'country' ? 'suggestion-error' : undefined} maxLength={100} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label><label>{text('Жанр · необязательно', 'Genre · optional')}<input name="genre" aria-invalid={invalidField === 'genre'} aria-describedby={invalidField === 'genre' ? 'suggestion-error' : undefined} maxLength={100} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label></div><label>{text('Прямой HTTPS-поток · если знаете', 'Direct HTTPS stream · if known')}<input name="stream" aria-invalid={invalidField === 'stream'} aria-describedby={invalidField === 'stream' ? 'suggestion-error' : undefined} type="url" pattern="https://.*" maxLength={1000} placeholder="https://…/stream" className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label></>}
           <label>{text('Комментарий · необязательно', 'Comment · optional')}<textarea name="comment" aria-invalid={invalidField === 'comment'} aria-describedby={invalidField === 'comment' ? 'suggestion-error' : undefined} maxLength={1000} rows={3} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label>
           <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}><label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label></div>

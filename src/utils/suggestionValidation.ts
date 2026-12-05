@@ -1,3 +1,5 @@
+import { normalizeSuggestionWebsite } from '../../functions/_shared/suggestion-url.js';
+export { normalizeSuggestionWebsite };
 export type SuggestionField = 'name' | 'website' | 'country' | 'genre' | 'stream' | 'comment';
 export type SuggestionIssue = { field: SuggestionField; code: 'name' | 'websiteRequired' | 'websiteUrl' | 'streamUrl' | 'tooLong' | 'invalidCharacters' };
 // Do not use browser validationMessage: its language follows the browser, not the site.
@@ -13,8 +15,9 @@ export function suggestionIssue(kind: 'station' | 'genre', data: Record<string, 
   for (const field of ['website', 'stream'] as const) {
     if (!data[field]) continue;
     try {
-      if (!/^https?:\/\//i.test(data[field])) throw Error('url');
-      const url = new URL(data[field]);
+      const candidate = field === 'website' ? normalizeSuggestionWebsite(data[field]) : data[field];
+      if (!/^https?:\/\//i.test(candidate)) throw Error('url');
+      const url = new URL(candidate);
       if (!['http:', 'https:'].includes(url.protocol) || (field === 'stream' && url.protocol !== 'https:') || url.username || url.password) throw Error('url');
     } catch { return { field, code: field === 'website' ? 'websiteUrl' : 'streamUrl' }; }
   }

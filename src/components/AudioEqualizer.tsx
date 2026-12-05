@@ -898,8 +898,8 @@ export const AudioEqualizer: React.FC<AudioEqualizerProps> = ({
   // ------------------------------------------------------------------
   if (style === 'analog') {
     const isCompact = variant === 'compact';
-    const w = isCompact ? 112 : 420;
-    const h = isCompact ? 28 : 128;
+    const w = isCompact ? 112 : 360;
+    const h = isCompact ? 28 : 112;
     const leftLevel = isPlaying ? animState.vuLeft : isLoading ? 36 + Math.sin(phase * 2) * 14 : 12;
     const rightLevel = isPlaying ? animState.vuRight : isLoading ? 36 + Math.cos(phase * 2) * 14 : 12;
 
@@ -909,8 +909,8 @@ export const AudioEqualizer: React.FC<AudioEqualizerProps> = ({
           { cx: 82, cy: 23, r: 17.5, needleLen: 15.5, level: rightLevel, label: '' }
         ]
       : [
-          { cx: 110, cy: 104, r: 86, needleLen: 77, level: leftLevel, label: 'LEFT · VU' },
-          { cx: 310, cy: 104, r: 86, needleLen: 77, level: rightLevel, label: 'RIGHT · VU' }
+          { cx: 91, cy: 98, r: 96, needleLen: 88, level: leftLevel, label: 'LEFT · VU' },
+          { cx: 269, cy: 98, r: 96, needleLen: 88, level: rightLevel, label: 'RIGHT · VU' }
         ];
 
     const tickCount = isCompact ? 11 : 19;
@@ -1013,10 +1013,10 @@ export const AudioEqualizer: React.FC<AudioEqualizerProps> = ({
                 {dial.label && (
                   <text
                     x={dial.cx}
-                    y={123}
+                    y={110}
                     textAnchor="middle"
                     fill="rgba(148, 163, 184, 0.74)"
-                    fontSize="10"
+                    fontSize="9"
                     fontWeight="600"
                     letterSpacing="0.8"
                   >

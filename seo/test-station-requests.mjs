@@ -13,7 +13,7 @@ const REQUESTS_DB={prepare(sql){let args=[];return {bind(...values){args=values;
 db.exec(fs.readFileSync('sql/002-owner-auth.sql','utf8'));
 const env={REQUESTS_DB,OWNER_PASSWORD:'test-owner-password-not-real-12345',OWNER_SESSION_SECRET:'test-session-secret-not-real-'.repeat(3),SUGGESTION_RATE_SALT:'test-salt-only-'.repeat(4)};
 const origin='https://float-radio.test';
-const body={type:'station',name:'Radio Roland FM 96.1',country:'Germany',website:'https://example.com/station',stream:'',comment:'Test only'};
+const body={type:'station',name:'Radio Roland FM 96.1',country:'Germany',website:'www.example.com/station',stream:'',comment:'Test only'};
 function post(data=body,ip='203.0.113.1',headers={}){return new Request(origin+'/api/suggestions',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-Connecting-IP':ip,...headers},body:JSON.stringify(data)})}
 assert.equal((await submit({request:post(),env:{}})).status,503);
 assert.equal((await submit({request:post(body,'203.0.113.1',{Origin:'https://other.test'}),env})).status,403);
@@ -22,7 +22,8 @@ assert.equal((await submit({request:post({...body,website:'javascript:alert(1)'}
 assert.equal((await submit({request:post({...body,name:'x'.repeat(18000)}),env})).status,400);
 assert.equal((await submit({request:post({...body,company:'bot'}),env})).status,400);
 const first=await submit({request:post(),env});assert.equal(first.status,201);const saved=await first.json();assert(saved.ok&&/^FR-/.test(saved.id));
-const twice=await(await submit({request:post(),env})).json();assert.equal(twice.id,saved.id);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM station_requests').get().n,1);
+assert.equal(db.prepare('SELECT website FROM station_requests WHERE id=?').get(saved.id).website,'https://www.example.com/station');
+const twice=await(await submit({request:post({...body,website:'https://www.example.com/station'}),env})).json();assert.equal(twice.id,saved.id);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM station_requests').get().n,1);
 for(let i=0;i<6;i++)assert.equal((await submit({request:post({...body,name:'Rate '+i},'203.0.113.2'),env})).status,i<5?201:429);
 assert.equal((await submit({request:post({type:'genre',name:'Dream pop',website:''},'203.0.113.3'),env})).status,201);
 assert.throws(()=>validateSuggestion({...body,website:'https://user:secret@example.com/'}));
@@ -83,8 +84,11 @@ const html=fs.readFileSync('public/admin/requests/index.html','utf8');assert(!/c
 console.log('PASS real SQLite schema/atomic rate/duplicate/DB failure; password login + opaque sessions, host binding, secret rotation, expiry/tamper/logout denial, IP/global attempt limits; HTML/API guards, CSRF, version conflict, 212-row pagination; tolerant search and admin without demo/analytics.');
 
 // Form validation must follow the site language, never browser-native validationMessage.
-const validation=await transform(fs.readFileSync('src/utils/suggestionValidation.ts','utf8'),{loader:'ts',format:'cjs'});const validationModule={exports:{}};new Function('module','exports',validation.code)(validationModule,validationModule.exports);const {suggestionIssue}=validationModule.exports;
-assert.equal(suggestionIssue('station',{name:'Radio',website:'www.example.com'}).code,'websiteUrl');
+const validation=await build({entryPoints:['src/utils/suggestionValidation.ts'],bundle:true,write:false,platform:'node',format:'cjs',packages:'external'});const validationModule={exports:{}};new Function('module','exports',validation.outputFiles[0].text)(validationModule,validationModule.exports);const {suggestionIssue,normalizeSuggestionWebsite}=validationModule.exports;
+for(const website of ['www.example.com','example.com','www.ruzecer.com','пример.рф/радио','example.com:8443/station','https://example.com','http://example.com']){assert.equal(suggestionIssue('station',{name:'Radio',website}),null);assert.equal(validateSuggestion({type:'station',name:'Radio',website}).website,normalizeSuggestionWebsite(website));}
+assert.equal(normalizeSuggestionWebsite(' www.ruzecer.com '),'https://www.ruzecer.com');
+assert.equal(normalizeSuggestionWebsite('example.com/station?x=1#player'),'https://example.com/station?x=1#player');
+for(const website of ['not a site','javascript:alert(1)','ftp://example.com','https:example.com','https:/example.com','https://user:password@example.com','user@example.com','//example.com'])assert.throws(()=>validateSuggestion({type:'station',name:'Radio',website}));
 assert.equal(suggestionIssue('station',{name:'Radio',website:''}).code,'websiteRequired');
 assert.equal(suggestionIssue('station',{name:'  ',website:'https://example.com'}).code,'name');
 for(const website of ['javascript:alert(1)','ftp://example.com','https:example.com','https:/example.com','https://user:password@example.com'])assert.equal(suggestionIssue('station',{name:'Radio',website}).code,'websiteUrl');
@@ -94,4 +98,13 @@ assert.equal(suggestionIssue('genre',{name:'Dream pop',website:'',stream:''}),nu
 assert.equal(suggestionIssue('station',{name:'Radio',website:'https://example.com',comment:'x'.repeat(1001)}).code,'tooLong');
 const suggestionSource=fs.readFileSync('src/components/CatalogSuggestion.tsx','utf8');assert(suggestionSource.includes('<form noValidate'));assert(suggestionSource.includes('suggestionIssue(kind, data)'));assert(suggestionSource.includes('aria-invalid='));assert(!/reportValidity|validationMessage/.test(suggestionSource));
 const loginHtml=fs.readFileSync('public/admin/login/index.html','utf8');assert(loginHtml.includes('<html lang="en">'));assert(loginHtml.includes('<form novalidate'));assert(!/[А-Яа-яЁё]/.test(loginHtml));assert(loginHtml.includes('Enter your owner password.'));assert(loginHtml.includes('Incorrect password.'));assert(loginHtml.includes('Too many sign-in attempts.'));
-console.log('PASS site-language suggestion validation + URL/protocol/credentials/length rules; English owner login incl. empty/error states; no native validation popups.');
+console.log('PASS shared bare-domain/www/IDN normalization in client and API + duplicate same ID for explicit HTTPS; site-language suggestion validation + protocol/credentials/length rules; English owner login incl. empty/error states; no native validation popups.');
+const redesignedAdmin=fs.readFileSync('public/admin/requests/index.html','utf8');
+assert(redesignedAdmin.includes('href="/logo-44.png"'));
+assert(redesignedAdmin.includes('src="/logo-44@3x.png"'));
+assert(redesignedAdmin.includes('id="empty-title"')&&redesignedAdmin.includes('id="refresh-list"'));
+assert(redesignedAdmin.includes("loadState='error'")&&redesignedAdmin.includes('Ничего не найдено')&&redesignedAdmin.includes('Список не загружен'));
+assert(!/toggleDemo|Пример: Coastline|Макет:|Без подключения к вашей базе/.test(redesignedAdmin));
+const headerSource=fs.readFileSync('src/components/Header.tsx','utf8');assert(headerSource.includes('src="/logo-44.png"'));assert(headerSource.includes('/logo-44@3x.png 3x'));
+for(const name of ['logo-44.png','logo-44@2x.png','logo-44@3x.png'])assert(fs.statSync('public/'+name).size>100);
+console.log('PASS approved admin branding/favicon/empty-error-filter states; genuine backend/export retained, no preview records or handlers; real FR mobile header assets present.');

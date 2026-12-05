@@ -1,3 +1,4 @@
+import {normalizeSuggestionWebsite} from './suggestion-url.js';
 export const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow' } });
 export function mutationAllowed(request) { return request.headers.get('Origin') === new URL(request.url).origin && request.headers.get('Content-Type')?.split(';')[0].trim() === 'application/json'; }
 export async function readJson(request) {
@@ -9,6 +10,7 @@ export function validateSuggestion(data) {
   if(!data || !['station','genre'].includes(data.type))throw Error('type');
   const limits={name:200,country:100,website:1000,genre:100,stream:1000,comment:1000};const row={type:data.type};
   for(const [key,max] of Object.entries(limits)){if(data[key]!==undefined&&typeof data[key]!=='string')throw Error(key);row[key]=(data[key]||'').trim();if(row[key].length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(row[key]))throw Error(key)}
+  row.website=normalizeSuggestionWebsite(row.website);
   if(row.name.length<2 || (row.type==='station'&&!row.website))throw Error('required');
   for(const key of ['website','stream'])if(row[key]){const u=new URL(row[key]);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||(key==='stream'&&u.protocol!=='https:'))throw Error(key)}
   return row;
