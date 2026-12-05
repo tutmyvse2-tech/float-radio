@@ -15,7 +15,6 @@ import { useI18n } from '../i18n';
  */
 
 import React from 'react';
-import { Radio, Github, Mail } from 'lucide-react';
 
 /** All style pages have RU and EN counterparts. */
 const GENRES = STYLE_LINKS;
@@ -66,7 +65,7 @@ const linkCls =
 const headCls =
   'text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]/70 mb-2.5';
 
-export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestGenre?: () => void; onOpenGenre?: (genre: GenreSelection) => void }> = ({ onUploadM3U, onSuggestGenre, onOpenGenre }) => {
+export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestStation?: () => void; onSuggestGenre?: () => void; onOpenGenre?: (genre: GenreSelection) => void }> = ({ onUploadM3U, onSuggestStation, onSuggestGenre, onOpenGenre }) => {
   const { t, isEn } = useI18n();
   // All configured styles have bilingual pages; countries retain the existing coverage.
   const EN_COUNTRY_CODES = ['us', 'gb', 'au', 'ca', 'nz', 'ie'];
@@ -81,7 +80,7 @@ export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestGenre?: (
         {/* Бренд */}
         <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2 mb-2.5">
-            <Radio className="w-4 h-4 text-[var(--primary)]" />
+            <img src="/logo-44.png" srcSet="/logo-44@2x.png 2x, /logo-44@3x.png 3x" width={24} height={24} alt="" aria-hidden="true" className="w-6 h-6 shrink-0 object-contain" />
             <span className="text-sm font-extrabold text-[var(--text)]">
               Float Radio
             </span>
@@ -92,6 +91,7 @@ export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestGenre?: (
           <div className="flex flex-col gap-1.5">
             <a href={isEn ? '/en/about/' : '/about/'} className={linkCls}>{t("О проекте")}</a>
             <button type="button" onClick={onUploadM3U} className={`${linkCls} text-left`}>{isEn ? 'Upload M3U playlist' : 'Загрузить плейлист M3U'}</button>
+            <button type="button" onClick={onSuggestStation} className={`${linkCls} text-left`}>{isEn ? 'Suggest a station' : 'Предложить станцию'}</button>
             <button type="button" onClick={onSuggestGenre} className={`${linkCls} text-left`}>{isEn ? 'Suggest a genre' : 'Предложить жанр'}</button>
             <a href="/sitemap.xml" className={linkCls}>{t("Карта сайта")}</a>
           </div>

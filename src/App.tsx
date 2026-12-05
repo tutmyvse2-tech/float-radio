@@ -853,7 +853,7 @@ const RadioAppInner: React.FC = () => {
             <button className="underline" onClick={() => setSuggestion('genre')}>{isEn ? 'Suggest a genre' : 'Предложить жанр'}</button>
           </section>}
           {sourceTab === 'all' && <section className="mx-4 my-4 p-5 rounded-2xl border border-[var(--primary)]/20 bg-[var(--surface)] flex flex-col sm:flex-row gap-4 sm:items-center justify-between"><div><h3 className="font-bold mb-1">{isEn ? 'Know a station that is missing?' : 'Знаете станцию, которой здесь нет?'}</h3><p className="text-sm text-[var(--dim)]">{isEn ? 'Suggest it for the public catalogue. A name and website link are enough — no stream URL required.' : 'Предложите её для общего каталога. Достаточно названия и ссылки на сайт — адрес потока знать не обязательно.'}</p></div><button onClick={() => setSuggestion('station')} className="shrink-0 rounded-xl px-4 py-2 bg-[var(--primary)] text-[var(--primary-ink)] font-bold text-sm">{isEn ? 'Suggest a station' : 'Предложить станцию'}</button></section>}
-          <SiteFooter onOpenGenre={setGenreDetails} onUploadM3U={() => m3uFileRef.current?.click()} onSuggestGenre={() => setSuggestion('genre')} />
+          <SiteFooter onSuggestStation={() => setSuggestion('station')} onOpenGenre={setGenreDetails} onUploadM3U={() => m3uFileRef.current?.click()} onSuggestGenre={() => setSuggestion('genre')} />
         </section>
 
         {/* Right/Full Column: Expandable Player Panel */}
