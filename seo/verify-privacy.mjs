@@ -8,7 +8,7 @@ for (const file of files) {
   const html = readFileSync(file,'utf8');
   if (/mc\.yandex\.(?:ru|com)|\bym\(\s*114808337/.test(html)) errors.push(`${file}: unconditional analytics reference`);
   if ((html.match(/src="\/privacy-consent\.js"/g)||[]).length!==1) errors.push(`${file}: missing or duplicate consent gate`);
-  if ((html.match(/data-fr-legal-footer/g)||[]).length!==1) errors.push(`${file}: missing/duplicate static legal footer`);
+  if ((html.match(/<footer\b[^>]*\bdata-fr-legal-footer(?:\s|=|>)/g)||[]).length!==1) errors.push(`${file}: missing/duplicate static legal footer`);
   if (!html.includes('data-fr-consent-open')) errors.push(`${file}: no way to change analytics choice`);
   count++;
 }

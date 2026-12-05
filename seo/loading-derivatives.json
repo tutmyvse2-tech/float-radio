@@ -1,0 +1,602 @@
+[
+  {
+    "source": "public/seo-assets/styles/01_rock_vibes.jpg",
+    "output": "public/seo-assets/styles/thumbs/01_rock_vibes-360.webp",
+    "sourceBytes": 542050,
+    "bytes": 15630,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/01_rock_vibes.jpg",
+    "output": "public/seo-assets/styles/thumbs/01_rock_vibes-720.webp",
+    "sourceBytes": 542050,
+    "bytes": 45632,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/02_chill_zone.jpg",
+    "output": "public/seo-assets/styles/thumbs/02_chill_zone-360.webp",
+    "sourceBytes": 498007,
+    "bytes": 8970,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/02_chill_zone.jpg",
+    "output": "public/seo-assets/styles/thumbs/02_chill_zone-720.webp",
+    "sourceBytes": 498007,
+    "bytes": 29812,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/03_electronic_dreams.jpg",
+    "output": "public/seo-assets/styles/thumbs/03_electronic_dreams-360.webp",
+    "sourceBytes": 595719,
+    "bytes": 19438,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/03_electronic_dreams.jpg",
+    "output": "public/seo-assets/styles/thumbs/03_electronic_dreams-720.webp",
+    "sourceBytes": 595719,
+    "bytes": 55362,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/04_jazz_lounge.jpg",
+    "output": "public/seo-assets/styles/thumbs/04_jazz_lounge-360.webp",
+    "sourceBytes": 465132,
+    "bytes": 13352,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/04_jazz_lounge.jpg",
+    "output": "public/seo-assets/styles/thumbs/04_jazz_lounge-720.webp",
+    "sourceBytes": 465132,
+    "bytes": 35014,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/05_neon_synthwave.jpg",
+    "output": "public/seo-assets/styles/thumbs/05_neon_synthwave-360.webp",
+    "sourceBytes": 527610,
+    "bytes": 7474,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/05_neon_synthwave.jpg",
+    "output": "public/seo-assets/styles/thumbs/05_neon_synthwave-720.webp",
+    "sourceBytes": 527610,
+    "bytes": 26322,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/06_lofi_beats.jpg",
+    "output": "public/seo-assets/styles/thumbs/06_lofi_beats-360.webp",
+    "sourceBytes": 633586,
+    "bytes": 16972,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/06_lofi_beats.jpg",
+    "output": "public/seo-assets/styles/thumbs/06_lofi_beats-720.webp",
+    "sourceBytes": 633586,
+    "bytes": 53934,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/07_ambient_space.jpg",
+    "output": "public/seo-assets/styles/thumbs/07_ambient_space-360.webp",
+    "sourceBytes": 673490,
+    "bytes": 13540,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/07_ambient_space.jpg",
+    "output": "public/seo-assets/styles/thumbs/07_ambient_space-720.webp",
+    "sourceBytes": 673490,
+    "bytes": 52492,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/08_deep_house.jpg",
+    "output": "public/seo-assets/styles/thumbs/08_deep_house-360.webp",
+    "sourceBytes": 619917,
+    "bytes": 15360,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/08_deep_house.jpg",
+    "output": "public/seo-assets/styles/thumbs/08_deep_house-720.webp",
+    "sourceBytes": 619917,
+    "bytes": 49944,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/09_techno_pulse.jpg",
+    "output": "public/seo-assets/styles/thumbs/09_techno_pulse-360.webp",
+    "sourceBytes": 596588,
+    "bytes": 13428,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/09_techno_pulse.jpg",
+    "output": "public/seo-assets/styles/thumbs/09_techno_pulse-720.webp",
+    "sourceBytes": 596588,
+    "bytes": 42596,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/10_pop_hits.jpg",
+    "output": "public/seo-assets/styles/thumbs/10_pop_hits-360.webp",
+    "sourceBytes": 651929,
+    "bytes": 21244,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/10_pop_hits.jpg",
+    "output": "public/seo-assets/styles/thumbs/10_pop_hits-720.webp",
+    "sourceBytes": 651929,
+    "bytes": 62252,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/11_classic_symphony.jpg",
+    "output": "public/seo-assets/styles/thumbs/11_classic_symphony-360.webp",
+    "sourceBytes": 440114,
+    "bytes": 9032,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/11_classic_symphony.jpg",
+    "output": "public/seo-assets/styles/thumbs/11_classic_symphony-720.webp",
+    "sourceBytes": 440114,
+    "bytes": 26312,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/12_midnight_blues.jpg",
+    "output": "public/seo-assets/styles/thumbs/12_midnight_blues-360.webp",
+    "sourceBytes": 587180,
+    "bytes": 16598,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/12_midnight_blues.jpg",
+    "output": "public/seo-assets/styles/thumbs/12_midnight_blues-720.webp",
+    "sourceBytes": 587180,
+    "bytes": 46816,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/13_funk_groove.jpg",
+    "output": "public/seo-assets/styles/thumbs/13_funk_groove-360.webp",
+    "sourceBytes": 500611,
+    "bytes": 13912,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/13_funk_groove.jpg",
+    "output": "public/seo-assets/styles/thumbs/13_funk_groove-720.webp",
+    "sourceBytes": 500611,
+    "bytes": 38508,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/14_reggae_sun.jpg",
+    "output": "public/seo-assets/styles/thumbs/14_reggae_sun-360.webp",
+    "sourceBytes": 637350,
+    "bytes": 16420,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/14_reggae_sun.jpg",
+    "output": "public/seo-assets/styles/thumbs/14_reggae_sun-720.webp",
+    "sourceBytes": 637350,
+    "bytes": 56770,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/15_hiphop_flow.jpg",
+    "output": "public/seo-assets/styles/thumbs/15_hiphop_flow-360.webp",
+    "sourceBytes": 693663,
+    "bytes": 21240,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/15_hiphop_flow.jpg",
+    "output": "public/seo-assets/styles/thumbs/15_hiphop_flow-720.webp",
+    "sourceBytes": 693663,
+    "bytes": 62344,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/16_indie_waves.jpg",
+    "output": "public/seo-assets/styles/thumbs/16_indie_waves-360.webp",
+    "sourceBytes": 650235,
+    "bytes": 18722,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/16_indie_waves.jpg",
+    "output": "public/seo-assets/styles/thumbs/16_indie_waves-720.webp",
+    "sourceBytes": 650235,
+    "bytes": 58300,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/17_retro_gold.jpg",
+    "output": "public/seo-assets/styles/thumbs/17_retro_gold-360.webp",
+    "sourceBytes": 485808,
+    "bytes": 13406,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/17_retro_gold.jpg",
+    "output": "public/seo-assets/styles/thumbs/17_retro_gold-720.webp",
+    "sourceBytes": 485808,
+    "bytes": 36430,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/18_heavy_metal.jpg",
+    "output": "public/seo-assets/styles/thumbs/18_heavy_metal-360.webp",
+    "sourceBytes": 652093,
+    "bytes": 13216,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/18_heavy_metal.jpg",
+    "output": "public/seo-assets/styles/thumbs/18_heavy_metal-720.webp",
+    "sourceBytes": 652093,
+    "bytes": 46662,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/19_dance_energy.jpg",
+    "output": "public/seo-assets/styles/thumbs/19_dance_energy-360.webp",
+    "sourceBytes": 608061,
+    "bytes": 19874,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/19_dance_energy.jpg",
+    "output": "public/seo-assets/styles/thumbs/19_dance_energy-720.webp",
+    "sourceBytes": 608061,
+    "bytes": 57500,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/20_trance_euphoria.jpg",
+    "output": "public/seo-assets/styles/thumbs/20_trance_euphoria-360.webp",
+    "sourceBytes": 696020,
+    "bytes": 21070,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/20_trance_euphoria.jpg",
+    "output": "public/seo-assets/styles/thumbs/20_trance_euphoria-720.webp",
+    "sourceBytes": 696020,
+    "bytes": 66390,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/21_drum_and_bass.jpg",
+    "output": "public/seo-assets/styles/thumbs/21_drum_and_bass-360.webp",
+    "sourceBytes": 594888,
+    "bytes": 17768,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/21_drum_and_bass.jpg",
+    "output": "public/seo-assets/styles/thumbs/21_drum_and_bass-720.webp",
+    "sourceBytes": 594888,
+    "bytes": 48388,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/22_soul_rnb.jpg",
+    "output": "public/seo-assets/styles/thumbs/22_soul_rnb-360.webp",
+    "sourceBytes": 410314,
+    "bytes": 10146,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/22_soul_rnb.jpg",
+    "output": "public/seo-assets/styles/thumbs/22_soul_rnb-720.webp",
+    "sourceBytes": 410314,
+    "bytes": 25612,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/23_country_roads.jpg",
+    "output": "public/seo-assets/styles/thumbs/23_country_roads-360.webp",
+    "sourceBytes": 562459,
+    "bytes": 13912,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/23_country_roads.jpg",
+    "output": "public/seo-assets/styles/thumbs/23_country_roads-720.webp",
+    "sourceBytes": 562459,
+    "bytes": 43920,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/24_latin_fiesta.jpg",
+    "output": "public/seo-assets/styles/thumbs/24_latin_fiesta-360.webp",
+    "sourceBytes": 599120,
+    "bytes": 21850,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/24_latin_fiesta.jpg",
+    "output": "public/seo-assets/styles/thumbs/24_latin_fiesta-720.webp",
+    "sourceBytes": 599120,
+    "bytes": 58156,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/25_lounge_downtempo.jpg",
+    "output": "public/seo-assets/styles/thumbs/25_lounge_downtempo-360.webp",
+    "sourceBytes": 657879,
+    "bytes": 18248,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/25_lounge_downtempo.jpg",
+    "output": "public/seo-assets/styles/thumbs/25_lounge_downtempo-720.webp",
+    "sourceBytes": 657879,
+    "bytes": 56896,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/26_alternative.jpg",
+    "output": "public/seo-assets/styles/thumbs/26_alternative-360.webp",
+    "sourceBytes": 727283,
+    "bytes": 17996,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/26_alternative.jpg",
+    "output": "public/seo-assets/styles/thumbs/26_alternative-720.webp",
+    "sourceBytes": 727283,
+    "bytes": 64542,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/27_disco_fever.jpg",
+    "output": "public/seo-assets/styles/thumbs/27_disco_fever-360.webp",
+    "sourceBytes": 639064,
+    "bytes": 19986,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/27_disco_fever.jpg",
+    "output": "public/seo-assets/styles/thumbs/27_disco_fever-720.webp",
+    "sourceBytes": 639064,
+    "bytes": 56566,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/28_folk_acoustic.jpg",
+    "output": "public/seo-assets/styles/thumbs/28_folk_acoustic-360.webp",
+    "sourceBytes": 530148,
+    "bytes": 11634,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/28_folk_acoustic.jpg",
+    "output": "public/seo-assets/styles/thumbs/28_folk_acoustic-720.webp",
+    "sourceBytes": 530148,
+    "bytes": 34140,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/29_world_music.jpg",
+    "output": "public/seo-assets/styles/thumbs/29_world_music-360.webp",
+    "sourceBytes": 588606,
+    "bytes": 15986,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/29_world_music.jpg",
+    "output": "public/seo-assets/styles/thumbs/29_world_music-720.webp",
+    "sourceBytes": 588606,
+    "bytes": 52390,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/30_news_talk.jpg",
+    "output": "public/seo-assets/styles/thumbs/30_news_talk-360.webp",
+    "sourceBytes": 531564,
+    "bytes": 16510,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/30_news_talk.jpg",
+    "output": "public/seo-assets/styles/thumbs/30_news_talk-720.webp",
+    "sourceBytes": 531564,
+    "bytes": 46776,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/31_dubstep_trap.jpg",
+    "output": "public/seo-assets/styles/thumbs/31_dubstep_trap-360.webp",
+    "sourceBytes": 566190,
+    "bytes": 16082,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/31_dubstep_trap.jpg",
+    "output": "public/seo-assets/styles/thumbs/31_dubstep_trap-720.webp",
+    "sourceBytes": 566190,
+    "bytes": 46484,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/32_romantic_ballads.jpg",
+    "output": "public/seo-assets/styles/thumbs/32_romantic_ballads-360.webp",
+    "sourceBytes": 591742,
+    "bytes": 15882,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/32_romantic_ballads.jpg",
+    "output": "public/seo-assets/styles/thumbs/32_romantic_ballads-720.webp",
+    "sourceBytes": 591742,
+    "bytes": 50038,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/33_psychedelic.jpg",
+    "output": "public/seo-assets/styles/thumbs/33_psychedelic-360.webp",
+    "sourceBytes": 750832,
+    "bytes": 23306,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/33_psychedelic.jpg",
+    "output": "public/seo-assets/styles/thumbs/33_psychedelic-720.webp",
+    "sourceBytes": 750832,
+    "bytes": 73546,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/34_sports_radio.jpg",
+    "output": "public/seo-assets/styles/thumbs/34_sports_radio-360.webp",
+    "sourceBytes": 632377,
+    "bytes": 19344,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/34_sports_radio.jpg",
+    "output": "public/seo-assets/styles/thumbs/34_sports_radio-720.webp",
+    "sourceBytes": 632377,
+    "bytes": 59212,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "public/seo-assets/styles/35_spiritual_gospel.jpg",
+    "output": "public/seo-assets/styles/thumbs/35_spiritual_gospel-360.webp",
+    "sourceBytes": 677622,
+    "bytes": 15044,
+    "width": 360,
+    "height": 203
+  },
+  {
+    "source": "public/seo-assets/styles/35_spiritual_gospel.jpg",
+    "output": "public/seo-assets/styles/thumbs/35_spiritual_gospel-720.webp",
+    "sourceBytes": 677622,
+    "bytes": 53896,
+    "width": 720,
+    "height": 405
+  },
+  {
+    "source": "src/assets/images/mood_aurora_vivid_1795991944793.jpg",
+    "output": "src/assets/images/mood_aurora_vivid_1795991944793.webp",
+    "sourceBytes": 870908,
+    "bytes": 68240,
+    "width": 1000,
+    "height": 558
+  },
+  {
+    "source": "src/assets/images/mood_night_chill_bright_1795991945269.jpg",
+    "output": "src/assets/images/mood_night_chill_bright_1795991945269.webp",
+    "sourceBytes": 908294,
+    "bytes": 76714,
+    "width": 1000,
+    "height": 558
+  },
+  {
+    "source": "src/assets/images/mood_ocean_luminous_1795991944387.jpg",
+    "output": "src/assets/images/mood_ocean_luminous_1795991944387.webp",
+    "sourceBytes": 801236,
+    "bytes": 62440,
+    "width": 1000,
+    "height": 558
+  },
+  {
+    "source": "src/assets/images/mood_sonic_wave_bright_1795991946117.jpg",
+    "output": "src/assets/images/mood_sonic_wave_bright_1795991946117.webp",
+    "sourceBytes": 759635,
+    "bytes": 51174,
+    "width": 1000,
+    "height": 558
+  },
+  {
+    "source": "src/assets/images/mood_sunset_glow_1795991946893.jpg",
+    "output": "src/assets/images/mood_sunset_glow_1795991946893.webp",
+    "sourceBytes": 938167,
+    "bytes": 92710,
+    "width": 1000,
+    "height": 558
+  }
+]

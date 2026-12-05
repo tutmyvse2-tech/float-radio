@@ -113,9 +113,11 @@ for(const en of [false,true]){
  assert.deepEqual(cards.map(card=>card.dataset.styleId),[...oldOrder,...ids.slice(18)]);
  for(const [i,id] of ids.entries()){
    const card=cards.find(c=>c.dataset.styleId===id);
-   assert.equal(card.querySelector('img').getAttribute('src'),artwork[slugs[i]]);
+   assert.equal(card.querySelector('img'),null,'SSR must not eagerly insert offscreen artwork');
+   assert.equal(card.dataset.artworkKey,`1-${id}`);
+   assert(artwork[slugs[i]],'Every genre keeps its original artwork mapping');
    if(i>=18)assert(card.textContent.includes(en?styleLinks[i].labelEn:styleLinks[i].label));
  }
- rendered.window.close();console.log(`PASS real ${en?'EN':'RU'} carousel SSR: 35 cards/images, all 17 new subtitles, persisted legacy ordering.`);
+ rendered.window.close();console.log(`PASS real ${en?'EN':'RU'} carousel SSR: 35 cards with deferred artwork, all 17 new subtitles, persisted legacy ordering.`);
 }
 dom.window.close();delete globalThis.__homeTest;

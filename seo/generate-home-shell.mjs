@@ -193,14 +193,20 @@ function main() {
 #seo-shell{transition:opacity .12s ease}
 html.fr-shell-pending #seo-shell{opacity:0;pointer-events:none}
 html.fr-shell-pending #root{opacity:0}
+html.fr-shell-pending,html.fr-shell-pending body{width:100%;height:100%;overflow:hidden}
+html.fr-shell-pending body > [data-fr-legal-footer]{visibility:hidden}
+html.fr-app-mounted body > [data-fr-legal-footer]{display:none!important}
+html.fr-app-mounted,html.fr-app-mounted body{width:100%;height:100%;overflow:hidden}
 </style>
-<style id="seo-shell-css">${CSS}</style>`;
+<style id="seo-shell-css">${CSS}</style>
+<noscript id="seo-shell-noscript"><style>html.fr-shell-pending #root,html.fr-shell-pending #seo-shell{opacity:1;pointer-events:auto}html.fr-shell-pending,html.fr-shell-pending body{height:auto;overflow:auto}html.fr-shell-pending body > [data-fr-legal-footer]{visibility:visible}</style></noscript>`;
 
   let done = 0;
   for (const target of TARGETS) {
     if (!existsSync(target)) continue;
     let html = readFileSync(target, "utf8");
 
+    html = html.replace(/<noscript id="seo-shell-noscript">[\s\S]*?<\/noscript>/g, "");
     // защита от повторного запуска
     html = html.replace(/<style id="seo-shell-style">[\s\S]*?<\/style>/g, "");
     html = html.replace(/<style id="seo-shell-css">[\s\S]*?<\/style>/g, "");
