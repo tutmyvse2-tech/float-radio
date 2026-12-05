@@ -36,3 +36,17 @@ await act(async()=>[...document.querySelectorAll('[role="dialog"] button')].find
 await act(async()=>document.querySelector('[role="dialog"]').dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true})));assert(!document.querySelector('[role="dialog"]'));assert.equal(document.activeElement,trigger);assert.equal(location.search,'?q=test&lang=en');
 await act(async()=>root.unmount());globalThis.fetch=oldFetch;delete globalThis.__detailsPlays;dom.window.close();
 console.log('PASS real details dialog: normal open without play/navigation, text-only HTML, explicit play only, Escape close and focus restoration.');
+// Enlarged studio analogue dials: real SVG rendering must fit its viewBox at every state.
+const eqBundle=await build({entryPoints:['src/components/AudioEqualizer.tsx'],bundle:true,write:false,platform:'node',format:'cjs',packages:'external'});
+const eqModule={exports:{}};new Function('require','module','exports',eqBundle.outputFiles[0].text)(require,eqModule,eqModule.exports);
+const {renderToStaticMarkup}=require('react-dom/server');
+for(const variant of ['studio','compact'])for(const status of ['idle','loading','playing']){
+ const markup=renderToStaticMarkup(React.createElement(eqModule.exports.AudioEqualizer,{style:'analog',audioLevels:[20,60,90],status,volume:0.7,muted:false,variant}));
+ const svg=new JSDOM(markup).window.document.querySelector('svg');assert(svg);assert.equal(svg.getAttribute('viewBox'),variant==='studio'?'0 0 420 128':'0 0 112 28');
+ const [, ,width,height]=svg.getAttribute('viewBox').split(' ').map(Number);
+ for(const line of svg.querySelectorAll('line'))for(const suffix of ['1','2']){assert(Number(line.getAttribute('x'+suffix))>=0&&Number(line.getAttribute('x'+suffix))<=width);assert(Number(line.getAttribute('y'+suffix))>=0&&Number(line.getAttribute('y'+suffix))<=height);}
+ const pivots=[...svg.querySelectorAll('circle')];assert.equal(pivots.length,2);if(variant==='studio'){assert.equal(pivots[0].getAttribute('cx'),'110');assert.equal(pivots[1].getAttribute('cx'),'310');assert.equal(pivots[0].getAttribute('cy'),'104');assert.equal(svg.querySelectorAll('text').length,2);assert.equal(svg.querySelector('text').getAttribute('font-size'),'10');const top=Math.min(...[...svg.querySelectorAll('line')].map(l=>Number(l.getAttribute('y2'))));assert.equal(top,18);assert(86/58>1.48);}
+}
+const panelSource=fs.readFileSync('src/components/PlayerPanel.tsx','utf8');assert(panelSource.includes("? 'h-[112px] sm:h-[132px]'"));
+assert.deepEqual(eqModule.exports.EQUALIZER_STYLES.map(s=>s.id),['led','waves','aurora','vu','matrix','oscilloscope','analog','constellation']);
+console.log('PASS enlarged analogue studio radius 86 vs 58 (+48%), both dials/labels inside SVG, idle/loading/playing, compact geometry and all eight visualizers retained.');

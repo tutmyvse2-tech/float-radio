@@ -1458,10 +1458,11 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                 <div
                   aria-hidden="true"
                   className={`relative z-10 w-full flex items-center justify-center transition-all duration-200 ${
-                    eqStyle === 'aurora' ||
-                    eqStyle === 'oscilloscope' ||
-                    eqStyle === 'analog' ||
-                    eqStyle === 'constellation'
+                    eqStyle === 'analog'
+                      ? 'h-[112px] sm:h-[132px]'
+                      : eqStyle === 'aurora' ||
+                        eqStyle === 'oscilloscope' ||
+                        eqStyle === 'constellation'
                       ? 'h-[86px] sm:h-[100px]'
                       : 'h-[58px] sm:h-[72px]'
                   }`}

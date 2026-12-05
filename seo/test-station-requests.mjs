@@ -81,3 +81,17 @@ const names=[];globalThis.fetch=async url=>{const q=new URL(url).searchParams.ge
 const found=await api.exports.searchStations({name:'Radio Roland FM 96.1'});assert.equal(found.length,1);assert.equal(found[0].searchMatch,'similar');assert(names.includes('Radio Roland'));globalThis.fetch=oldFetch;
 const html=fs.readFileSync('public/admin/requests/index.html','utf8');assert(!/const seed=|restoreDemo|privacy-consent\.js|mc\.yandex/.test(html));assert(html.includes("fetch('/api/admin/requests'"));assert(fs.readFileSync('functions/admin/_middleware.js','utf8').includes('authorized'));
 console.log('PASS real SQLite schema/atomic rate/duplicate/DB failure; password login + opaque sessions, host binding, secret rotation, expiry/tamper/logout denial, IP/global attempt limits; HTML/API guards, CSRF, version conflict, 212-row pagination; tolerant search and admin without demo/analytics.');
+
+// Form validation must follow the site language, never browser-native validationMessage.
+const validation=await transform(fs.readFileSync('src/utils/suggestionValidation.ts','utf8'),{loader:'ts',format:'cjs'});const validationModule={exports:{}};new Function('module','exports',validation.code)(validationModule,validationModule.exports);const {suggestionIssue}=validationModule.exports;
+assert.equal(suggestionIssue('station',{name:'Radio',website:'www.example.com'}).code,'websiteUrl');
+assert.equal(suggestionIssue('station',{name:'Radio',website:''}).code,'websiteRequired');
+assert.equal(suggestionIssue('station',{name:'  ',website:'https://example.com'}).code,'name');
+for(const website of ['javascript:alert(1)','ftp://example.com','https:example.com','https:/example.com','https://user:password@example.com'])assert.equal(suggestionIssue('station',{name:'Radio',website}).code,'websiteUrl');
+for(const stream of ['not a URL','http://example.com/stream','https://user:password@example.com/stream'])assert.equal(suggestionIssue('station',{name:'Radio',website:'https://example.com',stream}).code,'streamUrl');
+assert.equal(suggestionIssue('station',{name:'Radio',website:'http://example.com',stream:''}),null);
+assert.equal(suggestionIssue('genre',{name:'Dream pop',website:'',stream:''}),null);
+assert.equal(suggestionIssue('station',{name:'Radio',website:'https://example.com',comment:'x'.repeat(1001)}).code,'tooLong');
+const suggestionSource=fs.readFileSync('src/components/CatalogSuggestion.tsx','utf8');assert(suggestionSource.includes('<form noValidate'));assert(suggestionSource.includes('suggestionIssue(kind, data)'));assert(suggestionSource.includes('aria-invalid='));assert(!/reportValidity|validationMessage/.test(suggestionSource));
+const loginHtml=fs.readFileSync('public/admin/login/index.html','utf8');assert(loginHtml.includes('<html lang="en">'));assert(loginHtml.includes('<form novalidate'));assert(!/[А-Яа-яЁё]/.test(loginHtml));assert(loginHtml.includes('Enter your owner password.'));assert(loginHtml.includes('Incorrect password.'));assert(loginHtml.includes('Too many sign-in attempts.'));
+console.log('PASS site-language suggestion validation + URL/protocol/credentials/length rules; English owner login incl. empty/error states; no native validation popups.');
