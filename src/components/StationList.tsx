@@ -174,11 +174,12 @@ export const StationList: React.FC<StationListProps> = ({
                     : 'bg-[var(--surface)]/65 hover:bg-[var(--surface2)]/75 border-[var(--line)] hover:border-[var(--primary)]/35'
                 }`}
               >
-                {/* Desktop-only translucent country flag in the 3rd quarter (50%-75%) of the card */}
+                {/* Desktop-only country watermark: uniform 50%-75% area; crop instead of centring intrinsic image widths. */}
                 {flagCode && (
                   <div
                     aria-hidden="true"
-                    className="hidden md:flex items-center justify-center pointer-events-none absolute inset-y-0 left-1/2 w-1/4 overflow-hidden select-none z-0"
+                    data-station-flag-area
+                    className="hidden md:flex items-center justify-start pointer-events-none absolute inset-y-0 left-1/2 w-1/4 overflow-hidden select-none z-0"
                   >
                     <img
                       src={`https://flagcdn.com/w320/${flagCode}.png`}
@@ -186,10 +187,10 @@ export const StationList: React.FC<StationListProps> = ({
                       loading="lazy"
                       draggable={false}
                       referrerPolicy="no-referrer"
-                      className={`station-flag-mask h-full w-auto max-w-full object-contain transition-opacity duration-300 saturate-[0.8] contrast-[1.06] ${
+                      className={`station-flag-mask h-full w-full object-cover object-left transition-opacity duration-300 saturate-[0.8] contrast-[1.06] ${
                         isActive
-                          ? 'opacity-[0.40] group-hover:opacity-[0.48]'
-                          : 'opacity-[0.34] group-hover:opacity-[0.42]'
+                          ? 'opacity-[0.48] group-hover:opacity-[0.56]'
+                          : 'opacity-[0.42] group-hover:opacity-[0.50]'
                       }`}
                       onError={e => {
                         const parent = e.currentTarget.parentElement;
