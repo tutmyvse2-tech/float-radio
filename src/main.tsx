@@ -15,6 +15,7 @@ createRoot(rootEl).render(<App />);
 
 requestAnimationFrame(() => {
   requestAnimationFrame(() => {
+    document.documentElement.classList.add('fr-app-mounted');
     document.documentElement.classList.remove('fr-shell-pending');
   });
 });

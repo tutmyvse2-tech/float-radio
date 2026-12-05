@@ -165,3 +165,28 @@ html[data-theme="light"] .ocean-canvas {
 input[type="range"] {
   accent-color: var(--primary);
 }
+
+/* Keep the radio shell inside the viewport. Focus/scrollIntoView in a nested
+   carousel must never move the document and hide the global player controls. */
+.radio-app-viewport {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+  left: env(safe-area-inset-left, 0px);
+  min-width: 0;
+  min-height: 0;
+}
+/* The running app already has SiteFooter inside the scrollable catalog.
+   Keep the extra static legal footer for SEO/no-JS, not as an outer scroll target. */
+html.fr-app-mounted body > [data-fr-legal-footer] {
+  display: none !important;
+}
+
+html.fr-app-mounted,
+html.fr-app-mounted body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}

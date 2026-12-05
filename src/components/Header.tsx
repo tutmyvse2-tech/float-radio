@@ -213,7 +213,7 @@ export const Header: React.FC<HeaderProps> = ({
   const encodedUrl = encodeURIComponent(shareUrl);
 
   return (
-    <header data-mobile-header={mobileBrowser ? "true" : undefined} className={`flex items-center justify-between gap-1 sm:gap-4 px-2 sm:px-6 py-2 sm:py-3 border-b border-[var(--line)] bg-[var(--bg)]/85 backdrop-blur-xl shrink-0 z-40 min-w-0 max-w-full ${mobileBrowser ? "flex-wrap gap-y-2" : ""}`}>
+    <header data-mobile-header={mobileBrowser ? "true" : undefined} className={`flex flex-wrap items-center justify-between gap-1 gap-y-2 sm:gap-4 px-2 sm:px-6 py-2 sm:py-3 border-b border-[var(--line)] bg-[var(--bg)]/85 backdrop-blur-xl shrink-0 z-40 min-w-0 max-w-full ${mobileBrowser ? "" : "md:flex-nowrap"}`}>
       {/* Brand Zone: Flowing Cyan Soundwave + Float Radio wordmark */}
       <button
         type="button"
@@ -301,7 +301,7 @@ export const Header: React.FC<HeaderProps> = ({
       </nav>
 
       {/* Right Utility Actions */}
-      <div className={`flex items-center shrink-0 ${mobileBrowser ? "w-full justify-between gap-1 [&>button]:min-h-9 [&>button]:min-w-9 [&>a]:min-h-9 [&>a]:min-w-9 [&>div>button]:min-h-9 [&>div>button]:min-w-9" : "gap-1 sm:gap-2"}`}>
+      <div className={`flex items-center shrink-0 ${mobileBrowser ? "w-full justify-between gap-1 [&>button]:min-h-9 [&>button]:min-w-9 [&>a]:min-h-9 [&>a]:min-w-9 [&>div>button]:min-h-9 [&>div>button]:min-w-9" : "w-full justify-between gap-1 sm:gap-2 md:w-auto md:justify-start"}`}>
         {/* M3U button: opens file picker dialog for .m3u / .m3u8 */}
         <div className="relative flex items-center" ref={m3uRef}>
           <button

@@ -1,3 +1,4 @@
+import { scrollWithinContainer } from './utils/scrollWithinContainer';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -736,7 +737,7 @@ const RadioAppInner: React.FC = () => {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className="flex flex-col h-screen w-screen overflow-hidden bg-[var(--bg)] ocean-canvas text-[var(--text)] select-none"
+      className="radio-app-viewport flex flex-col overflow-hidden bg-[var(--bg)] ocean-canvas text-[var(--text)] select-none"
     >
       {/* Top Header */}
       <Header
@@ -766,7 +767,7 @@ const RadioAppInner: React.FC = () => {
               if (sourceTab === 'all') {
                 loadApiStations(true);
               }
-              catalogHeadingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              scrollWithinContainer(catalogHeadingRef.current);
             }}
             selectedCountry={selectedCountry}
             onSelectCountry={handleSelectCountry}
@@ -785,7 +786,7 @@ const RadioAppInner: React.FC = () => {
           {showFeaturedStrip && (
             <FeaturedStations
               onSeeAll={() => {
-                catalogHeadingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                scrollWithinContainer(catalogHeadingRef.current);
               }}
             />
           )}
