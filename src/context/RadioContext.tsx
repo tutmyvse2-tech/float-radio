@@ -141,7 +141,16 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [audioLevels, setAudioLevels] = useState<number[]>([15, 25, 40, 20]);
   const [eqStyle, setEqStyleState] = useState<EqualizerStyle>(() => {
     const saved = safeStorageGet<EqualizerStyle>(STORAGE_KEYS.eqStyle, 'led');
-    const valid: EqualizerStyle[] = ['led', 'waves', 'aurora', 'vu', 'matrix'];
+    const valid: EqualizerStyle[] = [
+      'led',
+      'waves',
+      'aurora',
+      'vu',
+      'matrix',
+      'oscilloscope',
+      'analog',
+      'constellation'
+    ];
     return valid.includes(saved) ? saved : 'led';
   });
   const [playerMood, setPlayerMoodState] = useState<PlayerMoodId>(() => {

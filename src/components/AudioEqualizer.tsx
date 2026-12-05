@@ -45,6 +45,24 @@ export const EQUALIZER_STYLES: EqualizerStyleOption[] = [
     label: translate('Точечная матрица'),
     shortLabel: translate('Матрица'),
     description: translate('Сетка светящихся микроиндикаторов')
+  },
+  {
+    id: 'oscilloscope',
+    label: translate('Осциллограф'),
+    shortLabel: translate('Осциллограф'),
+    description: translate('Светящаяся осциллограмма на сетке прибора')
+  },
+  {
+    id: 'analog',
+    label: translate('Аналог'),
+    shortLabel: translate('Аналог'),
+    description: translate('Две стрелочные аналоговые шкалы VU')
+  },
+  {
+    id: 'constellation',
+    label: translate('Созвездие'),
+    shortLabel: translate('Созвездие'),
+    description: translate('Подвижная сеть светящихся точек и связей')
   }
 ];
 
@@ -115,6 +133,56 @@ export const EqualizerStyleIcon: React.FC<{ styleId: EqualizerStyle; className?:
           <circle cx="12.5" cy="4" r="1.2" opacity="0.2" />
         </svg>
       );
+    case 'oscilloscope':
+      return (
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M1.5 8H14.5" opacity="0.25" strokeWidth="1" />
+          <path d="M8 2.5V13.5" opacity="0.25" strokeWidth="1" />
+          <path d="M1.5 8C2.8 8 3.2 10.6 4.4 10.6C5.6 10.6 6.2 3.2 8 3.2C9.8 3.2 10.4 12.6 11.6 12.6C12.8 12.6 13.2 8 14.5 8" />
+        </svg>
+      );
+    case 'analog':
+      return (
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M2.2 11.2A6.5 6.5 0 0 1 13.8 11.2" opacity="0.55" />
+          <path d="M8 12.5L5.2 5.4" />
+          <circle cx="8" cy="12.5" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 'constellation':
+      return (
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.1"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M3 11L6.5 4.5L12.5 6.5L10 12.5L3 11ZM6.5 4.5L10 12.5" opacity="0.5" />
+          <circle cx="3" cy="11" r="1.35" fill="currentColor" stroke="none" />
+          <circle cx="6.5" cy="4.5" r="1.45" fill="currentColor" stroke="none" />
+          <circle cx="12.5" cy="6.5" r="1.35" fill="currentColor" stroke="none" />
+          <circle cx="10" cy="12.5" r="1.25" fill="currentColor" stroke="none" />
+        </svg>
+      );
   }
 };
 
@@ -181,9 +249,16 @@ export const AudioEqualizer: React.FC<AudioEqualizerProps> = ({
   const isPlaying = status === 'playing';
   const isLoading = status === 'loading';
 
-  const [animState, setAnimState] = useState<{ phase: number; peaks: number[] }>({
+  const [animState, setAnimState] = useState<{
+    phase: number;
+    peaks: number[];
+    vuLeft: number;
+    vuRight: number;
+  }>({
     phase: 0,
-    peaks: Array(24).fill(18)
+    peaks: Array(24).fill(18),
+    vuLeft: 18,
+    vuRight: 16
   });
 
   const audioLevelsRef = useRef(audioLevels);
@@ -199,16 +274,22 @@ export const AudioEqualizer: React.FC<AudioEqualizerProps> = ({
       if (style === 'matrix') return 14;
       if (style === 'aurora') return 14;
       if (style === 'vu') return 16;
+      if (style === 'oscilloscope') return 18;
+      if (style === 'analog') return 16;
+      if (style === 'constellation') return 14;
       return 16;
     }
     if (style === 'aurora') return narrow ? 20 : 28;
     if (style === 'matrix') return narrow ? 16 : 22;
     if (style === 'led') return narrow ? 16 : 22;
+    if (style === 'oscilloscope') return 24;
+    if (style === 'analog') return 24;
+    if (style === 'constellation') return 24;
     if (style === 'vu') return 24;
     return 24;
   }, [variant, style, narrow]);
 
-  // Smooth ~30fps animation loop for phase & peak-hold decay when playing or loading
+  // Smooth ~30fps animation loop for phase, peak-hold decay & analog VU needle ballistics
   useEffect(() => {
     if (!isPlaying && !isLoading) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -239,7 +320,20 @@ export const AudioEqualizer: React.FC<AudioEqualizerProps> = ({
             const prevPeak = nextPeaks[i] ?? 12;
             nextPeaks[i] = cur >= prevPeak ? cur : Math.max(cur, prevPeak - (isPlaying ? 1.8 : 3.5));
           }
-          return { phase: nextPhase, peaks: nextPeaks };
+
+          const half = Math.max(1, Math.ceil(currentBands.length / 2));
+          const targetL =
+            currentBands.slice(0, half).reduce((a, b) => a + b, 0) / half +
+            (isPlaying ? Math.sin(nextPhase * 1.9) * 6 : 0);
+          const targetR =
+            currentBands.slice(Math.floor(currentBands.length / 2)).reduce((a, b) => a + b, 0) / half +
+            (isPlaying ? Math.cos(nextPhase * 2.1 + 0.8) * 6 : 0);
+          const clampL = Math.max(6, Math.min(100, targetL));
+          const clampR = Math.max(6, Math.min(100, targetR));
+          const vuLeft = prev.vuLeft + (clampL - prev.vuLeft) * (clampL > prev.vuLeft ? 0.34 : 0.18);
+          const vuRight = prev.vuRight + (clampR - prev.vuRight) * (clampR > prev.vuRight ? 0.34 : 0.18);
+
+          return { phase: nextPhase, peaks: nextPeaks, vuLeft, vuRight };
         });
       }
       rafId = requestAnimationFrame(step);
@@ -679,7 +773,365 @@ export const AudioEqualizer: React.FC<AudioEqualizerProps> = ({
   }
 
   // ------------------------------------------------------------------
-  // 5. MINIMALIST DOT-MATRIX GRID
+  // 5. GLOWING OSCILLOSCOPE TRACE WITH PRECISION GRID
+  // ------------------------------------------------------------------
+  if (style === 'oscilloscope') {
+    const isCompact = variant === 'compact';
+    const w = isCompact ? 112 : 420;
+    const h = isCompact ? 26 : 92;
+    const midY = h / 2;
+    const ptsCount = isCompact ? 32 : 72;
+    const energy =
+      bands.reduce((acc, v) => acc + v, 0) / Math.max(1, bands.length) / 100;
+    const ampScale = isPlaying ? Math.max(0.32, energy * 1.15) : isLoading ? 0.34 : 0.14;
+
+    const coords: Array<[number, number]> = [];
+    for (let i = 0; i <= ptsCount; i++) {
+      const t = i / ptsCount;
+      const x = t * w;
+      const edgeTaper = Math.pow(Math.sin(t * Math.PI), 0.55);
+      const bIdx = Math.min(bands.length - 1, Math.floor(t * bands.length));
+      const bandVal = (bands[bIdx] ?? 40) / 100;
+      const centerEmphasis = 0.55 + 0.65 * Math.sin(t * Math.PI);
+      const wave =
+        Math.sin(t * Math.PI * 9.5 + phase * 1.85) * 0.56 +
+        Math.sin(t * Math.PI * 4.2 - phase * 1.15 + 0.9) * 0.34 +
+        Math.cos(t * Math.PI * 15.0 + phase * 2.4) * 0.18;
+      const y =
+        midY +
+        wave * (h * 0.38) * ampScale * (0.52 + bandVal * 0.65) * centerEmphasis * edgeTaper;
+      coords.push([x, Math.max(3, Math.min(h - 3, y))]);
+    }
+
+    // Smooth quadratic midpoint spline for authentic analog oscilloscope phosphor trace
+    let traceD = `M${coords[0][0].toFixed(1)},${coords[0][1].toFixed(1)}`;
+    for (let i = 1; i < coords.length - 1; i++) {
+      const xc = (coords[i][0] + coords[i + 1][0]) / 2;
+      const yc = (coords[i][1] + coords[i + 1][1]) / 2;
+      traceD += ` Q${coords[i][0].toFixed(1)},${coords[i][1].toFixed(1)} ${xc.toFixed(1)},${yc.toFixed(1)}`;
+    }
+    const lastPt = coords[coords.length - 1];
+    traceD += ` L${lastPt[0].toFixed(1)},${lastPt[1].toFixed(1)}`;
+
+    const hLines = isCompact ? [0.25, 0.5, 0.75] : [0.2, 0.35, 0.5, 0.65, 0.8];
+    const vCount = isCompact ? 5 : 10;
+    const oscGrad = `osc-trace-${uid}`;
+
+    return (
+      <div className={`relative w-full h-full flex items-center justify-center overflow-hidden ${className}`}>
+        <svg
+          viewBox={`0 0 ${w} ${h}`}
+          preserveAspectRatio="none"
+          className="w-full h-full"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id={oscGrad} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0.6" />
+              <stop offset="22%" stopColor="#14F1D9" stopOpacity="0.98" />
+              <stop offset="50%" stopColor="#67E8F9" stopOpacity="1" />
+              <stop offset="78%" stopColor="#14F1D9" stopOpacity="0.98" />
+              <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.6" />
+            </linearGradient>
+          </defs>
+
+          {/* Subtle instrument reticle grid */}
+          {hLines.map((ratio, idx) => (
+            <line
+              key={`h-${idx}`}
+              x1={0}
+              y1={(h * ratio).toFixed(1)}
+              x2={w}
+              y2={(h * ratio).toFixed(1)}
+              stroke={ratio === 0.5 ? 'rgba(56, 189, 248, 0.16)' : 'rgba(56, 189, 248, 0.08)'}
+              strokeWidth={1}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+          {Array.from({ length: vCount - 1 }, (_, idx) => {
+            const x = ((idx + 1) / vCount) * w;
+            return (
+              <line
+                key={`v-${idx}`}
+                x1={x.toFixed(1)}
+                y1={0}
+                x2={x.toFixed(1)}
+                y2={h}
+                stroke="rgba(56, 189, 248, 0.08)"
+                strokeWidth={1}
+                vectorEffect="non-scaling-stroke"
+              />
+            );
+          })}
+
+          {/* Phosphor outer aura */}
+          <path
+            d={traceD}
+            fill="none"
+            stroke="#14F1D9"
+            strokeWidth={isCompact ? 3.2 : 5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity={isPlaying ? 0.24 : isLoading ? 0.14 : 0.08}
+          />
+
+          {/* Primary glowing trace */}
+          <path
+            d={traceD}
+            fill="none"
+            stroke={`url(#${oscGrad})`}
+            strokeWidth={isCompact ? 1.45 : 2.15}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity={isPlaying ? 0.98 : isLoading ? 0.65 : 0.42}
+            style={{
+              filter: isPlaying ? 'drop-shadow(0 0 6px rgba(20, 241, 217, 0.8))' : 'none'
+            }}
+          />
+        </svg>
+      </div>
+    );
+  }
+
+  // ------------------------------------------------------------------
+  // 6. DUAL ANALOG NEEDLE VU METERS ("LEFT · VU" & "RIGHT · VU")
+  // ------------------------------------------------------------------
+  if (style === 'analog') {
+    const isCompact = variant === 'compact';
+    const w = isCompact ? 112 : 420;
+    const h = isCompact ? 28 : 100;
+    const leftLevel = isPlaying ? animState.vuLeft : isLoading ? 36 + Math.sin(phase * 2) * 14 : 12;
+    const rightLevel = isPlaying ? animState.vuRight : isLoading ? 36 + Math.cos(phase * 2) * 14 : 12;
+
+    const dials = isCompact
+      ? [
+          { cx: 30, cy: 23, r: 17.5, needleLen: 15.5, level: leftLevel, label: '' },
+          { cx: 82, cy: 23, r: 17.5, needleLen: 15.5, level: rightLevel, label: '' }
+        ]
+      : [
+          { cx: 118, cy: 74, r: 58, needleLen: 51, level: leftLevel, label: 'LEFT · VU' },
+          { cx: 302, cy: 74, r: 58, needleLen: 51, level: rightLevel, label: 'RIGHT · VU' }
+        ];
+
+    const tickCount = isCompact ? 11 : 19;
+    const minDeg = -64;
+    const maxDeg = 64;
+
+    return (
+      <div className={`relative w-full h-full flex items-center justify-center overflow-hidden ${className}`}>
+        <svg
+          viewBox={`0 0 ${w} ${h}`}
+          preserveAspectRatio="xMidYMid meet"
+          className="w-full h-full"
+          aria-hidden="true"
+        >
+          {dials.map((dial, dIdx) => {
+            const norm = Math.max(0, Math.min(1, dial.level / 100));
+            const needleDeg = -58 + norm * 114;
+            const needleRad = ((needleDeg - 90) * Math.PI) / 180;
+            const nx = dial.cx + Math.cos(needleRad) * dial.needleLen;
+            const ny = dial.cy + Math.sin(needleRad) * dial.needleLen;
+            const isPeaking = isPlaying && norm > 0.74;
+
+            return (
+              <g key={dIdx}>
+                {/* Radial scale ticks */}
+                {Array.from({ length: tickCount }, (_, tIdx) => {
+                  const ratio = tIdx / (tickCount - 1);
+                  const deg = minDeg + ratio * (maxDeg - minDeg);
+                  const rad = ((deg - 90) * Math.PI) / 180;
+                  const isCenter = tIdx === Math.floor(tickCount / 2);
+                  const isRedZone = ratio >= 0.76;
+                  const innerR = dial.r - (isCompact ? (isCenter ? 4.2 : 3.2) : isCenter ? 10 : 7.5);
+                  const outerR = dial.r;
+                  const x1 = dial.cx + Math.cos(rad) * innerR;
+                  const y1 = dial.cy + Math.sin(rad) * innerR;
+                  const x2 = dial.cx + Math.cos(rad) * outerR;
+                  const y2 = dial.cy + Math.sin(rad) * outerR;
+
+                  const stroke = isRedZone
+                    ? isPeaking
+                      ? '#FB7185'
+                      : 'rgba(248, 113, 113, 0.78)'
+                    : isCenter
+                    ? 'rgba(148, 163, 184, 0.72)'
+                    : 'rgba(148, 163, 184, 0.42)';
+
+                  return (
+                    <line
+                      key={tIdx}
+                      x1={x1.toFixed(1)}
+                      y1={y1.toFixed(1)}
+                      x2={x2.toFixed(1)}
+                      y2={y2.toFixed(1)}
+                      stroke={stroke}
+                      strokeWidth={isCompact ? (isCenter ? 1.15 : 0.85) : isCenter ? 1.8 : 1.25}
+                      strokeLinecap="round"
+                    />
+                  );
+                })}
+
+                {/* Warm needle glow */}
+                <line
+                  x1={dial.cx}
+                  y1={dial.cy}
+                  x2={nx.toFixed(1)}
+                  y2={ny.toFixed(1)}
+                  stroke="#F59E0B"
+                  strokeWidth={isCompact ? 2.6 : 4.6}
+                  strokeLinecap="round"
+                  opacity={isPlaying ? 0.34 : 0.14}
+                />
+
+                {/* Crisp warm-amber / cream needle */}
+                <line
+                  x1={dial.cx}
+                  y1={dial.cy}
+                  x2={nx.toFixed(1)}
+                  y2={ny.toFixed(1)}
+                  stroke="#FDE68A"
+                  strokeWidth={isCompact ? 1.35 : 2.2}
+                  strokeLinecap="round"
+                  opacity={isPlaying ? 0.96 : isLoading ? 0.7 : 0.48}
+                  style={{
+                    filter: isPlaying ? 'drop-shadow(0 0 5px rgba(251, 191, 36, 0.75))' : 'none'
+                  }}
+                />
+
+                {/* Pivot pin */}
+                <circle
+                  cx={dial.cx}
+                  cy={dial.cy}
+                  r={isCompact ? 1.9 : 3.6}
+                  fill="#64748B"
+                  stroke="rgba(226, 232, 240, 0.35)"
+                  strokeWidth={isCompact ? 0.5 : 0.8}
+                />
+
+                {/* Channel label */}
+                {dial.label && (
+                  <text
+                    x={dial.cx}
+                    y={92}
+                    textAnchor="middle"
+                    fill="rgba(148, 163, 184, 0.74)"
+                    fontSize="8.5"
+                    fontWeight="600"
+                    letterSpacing="0.8"
+                  >
+                    {dial.label}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  // ------------------------------------------------------------------
+  // 7. CONSTELLATION NETWORK (Drifting Luminous Nodes & Edges)
+  // ------------------------------------------------------------------
+  if (style === 'constellation') {
+    const isCompact = variant === 'compact';
+    const w = isCompact ? 112 : 460;
+    const h = isCompact ? 28 : 100;
+    const nodeCount = isCompact ? 12 : 30;
+    const maxDist = isCompact ? 36 : 90;
+
+    const nodes = Array.from({ length: nodeCount }, (_, idx) => {
+      // Organic golden-ratio distribution with subtle regional clustering
+      const rawU = (idx * 0.61803398875 + 0.07) % 1;
+      const u = rawU + Math.sin(rawU * Math.PI * 3.1 + idx * 0.4) * 0.045;
+      const v = (idx * 0.38196601125 + 0.14) % 1;
+      const bandIdx = idx % bands.length;
+      const bandNorm = (bands[bandIdx] ?? 30) / 100;
+      const motionScale = isPlaying ? 0.042 + bandNorm * 0.042 : isLoading ? 0.032 : 0.012;
+      const fx = 0.55 + (idx % 5) * 0.14;
+      const fy = 0.62 + (idx % 4) * 0.16;
+      const px = idx * 1.47;
+      const py = idx * 2.13;
+
+      const x = Math.max(8, Math.min(w - 8, (0.06 + u * 0.88 + Math.sin(phase * fx + px) * motionScale) * w));
+      const y = Math.max(6, Math.min(h - 6, (0.12 + v * 0.76 + Math.cos(phase * fy + py) * motionScale * 1.2) * h));
+      return { x, y, bandNorm };
+    });
+
+    const edges: Array<{ x1: number; y1: number; x2: number; y2: number; opacity: number }> = [];
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < maxDist) {
+          const proximity = 1 - dist / maxDist;
+          const energyBoost = (nodes[i].bandNorm + nodes[j].bandNorm) * 0.5;
+          const alpha = proximity * (isPlaying ? 0.34 + energyBoost * 0.34 : isLoading ? 0.24 : 0.16);
+          edges.push({
+            x1: nodes[i].x,
+            y1: nodes[i].y,
+            x2: nodes[j].x,
+            y2: nodes[j].y,
+            opacity: Math.min(0.75, alpha)
+          });
+        }
+      }
+    }
+
+    return (
+      <div className={`relative w-full h-full flex items-center justify-center overflow-hidden ${className}`}>
+        <svg
+          viewBox={`0 0 ${w} ${h}`}
+          preserveAspectRatio="xMidYMid slice"
+          className="w-full h-full"
+          aria-hidden="true"
+        >
+          {/* Network edges */}
+          {edges.map((edge, idx) => (
+            <line
+              key={`e-${idx}`}
+              x1={edge.x1.toFixed(1)}
+              y1={edge.y1.toFixed(1)}
+              x2={edge.x2.toFixed(1)}
+              y2={edge.y2.toFixed(1)}
+              stroke="#14F1D9"
+              strokeWidth={isCompact ? 0.65 : 0.9}
+              opacity={edge.opacity.toFixed(3)}
+            />
+          ))}
+
+          {/* Luminous nodes */}
+          {nodes.map((node, idx) => {
+            const baseR = isCompact ? 1.05 : 1.7;
+            const pulseR = baseR + (isPlaying ? node.bandNorm * (isCompact ? 0.55 : 1.2) : 0);
+            const nodeOpacity = isPlaying ? 0.62 + node.bandNorm * 0.38 : isLoading ? 0.55 : 0.4;
+            return (
+              <g key={`n-${idx}`}>
+                <circle
+                  cx={node.x.toFixed(1)}
+                  cy={node.y.toFixed(1)}
+                  r={(pulseR * 2.3).toFixed(2)}
+                  fill="#14F1D9"
+                  opacity={(nodeOpacity * 0.22).toFixed(3)}
+                />
+                <circle
+                  cx={node.x.toFixed(1)}
+                  cy={node.y.toFixed(1)}
+                  r={pulseR.toFixed(2)}
+                  fill={idx % 4 === 0 ? '#A5F3FC' : '#5EEAD4'}
+                  opacity={nodeOpacity.toFixed(3)}
+                />
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  // ------------------------------------------------------------------
+  // 8. MINIMALIST DOT-MATRIX GRID
   // ------------------------------------------------------------------
   const rows = variant === 'compact' ? 4 : 6;
   return (

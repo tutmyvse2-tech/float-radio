@@ -43,6 +43,12 @@ const EN: Record<string, string> = {
   'Симметричные левый и правый каналы': 'Symmetrical left and right channels',
   'Стерео VU-шкалы': 'Stereo VU meters',
   'Точечная матрица': 'Dot matrix',
+  'Осциллограф': 'Oscilloscope',
+  'Светящаяся осциллограмма на сетке прибора': 'Glowing waveform trace over an instrument grid',
+  'Аналог': 'Analogue',
+  'Две стрелочные аналоговые шкалы VU': 'Dual needle analogue VU meters',
+  'Созвездие': 'Constellation',
+  'Подвижная сеть светящихся точек и связей': 'Drifting network of luminous nodes and edges',
 
   /* ── плеер ── */
   'В избранное': 'Add to favourites',

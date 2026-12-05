@@ -423,7 +423,7 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
               />
             </div>
 
-            {/* Interactive 5-style Music Equalizer right next to volume */}
+            {/* Interactive 8-style Music Equalizer right next to volume */}
             <div className="relative hidden md:block ml-1" ref={eqMenuRef}>
               <button
                 type="button"
@@ -456,7 +456,7 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
                 <div
                   role="menu"
                   aria-label={t("Вид эквалайзера")}
-                  className="absolute bottom-full right-0 mb-2.5 w-64 rounded-2xl bg-[var(--surface)]/95 backdrop-blur-xl border border-[var(--line)] shadow-[var(--shadow)] p-1.5 z-50 animate-fade-in"
+                  className="absolute bottom-full right-0 mb-2.5 w-64 max-h-[70vh] overflow-y-auto rounded-2xl bg-[var(--surface)]/95 backdrop-blur-xl border border-[var(--line)] shadow-[var(--shadow)] p-1.5 z-50 animate-fade-in"
                 >
                   <div className="px-2.5 py-1.5 text-[11px] font-bold text-[var(--dim)]">
                     {t("Вид эквалайзера")}

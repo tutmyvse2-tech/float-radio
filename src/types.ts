@@ -62,7 +62,15 @@ export interface SleepTimerOption {
 
 export type EqualizerPreset = 'flat' | 'bass_boost' | 'vocal' | 'treble' | 'electronic';
 
-export type EqualizerStyle = 'led' | 'waves' | 'aurora' | 'vu' | 'matrix';
+export type EqualizerStyle =
+  | 'led'
+  | 'waves'
+  | 'aurora'
+  | 'vu'
+  | 'matrix'
+  | 'oscilloscope'
+  | 'analog'
+  | 'constellation';
 
 export type PlayerMoodId = 'ocean' | 'night_chill' | 'aurora' | 'pulse' | 'sunset' | 'cover';
 
