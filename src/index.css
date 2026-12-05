@@ -99,21 +99,22 @@ html[data-theme="light"] .ocean-canvas {
   display: none;
 }
 
-/* Translucent flag watermark with stronger left-to-right transparency ramp */
-.station-flag-mask {
+/* Keep the first 2/3 of the visible flag unchanged, then fade into the card.
+ * Mask both the bounded frame and its image: whichever ends first reaches zero,
+ * so flags of different aspect ratios have no hard edge and keep their full height. */
+.station-flag-mask,
+.station-flag-mask > img {
   -webkit-mask-image: linear-gradient(
     90deg,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.55) 22%,
-    rgba(0, 0, 0, 0.15) 52%,
-    rgba(0, 0, 0, 0) 84%
+    rgba(0, 0, 0, 1) 66.666667%,
+    rgba(0, 0, 0, 0) 100%
   );
   mask-image: linear-gradient(
     90deg,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.55) 22%,
-    rgba(0, 0, 0, 0.15) 52%,
-    rgba(0, 0, 0, 0) 84%
+    rgba(0, 0, 0, 1) 66.666667%,
+    rgba(0, 0, 0, 0) 100%
   );
 }
 
