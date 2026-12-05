@@ -1355,7 +1355,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
               )}
 
               {/* Studio Equalizer Stage with 8 Selectable Styles */}
-              <div className="relative z-10 mt-3.5 w-[90%] mx-auto min-w-0 rounded-xl bg-[var(--bg)]/55 border border-[var(--line)]/80 p-2 sm:p-2.5 flex flex-col gap-2 overflow-hidden">
+              <div data-equalizer-stage className={`relative z-10 mt-3.5 ${eqStyle === 'analog' ? 'w-full' : 'w-[90%]'} mx-auto min-w-0 rounded-xl bg-[var(--bg)]/55 border border-[var(--line)]/80 p-2 sm:p-2.5 flex flex-col gap-2 overflow-hidden`}>
                 {isPlaying && (
                   <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--primary-soft)_0%,transparent_75%)] opacity-70" />
                 )}
@@ -1459,7 +1459,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                   aria-hidden="true"
                   className={`relative z-10 w-full flex items-center justify-center transition-all duration-200 ${
                     eqStyle === 'analog'
-                      ? 'h-[112px] sm:h-[132px]'
+                      ? 'aspect-[360/112]'
                       : eqStyle === 'aurora' ||
                         eqStyle === 'oscilloscope' ||
                         eqStyle === 'constellation'
