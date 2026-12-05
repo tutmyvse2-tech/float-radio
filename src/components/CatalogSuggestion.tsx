@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
+import { suggestionResponseError } from '../utils/suggestionResponseError';
 import { suggestionIssue, normalizeSuggestionWebsite, type SuggestionField } from '../utils/suggestionValidation';
 
 export function CatalogSuggestion({ kind, initialName, onClose }: { kind: 'station' | 'genre'; initialName: string; onClose: () => void }) {
@@ -16,7 +17,7 @@ export function CatalogSuggestion({ kind, initialName, onClose }: { kind: 'stati
     <form noValidate lang={isEn ? 'en' : 'ru'} className="flex flex-col gap-3 [&_[aria-invalid=true]]:outline [&_[aria-invalid=true]]:outline-2 [&_[aria-invalid=true]]:outline-amber-400" onInput={() => { setInvalidField(null); setError(''); }} onSubmit={async e => {
       e.preventDefault(); if (pending.current) return;
       const form = e.currentTarget, fields = new FormData(form);
-      const data = Object.fromEntries(['name','country','website','genre','stream','comment','company'].map(key => [key, String(fields.get(key) || '').trim()]));
+      const data = Object.fromEntries(['name','country','website','genre','stream','comment'].map(key => [key, String(fields.get(key) || '').trim()]));
       const issue = suggestionIssue(kind, data);
       if (issue) {
         const messages = {
@@ -37,9 +38,15 @@ export function CatalogSuggestion({ kind, initialName, onClose }: { kind: 'stati
       const abort = new AbortController(); controller.current = abort;
       const timer = setTimeout(() => abort.abort(), 20000);
       try {
-        const response = await fetch('/api/suggestions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ ...data, type: kind }), signal: abort.signal });
+        const response = await fetch('/api/suggestions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ ...data, type: kind, _fr_guard: String(fields.get('_fr_guard') || '') }), signal: abort.signal });
         if (!response.ok) {
-          setError(response.status === 429 ? text('Слишком много заявок. Попробуйте через час.', 'Too many suggestions. Please try again in an hour.') : response.status === 400 ? text('Проверьте название, сайт и адрес HTTPS-потока.', 'Please check the name, website and HTTPS stream URL.') : text('Приём заявок временно недоступен. Данные остались в форме — попробуйте позже.', 'Suggestions are temporarily unavailable. Your entries remain in the form; please retry later.'));
+          let details: unknown; try { details = await response.json(); } catch { details = null; }
+          const failure = suggestionResponseError(response.status, details, isEn);
+          setError(failure.message);
+          if (failure.field) {
+            setInvalidField(failure.field);
+            requestAnimationFrame(() => (form.elements.namedItem(failure.field!) as HTMLElement | null)?.focus());
+          }
           return;
         }
         const result = await response.json();
@@ -58,7 +65,7 @@ export function CatalogSuggestion({ kind, initialName, onClose }: { kind: 'stati
           <p className="text-xs text-[var(--dim)] -mt-1">{text('Можно без http:// и https:// — добавим https:// автоматически.', 'You can omit http:// or https:// — we will add https:// automatically.')}</p>
           {kind === 'station' && <><div className="grid sm:grid-cols-2 gap-3"><label>{text('Страна · необязательно', 'Country · optional')}<input name="country" aria-invalid={invalidField === 'country'} aria-describedby={invalidField === 'country' ? 'suggestion-error' : undefined} maxLength={100} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label><label>{text('Жанр · необязательно', 'Genre · optional')}<input name="genre" aria-invalid={invalidField === 'genre'} aria-describedby={invalidField === 'genre' ? 'suggestion-error' : undefined} maxLength={100} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label></div><label>{text('Прямой HTTPS-поток · если знаете', 'Direct HTTPS stream · if known')}<input name="stream" aria-invalid={invalidField === 'stream'} aria-describedby={invalidField === 'stream' ? 'suggestion-error' : undefined} type="url" pattern="https://.*" maxLength={1000} placeholder="https://…/stream" className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label></>}
           <label>{text('Комментарий · необязательно', 'Comment · optional')}<textarea name="comment" aria-invalid={invalidField === 'comment'} aria-describedby={invalidField === 'comment' ? 'suggestion-error' : undefined} maxLength={1000} rows={3} className="w-full rounded-lg p-2 bg-[var(--surface2)]" /></label>
-          <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}><label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label></div>
+          <div hidden aria-hidden="true"><label>Leave this field empty<input name="_fr_guard" tabIndex={-1} autoComplete="off" data-1p-ignore="true" data-lpignore="true" data-form-type="other" /></label></div>
         </fieldset>
         <p className="text-xs text-[var(--dim)]">{text('Заявку увидит только владелец каталога. Не указывайте личные или конфиденциальные сведения. Добавление — после проверки.', 'Only the catalogue owner can view the suggestion. Do not include personal or confidential information. Entries are added only after review.')} <a className="underline" href={isEn ? '/en/privacy/' : '/privacy/'} target="_blank" rel="noopener noreferrer">{text('Приватность', 'Privacy')}</a></p>
         {error && <p id="suggestion-error" role="alert" className="text-sm rounded-lg border border-amber-400/40 p-3">{error}</p>}

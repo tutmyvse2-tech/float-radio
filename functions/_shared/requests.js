@@ -10,9 +10,10 @@ export function validateSuggestion(data) {
   if(!data || !['station','genre'].includes(data.type))throw Error('type');
   const limits={name:200,country:100,website:1000,genre:100,stream:1000,comment:1000};const row={type:data.type};
   for(const [key,max] of Object.entries(limits)){if(data[key]!==undefined&&typeof data[key]!=='string')throw Error(key);row[key]=(data[key]||'').trim();if(row[key].length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(row[key]))throw Error(key)}
-  row.website=normalizeSuggestionWebsite(row.website);
-  if(row.name.length<2 || (row.type==='station'&&!row.website))throw Error('required');
-  for(const key of ['website','stream'])if(row[key]){const u=new URL(row[key]);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||(key==='stream'&&u.protocol!=='https:'))throw Error(key)}
+  try{row.website=normalizeSuggestionWebsite(row.website)}catch{throw Error('website')}
+  if(row.name.length<2)throw Error('name');
+  if(row.type==='station'&&!row.website)throw Error('website');
+  for(const key of ['website','stream'])if(row[key]){try{const u=new URL(row[key]);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||(key==='stream'&&u.protocol!=='https:'))throw Error(key)}catch{throw Error(key)}}
   return row;
 }
 export async function digest(text) { return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(b=>b.toString(16).padStart(2,'0')).join(''); }

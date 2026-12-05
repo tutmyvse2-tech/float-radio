@@ -20,8 +20,20 @@ assert.equal((await submit({request:post(body,'203.0.113.1',{Origin:'https://oth
 assert.equal((await submit({request:post({...body,stream:'http://example.com/stream'}),env})).status,400);
 assert.equal((await submit({request:post({...body,website:'javascript:alert(1)'}),env})).status,400);
 assert.equal((await submit({request:post({...body,name:'x'.repeat(18000)}),env})).status,400);
-assert.equal((await submit({request:post({...body,company:'bot'}),env})).status,400);
+// A browser-filled legacy Company field must not reject a valid suggestion.
+for(const trap of ['filled',false,0,{},[]]){
+ const r=await submit({request:post({...body,_fr_guard:trap}),env});assert.equal(r.status,400);assert.deepEqual(await r.json(),{error:'form_rejected'});
+}
+for(const [field,value] of [['name','x'],['website',''],['website','https://u:p@example.com'],['stream','not a URL'],['country',12],['genre','x'.repeat(101)],['comment','bad\u0001text'],['type','other']]){
+ const r=await submit({request:post({...body,[field]:value}),env});assert.equal(r.status,400);assert.deepEqual(await r.json(),{error:'invalid_fields',field});
+}
+for(const data of [null,[],12,'text']){const r=await submit({request:post(data),env});assert.equal(r.status,400);assert.deepEqual(await r.json(),{error:'invalid_request'})}
+for(const [raw,code] of [['{','invalid_json'],['x'.repeat(17000),'request_too_large']]){const r=await submit({request:new Request(origin+'/api/suggestions',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:raw}),env});assert.equal(r.status,400);assert.deepEqual(await r.json(),{error:code})}
+assert.equal(db.prepare('SELECT COUNT(*) AS n FROM station_requests').get().n,0);
+assert.equal(db.prepare('SELECT COUNT(*) AS n FROM suggestion_rates').get().n,0);
 const first=await submit({request:post(),env});assert.equal(first.status,201);const saved=await first.json();assert(saved.ok&&/^FR-/.test(saved.id));
+const legacy=await submit({request:post({...body,company:'Browser autofill',_fr_guard:''}),env});assert.equal(legacy.status,201);assert.equal((await legacy.json()).id,saved.id);
+assert(!JSON.stringify(db.prepare('SELECT * FROM station_requests').all()).includes('Browser autofill'));
 assert.equal(db.prepare('SELECT website FROM station_requests WHERE id=?').get(saved.id).website,'https://www.example.com/station');
 const twice=await(await submit({request:post({...body,website:'https://www.example.com/station'}),env})).json();assert.equal(twice.id,saved.id);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM station_requests').get().n,1);
 for(let i=0;i<6;i++)assert.equal((await submit({request:post({...body,name:'Rate '+i},'203.0.113.2'),env})).status,i<5?201:429);
@@ -108,3 +120,17 @@ assert(!/toggleDemo|Пример: Coastline|Макет:|Без подключе�
 const headerSource=fs.readFileSync('src/components/Header.tsx','utf8');assert(headerSource.includes('src="/logo-44.png"'));assert(headerSource.includes('/logo-44@3x.png 3x'));
 for(const name of ['logo-44.png','logo-44@2x.png','logo-44@3x.png'])assert(fs.statSync('public/'+name).size>100);
 console.log('PASS approved admin branding/favicon/empty-error-filter states; genuine backend/export retained, no preview records or handlers; real FR mobile header assets present.');
+
+// Responses must not expose arbitrary server text/HTML or mix the form language.
+const responseModule={exports:{}};const responseCode=await transform(fs.readFileSync('src/utils/suggestionResponseError.ts','utf8'),{loader:'ts',format:'cjs'});
+new Function('module','exports',responseCode.code)(responseModule,responseModule.exports);
+const {suggestionResponseError}=responseModule.exports;
+for(const en of [false,true]){
+ for(const field of ['name','website','stream','country','genre','comment']){const result=suggestionResponseError(400,{error:'invalid_fields',field},en);assert.equal(result.field,field);assert(result.message.includes('invalid_fields'));assert.equal(/[А-Яа-яЁё]/.test(result.message),!en)}
+ for(const [status,error] of [[400,'form_rejected'],[400,'request_too_large'],[400,'invalid_json'],[400,'invalid_fields'],[403,'origin_or_type'],[429,'rate_limited'],[503,'not_configured'],[503,'storage_unavailable'],[502,'<script>evil</script>']]){
+  const result=suggestionResponseError(status,{error,field:'__proto__'},en);assert.equal(result.field,undefined);assert(!result.message.includes('<script>'));assert.equal(/[А-Яа-яЁё]/.test(result.message),!en);
+ }
+ for(const value of [null,[],42,'unexpected'])assert(suggestionResponseError(500,value,en).message);
+}
+assert(!suggestionSource.includes('name="company"'));assert(!suggestionSource.includes("'comment','company'"));assert(suggestionSource.includes('<div hidden aria-hidden="true">'));
+console.log('PASS autofill compatibility, guarded form, structured field errors and RU/EN safe response messages');
