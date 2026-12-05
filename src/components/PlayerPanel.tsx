@@ -1,3 +1,4 @@
+import { useHorizontalDragScroll } from '../hooks/useHorizontalDragScroll';
 import { useLoopingCarousel } from '../hooks/useLoopingCarousel';
 import { useI18n } from '../i18n';
 /**
@@ -83,94 +84,6 @@ function getNormalizedCountryCode(code?: string): string | null {
   return mapped.toLowerCase();
 }
 
-function useHorizontalDragScroll(ref: React.RefObject<HTMLDivElement | null>) {
-  const [isDragging, setIsDragging] = useState(false);
-  const dragRef = useRef({
-    active: false,
-    startX: 0,
-    startScrollLeft: 0,
-    hasMoved: false,
-    suppressClick: false
-  });
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const state = dragRef.current;
-      const el = ref.current;
-      if (!state.active || !el) return;
-
-      const dx = e.clientX - state.startX;
-      if (!state.hasMoved && Math.abs(dx) > 4) {
-        state.hasMoved = true;
-        state.suppressClick = true;
-        setIsDragging(true);
-      }
-
-      if (state.hasMoved) {
-        el.scrollLeft -= dx;
-        state.startX = e.clientX;
-      }
-    };
-
-    const stopDragging = () => {
-      const state = dragRef.current;
-      if (!state.active) return;
-      state.active = false;
-      setIsDragging(false);
-      if (state.suppressClick) {
-        window.setTimeout(() => {
-          dragRef.current.suppressClick = false;
-        }, 0);
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseup', stopDragging);
-    window.addEventListener('blur', stopDragging);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', stopDragging);
-      window.removeEventListener('blur', stopDragging);
-    };
-  }, [ref]);
-
-  const onMouseDown = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (e.button !== 0 || !ref.current) return;
-      dragRef.current = {
-        active: true,
-        startX: e.clientX,
-        startScrollLeft: ref.current.scrollLeft,
-        hasMoved: false,
-        suppressClick: false
-      };
-    },
-    [ref]
-  );
-
-  const onClickCapture = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (dragRef.current.suppressClick) {
-      e.preventDefault();
-      e.stopPropagation();
-      dragRef.current.suppressClick = false;
-    }
-  }, []);
-
-  const onDragStart = useCallback((e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-  }, []);
-
-  return {
-    isDragging,
-    dragHandlers: {
-      onMouseDown,
-      onClickCapture,
-      onDragStart
-    }
-  };
-}
-
 export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFullView }) => {
 
   const { t, isEn, lang } = useI18n();
@@ -242,12 +155,13 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
   const [trackAiInfo, setTrackAiInfo] = useState<AiTrackInfoResult | null>(null);
 
   const sleepMenuRef = useRef<HTMLDivElement>(null);
-  const moodCarouselRef = useRef<HTMLDivElement>(null);
-  const { ref: eqCarouselRef, normalize: normalizeEqCarousel, scrollBy: scrollEqBy } = useLoopingCarousel(`eq-${isEn}-${isDetached && isPipBubble}`, 2);
+  const carouselOwner = `${isEn}-${isDetached}-${isPipBubble}-${isFullView}`;
+  const { ref: moodCarouselRef, normalize: normalizeMoodCarousel, scrollBy: scrollMoodBy } = useLoopingCarousel(`moods-${carouselOwner}-${moodPickerOpen}`, 2, true);
+  const { ref: eqCarouselRef, normalize: normalizeEqCarousel, scrollBy: scrollEqBy } = useLoopingCarousel(`eq-${carouselOwner}`, 2, true);
   const { isDragging: isMoodDragging, dragHandlers: moodDragHandlers } =
-    useHorizontalDragScroll(moodCarouselRef);
+    useHorizontalDragScroll(moodCarouselRef, scrollMoodBy, `${carouselOwner}-${moodPickerOpen}`);
   const { isDragging: isEqDragging, dragHandlers: eqDragHandlers } =
-    useHorizontalDragScroll(eqCarouselRef);
+    useHorizontalDragScroll(eqCarouselRef, scrollEqBy, carouselOwner);
   const similarOffsetRef = useRef(0);
   const similarTagIndexRef = useRef(0);
   const seenSimilarUrlsRef = useRef<Set<string>>(new Set());
@@ -1221,7 +1135,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           ? 'bg-[var(--primary-soft)] text-[var(--primary)] border-[var(--primary-line)] shadow-[0_0_12px_var(--primary-glow)]'
                           : 'bg-[var(--surface2)]/80 hover:bg-[var(--surface3)] text-[var(--dim)] hover:text-[var(--text)] border-[var(--line)] hover:border-[var(--primary-line)]'
                       }`}
-                      title={t(`Фон плеера: ${activeMood.label} — ${activeMood.vibe}`)}
+                      title={`${t("Фон плеера")}: ${t(activeMood.label)} — ${t(activeMood.vibe)}`}
                     >
                       <span
                         aria-hidden="true"
@@ -1241,10 +1155,10 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     <div className="flex items-center gap-1.5 min-w-0">
                       <ImageIcon className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
                       <span className="text-[11px] font-bold text-[var(--text)] truncate">
-                        {activeMood.label}
+                        {t(activeMood.label)}
                       </span>
                       <span className="hidden sm:inline text-[10.5px] text-[var(--dim)] truncate">
-                        · {activeMood.vibe}
+                        · {t(activeMood.vibe)}
                       </span>
                     </div>
 
@@ -1252,7 +1166,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       <button
                         type="button"
                         onClick={() => {
-                          moodCarouselRef.current?.scrollBy({ left: -180, behavior: 'smooth' });
+                          scrollMoodBy(-180);
                         }}
                         className="w-6 h-6 rounded-full bg-[var(--surface2)]/90 hover:bg-[var(--surface3)] border border-[var(--line)] hover:border-[var(--primary-line)] text-[var(--dim)] hover:text-[var(--primary)] flex items-center justify-center transition-colors cursor-pointer"
                         title={t("Предыдущие фоны")}
@@ -1263,7 +1177,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       <button
                         type="button"
                         onClick={() => {
-                          moodCarouselRef.current?.scrollBy({ left: 180, behavior: 'smooth' });
+                          scrollMoodBy(180);
                         }}
                         className="w-6 h-6 rounded-full bg-[var(--surface2)]/90 hover:bg-[var(--surface3)] border border-[var(--line)] hover:border-[var(--primary-line)] text-[var(--dim)] hover:text-[var(--primary)] flex items-center justify-center transition-colors cursor-pointer"
                         title={t("Следующие фоны")}
@@ -1276,38 +1190,38 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
 
                   <div
                     ref={moodCarouselRef}
+                    data-loop-carousel="moods"
+                    onScroll={normalizeMoodCarousel}
+                    style={{ overflowAnchor: 'none', overscrollBehaviorX: 'contain' }}
                     role="radiogroup"
                     aria-label={t("Выбор фоновой картинки по настроению")}
                     {...moodDragHandlers}
-                    onWheel={e => {
-                      if (moodCarouselRef.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                        moodCarouselRef.current.scrollLeft += e.deltaY;
-                      }
-                    }}
                     className={`w-full min-w-0 flex flex-nowrap items-stretch gap-2 overflow-x-auto no-scrollbar py-0.5 px-0.5 select-none ${
                       isMoodDragging
                         ? 'cursor-grabbing'
-                        : 'scroll-smooth snap-x snap-mandatory cursor-grab'
+                        : 'cursor-grab'
                     }`}
                   >
-                    {PLAYER_MOODS.map(mood => {
+                    {[0, 1, 2, 3, 4].flatMap(copyIndex => PLAYER_MOODS.map(mood => {
                       const selected = playerMood === mood.id;
                       const previewImg = mood.image || currentStation?.favicon || null;
                       return (
                         <button
-                          key={mood.id}
+                          key={`${copyIndex}-${mood.id}`}
+                          data-loop-copy={copyIndex}
+                          data-player-mood={mood.id}
+                          aria-hidden={copyIndex !== 2 || undefined}
+                          tabIndex={copyIndex === 2 ? 0 : -1}
+                          title={`${t(mood.label)} — ${t(mood.vibe)}`}
                           type="button"
                           role="radio"
                           aria-checked={selected}
                           onClick={e => {
                             setPlayerMood(mood.id);
-                            e.currentTarget.scrollIntoView({
-                              behavior: 'smooth',
-                              inline: 'center',
-                              block: 'nearest'
-                            });
+                            const el = moodCarouselRef.current;
+                            if (el) scrollMoodBy(e.currentTarget.getBoundingClientRect().left - el.getBoundingClientRect().left - (el.clientWidth - e.currentTarget.offsetWidth) / 2);
                           }}
-                          className={`group relative w-[132px] sm:w-[144px] h-16 shrink-0 snap-start rounded-lg overflow-hidden border text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
+                          className={`group relative w-[132px] sm:w-[144px] h-16 shrink-0 rounded-lg overflow-hidden border text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
                             isMoodDragging ? 'cursor-grabbing' : 'cursor-pointer'
                           } ${
                             selected
@@ -1318,7 +1232,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           {previewImg ? (
                             <img
                               src={previewImg}
-                              alt={mood.label}
+                              alt={t(mood.label)}
                               referrerPolicy="no-referrer"
                               className={`absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
                                 !mood.image ? 'blur-md scale-125 opacity-60' : 'opacity-95'
@@ -1335,7 +1249,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           <div className="relative z-10 h-full p-2 flex flex-col justify-end">
                             <div className="flex items-center justify-between gap-1">
                               <span className="text-[11px] font-bold text-white leading-tight truncate">
-                                {mood.label}
+                                {t(mood.label)}
                               </span>
                               {selected && (
                                 <span className="w-4 h-4 rounded-full bg-[var(--primary)] text-[var(--primary-ink)] flex items-center justify-center shrink-0">
@@ -1344,12 +1258,12 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                               )}
                             </div>
                             <span className="text-[9.5px] text-slate-300/85 leading-tight truncate">
-                              {mood.vibe}
+                              {t(mood.vibe)}
                             </span>
                           </div>
                         </button>
                       );
-                    })}
+                    }))}
                   </div>
                 </div>
               )}
@@ -1366,12 +1280,12 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     <div className="flex items-center gap-1 min-w-0">
                       <span
                         className="text-[10px] font-bold text-[var(--text)] truncate"
-                        title={activeEqMeta.description}
+                        title={t(activeEqMeta.description)}
                       >
-                        {activeEqMeta.label}
+                        {t(activeEqMeta.label)}
                       </span>
                       <span className="hidden sm:inline text-[9.5px] text-[var(--dim)] truncate">
-                        · {activeEqMeta.description}
+                        · {t(activeEqMeta.description)}
                       </span>
                     </div>
 
@@ -1409,11 +1323,6 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                     role="radiogroup"
                     aria-label={t("Выбор вида эквалайзера")}
                     {...eqDragHandlers}
-                    onWheel={e => {
-                      if (eqCarouselRef.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                        scrollEqBy(e.deltaY);
-                      }
-                    }}
                     className={`w-full min-w-0 flex flex-nowrap items-center gap-1 overflow-x-auto no-scrollbar p-[3px] rounded-lg bg-[var(--surface2)]/85 border border-[var(--line)] select-none ${
                       isEqDragging
                         ? 'cursor-grabbing'
@@ -1437,7 +1346,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                             const el = eqCarouselRef.current;
                             if (el) scrollEqBy(e.currentTarget.getBoundingClientRect().left - el.getBoundingClientRect().left - (el.clientWidth - e.currentTarget.offsetWidth) / 2);
                           }}
-                          title={`${opt.label} — ${opt.description}`}
+                          title={`${t(opt.label)} — ${t(opt.description)}`}
                           className={`px-2 py-1 rounded-md text-[10px] font-semibold flex items-center gap-1 transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
                             isEqDragging ? 'cursor-grabbing' : 'cursor-grab active:cursor-grabbing'
                           } ${
@@ -1447,7 +1356,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           }`}
                         >
                           <EqualizerStyleIcon styleId={opt.id} className="w-3 h-3 shrink-0" />
-                          <span>{opt.label}</span>
+                          <span>{t(opt.label)}</span>
                         </button>
                       );
                     }))}

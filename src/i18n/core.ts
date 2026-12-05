@@ -311,6 +311,7 @@ const EN: Record<string, string> = {
   'Таймер сна: воспроизведение остановлено': 'Sleep timer: playback stopped',
 
   /* ── фоны плеера ── */
+  'Фон плеера': 'Player background',
   'Бирюзовый свет и глубина': 'Turquoise light and depth',
   'Глубокий океан': 'Deep ocean',
   'Закатный бриз': 'Sunset breeze',

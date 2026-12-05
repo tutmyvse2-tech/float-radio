@@ -1,3 +1,5 @@
+import { useLoopingCarousel } from '../hooks/useLoopingCarousel';
+import { useHorizontalDragScroll } from '../hooks/useHorizontalDragScroll';
 import { useI18n } from '../i18n';
 import { stationGenre } from '../utils/localize';
 /**
@@ -14,6 +16,8 @@ import {
   Volume2,
   Volume1,
   VolumeX,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   ChevronDown,
   Star,
@@ -77,6 +81,8 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
 
   const [eqMenuOpen, setEqMenuOpen] = useState(false);
   const eqMenuRef = useRef<HTMLDivElement>(null);
+  const { ref: compactEqRef, normalize: normalizeCompactEq, scrollBy: scrollCompactEq } = useLoopingCarousel(`compact-eq-${isEn}-${eqMenuOpen}`, 2, true);
+  const { dragHandlers: compactEqDragHandlers } = useHorizontalDragScroll(compactEqRef, scrollCompactEq, `${isEn}-${eqMenuOpen}`);
   const [trackAggregate, setTrackAggregate] = useState<TrackAggregateRecord | null>(null);
   const [likingTrack, setLikingTrack] = useState(false);
   const [stationAggregate, setStationAggregate] = useState<StationAggregateRecord | null>(null);
@@ -428,7 +434,7 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
               <button
                 type="button"
                 onClick={() => setEqMenuOpen(prev => !prev)}
-                title={t(`Эквалайзер: ${activeEqMeta.label} (нажмите для выбора вида)`)}
+                title={t(`Эквалайзер: ${t(activeEqMeta.label)} (нажмите для выбора вида)`)}
                 aria-label={t("Выбрать вид эквалайзера")}
                 aria-expanded={eqMenuOpen}
                 className={`flex items-center justify-center h-9 w-[108px] px-2.5 rounded-xl bg-[var(--surface2)]/65 hover:bg-[var(--surface2)] border transition-all relative overflow-hidden shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
@@ -461,12 +467,20 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
                   <div className="px-2.5 py-1.5 text-[11px] font-bold text-[var(--dim)]">
                     {t("Вид эквалайзера")}
                   </div>
-                  <div className="flex flex-col gap-0.5">
-                    {EQUALIZER_STYLES.map(opt => {
+                  <div className="flex items-center justify-end gap-2 px-2 mb-1">
+                    <button type="button" onClick={() => scrollCompactEq(-224)} aria-label={t("Прокрутить стили эквалайзера влево")} className="p-1 rounded-lg hover:bg-[var(--surface2)]"><ChevronLeft className="w-4 h-4" /></button>
+                    <button type="button" onClick={() => scrollCompactEq(224)} aria-label={t("Прокрутить стили эквалайзера вправо")} className="p-1 rounded-lg hover:bg-[var(--surface2)]"><ChevronRight className="w-4 h-4" /></button>
+                  </div>
+                  <div ref={compactEqRef} data-loop-carousel="compact-equalizers" onScroll={normalizeCompactEq} {...compactEqDragHandlers} style={{ overflowAnchor: 'none', overscrollBehaviorX: 'contain' }} className="flex gap-0.5 overflow-x-auto no-scrollbar select-none">
+                    {[0, 1, 2, 3, 4].flatMap(copyIndex => EQUALIZER_STYLES.map(opt => {
                       const active = eqStyle === opt.id;
                       return (
                         <button
-                          key={opt.id}
+                          key={`${copyIndex}-${opt.id}`}
+                          data-loop-copy={copyIndex}
+                          data-compact-eq-style={opt.id}
+                          aria-hidden={copyIndex !== 2 || undefined}
+                          tabIndex={copyIndex === 2 ? 0 : -1}
                           type="button"
                           role="menuitemradio"
                           aria-checked={active}
@@ -474,7 +488,7 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
                             setEqStyle(opt.id);
                             setEqMenuOpen(false);
                           }}
-                          className={`w-full px-2.5 py-2 rounded-xl flex items-center gap-2.5 text-left transition-colors cursor-pointer ${
+                          className={`w-[224px] shrink-0 px-2.5 py-2 rounded-xl flex items-center gap-2.5 text-left transition-colors cursor-pointer ${
                             active
                               ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
                               : 'text-[var(--text)] hover:bg-[var(--surface2)]'
@@ -490,15 +504,15 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
                             <EqualizerStyleIcon styleId={opt.id} className="w-3.5 h-3.5" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="text-xs font-semibold truncate">{opt.label}</div>
+                            <div className="text-xs font-semibold truncate">{t(opt.label)}</div>
                             <div className="text-[10.5px] text-[var(--dim)] truncate">
-                              {opt.description}
+                              {t(opt.description)}
                             </div>
                           </div>
                           {active && <Check className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />}
                         </button>
                       );
-                    })}
+                    }))}
                   </div>
                 </div>
               )}

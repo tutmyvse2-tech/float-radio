@@ -10,7 +10,7 @@ scrollWithinContainer(target);assert.deepEqual(calls,[{top:500,behavior:'smooth'
 scrollWithinContainer(null);scrollWithinContainer({closest:()=>null});assert.equal(calls.length,1);
 target.getBoundingClientRect=()=>({top:-500});scrollWithinContainer(target,'instant');assert.equal(calls.at(-1).top,0);
 const app=fs.readFileSync('src/App.tsx','utf8'),css=fs.readFileSync('src/index.css','utf8'),main=fs.readFileSync('src/main.tsx','utf8');
-assert(app.includes('radio-app-viewport'));assert(!app.includes('scrollIntoView('));assert.equal((app.match(/scrollWithinContainer\(catalogHeadingRef.current\)/g)||[]).length,3);
+assert(app.includes('radio-app-viewport'));assert(!app.includes('scrollIntoView('));assert.equal((app.match(/scrollWithinContainer\(catalogHeadingRef.current\)/g)||[]).length,4);
 assert(css.includes('.radio-app-viewport'));assert(css.includes('position: fixed;'));assert(main.includes("classList.add('fr-app-mounted')"));
 assert(css.includes('html.fr-app-mounted body > [data-fr-legal-footer]'));
-console.log('PASS catalog-only scroll: search, See all and explicit genre filter; null/missing targets, offsets, clamp; fixed safe-area viewport and mounted-only duplicate-footer hiding.');
+console.log('PASS catalog-only scroll: search, See all and explicit genre/country filters; null/missing targets, offsets, clamp; fixed safe-area viewport and mounted-only duplicate-footer hiding.');

@@ -1,5 +1,4 @@
 import { useI18n } from '../i18n';
-import { translate } from '../i18n/core';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -18,51 +17,51 @@ export interface EqualizerStyleOption {
 export const EQUALIZER_STYLES: EqualizerStyleOption[] = [
   {
     id: 'led',
-    label: translate('LED-спектр с пиками'),
+    label: 'LED-спектр с пиками',
     shortLabel: 'LED',
-    description: translate('Сегментные полосы с пиковыми метками')
+    description: 'Сегментные полосы с пиковыми метками'
   },
   {
     id: 'waves',
-    label: translate('Океанические волны'),
-    shortLabel: translate('Волны'),
-    description: translate('Плавные многослойные неоновые ленты')
+    label: 'Океанические волны',
+    shortLabel: 'Волны',
+    description: 'Плавные многослойные неоновые ленты'
   },
   {
     id: 'aurora',
-    label: translate('Северная Аврора'),
-    shortLabel: translate('Аврора'),
-    description: translate('Переливающиеся полярные лучи и завесы')
+    label: 'Северная Аврора',
+    shortLabel: 'Аврора',
+    description: 'Переливающиеся полярные лучи и завесы'
   },
   {
     id: 'vu',
-    label: translate('Стерео VU-шкалы'),
+    label: 'Стерео VU-шкалы',
     shortLabel: 'VU',
-    description: translate('Симметричные левый и правый каналы')
+    description: 'Симметричные левый и правый каналы'
   },
   {
     id: 'matrix',
-    label: translate('Точечная матрица'),
-    shortLabel: translate('Матрица'),
-    description: translate('Сетка светящихся микроиндикаторов')
+    label: 'Точечная матрица',
+    shortLabel: 'Матрица',
+    description: 'Сетка светящихся микроиндикаторов'
   },
   {
     id: 'oscilloscope',
-    label: translate('Осциллограф'),
-    shortLabel: translate('Осциллограф'),
-    description: translate('Светящаяся осциллограмма на сетке прибора')
+    label: 'Осциллограф',
+    shortLabel: 'Осциллограф',
+    description: 'Светящаяся осциллограмма на сетке прибора'
   },
   {
     id: 'analog',
-    label: translate('Аналог'),
-    shortLabel: translate('Аналог'),
-    description: translate('Две стрелочные аналоговые шкалы VU')
+    label: 'Аналог',
+    shortLabel: 'Аналог',
+    description: 'Две стрелочные аналоговые шкалы VU'
   },
   {
     id: 'constellation',
-    label: translate('Созвездие'),
-    shortLabel: translate('Созвездие'),
-    description: translate('Подвижная сеть светящихся точек и связей')
+    label: 'Созвездие',
+    shortLabel: 'Созвездие',
+    description: 'Подвижная сеть светящихся точек и связей'
   }
 ];
 

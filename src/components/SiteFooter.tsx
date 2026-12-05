@@ -1,4 +1,5 @@
 import type { GenreSelection } from './GenreDetails';
+import { countryPageHref, type CountrySelection } from '../utils/countryPages';
 import STYLE_LINKS from '../data/styleLinks.json';
 import { useI18n } from '../i18n';
 /**
@@ -65,14 +66,12 @@ const linkCls =
 const headCls =
   'text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]/70 mb-2.5';
 
-export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestStation?: () => void; onSuggestGenre?: () => void; onOpenGenre?: (genre: GenreSelection) => void }> = ({ onUploadM3U, onSuggestStation, onSuggestGenre, onOpenGenre }) => {
+export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestStation?: () => void; onSuggestGenre?: () => void; onOpenGenre?: (genre: GenreSelection) => void; onOpenCountry?: (country: CountrySelection) => void }> = ({ onUploadM3U, onSuggestStation, onSuggestGenre, onOpenGenre, onOpenCountry }) => {
   const { t, isEn } = useI18n();
   // All configured styles have bilingual pages; countries retain the existing coverage.
-  const EN_COUNTRY_CODES = ['us', 'gb', 'au', 'ca', 'nz', 'ie'];
   const genreHref = (slug: string) =>
     `${isEn ? "/en" : ""}/genre/${encodeURIComponent(slug)}/`;
-  const countryHref = (code: string) =>
-    isEn ? (EN_COUNTRY_CODES.includes(code) ? `/en/country/${code}/` : `/?lang=en`) : `/country/${code}/`;
+  const countryHref = (code: string) => countryPageHref(code, isEn);
   return (
   <footer className="mt-8 mb-4 px-3 sm:px-4">
     <div className="max-w-6xl mx-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)]/60 backdrop-blur-sm p-5 sm:p-6">
@@ -134,7 +133,11 @@ export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestStation?:
           <div className={headCls}>{t("Страны")}</div>
           <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
             {COUNTRIES.slice(0, 24).map((c) => (
-              <a key={c.code} href={countryHref(c.code)} className={linkCls}>
+              <a key={c.code} data-footer-country={c.code} href={countryHref(c.code)} className={linkCls} onClick={e => {
+                if (onOpenCountry && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault(); onOpenCountry({ code: c.code, name: t(c.label), href: countryHref(c.code) });
+                }
+              }}>
                 {t(c.label)}
               </a>
             ))}

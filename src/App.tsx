@@ -17,6 +17,8 @@ import { SearchAndFilters } from './components/SearchAndFilters';
 import { FeaturedStations } from './components/FeaturedStations';
 import { StationList, StationStreamStatus } from './components/StationList';
 import { GenreDetails, type GenreSelection } from './components/GenreDetails';
+import { CountryDetails } from './components/CountryDetails';
+import type { CountrySelection } from './utils/countryPages';
 import { SiteFooter } from './components/SiteFooter';
 import { BottomPlayerBar } from './components/BottomPlayerBar';
 import { PlayerPanel } from './components/PlayerPanel';
@@ -42,6 +44,7 @@ import { ExternalLink, Radio, UploadCloud } from 'lucide-react';
 const RadioAppInner: React.FC = () => {
   const { t, isEn } = useI18n();
   const [genreDetails, setGenreDetails] = useState<GenreSelection | null>(null);
+  const [countryDetails, setCountryDetails] = useState<CountrySelection | null>(null);
 
   const {
     favorites,
@@ -767,7 +770,7 @@ const RadioAppInner: React.FC = () => {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      inert={genreDetails ? true : undefined}
+      inert={genreDetails || countryDetails ? true : undefined}
       className="radio-app-viewport flex flex-col overflow-hidden bg-[var(--bg)] ocean-canvas text-[var(--text)] select-none"
     >
       {/* Top Header */}
@@ -853,7 +856,7 @@ const RadioAppInner: React.FC = () => {
             <button className="underline" onClick={() => setSuggestion('genre')}>{isEn ? 'Suggest a genre' : 'Предложить жанр'}</button>
           </section>}
           {sourceTab === 'all' && <section className="mx-4 my-4 p-5 rounded-2xl border border-[var(--primary)]/20 bg-[var(--surface)] flex flex-col sm:flex-row gap-4 sm:items-center justify-between"><div><h3 className="font-bold mb-1">{isEn ? 'Know a station that is missing?' : 'Знаете станцию, которой здесь нет?'}</h3><p className="text-sm text-[var(--dim)]">{isEn ? 'Suggest it for the public catalogue. A name and website link are enough — no stream URL required.' : 'Предложите её для общего каталога. Достаточно названия и ссылки на сайт — адрес потока знать не обязательно.'}</p></div><button onClick={() => setSuggestion('station')} className="shrink-0 rounded-xl px-4 py-2 bg-[var(--primary)] text-[var(--primary-ink)] font-bold text-sm">{isEn ? 'Suggest a station' : 'Предложить станцию'}</button></section>}
-          <SiteFooter onSuggestStation={() => setSuggestion('station')} onOpenGenre={setGenreDetails} onUploadM3U={() => m3uFileRef.current?.click()} onSuggestGenre={() => setSuggestion('genre')} />
+          <SiteFooter onSuggestStation={() => setSuggestion('station')} onOpenGenre={setGenreDetails} onOpenCountry={setCountryDetails} onUploadM3U={() => m3uFileRef.current?.click()} onSuggestGenre={() => setSuggestion('genre')} />
         </section>
 
         {/* Right/Full Column: Expandable Player Panel */}
@@ -941,6 +944,12 @@ const RadioAppInner: React.FC = () => {
         pipWindow.document.body
       )}
     </div>
+    {countryDetails && createPortal(<CountryDetails selected={countryDetails} onClose={() => setCountryDetails(null)} onSelect={country => {
+      setCountryDetails(null);
+      const code = country.code.toUpperCase();
+      handleSelectCountry(countries.find(c => c.code.toUpperCase() === code) || { code, nameRu: country.name, nameEn: country.name, stationCount: 0, flag: String.fromCodePoint(...code.split('').map(c => c.charCodeAt(0) + 127397)) });
+      requestAnimationFrame(() => scrollWithinContainer(catalogHeadingRef.current));
+    }} />, document.body)}
     {genreDetails && createPortal(<GenreDetails selected={genreDetails} onClose={() => setGenreDetails(null)} onOpen={setGenreDetails} onSelect={slug => {
       setGenreDetails(null); handleSelectGenre(slug);
       requestAnimationFrame(() => scrollWithinContainer(catalogHeadingRef.current));
