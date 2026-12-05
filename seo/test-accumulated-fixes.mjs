@@ -45,8 +45,23 @@ for(const variant of ['studio','compact'])for(const status of ['idle','loading',
  const svg=new JSDOM(markup).window.document.querySelector('svg');assert(svg);assert.equal(svg.getAttribute('viewBox'),variant==='studio'?'0 0 360 112':'0 0 112 28');
  const [, ,width,height]=svg.getAttribute('viewBox').split(' ').map(Number);
  for(const line of svg.querySelectorAll('line'))for(const suffix of ['1','2']){assert(Number(line.getAttribute('x'+suffix))>=0&&Number(line.getAttribute('x'+suffix))<=width);assert(Number(line.getAttribute('y'+suffix))>=0&&Number(line.getAttribute('y'+suffix))<=height);}
+ const dials=[...svg.querySelectorAll('g')];assert.equal(dials.length,2);
+ for(const dial of dials){
+  const ticks=[...dial.querySelectorAll('[data-vu-tick]')],count=variant==='studio'?19:11,redStart=Math.ceil((count-1)*0.76);
+  assert.equal(ticks.length,count);
+  for(let i=0;i<count;i++){
+   const stroke=ticks[i].getAttribute('stroke');assert.equal(ticks[i].getAttribute('data-vu-tick'),String(i));
+   if(i<3)assert.equal(stroke,'rgba(74, 222, 128, 0.78)');
+   else if(i>=redStart)assert(['rgba(248, 113, 113, 0.78)','#FB7185'].includes(stroke));
+   else assert(['rgba(148, 163, 184, 0.72)','rgba(148, 163, 184, 0.42)'].includes(stroke));
+  }
+  assert.equal(ticks.filter(t=>t.getAttribute('stroke')==='rgba(74, 222, 128, 0.78)').length,3);
+  assert.equal(count-redStart,variant==='studio'?5:3);
+ }
  const pivots=[...svg.querySelectorAll('circle')];assert.equal(pivots.length,2);if(variant==='studio'){assert.equal(pivots[0].getAttribute('cx'),'91');assert.equal(pivots[1].getAttribute('cx'),'269');assert.equal(pivots[0].getAttribute('cy'),'98');assert.equal(svg.querySelectorAll('text').length,2);assert.equal(svg.querySelector('text').getAttribute('font-size'),'9');const top=Math.min(...[...svg.querySelectorAll('line')].map(l=>Number(l.getAttribute('y2'))));assert.equal(top,2);for(const [width,height] of [[280,112],[320,112],[400,132],[700,132]]){const oldRadius=86*Math.min(width/420,height/128),newRadius=96*Math.min(width/360,height/112);assert(newRadius>oldRadius*1.25);}}
 }
 const panelSource=fs.readFileSync('src/components/PlayerPanel.tsx','utf8');assert(panelSource.includes("? 'aspect-[360/112]'"));assert(panelSource.includes("eqStyle === 'analog' ? 'w-full' : 'w-[90%]'"));assert(!panelSource.includes("? 'h-[112px] sm:h-[132px]'"));
 assert.deepEqual(eqModule.exports.EQUALIZER_STYLES.map(s=>s.id),['led','waves','aurora','vu','matrix','oscilloscope','analog','constellation']);
 console.log('PASS analogue actual visible radius grows >25% vs FIX-25 at the SAME viewport size; SVG 360x112/tight padding, both dials/labels inside SVG, idle/loading/playing, compact geometry and all eight visualizers retained.');
+
+console.log('PASS actual SVG: first 3 ticks green on both dials; studio last 5 red, compact last 3 red; neutral ticks and existing geometry preserved in idle/loading/playing.');

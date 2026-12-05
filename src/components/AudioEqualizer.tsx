@@ -943,6 +943,7 @@ export const AudioEqualizer: React.FC<AudioEqualizerProps> = ({
                   const rad = ((deg - 90) * Math.PI) / 180;
                   const isCenter = tIdx === Math.floor(tickCount / 2);
                   const isRedZone = ratio >= 0.76;
+                  const isGreenZone = tIdx < 3;
                   const innerR = dial.r - (isCompact ? (isCenter ? 4.2 : 3.2) : isCenter ? 10 : 7.5);
                   const outerR = dial.r;
                   const x1 = dial.cx + Math.cos(rad) * innerR;
@@ -954,6 +955,8 @@ export const AudioEqualizer: React.FC<AudioEqualizerProps> = ({
                     ? isPeaking
                       ? '#FB7185'
                       : 'rgba(248, 113, 113, 0.78)'
+                    : isGreenZone
+                    ? 'rgba(74, 222, 128, 0.78)'
                     : isCenter
                     ? 'rgba(148, 163, 184, 0.72)'
                     : 'rgba(148, 163, 184, 0.42)';
@@ -961,6 +964,7 @@ export const AudioEqualizer: React.FC<AudioEqualizerProps> = ({
                   return (
                     <line
                       key={tIdx}
+                      data-vu-tick={tIdx}
                       x1={x1.toFixed(1)}
                       y1={y1.toFixed(1)}
                       x2={x2.toFixed(1)}
