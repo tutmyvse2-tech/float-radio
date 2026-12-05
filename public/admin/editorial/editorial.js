@@ -10,7 +10,7 @@ function button(text,action){const el=node('button',text);el.type='button';el.di
 function render(){
  const root=$('jobs');root.replaceChildren();if(!state)return;
  const b=state.budget;
- $('budget').textContent=`${state.enabled?'Генерация разрешена сервером':'Генерация ВЫКЛЮЧЕНА / остановлена'} · ${state.model} · использовано ${b.used}/${b.limit} за 24 часа · осталось ${b.remaining}.${b.running?' Есть незавершённый запрос: новые запуски заблокированы.':''}${state.stoppedAfter429?' Очередь остановлена после 429.':''}${b.nextAllowedAt>Date.now()?' Не раньше: '+new Date(b.nextAllowedAt).toLocaleString('ru-RU'):''}`;
+ $('budget').textContent=`${state.enabled?'Генерация разрешена сервером':'Генерация ВЫКЛЮЧЕНА / остановлена'} · ${state.model} · использовано ${b.used}/${b.limit} за 24 часа · осталось ${b.remaining}. Предел одной генерации: ${Number.isSafeInteger(state.maxOutputTokens)?state.maxOutputTokens:'не подтверждён'} токенов (рассуждения + ответ). Рассуждения: ${state.thinking==='provider_default'?'по умолчанию модели, без понижения':'настройка не подтверждена'}.${b.running?' Есть незавершённый запрос: новые запуски заблокированы.':''}${state.stoppedAfter429?' Очередь остановлена после 429.':''}${b.nextAllowedAt>Date.now()?' Не раньше: '+new Date(b.nextAllowedAt).toLocaleString('ru-RU'):''}`;
  for(const job of state.items){
   const card=node('article',undefined,'job');card.dataset.jobId=job.id;
   card.append(node('h3',job.input.subject),node('p',labels[job.status]||job.status,'tag'),node('p',job.id+' · '+new Date(job.created).toLocaleString('ru-RU'),'small'));

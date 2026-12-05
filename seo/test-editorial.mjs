@@ -6,8 +6,8 @@ import {onRequest} from '../functions/api/admin/editorial.js';
 import {onRequest as auth} from '../functions/api/admin/auth.js';
 import {onRequest as publicAI} from '../functions/api/ai/[[path]].js';
 import {onRequest as guard} from '../functions/admin/_middleware.js';
-import {MODEL,DAILY_LIMIT,reserve,validateInput,validateOutput,budget,SYSTEM} from '../functions/_shared/editorial.js';
-assert.equal(DAILY_LIMIT,15);
+import {MODEL,DAILY_LIMIT,MAX_OUTPUT_TOKENS,reserve,validateInput,validateOutput,budget,SYSTEM} from '../functions/_shared/editorial.js';
+assert.equal(DAILY_LIMIT,15);assert.equal(MAX_OUTPUT_TOKENS,2048);
 const db=new DatabaseSync(':memory:');
 for(const file of ['002-owner-auth.sql','003-editorial-queue.sql','003-editorial-queue.sql'])db.exec(fs.readFileSync('sql/'+file,'utf8'));
 const adapter={prepare(sql){let args=[];return {bind(...v){args=v;return this},async first(){return db.prepare(sql).get(...args)||null},async all(){return {results:db.prepare(sql).all(...args)}},async run(){return db.prepare(sql).run(...args)}}},async batch(statements){db.exec('BEGIN');try{const result=[];for(const s of statements)result.push(await s.run());db.exec('COMMIT');return result}catch(e){db.exec('ROLLBACK');throw e}}};
@@ -15,7 +15,7 @@ const env={REQUESTS_DB:adapter,OWNER_PASSWORD:'local-test-not-real-owner-passwor
 const origin='https://editorial.test';let cookie='';let providerCalls=0;
 const originalFetch=globalThis.fetch;
 let provider=async()=>Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({status:'draft',reason:'',ru:{title:'Название',description:'Описание',text:'Текст <script>не HTML</script>'},en:{title:'Title',description:'Description',text:'Text'}})}]}}],usageMetadata:{promptTokenCount:500,candidatesTokenCount:200,totalTokenCount:700}});
-globalThis.fetch=async(url,options)=>{providerCalls++;assert.equal(url,'https://generativelanguage.googleapis.com/v1beta/models/'+MODEL+':generateContent');assert.equal(options.headers['x-goog-api-key'],env.GEMINI_API_KEY);assert(!url.includes(env.GEMINI_API_KEY));assert.equal(options.redirect,'manual');const body=JSON.parse(options.body);assert.equal(body.generationConfig.maxOutputTokens,900);assert.equal(body.generationConfig.responseMimeType,'application/json');assert(!body.tools);assert.equal(body.systemInstruction.parts[0].text,SYSTEM);assert(!JSON.stringify(body).includes(env.OWNER_PASSWORD));return provider()};
+globalThis.fetch=async(url,options)=>{providerCalls++;assert.equal(url,'https://generativelanguage.googleapis.com/v1beta/models/'+MODEL+':generateContent');assert.equal(options.headers['x-goog-api-key'],env.GEMINI_API_KEY);assert(!url.includes(env.GEMINI_API_KEY));assert.equal(options.redirect,'manual');const body=JSON.parse(options.body);assert.equal(body.generationConfig.maxOutputTokens,2048);assert.equal(body.generationConfig.responseMimeType,'application/json');assert.equal(body.generationConfig.thinkingConfig,undefined);assert.equal(body.generationConfig.thinkingLevel,undefined);assert(!body.tools);assert.equal(body.systemInstruction.parts[0].text,SYSTEM);assert(!JSON.stringify(body).includes(env.OWNER_PASSWORD));return provider()};
 const input={kind:'station',subject:'Test station',facts:'Verified test facts only. UUID 11111111-1111-4111-8111-111111111111.',sources:['https://example.com/station'],checkedOn:'2026-01-01'};
 function request(data,headers={}){return new Request(origin+'/api/admin/editorial',{method:data?'POST':'GET',headers:{Cookie:cookie,...(data?{Origin:origin,'Content-Type':'application/json'}:{}),...headers},...(data?{body:JSON.stringify(data)}:{})});}
 const call=(data,extra={},headers={})=>onRequest({request:request(data,headers),env:{...env,...extra}});
@@ -29,6 +29,7 @@ try{
  assert.equal((await call({action:'create',input},{},{Origin:'https://evil.test'})).status,403);
  assert.equal((await call({action:'create',input},{},{'Content-Type':'text/plain'})).status,403);
  for(const bad of [null,{}, {...input,kind:'anything'}, {...input,facts:'x'}, {...input,sources:['http://example.com']},{...input,sources:['https://user:pass@example.com']},{...input,checkedOn:'2026-02-31'},{...input,checkedOn:'9999-01-01'},{...input,facts:'я'.repeat(3000)}])assert.throws(()=>validateInput(bad));
+ const config=await(await call()).json();assert.equal(config.maxOutputTokens,2048);assert.equal(config.thinking,'provider_default');assert.equal(config.budget.limit,15);assert.equal(providerCalls,0);
  const created=await call({action:'create',input});assert.equal(created.status,201);const id=(await created.json()).id;const duplicate=await call({action:'create',input});assert.equal((await duplicate.json()).id,id);assert.equal(providerCalls,0);
  assert.equal((await call({action:'run',id,confirm:true},{EDITORIAL_AI_ENABLED:undefined})).status,503);
  assert.equal((await call({action:'run',id,confirm:true},{EDITORIAL_AI_MODEL:'other'})).status,503);
@@ -68,5 +69,6 @@ try{
  assert.equal((await call({action:'run',id:unrun,confirm:true},{REQUESTS_DB:faulty})).status,503);assert.equal(providerCalls,beforeFault);
 
  const ui=fs.readFileSync('public/admin/editorial/editorial.js','utf8');assert(!ui.includes('innerHTML'));assert(!ui.includes('setInterval'));assert(!ui.includes('GEMINI_API_KEY'));assert(ui.includes('textContent'));assert(ui.includes("confirm('"));assert(!fs.readFileSync('src/components/AudioEqualizer.tsx','utf8').includes('/api/admin/editorial'));
+ console.log('PASS 2048 combined ceiling, no thinking override, configuration read consumes no provider call, old usage=900 records supported.');
  console.log('PASS editorial: owner auth/CSRF, default-off, validation, dedup, atomic reservations, rolling 15/24h, 60s gap, single in-flight including stale, errors counted, 429 stop, one provider fetch/no retry, draft approval without publishing, public AI paused, text-only UI. Provider calls are mocked.');
 }finally{globalThis.fetch=originalFetch;db.close()}

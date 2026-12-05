@@ -1,6 +1,8 @@
 // Owner-only editorial generation. Never imported by public AI/player endpoints.
 export const MODEL='gemini-4-hydrogen';
 export const DAILY_LIMIT=15;
+// Combined generation ceiling (thoughts + answer). Provider thinking defaults unchanged.
+export const MAX_OUTPUT_TOKENS=2048;
 export const DAY_MS=86400000;
 export const GAP_MS=60000;
 export const KINDS=['station','genre','meta','help','collection'];
@@ -48,7 +50,7 @@ export async function generate(env,input){
  // Fixed host/model; key goes in a header, never in URL/logs. One fetch, no retries/fallbacks.
  const response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{
   method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},redirect:'manual',signal:AbortSignal.timeout(40000),
-  body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents:[{role:'user',parts:[{text:JSON.stringify(input)}]}],generationConfig:{maxOutputTokens:900,responseMimeType:'application/json'}})
+  body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents:[{role:'user',parts:[{text:JSON.stringify(input)}]}],generationConfig:{maxOutputTokens:MAX_OUTPUT_TOKENS,responseMimeType:'application/json'}})
  });
  if(!response.ok){await response.body?.cancel();throw Error(response.status===429?'provider_rate_limit':'provider_error')}
  const raw=await boundedJson(response),candidate=raw.candidates?.[0];
