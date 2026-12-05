@@ -14,6 +14,13 @@ export function loadStationCatalog(file = 'seo/stations.json') {
     const prev = byUuid.get(s.stationuuid);
     if (!prev || Number(s.votes || 0) > Number(prev.votes || 0)) byUuid.set(s.stationuuid, s);
   }
+  // Manually checked HTTPS endpoints absent from the upstream HTTPS index.
+  // Existing cached UUIDs are retained; curated entries override only that UUID.
+  const curated = JSON.parse(readFileSync('src/data/curatedStations.json', 'utf8'));
+  for (const s of curated) if (s.stationuuid && https(s.url)) {
+    byUuid.set(s.stationuuid, { ...s, url_resolved: s.url, countrycode: s.country,
+      country: s.country === 'PL' ? 'Poland' : s.countryName, tags: s.genreTags || '', lastcheckok: 1 });
+  }
   return [...byUuid.values()];
 }
 

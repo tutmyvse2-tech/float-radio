@@ -65,7 +65,7 @@ const linkCls =
 const headCls =
   'text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]/70 mb-2.5';
 
-export const SiteFooter: React.FC = () => {
+export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestGenre?: () => void }> = ({ onUploadM3U, onSuggestGenre }) => {
   const { t, isEn } = useI18n();
   // All configured styles have bilingual pages; countries retain the existing coverage.
   const EN_COUNTRY_CODES = ['us', 'gb', 'au', 'ca', 'nz', 'ie'];
@@ -90,7 +90,8 @@ export const SiteFooter: React.FC = () => {
           </p>
           <div className="flex flex-col gap-1.5">
             <a href={isEn ? '/en/about/' : '/about/'} className={linkCls}>{t("О проекте")}</a>
-            <a href={isEn ? '/?lang=en' : '/'} className={linkCls}>{t("Свои M3U-плейлисты")}</a>
+            <button type="button" onClick={onUploadM3U} className={`${linkCls} text-left`}>{isEn ? 'Upload M3U playlist' : 'Загрузить плейлист M3U'}</button>
+            <button type="button" onClick={onSuggestGenre} className={`${linkCls} text-left`}>{isEn ? 'Suggest a genre' : 'Предложить жанр'}</button>
             <a href="/sitemap.xml" className={linkCls}>{t("Карта сайта")}</a>
           </div>
         </div>

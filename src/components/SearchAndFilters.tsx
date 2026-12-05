@@ -651,7 +651,11 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                         ? 'bg-[var(--primary)] text-[var(--primary-ink)] border-[var(--primary)] shadow-[0_0_14px_var(--primary-glow)]'
                         : 'bg-[var(--surface)] text-[var(--text)] border-[var(--line)] hover:border-[var(--primary-line)]'
                     }`}
-                    title={t(`Фильтр по жанру: ${localizeGenreLabel(tag, isEn)}`)}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={isSelected}
+                    onKeyDown={e => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelectGenre(isSelected ? '' : tag); } }}
+                    title={isSelected ? t(`Фильтр по жанру: ${localizeGenreLabel(tag, isEn)}`) : t(`Избранный жанр (фильтр выключен): ${localizeGenreLabel(tag, isEn)}`)}
                   >
                     <GenreIcon
                       genre={tag}

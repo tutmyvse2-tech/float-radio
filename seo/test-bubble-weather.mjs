@@ -39,6 +39,6 @@ try{
  globalThis.fetch=async()=>new Response(JSON.stringify({properties:{}}));assert.equal((await onRequest({request:req(3,5),env})).status,503);
  console.log('PASS absent/broken cache fails closed; malformed model is not shown.');
 }finally{Date.now=realNow;}
-const radio=readFileSync('src/context/RadioContext.tsx','utf8');assert(radio.includes('width: bubbleMode ? 300 : 440'));assert(radio.includes('height: bubbleMode ? 260 : 860'));
+const radio=readFileSync('src/context/RadioContext.tsx','utf8');assert(radio.includes('playerWindowLayout(bubbleMode, window.screen)'));assert(radio.includes('width: layout.width'));assert(radio.includes('height: layout.height'));
 for(const file of ['functions/api/weather.js','src/services/bubbleWeather.ts','src/components/BubbleClockWeather.tsx','seo/generate-privacy-pages.mjs'])assert(!/api\.weatherapi\.com|WEATHERAPI_KEY|open-meteo/i.test(readFileSync(file,'utf8')),file);
-console.log('PASS window remains 300×260; previous provider/key dependency removed.');
+console.log('PASS compact window uses shared measured-layout policy; previous provider/key dependency removed.');

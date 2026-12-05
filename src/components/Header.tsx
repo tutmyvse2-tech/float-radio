@@ -35,13 +35,15 @@ interface HeaderProps {
   activeView: ActiveView;
   onViewChange: (view: ActiveView) => void;
   onHome?: () => void;
+  onOpenM3U?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onOpenCustomStationModal,
   activeView,
   onViewChange,
-  onHome
+  onHome,
+  onOpenM3U
 }) => {
 
   const { t, isEn, lang } = useI18n();
@@ -306,7 +308,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="relative flex items-center" ref={m3uRef}>
           <button
             type="button"
-            onClick={() => fileInputRef.current?.click()}
+            onClick={onOpenM3U ?? (() => fileInputRef.current?.click())}
             onContextMenu={e => {
               e.preventDefault();
               setM3uMenuOpen(prev => !prev);
@@ -348,7 +350,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  fileInputRef.current?.click();
+                  if (onOpenM3U) onOpenM3U(); else fileInputRef.current?.click();
                   setM3uMenuOpen(false);
                 }}
                 className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-[var(--text)] hover:bg-[var(--surface2)] transition-colors cursor-pointer"

@@ -1,3 +1,4 @@
+import CURATED_STATIONS from './curatedStations.json';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -314,7 +315,8 @@ export const BUILTIN_STATIONS: Station[] = [
     codec: 'MP3',
     listeners: 8900,
     votes: 2450
-  }
+  },
+  ...CURATED_STATIONS
 ];
 
 export const RU_NAME: Record<string, string> = {

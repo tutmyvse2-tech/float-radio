@@ -1,3 +1,5 @@
+import { useLoopingCarousel } from '../hooks/useLoopingCarousel';
+import { useStationDetails } from '../context/StationDetailsContext';
 import STYLE_LINKS from '../data/styleLinks.json';
 import { reconcileFeaturedStyleOrder } from '../utils/featuredStyleOrder';
 import STYLE_ARTWORK from '../data/styleArtwork.json';
@@ -431,6 +433,7 @@ const styleDiagnosticsCache = new Map<string, StyleDiagnosticsState>();
 export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) => {
 
   const { t, isEn, lang } = useI18n();
+  const { open: openStationDetails } = useStationDetails();
   const {
     currentStation,
     status,
@@ -463,7 +466,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
   const [expandedStyleId, setExpandedStyleId] = useState<string | null>(null);
   const [isGrabbing, setIsGrabbing] = useState(false);
 
-  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const { ref: carouselRef, normalize: normalizeCarousel } = useLoopingCarousel(orderedStyles.map(style => style.id).join('|'));
   const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
   const controllersRef = useRef<Map<string, AbortController>>(new Map());
   const startedStylesRef = useRef<Set<string>>(new Set(styleDiagnosticsCache.keys()));
@@ -472,11 +475,13 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
   const dragStateRef = useRef<{
     isDown: boolean;
     startX: number;
+    lastX: number;
     scrollLeft: number;
     didDrag: boolean;
   }>({
     isDown: false,
     startX: 0,
+    lastX: 0,
     scrollLeft: 0,
     didDrag: false
   });
@@ -640,7 +645,10 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
       if (Math.abs(dx) > 6) {
         dragStateRef.current.didDrag = true;
       }
-      carouselRef.current.scrollLeft = dragStateRef.current.scrollLeft - dx;
+      const step = e.clientX - dragStateRef.current.lastX;
+      dragStateRef.current.lastX = e.clientX;
+      carouselRef.current.scrollLeft -= step;
+      normalizeCarousel();
     };
 
     const handleMouseUp = () => {
@@ -655,9 +663,11 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
 
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('blur', handleMouseUp);
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('blur', handleMouseUp);
     };
   }, []);
 
@@ -669,6 +679,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
     dragStateRef.current = {
       isDown: true,
       startX: e.clientX,
+      lastX: e.clientX,
       scrollLeft: carouselRef.current.scrollLeft,
       didDrag: false
     };
@@ -774,15 +785,18 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
         </button>
       </div>
 
-      {/* 35-Genre Draggable Horizontal Carousel (single unique set) */}
+      {/* 35-Genre Draggable Horizontal Carousel (one logical set with runway copies) */}
       <div
         ref={carouselRef}
         onMouseDown={handleCarouselMouseDown}
+        data-loop-carousel="genres"
+        style={{ overflowAnchor: 'none', overscrollBehaviorX: 'contain' }}
+        onWheel={e => { if (carouselRef.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { carouselRef.current.scrollLeft += e.deltaY; normalizeCarousel(); } }}
         className={`flex overflow-x-auto gap-3 sm:gap-3.5 pb-1.5 no-scrollbar select-none ${
           isGrabbing ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
-        {orderedStyles.map(style => {
+        {[0, 1, 2].flatMap(copyIndex => orderedStyles.map(style => {
           const state = styleStates[style.id];
           const fallbackStations = getFallbackStations(style);
           const verifiedStations = (
@@ -801,15 +815,17 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
 
           return (
             <div
-              key={style.id}
+              key={`${copyIndex}-${style.id}`}
               data-style-id={style.id}
+              data-loop-copy={copyIndex}
+              aria-hidden={copyIndex !== 1 || undefined}
               ref={el => {
-                if (el) cardRefs.current.set(style.id, el);
-                else cardRefs.current.delete(style.id);
+                if (el) cardRefs.current.set(`${copyIndex}-${style.id}`, el);
+                else cardRefs.current.delete(`${copyIndex}-${style.id}`);
               }}
               onClick={() => handleStyleCardClick(style)}
               role="button"
-              tabIndex={0}
+              tabIndex={copyIndex === 1 ? 0 : -1}
               onKeyDown={e => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
@@ -821,7 +837,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                   ? t(`Нажмите, чтобы поставить на паузу: ${style.label}`)
                   : t(`Включить стиль «${style.label}» (перетаскивайте ленту мышкой)`)
               }
-              className={`relative w-[240px] sm:w-[258px] lg:w-[calc(25%-10.5px)] lg:min-w-[235px] shrink-0 h-[142px] sm:h-[154px] rounded-2xl overflow-hidden group border transition-all duration-200 bg-gradient-to-br ${style.fallbackGradient} ${
+              className={`relative w-[240px] sm:w-[258px] lg:w-[calc(25%-10.5px)] lg:min-w-[235px] shrink-0 h-[142px] sm:h-[154px] rounded-2xl overflow-hidden group border transition-[border-color,box-shadow,background-color] duration-200 bg-gradient-to-br ${style.fallbackGradient} ${
                 activeFromStyle
                   ? 'border-[var(--primary)] shadow-[0_0_24px_var(--primary-glow)] ring-1 ring-[var(--primary)]/40'
                   : isExpanded
@@ -863,6 +879,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                 <div className="flex flex-col items-end gap-1">
                   <button
                     type="button"
+                    tabIndex={copyIndex === 1 ? 0 : -1}
                     onClick={e => handleToggleStationList(style, e)}
                     className={`h-6 px-2 rounded-full text-[10px] font-bold backdrop-blur-md border transition-all flex items-center gap-1 cursor-pointer ${
                       isExpanded
@@ -892,6 +909,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
+                    tabIndex={copyIndex === 1 ? 0 : -1}
                       onClick={e => handleRefreshStyleStations(style, e)}
                       disabled={isChecking}
                       className="h-5 px-1.5 rounded-full bg-black/55 hover:bg-[#14F1D9] text-white/90 hover:text-[#041218] border border-white/20 hover:border-[#14F1D9] backdrop-blur-md flex items-center gap-1 text-[9.5px] font-semibold transition-all cursor-pointer disabled:opacity-60 disabled:cursor-wait"
@@ -904,9 +922,10 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
 
                     <button
                       type="button"
+                    tabIndex={copyIndex === 1 ? 0 : -1}
                       onClick={e => handleMoveStyleToEnd(style, e)}
                       className="w-5 h-5 rounded-full bg-black/55 hover:bg-[#14F1D9] text-white/90 hover:text-[#041218] border border-white/20 hover:border-[#14F1D9] backdrop-blur-md flex items-center justify-center transition-all cursor-pointer"
-                      title={t("Переместить стиль {0} в конец списка", style.label)}
+                      title={t(`Переместить стиль ${style.label} в конец списка`)}
                       aria-label={t(`Переместить стиль ${style.label} в конец списка`)}
                     >
                       <ArrowRightToLine className="w-2.5 h-2.5" />
@@ -953,7 +972,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
               </div>
             </div>
           );
-        })}
+        }))}
       </div>
 
       {/* Expandable Drawer showing the 10 Stream-Verified Stations for Selected Style */}
@@ -1078,7 +1097,7 @@ export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) 
                       {stationHref ? (
                         <a
                           href={stationHref}
-                          onClick={e => e.stopPropagation()}
+                          onClick={e => { e.stopPropagation(); if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0) { e.preventDefault(); openStationDetails(st, stationHref); } }}
                           title={t(`${st.name} — страница станции`)}
                           className={`text-xs font-semibold truncate hover:underline ${
                             isStActive ? 'text-[var(--primary)]' : 'text-[var(--text)] hover:text-[var(--primary)]'

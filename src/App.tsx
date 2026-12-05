@@ -1,3 +1,5 @@
+import { StationDetailsProvider } from './context/StationDetailsContext';
+import { CatalogSuggestion } from './components/CatalogSuggestion';
 import { scrollWithinContainer } from './utils/scrollWithinContainer';
 /**
  * @license
@@ -74,6 +76,10 @@ const RadioAppInner: React.FC = () => {
   const [selectedGenre, setSelectedGenre] = useState(initialFilters.genre);
   const [sourceTab, setSourceTab] = useState<SourceTab>('all');
 
+  const m3uFileRef = useRef<HTMLInputElement>(null);
+  const [catalogError, setCatalogError] = useState(false);
+  const [suggestion, setSuggestion] = useState<'station' | 'genre' | null>(null);
+
   const [remoteStations, setRemoteStations] = useState<Station[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [hasMore, setHasMore] = useState(true);
@@ -121,8 +127,10 @@ const RadioAppInner: React.FC = () => {
         s => (s.id === playUuid || s.stationuuid === playUuid) && isHttpsUrl(s.url)
       );
       if (builtinMatch) {
-        playStation(builtinMatch);
-        window.history.replaceState({}, '', '/');
+        // Provider effects create the shared audio element after child effects.
+        // Defer built-in deep links until that element exists (no remount needed).
+        queueMicrotask(() => playStation(builtinMatch));
+        window.history.replaceState({}, '', isEn ? '/?lang=en' : '/');
         return;
       }
 
@@ -134,10 +142,10 @@ const RadioAppInner: React.FC = () => {
         })
         .catch(() => {})
         .finally(() => {
-          window.history.replaceState({}, '', '/');
+          window.history.replaceState({}, '', isEn ? '/?lang=en' : '/');
         });
     }
-  }, [playStation]);
+  }, [playStation, isEn]);
 
   // Cleanup active catalog probe on unmount
   useEffect(() => {
@@ -158,7 +166,7 @@ const RadioAppInner: React.FC = () => {
       }
 
       return httpsBuiltins.filter(s => {
-        const hayName = s.name.toLowerCase();
+        const hayName = [s.name, ...(s.searchAliases || [])].join(' ').toLowerCase();
         const hayGenre = s.genre.toLowerCase();
         const hayCountry = `${s.country} ${s.countryName}`.toLowerCase();
         const matchesQuery =
@@ -194,6 +202,7 @@ const RadioAppInner: React.FC = () => {
           ? (overrideParams.genre || undefined)
           : (selectedGenre || undefined);
 
+      setCatalogError(false);
       catalogAbortRef.current?.abort();
       const controller = new AbortController();
       catalogAbortRef.current = controller;
@@ -333,6 +342,7 @@ const RadioAppInner: React.FC = () => {
         }
       } catch {
         if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
+        setCatalogError(true);
         setHasMore(false);
         setIsLoading(false);
         setInitialLoaded(true);
@@ -653,7 +663,7 @@ const RadioAppInner: React.FC = () => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (e.defaultPrevented || document.querySelector('[aria-modal="true"],dialog[open]') || target.closest('input,textarea,select,button,a,[role="button"],[contenteditable="true"]')) return;
 
       if (e.code === 'Space') {
         e.preventDefault();
@@ -694,17 +704,33 @@ const RadioAppInner: React.FC = () => {
     setIsDraggingFile(false);
 
     const file = e.dataTransfer.files?.[0];
-    if (file && (file.name.endsWith('.m3u') || file.name.endsWith('.m3u8') || file.type.includes('mpegurl') || file.type.includes('text'))) {
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const text = ev.target?.result as string;
-        if (text) {
-          importM3UText(text, file.name);
-          setSourceTab('m3u');
-        }
-      };
-      reader.readAsText(file);
+    if (file) void importPlaylistFile(file);
+  };
+
+  const importPlaylistFile = async (file: File) => {
+    if (!/\.m3u8?$/i.test(file.name)) {
+      window.alert(isEn ? 'Choose an M3U or M3U8 playlist.' : 'Выберите плейлист M3U или M3U8.');
+      return;
     }
+    if (file.size > 10 * 1024 * 1024) {
+      window.alert(isEn ? 'The playlist must be smaller than 10 MB.' : 'Плейлист должен быть меньше 10 МБ.');
+      return;
+    }
+    try {
+      const count = importM3UText(await file.text(), file.name);
+      if (count > 0) {
+        setSearchQuery(''); setSelectedCountry(null); setSelectedGenre('');
+        setSourceTab('m3u'); setActiveView('stations');
+      }
+    } catch {
+      window.alert(isEn ? 'Unable to read this playlist. Your current stations have not changed.' : 'Не удалось прочитать плейлист. Текущий список не изменён.');
+    }
+  };
+
+  const searchWithoutFilters = () => {
+    if (sourceTab !== 'all') skipNextAllEffectRef.current = true;
+    setSelectedCountry(null); setSelectedGenre(''); setSourceTab('all');
+    loadApiStations(true, { q: searchQuery, country: null, genre: '', offset: 0 });
   };
 
   const getListTitle = () => {
@@ -716,7 +742,7 @@ const RadioAppInner: React.FC = () => {
       return `${localizeCountryItem(selectedCountry, isEn)} · ${localizeGenreLabel(selectedGenre, isEn)}`;
     if (selectedCountry) return t(`Станции: ${localizeCountryItem(selectedCountry, isEn)}`);
     if (selectedGenre) return t(`Жанр: ${localizeGenreLabel(selectedGenre, isEn)}`);
-    if (searchQuery) return `Результаты поиска "${searchQuery}"`;
+    if (searchQuery) return t(`Результаты поиска "${searchQuery}"`);
     return t('Популярный мировой эфир');
   };
 
@@ -745,8 +771,14 @@ const RadioAppInner: React.FC = () => {
         activeView={activeView}
         onViewChange={setActiveView}
         onHome={handleHome}
+        onOpenM3U={() => m3uFileRef.current?.click()}
       />
 
+      <input ref={m3uFileRef} data-playlist-input type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" hidden onChange={e => {
+        const file = e.currentTarget.files?.[0]; e.currentTarget.value = '';
+        if (file) void importPlaylistFile(file);
+      }} />
+      {suggestion && <CatalogSuggestion kind={suggestion} initialName={suggestion === 'station' ? searchQuery : ''} onClose={() => setSuggestion(null)} />}
       {/* Main Content Workspace */}
       <main className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden relative">
         {/* Left/Primary Scrollable Column: Hero, Filters, Featured Cards, Station Catalog */}
@@ -791,6 +823,7 @@ const RadioAppInner: React.FC = () => {
             />
           )}
 
+          {catalogError && sourceTab === 'all' && <div role="status" data-catalog-error className="mx-4 my-3 p-3 rounded-xl border border-amber-400/40 text-sm">{isEn ? 'The station catalogue is temporarily unavailable. Any stations shown below are local fallback entries, not a complete search result.' : 'Каталог временно недоступен. Если ниже показаны станции, это локальный резерв, а не полный результат поиска.'}<button className="underline ml-3" onClick={() => loadApiStations(true)}>{isEn ? 'Retry' : 'Повторить'}</button></div>}
           <StationList
             stations={displayStations}
             isLoading={isLoading && sourceTab === 'all'}
@@ -804,7 +837,14 @@ const RadioAppInner: React.FC = () => {
             isVerifyingStreams={((isLoading || isVerifyingCatalog) && sourceTab === 'all') || isVerifyingSaved}
           />
 
-          <SiteFooter />
+          {!isLoading && (!catalogError || sourceTab !== 'all') && displayStations.length === 0 && <section data-empty-search className="mx-4 my-4 p-4 rounded-xl border border-[var(--line)] text-sm space-y-3">
+            <p>{isEn ? 'No matching playable HTTPS entries were found here. This does not mean the station does not exist in another catalogue.' : 'Здесь не найдено подходящих записей с HTTPS-потоком. Это не означает, что станции нет в других каталогах.'}</p>
+            {(selectedCountry || selectedGenre || sourceTab !== 'all') && <button onClick={searchWithoutFilters} className="underline mr-4">{isEn ? 'Search without filters' : 'Искать без фильтров'}</button>}
+            {searchQuery.replace(/\b\d+(?:[.,]\d+)?\s*(?:f\.?m\.?|a\.?m\.?)\b/gi, '').trim() !== searchQuery.trim() && <button className="underline mr-4" onClick={() => setSearchQuery(searchQuery.replace(/\b\d+(?:[.,]\d+)?\s*(?:f\.?m\.?|a\.?m\.?)\b/gi, '').replace(/\s+/g, ' ').trim())}>{isEn ? 'Try the name without frequency' : 'Искать название без частоты'}</button>}
+            <button className="underline mr-4" onClick={() => setSuggestion('station')}>{isEn ? 'Suggest a station' : 'Предложить станцию'}</button>
+            <button className="underline" onClick={() => setSuggestion('genre')}>{isEn ? 'Suggest a genre' : 'Предложить жанр'}</button>
+          </section>}
+          <SiteFooter onUploadM3U={() => m3uFileRef.current?.click()} onSuggestGenre={() => setSuggestion('genre')} />
         </section>
 
         {/* Right/Full Column: Expandable Player Panel */}
@@ -877,7 +917,7 @@ const RadioAppInner: React.FC = () => {
       {toastMessage && (
         <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[var(--surface)] text-[var(--text)] border border-[var(--primary-line)] shadow-2xl text-xs font-semibold max-w-md text-center pointer-events-none animate-fade-in flex items-center gap-2">
           <Radio className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
-          <span>{toastMessage}</span>
+          <span>{t(toastMessage)}</span>
         </div>
       )}
 
@@ -900,7 +940,7 @@ export default function App() {
     <I18nProvider>
       <ErrorBoundary>
         <RadioProvider>
-          <RadioAppInner />
+          <StationDetailsProvider><RadioAppInner /></StationDetailsProvider>
           {/* Плашка «есть английская версия» — только для гостей не из СНГ.
               Никогда не редиректит, данные берёт из /api/lang-hint. */}
           <LangNotice />

@@ -36,7 +36,7 @@ const mockSources = {
 };
 const bundle=await build({entryPoints:['src/App.tsx'],bundle:true,write:false,platform:'node',format:'cjs',packages:'external',plugins:[{name:'offline-home',setup(b){
  b.onResolve({filter:/^react$/},()=>({path:'react',external:true}));
- b.onResolve({filter:/context\/RadioContext$/},()=>({path:'context',namespace:'mock'}));
+ b.onResolve({filter:/(?:context\/|\.\/)RadioContext$/},()=>({path:'context',namespace:'mock'}));
  b.onResolve({filter:/\/i18n$/},()=>({path:'i18n',namespace:'mock'}));
  b.onResolve({filter:/services\/radioApi$/},()=>({path:'api',namespace:'mock'}));
  b.onResolve({filter:/services\/analytics$/},()=>({path:'analytics',namespace:'mock'}));
@@ -94,10 +94,10 @@ delete globalThis.__homeTest;
 const { renderToStaticMarkup }=await import('react-dom/server');
 const featureBundle=await build({entryPoints:['src/components/FeaturedStations.tsx'],bundle:true,write:false,platform:'node',format:'cjs',packages:'external',plugins:[{name:'offline-carousel',setup(b){
  b.onResolve({filter:/^react$/},()=>({path:'react',external:true}));
- b.onResolve({filter:/context\/RadioContext$/},()=>({path:'context',namespace:'mock'}));
+ b.onResolve({filter:/(?:context\/|\.\/)RadioContext$/},()=>({path:'context',namespace:'mock'}));
  b.onResolve({filter:/\/i18n$/},()=>({path:'i18n',namespace:'mock'}));
  b.onResolve({filter:/services\/radioApi$/},()=>({path:'api',namespace:'mock'}));
- b.onLoad({filter:/.*/,namespace:'mock'},args=>({contents:args.path==='api'?`export const isHttpsUrl=u=>u?.startsWith('https://');export const fetchVerifiedStationsByGenre=async()=>{throw Error('SSR must not fetch stations')};`:mockSources[args.path]}));
+ b.onLoad({filter:/.*/,namespace:'mock'},args=>({contents:args.path==='api'?`export const fetchStationByUuid=async()=>null;export const isHttpsUrl=u=>u?.startsWith('https://');export const fetchVerifiedStationsByGenre=async()=>{throw Error('SSR must not fetch stations')};`:mockSources[args.path]}));
 }}]});
 const dom=new JSDOM('',{url:'https://float-radio.com/'});
 Object.assign(globalThis,{window:dom.window,document:dom.window.document,localStorage:dom.window.localStorage});
@@ -108,7 +108,7 @@ const styleLinks=JSON.parse(fs.readFileSync('src/data/styleLinks.json','utf8'));
 for(const en of [false,true]){
  globalThis.__homeTest={en,radio:{status:'playing',currentStation:null}};
  const html=renderToStaticMarkup(React.createElement(featureModule.exports.FeaturedStations,{onSeeAll(){}}));
- const rendered=new JSDOM(html),cards=[...rendered.window.document.querySelectorAll('[data-style-id]')];
+ const rendered=new JSDOM(html),cards=[...rendered.window.document.querySelectorAll('[data-style-id][data-loop-copy="1"]')];
  assert.equal(cards.length,35);
  assert.deepEqual(cards.map(card=>card.dataset.styleId),[...oldOrder,...ids.slice(18)]);
  for(const [i,id] of ids.entries()){

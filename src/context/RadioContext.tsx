@@ -1,3 +1,4 @@
+import { playerWindowLayout } from '../utils/playerWindowLayout';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -694,40 +695,24 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const openPictureInPicture = useCallback(async (opts?: { bubble?: boolean }): Promise<boolean> => {
     const isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     const bubbleMode = !!opts?.bubble;
+    const layout = playerWindowLayout(bubbleMode, window.screen);
 
     // 1. Native Document Picture-in-Picture (Always on top of all windows)
     if (window.documentPictureInPicture?.requestWindow) {
       try {
         const pipWin = await window.documentPictureInPicture.requestWindow({
-          width: bubbleMode ? 300 : 440,
-          height: bubbleMode ? 260 : 860
+          width: layout.width,
+          height: layout.height
         });
 
-        // Окно PiP по высоте почти на весь экран: в полном плеере блок
-        // «Сейчас в эфире» (NOW PLAYING) и подбор станций должны быть видны
-        // целиком, без прокрутки внутри окна.
-        if (!bubbleMode) {
-          try {
-            const availW = window.screen?.availWidth || 1440;
-            const availH = window.screen?.availHeight || 900;
-            const targetW = Math.min(520, Math.max(400, Math.round(availW * 0.32)));
-            const targetH = Math.max(540, availH - 80);
-            pipWin.resizeTo?.(targetW, targetH);
-
-            const screenLeft = typeof window.screenX === 'number' ? window.screenX : 0;
-            const screenTop = typeof window.screenY === 'number' ? window.screenY : 0;
-            const browserW = window.outerWidth || availW;
-            const left = Math.max(0, Math.round(screenLeft + browserW - targetW - 24));
-            const top = Math.max(0, Math.round(screenTop + 48));
-            pipWin.moveTo?.(left, top);
-          } catch {
-            // resizeTo/moveTo могут быть запрещены — размер из requestWindow уже ок
-          }
-        }
+        // Best effort only: browser/OS may reject sizing or positioning native PiP.
+        try { pipWin.resizeTo?.(layout.width, layout.height); pipWin.moveTo?.(layout.left, layout.top); } catch {}
 
         // Copy styles
         document.querySelectorAll('style, link[rel="stylesheet"]').forEach(el => {
-          pipWin.document.head.appendChild(el.cloneNode(true));
+          const copy = el.cloneNode(true) as HTMLElement;
+          if (el instanceof HTMLLinkElement) copy.setAttribute('href', el.href);
+          pipWin.document.head.appendChild(copy);
         });
 
         pipWin.document.title = 'Float Radio';
@@ -769,15 +754,16 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // 2. Fallback: window.open popup
     try {
-      const popupH = Math.max(540, (window.screen?.availHeight || 900) - 120);
       const popup = window.open(
         '',
         'FloatRadioPiP',
-        `popup,width=440,height=${popupH},left=40,top=40,menubar=no,toolbar=no`
+        `popup,width=${layout.width},height=${layout.height},left=${layout.left},top=${layout.top},menubar=no,toolbar=no`
       );
       if (popup && popup.document) {
         document.querySelectorAll('style, link[rel="stylesheet"]').forEach(el => {
-          popup.document.head.appendChild(el.cloneNode(true));
+          const copy = el.cloneNode(true) as HTMLElement;
+          if (el instanceof HTMLLinkElement) copy.setAttribute('href', el.href);
+          popup.document.head.appendChild(copy);
         });
         popup.document.title = 'Float Radio';
         popup.document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
@@ -820,12 +806,9 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const next = typeof toBubble === 'boolean' ? toBubble : !prev;
       if (pipWindowRef.current && !pipWindowRef.current.closed) {
         try {
-          if (next) {
-            pipWindowRef.current.resizeTo(300, 260);
-          } else {
-            const availH = window.screen?.availHeight || 900;
-            pipWindowRef.current.resizeTo(440, Math.max(540, availH - 80));
-          }
+          const layout = playerWindowLayout(next, window.screen);
+          pipWindowRef.current.resizeTo(layout.width, layout.height);
+          pipWindowRef.current.moveTo(layout.left, layout.top);
         } catch {
           // ignore resize restriction if any
         }

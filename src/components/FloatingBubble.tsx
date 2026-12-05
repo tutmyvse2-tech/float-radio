@@ -31,7 +31,7 @@ export const FloatingBubble: React.FC = () => {
   const [position, setPosition] = useState<{ x: number; y: number }>(() => {
     return {
       x: typeof window !== 'undefined' ? Math.max(16, window.innerWidth - 180) : 20,
-      y: typeof window !== 'undefined' ? Math.max(16, window.innerHeight - 200) : 20
+      y: 16
     };
   });
 
@@ -54,7 +54,9 @@ export const FloatingBubble: React.FC = () => {
         y: Math.max(12, Math.min(prev.y, window.innerHeight - (clusterRef.current?.offsetHeight || 188) - 12))
       }));
     };
-    handleResize();
+    if (isCollapsedToBubble) {
+      setPosition({ x: Math.max(12, window.innerWidth - (clusterRef.current?.offsetWidth || 180) - 12), y: Math.max(16, (document.querySelector('header')?.getBoundingClientRect().bottom || 0) + 12) });
+    } else handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, [isCollapsedToBubble]);

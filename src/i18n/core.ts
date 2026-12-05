@@ -17,6 +17,12 @@ export type Lang = 'ru' | 'en';
 /* ─────────────────────────── словарь RU → EN ─────────────────────────── */
 
 const EN: Record<string, string> = {
+  "Бесплатное интернет-радио с плавающим окном поверх других программ. Тысячи станций мира, без регистрации и рекламы в эфире.": "Free internet radio in a floating player above other apps. Thousands of stations worldwide, with no sign-up or ads added by Float Radio.",
+  "Каталог станций — открытые данные": "Station catalogue — open data from",
+  "Сайт не хранит и не транслирует аудио: права принадлежат радиостанциям.": "This site does not store or retransmit audio; rights belong to the radio stations.",
+  "Избранный жанр (фильтр выключен): {0}": "Favourite genre (filter off): {0}",
+  "Избранные жанры": "Favourite genres",
+
   /* ── App / заголовки разделов ── */
   'Избранное': 'Favourites',
   'Избранные радиостанции': 'Favourite stations',

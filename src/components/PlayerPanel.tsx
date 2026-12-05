@@ -1,3 +1,4 @@
+import { useLoopingCarousel } from '../hooks/useLoopingCarousel';
 import { useI18n } from '../i18n';
 /**
  * @license
@@ -38,7 +39,7 @@ import {
 } from 'lucide-react';
 import { useRadio } from '../context/RadioContext';
 import { BubbleVolume } from './BubbleVolume';
-import { BubbleClockWeather } from './BubbleClockWeather';
+import { BubbleClockOnly } from './BubbleClockOnly';
 import { PlayerBackdrop } from './PlayerBackdrop';
 import { searchStations, verifyStationsProgressive } from '../services/radioApi';
 import { Station } from '../types';
@@ -106,7 +107,8 @@ function useHorizontalDragScroll(ref: React.RefObject<HTMLDivElement | null>) {
       }
 
       if (state.hasMoved) {
-        el.scrollLeft = state.startScrollLeft - dx;
+        el.scrollLeft -= dx;
+        state.startX = e.clientX;
       }
     };
 
@@ -241,7 +243,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
 
   const sleepMenuRef = useRef<HTMLDivElement>(null);
   const moodCarouselRef = useRef<HTMLDivElement>(null);
-  const eqCarouselRef = useRef<HTMLDivElement>(null);
+  const { ref: eqCarouselRef, normalize: normalizeEqCarousel, scrollBy: scrollEqBy } = useLoopingCarousel(`eq-${isEn}-${isDetached && isPipBubble}`, 2);
   const { isDragging: isMoodDragging, dragHandlers: moodDragHandlers } =
     useHorizontalDragScroll(moodCarouselRef);
   const { isDragging: isEqDragging, dragHandlers: eqDragHandlers } =
@@ -751,7 +753,8 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
   if (isDetached && isPipBubble) {
     return (
       <div
-        className="h-full w-full flex flex-col items-center justify-center gap-1 p-2 sm:p-3 bg-[var(--surface)]/85 text-[var(--text)] select-none overflow-hidden relative isolate"
+        data-compact-player
+        className="h-full w-full flex flex-col items-center justify-center gap-1 p-2 sm:p-3 bg-[var(--surface)]/85 text-[var(--text)] select-none overflow-y-auto overflow-x-hidden relative isolate"
         onContextMenu={e => {
           e.preventDefault();
           togglePipBubble(false);
@@ -877,7 +880,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
         </div>
 
         <BubbleVolume compact />
-        <BubbleClockWeather isEn={isEn} />
+        <BubbleClockOnly isEn={isEn} />
 
         {/* Station Name Badge */}
         <div
@@ -1376,7 +1379,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       <button
                         type="button"
                         onClick={() => {
-                          eqCarouselRef.current?.scrollBy({ left: -144, behavior: 'smooth' });
+                          scrollEqBy(-144);
                         }}
                         className="w-[22px] h-[22px] rounded-full bg-[var(--surface2)]/90 hover:bg-[var(--surface3)] border border-[var(--line)] hover:border-[var(--primary-line)] text-[var(--dim)] hover:text-[var(--primary)] flex items-center justify-center transition-colors cursor-pointer"
                         title={t("Предыдущие стили эквалайзера")}
@@ -1387,7 +1390,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                       <button
                         type="button"
                         onClick={() => {
-                          eqCarouselRef.current?.scrollBy({ left: 144, behavior: 'smooth' });
+                          scrollEqBy(144);
                         }}
                         className="w-[22px] h-[22px] rounded-full bg-[var(--surface2)]/90 hover:bg-[var(--surface3)] border border-[var(--line)] hover:border-[var(--primary-line)] text-[var(--dim)] hover:text-[var(--primary)] flex items-center justify-center transition-colors cursor-pointer"
                         title={t("Следующие стили эквалайзера")}
@@ -1400,38 +1403,42 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
 
                   <div
                     ref={eqCarouselRef}
+                    data-loop-carousel="equalizers"
+                    onScroll={normalizeEqCarousel}
+                    style={{ overflowAnchor: 'none', overscrollBehaviorX: 'contain' }}
                     role="radiogroup"
                     aria-label={t("Выбор вида эквалайзера")}
                     {...eqDragHandlers}
                     onWheel={e => {
                       if (eqCarouselRef.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                        eqCarouselRef.current.scrollLeft += e.deltaY;
+                        scrollEqBy(e.deltaY);
                       }
                     }}
                     className={`w-full min-w-0 flex flex-nowrap items-center gap-1 overflow-x-auto no-scrollbar p-[3px] rounded-lg bg-[var(--surface2)]/85 border border-[var(--line)] select-none ${
                       isEqDragging
                         ? 'cursor-grabbing'
-                        : 'scroll-smooth snap-x snap-mandatory cursor-grab'
+                        : 'cursor-grab'
                     }`}
                   >
-                    {EQUALIZER_STYLES.map(opt => {
+                    {[0, 1, 2, 3, 4].flatMap(copyIndex => EQUALIZER_STYLES.map(opt => {
                       const active = eqStyle === opt.id;
                       return (
                         <button
-                          key={opt.id}
+                          key={`${copyIndex}-${opt.id}`}
+                          data-loop-copy={copyIndex}
+                          data-eq-style={opt.id}
+                          aria-hidden={copyIndex !== 2 || undefined}
+                          tabIndex={copyIndex === 2 ? 0 : -1}
                           type="button"
                           role="radio"
                           aria-checked={active}
                           onClick={e => {
                             setEqStyle(opt.id);
-                            e.currentTarget.scrollIntoView({
-                              behavior: 'smooth',
-                              inline: 'center',
-                              block: 'nearest'
-                            });
+                            const el = eqCarouselRef.current;
+                            if (el) scrollEqBy(e.currentTarget.getBoundingClientRect().left - el.getBoundingClientRect().left - (el.clientWidth - e.currentTarget.offsetWidth) / 2);
                           }}
                           title={`${opt.label} — ${opt.description}`}
-                          className={`px-2 py-1 rounded-md text-[10px] font-semibold flex items-center gap-1 transition-all whitespace-nowrap shrink-0 snap-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
+                          className={`px-2 py-1 rounded-md text-[10px] font-semibold flex items-center gap-1 transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
                             isEqDragging ? 'cursor-grabbing' : 'cursor-grab active:cursor-grabbing'
                           } ${
                             active
@@ -1443,7 +1450,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                           <span>{opt.label}</span>
                         </button>
                       );
-                    })}
+                    }))}
                   </div>
                 </div>
 

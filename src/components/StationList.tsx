@@ -1,3 +1,4 @@
+import { useStationDetails } from '../context/StationDetailsContext';
 import { useI18n } from '../i18n';
 /**
  * @license
@@ -69,6 +70,7 @@ export const StationList: React.FC<StationListProps> = ({
 }) => {
 
   const { t, isEn, lang } = useI18n();
+  const { open: openStationDetails } = useStationDetails();
   const { currentStation, status, playStation, toggleFavorite, isFavorite } = useRadio();
   const activeStationRef = useRef<HTMLDivElement | null>(null);
   const isInitialMountRef = useRef(true);
@@ -248,9 +250,8 @@ export const StationList: React.FC<StationListProps> = ({
                       <a
                         href={stationHref}
                         onClick={e => {
-                          // тот же станционный адрес со страницы каталога — пусть
-                          // SPA обработает кликом, а не перезагружает страницу
                           e.stopPropagation();
+                          if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0) { e.preventDefault(); openStationDetails(st, stationHref); }
                         }}
                         title={t(`${st.name} — страница станции`)}
                         className={`text-sm font-bold truncate hover:underline ${

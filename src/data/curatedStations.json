@@ -1,0 +1,21 @@
+[
+  {
+    "id": "a17a904b-803d-46cd-9c86-842a4c7ef5e7",
+    "stationuuid": "a17a904b-803d-46cd-9c86-842a4c7ef5e7",
+    "name": "Radio Rodzina",
+    "searchAliases": [
+      "Radio Rodzina 92 FM",
+      "Radio Rodzina 92FM",
+      "Radio Rodzina92FM",
+      "Radio Rodzina92 FM"
+    ],
+    "url": "https://sluchaj.radiorodzina.pl/RadioRodzinaWroclawLIVE.mp3",
+    "homepage": "https://www.radiorodzina.pl/",
+    "genre": "",
+    "country": "PL",
+    "countryName": "Польша",
+    "favicon": "",
+    "bitrate": 192,
+    "codec": "MP3"
+  }
+]

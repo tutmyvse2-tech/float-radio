@@ -1,3 +1,4 @@
+import CURATED_STATIONS from '../data/curatedStations.json';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -137,6 +138,8 @@ export async function searchStations(options: SearchStationParams): Promise<Stat
 export async function fetchStationByUuid(stationuuid: string): Promise<Station | null> {
   const cleanUuid = stationuuid.trim();
   if (!cleanUuid) return null;
+  const curated = CURATED_STATIONS.find(station => station.stationuuid === cleanUuid);
+  if (curated) return { ...curated };
 
   const raw = await fetchFromMirrors<RawStation[]>(
     `/json/stations/byuuid/${encodeURIComponent(cleanUuid)}`
