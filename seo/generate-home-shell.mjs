@@ -14,6 +14,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
+const HOME_METADATA = JSON.parse(readFileSync(new URL("./home-metadata.json", import.meta.url), "utf8")).ru;
 const SITE = "https://float-radio.com";
 const CACHE = "seo/stations.json";
 const TEXTS = "seo/texts.json";
@@ -205,6 +206,26 @@ html.fr-app-mounted,html.fr-app-mounted body{width:100%;height:100%;overflow:hid
   for (const target of TARGETS) {
     if (!existsSync(target)) continue;
     let html = readFileSync(target, "utf8");
+    // Approved MANUAL-001 metadata. Keep both source and built head in sync.
+    html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(HOME_METADATA.title)}</title>`);
+    for (const [attribute, key, value] of [
+      ['name', 'description', HOME_METADATA.description],
+      ['property', 'og:title', HOME_METADATA.title],
+      ['property', 'og:description', HOME_METADATA.description],
+      ['name', 'twitter:title', HOME_METADATA.title],
+      ['name', 'twitter:description', HOME_METADATA.description],
+    ]) {
+      const pattern = new RegExp(`<meta ${attribute}="${key}" content="[^"]*"\\s*\\/?>`);
+      html = html.replace(pattern, () => `<meta ${attribute}="${key}" content="${esc(value)}" />`);
+    }
+    html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (match, text) => {
+      const data = JSON.parse(text);
+      if (data['@type'] !== 'WebApplication' || data.url !== `${SITE}/`) return match;
+      data.name = HOME_METADATA.title;
+      data.description = HOME_METADATA.description;
+      return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/</g, '\\u003c')}\n    </script>`;
+    });
+
 
     html = html.replace(/<noscript id="seo-shell-noscript">[\s\S]*?<\/noscript>/g, "");
     // защита от повторного запуска

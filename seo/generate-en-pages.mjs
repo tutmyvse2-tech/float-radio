@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import path from "node:path";
 import { loadStationCatalog, buildStationSlugs, stationHref } from "./station-catalog.mjs";
 
+const HOME_METADATA = JSON.parse(readFileSync(new URL("./home-metadata.json", import.meta.url), "utf8")).en;
 const SITE = "https://float-radio.com";
 const CACHE = "seo/stations.json";
 const EN = "seo/texts.en.json";
@@ -442,8 +443,8 @@ function main() {
   write(
     `${OUT}/index.html`,
     renderPage({
-      title: "Float Radio — Listen to Radio Stations Online Free",
-      description: "Listen to thousands of radio stations online free: search by country and genre, add your own M3U playlists, use the floating mini-player. No signup, HTTPS streams.",
+      title: HOME_METADATA.title,
+      description: HOME_METADATA.description,
       canonical: `${SITE}/en/`,
       ruPath: "/",
       breadcrumbs: [{ name: "Home", path: "/en/" }],
@@ -465,6 +466,7 @@ function main() {
           "@type": "WebApplication",
           name: "Float Radio",
           url: `${SITE}/en/`,
+          description: HOME_METADATA.description,
           applicationCategory: "MultimediaApplication",
           operatingSystem: "All",
           inLanguage: "en",
