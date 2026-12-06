@@ -1,12 +1,13 @@
 // All provider responses are local mocks. This test never uses a real key/network.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 import {DatabaseSync} from 'node:sqlite';
 import {onRequest} from '../functions/api/admin/editorial.js';
 import {onRequest as auth} from '../functions/api/admin/auth.js';
 import {onRequest as publicAI} from '../functions/api/ai/[[path]].js';
 import {onRequest as guard} from '../functions/admin/_middleware.js';
-import {MODEL,DAILY_LIMIT,MAX_OUTPUT_TOKENS,reserve,validateInput,validateOutput,budget,SYSTEM} from '../functions/_shared/editorial.js';
+import {MODEL,DAILY_LIMIT,MAX_OUTPUT_TOKENS,PROVIDER_TIMEOUT_MS,EDITORIAL_TIME_ZONE,editorialDate,generate,reserve,validateInput,validateOutput,budget,SYSTEM} from '../functions/_shared/editorial.js';
 assert.equal(DAILY_LIMIT,15);assert.equal(MAX_OUTPUT_TOKENS,2048);
 const db=new DatabaseSync(':memory:');
 for(const file of ['002-owner-auth.sql','003-editorial-queue.sql','003-editorial-queue.sql'])db.exec(fs.readFileSync('sql/'+file,'utf8'));
@@ -29,7 +30,7 @@ try{
  assert.equal((await call({action:'create',input},{},{Origin:'https://evil.test'})).status,403);
  assert.equal((await call({action:'create',input},{},{'Content-Type':'text/plain'})).status,403);
  for(const bad of [null,{}, {...input,kind:'anything'}, {...input,facts:'x'}, {...input,sources:['http://example.com']},{...input,sources:['https://user:pass@example.com']},{...input,checkedOn:'2026-02-31'},{...input,checkedOn:'9999-01-01'},{...input,facts:'я'.repeat(3000)}])assert.throws(()=>validateInput(bad));
- const config=await(await call()).json();assert.equal(config.maxOutputTokens,2048);assert.equal(config.thinking,'provider_default');assert.equal(config.budget.limit,15);assert.equal(providerCalls,0);
+ const config=await(await call()).json();assert.equal(config.maxOutputTokens,2048);assert.equal(config.thinking,'provider_default');assert.equal(config.providerTimeoutMs,120000);assert.equal(config.editorialTimeZone,'Europe/Minsk');assert.equal(config.budget.limit,15);assert.equal(providerCalls,0);
  const created=await call({action:'create',input});assert.equal(created.status,201);const id=(await created.json()).id;const duplicate=await call({action:'create',input});assert.equal((await duplicate.json()).id,id);assert.equal(providerCalls,0);
  assert.equal((await call({action:'run',id,confirm:true},{EDITORIAL_AI_ENABLED:undefined})).status,503);
  assert.equal((await call({action:'run',id,confirm:true},{EDITORIAL_AI_MODEL:'other'})).status,503);
@@ -90,11 +91,33 @@ try{
  try{
   AbortSignal.timeout=ms=>{timeoutRequested=ms;return realTimeout(5)};
   reset();const id=await create();provider=({signal})=>new Promise((resolve,reject)=>{const keepAlive=setTimeout(()=>resolve(good()),100);signal.addEventListener('abort',()=>{clearTimeout(keepAlive);reject(new DOMException('PRIVATE ABORT','AbortError'));},{once:true});});
-  const r=await call({action:'run',id,confirm:true});const data=await r.json();assert.equal(data.error,'provider_timeout');assert.equal(timeoutRequested,40000);assert.equal(data.diagnostics.timeoutMs,40000);assert.equal(data.diagnostics.httpStatus,null);assert.equal(data.diagnostics.phase,'request');assert(data.diagnostics.durationMs<1000);assert.equal((await budget(adapter,Date.now())).used,1);
+  const r=await call({action:'run',id,confirm:true});const data=await r.json();assert.equal(data.error,'provider_timeout');assert.equal(timeoutRequested,120000);assert.equal(data.diagnostics.timeoutMs,120000);assert.equal(data.diagnostics.httpStatus,null);assert.equal(data.diagnostics.phase,'request');assert(data.diagnostics.durationMs<1000);assert.equal((await budget(adapter,Date.now())).used,1);
  }finally{AbortSignal.timeout=realTimeout}
  // An old generic failure can show its stored elapsed time without claiming a cause.
  reset();const legacy=await create('Legacy failure');const started=Date.now()-60000;db.prepare("INSERT INTO editorial_attempts(job_id,started,finished,model,outcome) VALUES(?,?,?,?,?)").run(legacy,started,started+40025,MODEL,'provider_error_or_timeout');db.prepare("UPDATE editorial_jobs SET status='error',error='provider_error_or_timeout' WHERE id=?").run(legacy);
  const beforeRead=providerCalls,legacyView=await(await call()).json();assert.equal(providerCalls,beforeRead);assert.equal(legacyView.items[0].diagnostics.source,'legacy_timestamps');assert.equal(legacyView.items[0].diagnostics.durationMs,40025);assert.equal(legacyView.items[0].diagnostics.httpStatus,null);assert.equal(legacyView.items[0].usage,null);assert.equal(legacyView.budget.used,1);
+ // Minsk midnight, UTC midnight, year boundary, leap dates; UI/server algorithm parity.
+ assert.equal(PROVIDER_TIMEOUT_MS,120000);assert.equal(EDITORIAL_TIME_ZONE,'Europe/Minsk');
+ const uiCalendar=fs.readFileSync('public/admin/editorial/editorial.js','utf8');
+ const calendarCode=uiCalendar.slice(uiCalendar.indexOf("const EDITORIAL_TIME_ZONE="),uiCalendar.indexOf('function updateDateLimit()'));
+ const browserCalendar=vm.runInNewContext(calendarCode+';editorialDate',{Intl,Date});
+ for(const [instant,day] of [
+  ['2026-12-05T20:59:59Z','2026-12-05'],['2026-12-05T21:00:00Z','2026-12-06'],
+  ['2026-12-05T23:57:16Z','2026-12-06'],['2026-12-06T00:08:00Z','2026-12-06'],
+  ['2026-12-31T21:00:00Z','2027-01-01'],['2028-02-28T21:00:00Z','2028-02-29']
+ ]){assert.equal(editorialDate(Date.parse(instant)),day);assert.equal(browserCalendar(Date.parse(instant)),day);assert.equal(validateInput({...input,checkedOn:day},Date.parse(instant)).checkedOn,day);}
+ assert.throws(()=>validateInput({...input,checkedOn:'2026-12-06'},Date.parse('2026-12-05T20:59:59Z')));
+ assert.throws(()=>validateInput({...input,checkedOn:'2026-02-29'},Date.parse('2026-12-06T00:08:00Z')));
+ assert.throws(()=>validateInput({...input,checkedOn:'2026-12-07'},Date.parse('2026-12-06T00:08:00Z')));
+ // Virtual time: a response at 45s succeeds, without a real wait or provider request.
+ const realNow=Date.now;let virtualNow=realNow(),deadline;const savedProvider=provider;
+ try{
+  Date.now=()=>virtualNow;
+  AbortSignal.timeout=ms=>{deadline=ms;return new AbortController().signal};
+  provider=()=>{virtualNow+=45000;return good()};const before=providerCalls;const answer=await generate(env,input);
+  assert.equal(providerCalls,before+1);assert.equal(deadline,120000);assert.equal(answer.diagnostics.durationMs,45000);assert.equal(answer.result.status,'draft');
+ }finally{Date.now=realNow;AbortSignal.timeout=realTimeout;provider=savedProvider}
+ console.log('PASS 120s timeout; virtual 45s success; own abort classified; Minsk midnight/UTC/year/leap dates and browser/server parity.');
  const ui=fs.readFileSync('public/admin/editorial/editorial.js','utf8');assert(!ui.includes('innerHTML'));assert(!ui.includes('setInterval'));assert(!ui.includes('GEMINI_API_KEY'));assert(ui.includes('textContent'));assert(ui.includes("confirm('"));assert(!fs.readFileSync('src/components/AudioEqualizer.tsx','utf8').includes('/api/admin/editorial'));
  console.log('PASS safe HTTP/network/actual-signal timeout/finishReason diagnostics; unknown finishReason redacted; legacy elapsed time read without provider call; old ledger preserved.');
  console.log('PASS 2048 combined ceiling, no thinking override, configuration read consumes no provider call, old usage=900 records supported.');

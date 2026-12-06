@@ -10,12 +10,17 @@ export const SYSTEM=`You are the Float Radio editor. Produce an unpublished RU/E
 const enc=new TextEncoder();
 export const executionEnabled=env=>env.EDITORIAL_AI_ENABLED==='true'&&env.EDITORIAL_AI_MODEL===MODEL&&typeof env.GEMINI_API_KEY==='string'&&env.GEMINI_API_KEY.trim().length>0;
 function plain(value,min,max){if(typeof value!=='string')throw Error('invalid');const s=value.trim();if(s.length<min||s.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(s))throw Error('invalid');return s;}
-export function validateInput(data){
+export const EDITORIAL_TIME_ZONE='Europe/Minsk';
+export function editorialDate(now=Date.now()){
+ const parts=new Intl.DateTimeFormat('en-GB',{timeZone:EDITORIAL_TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now));
+ const part=type=>parts.find(p=>p.type===type).value;return `${part('year')}-${part('month')}-${part('day')}`;
+}
+export function validateInput(data,now=Date.now()){
  if(!data||!KINDS.includes(data.kind))throw Error('invalid');
  const value={kind:data.kind,subject:plain(data.subject,2,160),facts:plain(data.facts,20,3000),sources:[]};
  if(!Array.isArray(data.sources)||data.sources.length<1||data.sources.length>5)throw Error('sources');
  value.sources=[...new Set(data.sources.map(s=>{const text=plain(s,8,500),u=new URL(text);if(u.protocol!=='https:'||u.username||u.password||u.hash)throw Error('sources');return u.href;}))].sort();
- value.checkedOn=plain(data.checkedOn,10,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(value.checkedOn)||new Date(value.checkedOn+'T00:00:00Z').toISOString().slice(0,10)!==value.checkedOn||value.checkedOn>new Date().toISOString().slice(0,10))throw Error('date');
+ value.checkedOn=plain(data.checkedOn,10,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(value.checkedOn)||new Date(value.checkedOn+'T00:00:00Z').toISOString().slice(0,10)!==value.checkedOn||value.checkedOn>editorialDate(now))throw Error('date');
  // This is a conservative byte cap, NOT an exact model token count. No extra countTokens calls.
  if(enc.encode(JSON.stringify(value)).length>5500)throw Error('input_bytes');
  return value;
@@ -47,7 +52,7 @@ async function boundedJson(response){
  const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length}return JSON.parse(new TextDecoder().decode(bytes));
 }
 // Numeric/enumerated metadata only. Never store provider error text, headers, key or prompt.
-export const PROVIDER_TIMEOUT_MS=40000;
+export const PROVIDER_TIMEOUT_MS=120000;
 const FINISH_REASONS=new Set(['STOP','MAX_TOKENS','SAFETY','RECITATION','LANGUAGE','OTHER','BLOCKLIST','PROHIBITED_CONTENT','SPII','MALFORMED_FUNCTION_CALL','IMAGE_SAFETY','UNEXPECTED_TOOL_CALL','NO_IMAGE','FINISH_REASON_UNSPECIFIED']);
 const TOKEN_FIELDS=['promptTokenCount','candidatesTokenCount','totalTokenCount','thoughtsTokenCount'];
 export function attemptView(row){
