@@ -31,7 +31,7 @@ import { fetchVerifiedStationsByGenre, isHttpsUrl } from '../services/radioApi';
 import { useRadio } from '../context/RadioContext';
 import { Station } from '../types';
 import { GenreIcon } from './GenreIcon';
-import { getStationSeoHref, getStationPlayHref, getSafeHomepageUrl } from '../utils/stationSlug';
+import { useStationSlugMap, getStationSeoHref, getStationPlayHref, getSafeHomepageUrl } from '../utils/stationSlug';
 
 
 interface FeaturedStationsProps {
@@ -431,6 +431,7 @@ let styleOrderCache: FeaturedStyleConfig[] | null = null;
 const styleDiagnosticsCache = new Map<string, StyleDiagnosticsState>();
 
 export const FeaturedStations: React.FC<FeaturedStationsProps> = ({ onSeeAll }) => {
+  useStationSlugMap();
 
   const { t, isEn, lang } = useI18n();
   const { open: openStationDetails } = useStationDetails();

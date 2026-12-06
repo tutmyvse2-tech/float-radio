@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useSyncExternalStore } from 'react';
 import { Station } from '../types';
 
 export function slugifyStationName(name: string): string {
@@ -16,8 +17,6 @@ export function slugifyStationName(name: string): string {
   );
 }
 
-const UUID_PREFIX_RE = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-
 export function getStationUuid(station: Pick<Station, 'id' | 'stationuuid'>): string {
   if (station.stationuuid && station.stationuuid.trim()) {
     return station.stationuuid.trim();
@@ -25,31 +24,51 @@ export function getStationUuid(station: Pick<Station, 'id' | 'stationuuid'>): st
   return station.id;
 }
 
-/**
- * Карта «первые 8 символов uuid → слаг страницы».
- *
- * Её пишет seo/generate-station-pages.mjs в public/_station-slugs.json.
- * Зачем: slug строится из названия станции, и две разные станции с одинаковым
- * названием и одинаковым id8 дали бы один адрес — вторая затёрла бы первую.
- * Генератор разводит такие случаи суффиксом -2, -3, а клиент берёт готовый слаг
- * из карты. Если карты нет (не сгенерирована) — работает старый алгоритм.
+/** Published SEO pages only: never infer a page from a live API station name.
+ * The generator writes this map; missing/loading/failed entries have no SEO link.
  */
-let slugMapPromise: Promise<Record<string, string> | null> | null = null;
+type StationSlugMap = Readonly<Record<string, string>>;
+let slugMap: StationSlugMap | null = null;
+let slugMapPromise: Promise<StationSlugMap | null> | null = null;
+const listeners = new Set<() => void>();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+};
+const getSnapshot = () => slugMap;
+const getServerSnapshot = () => null;
 
-export function loadStationSlugMap(): Promise<Record<string, string> | null> {
+function validateSlugMap(value: unknown): StationSlugMap | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const valid: Record<string, string> = Object.create(null);
+  for (const [id, slug] of Object.entries(value)) {
+    if (/^[0-9a-f]{8}$/.test(id) && typeof slug === 'string'
+      && /^[a-z0-9][a-z0-9-]*$/.test(slug)) valid[id] = slug;
+  }
+  return Object.freeze(valid);
+}
+
+export function loadStationSlugMap(): Promise<StationSlugMap | null> {
   if (slugMapPromise) return slugMapPromise;
   if (typeof fetch !== 'function') return Promise.resolve(null);
   slugMapPromise = fetch('/_station-slugs.json', { cache: 'force-cache' })
-    .then(res => (res.ok ? (res.json() as Promise<Record<string, string>>) : null))
-    .catch(() => null);
+    .then(res => res.ok ? res.json() : null)
+    .then(validateSlugMap)
+    .catch(() => null)
+    .then(map => {
+      slugMap = map;
+      for (const listener of listeners) listener();
+      return map;
+    });
   return slugMapPromise;
 }
 
-/** Синхронно доступная карта — заполняется после loadStationSlugMap() */
-let slugMap: Record<string, string> | null = null;
-loadStationSlugMap().then(map => {
-  slugMap = map;
-});
+/** React consumers update when the shared map arrives, without user interaction. */
+export function useStationSlugMap(): StationSlugMap | null {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
+void loadStationSlugMap();
 
 export function getStationSeoHref(
   station: Pick<Station, 'id' | 'stationuuid' | 'name' | 'isCustom' | 'm3u'>,
@@ -64,16 +83,7 @@ export function getStationSeoHref(
   const mapped = slugMap ? slugMap[id8] : undefined;
   if (mapped) return `${prefix}/${mapped}/`;
 
-  // Builtin Groove Salad — исторический эталонный слаг
-  if (uuid === '960cf833-0601-11e8-ae97-52543be04c81') {
-    return `${prefix}/somafm-groove-salad-128k-mp3-960cf833/`;
-  }
-
-  if (UUID_PREFIX_RE.test(uuid) || /^[0-9a-f]{8}$/i.test(uuid)) {
-    return `${prefix}/${slugifyStationName(station.name)}-${id8}/`;
-  }
-
-  return `${prefix}/${slugifyStationName(station.name)}-${slugifyStationName(uuid).slice(0, 8)}/`;
+  return null;
 }
 
 export function getStationPlayHref(

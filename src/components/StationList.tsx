@@ -11,7 +11,7 @@ import { Station } from '../types';
 import { useRadio } from '../context/RadioContext';
 import { getCountryFlag } from '../data/builtinStations';
 import { stationGenre, localizeCountryName } from '../utils/localize';
-import { getStationSeoHref, getStationPlayHref, getSafeHomepageUrl } from '../utils/stationSlug';
+import { useStationSlugMap, getStationSeoHref, getStationPlayHref, getSafeHomepageUrl } from '../utils/stationSlug';
 
 export type StationStreamStatus = 'checking' | 'ok' | 'offline';
 
@@ -74,6 +74,7 @@ export const StationList: React.FC<StationListProps> = ({
   const { t, isEn, lang } = useI18n();
   const { open: openStationDetails } = useStationDetails();
   const { currentStation, status, playStation, toggleFavorite, isFavorite } = useRadio();
+  useStationSlugMap();
   const activeStationRef = useRef<HTMLDivElement | null>(null);
   const isInitialMountRef = useRef(true);
 
