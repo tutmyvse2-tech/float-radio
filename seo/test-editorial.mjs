@@ -15,7 +15,7 @@ const env={REQUESTS_DB:adapter,OWNER_PASSWORD:'local-test-not-real-owner-passwor
 const origin='https://editorial.test';let cookie='';let providerCalls=0;
 const originalFetch=globalThis.fetch;
 let provider=async()=>Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({status:'draft',reason:'',ru:{title:'Название',description:'Описание',text:'Текст <script>не HTML</script>'},en:{title:'Title',description:'Description',text:'Text'}})}]}}],usageMetadata:{promptTokenCount:500,candidatesTokenCount:200,totalTokenCount:700}});
-globalThis.fetch=async(url,options)=>{providerCalls++;assert.equal(url,'https://generativelanguage.googleapis.com/v1beta/models/'+MODEL+':generateContent');assert.equal(options.headers['x-goog-api-key'],env.GEMINI_API_KEY);assert(!url.includes(env.GEMINI_API_KEY));assert.equal(options.redirect,'manual');const body=JSON.parse(options.body);assert.equal(body.generationConfig.maxOutputTokens,2048);assert.equal(body.generationConfig.responseMimeType,'application/json');assert.equal(body.generationConfig.thinkingConfig,undefined);assert.equal(body.generationConfig.thinkingLevel,undefined);assert(!body.tools);assert.equal(body.systemInstruction.parts[0].text,SYSTEM);assert(!JSON.stringify(body).includes(env.OWNER_PASSWORD));return provider()};
+globalThis.fetch=async(url,options)=>{providerCalls++;assert.equal(url,'https://generativelanguage.googleapis.com/v1beta/models/'+MODEL+':generateContent');assert.equal(options.headers['x-goog-api-key'],env.GEMINI_API_KEY);assert(!url.includes(env.GEMINI_API_KEY));assert.equal(options.redirect,'manual');const body=JSON.parse(options.body);assert.equal(body.generationConfig.maxOutputTokens,2048);assert.equal(body.generationConfig.responseMimeType,'application/json');assert.equal(body.generationConfig.thinkingConfig,undefined);assert.equal(body.generationConfig.thinkingLevel,undefined);assert(!body.tools);assert.equal(body.systemInstruction.parts[0].text,SYSTEM);assert(!JSON.stringify(body).includes(env.OWNER_PASSWORD));return provider(options)};
 const input={kind:'station',subject:'Test station',facts:'Verified test facts only. UUID 11111111-1111-4111-8111-111111111111.',sources:['https://example.com/station'],checkedOn:'2026-01-01'};
 function request(data,headers={}){return new Request(origin+'/api/admin/editorial',{method:data?'POST':'GET',headers:{Cookie:cookie,...(data?{Origin:origin,'Content-Type':'application/json'}:{}),...headers},...(data?{body:JSON.stringify(data)}:{})});}
 const call=(data,extra={},headers={})=>onRequest({request:request(data,headers),env:{...env,...extra}});
@@ -62,13 +62,41 @@ try{
   [()=>new Response('x'.repeat(65537),{headers:{'Content-Type':'application/json'}}),502],
   [()=>new Response('',{status:302,headers:{Location:'https://evil.test'}}),502]
  ]){
-  reset();const job=await create();provider=mock;const before=providerCalls;const r=await call({action:'run',id:job,confirm:true});assert.equal(r.status,expected);assert.equal(providerCalls,before+1);assert.equal((await call({action:'run',id:job,confirm:true})).status,409);const stored=db.prepare('SELECT * FROM editorial_attempts').get();assert(stored.finished);if(expected===200){assert.equal(stored.outcome,'need_facts');assert.equal(stored.usage,null);}else if(stored.outcome==='provider_incomplete'){assert.equal(JSON.parse(stored.usage).totalTokenCount,900);}else if(stored.outcome==='provider_format'&&stored.usage){assert.equal(JSON.parse(stored.usage).totalTokenCount,123);}
+  reset();const job=await create();provider=mock;const before=providerCalls;const r=await call({action:'run',id:job,confirm:true});assert.equal(r.status,expected);assert.equal(providerCalls,before+1);assert.equal((await call({action:'run',id:job,confirm:true})).status,409);const stored=db.prepare('SELECT * FROM editorial_attempts').get();assert(stored.finished);if(expected===200){assert.equal(stored.outcome,'need_facts');assert.equal(JSON.parse(stored.usage).__diagnostic.kind,'need_facts');}else if(stored.outcome==='provider_incomplete'){assert.equal(JSON.parse(stored.usage).totalTokenCount,900);}else if(stored.outcome==='provider_format'&&Number.isInteger(JSON.parse(stored.usage)?.totalTokenCount)){assert.equal(JSON.parse(stored.usage).totalTokenCount,123);}
  }
  reset();const unrun=await create();const beforeFault=providerCalls;
  const faulty={...adapter,prepare(sql){if(sql.includes('editorial_'))throw Error('local db fault');return adapter.prepare(sql)}};
  assert.equal((await call({action:'run',id:unrun,confirm:true},{REQUESTS_DB:faulty})).status,503);assert.equal(providerCalls,beforeFault);
 
+ // Precise safe diagnostics. All responses/errors are local mock fixtures.
+ const good=()=>Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({status:'draft',reason:'',ru:{title:'RU',description:'Описание',text:''},en:{title:'EN',description:'Description',text:''}})}]}}]});
+ for(const [mock,code,http,reason] of [
+  [()=>new Response('PRIVATE PROVIDER BODY '+env.GEMINI_API_KEY,{status:401}),'provider_http_error',401,null],
+  [()=>new Response('PRIVATE PROVIDER BODY',{status:503}),'provider_http_error',503,null],
+  [()=>{throw Error('PRIVATE NETWORK ERROR '+env.GEMINI_API_KEY)},'provider_network_error',null,null],
+  [()=>Response.json({candidates:[{finishReason:'MAX_TOKENS'}],usageMetadata:{thoughtsTokenCount:2048}}),'provider_incomplete',200,'MAX_TOKENS'],
+  [()=>Response.json({candidates:[{finishReason:'SAFETY'}]}),'provider_incomplete',200,'SAFETY'],
+  [()=>new Response('PRIVATE INVALID JSON'),'provider_format',200,null],
+  [()=>Response.json(null),'provider_format',200,null],
+  [()=>Response.json({candidates:[{finishReason:'PRIVATE_UNTRUSTED_REASON'}]}),'provider_incomplete',200,'UNRECOGNIZED']
+ ]){
+  reset();const id=await create();provider=mock;const before=providerCalls;const r=await call({action:'run',id,confirm:true});assert.equal(r.status,502);const data=await r.json();assert.equal(data.error,code);assert.equal(data.diagnostics.httpStatus,http);assert.equal(data.diagnostics.finishReason,reason);assert.equal(data.diagnostics.source,'provider_request');assert(Number.isFinite(data.diagnostics.durationMs));assert.equal(providerCalls,before+1);
+  const listing=await(await call()).json();assert.deepEqual(listing.items[0].diagnostics,data.diagnostics);assert.equal(listing.budget.used,1);
+  const all=JSON.stringify(data)+JSON.stringify(listing)+db.prepare('SELECT usage FROM editorial_attempts').get().usage;assert(!all.includes(env.GEMINI_API_KEY));assert(!all.includes('PRIVATE'));
+  assert.equal((await call({action:'run',id,confirm:true})).status,409);assert.equal(providerCalls,before+1);
+ }
+ // Exercise OUR abort signal, with the deadline accelerated locally only for this test.
+ const realTimeout=AbortSignal.timeout;let timeoutRequested;
+ try{
+  AbortSignal.timeout=ms=>{timeoutRequested=ms;return realTimeout(5)};
+  reset();const id=await create();provider=({signal})=>new Promise((resolve,reject)=>{const keepAlive=setTimeout(()=>resolve(good()),100);signal.addEventListener('abort',()=>{clearTimeout(keepAlive);reject(new DOMException('PRIVATE ABORT','AbortError'));},{once:true});});
+  const r=await call({action:'run',id,confirm:true});const data=await r.json();assert.equal(data.error,'provider_timeout');assert.equal(timeoutRequested,40000);assert.equal(data.diagnostics.timeoutMs,40000);assert.equal(data.diagnostics.httpStatus,null);assert.equal(data.diagnostics.phase,'request');assert(data.diagnostics.durationMs<1000);assert.equal((await budget(adapter,Date.now())).used,1);
+ }finally{AbortSignal.timeout=realTimeout}
+ // An old generic failure can show its stored elapsed time without claiming a cause.
+ reset();const legacy=await create('Legacy failure');const started=Date.now()-60000;db.prepare("INSERT INTO editorial_attempts(job_id,started,finished,model,outcome) VALUES(?,?,?,?,?)").run(legacy,started,started+40025,MODEL,'provider_error_or_timeout');db.prepare("UPDATE editorial_jobs SET status='error',error='provider_error_or_timeout' WHERE id=?").run(legacy);
+ const beforeRead=providerCalls,legacyView=await(await call()).json();assert.equal(providerCalls,beforeRead);assert.equal(legacyView.items[0].diagnostics.source,'legacy_timestamps');assert.equal(legacyView.items[0].diagnostics.durationMs,40025);assert.equal(legacyView.items[0].diagnostics.httpStatus,null);assert.equal(legacyView.items[0].usage,null);assert.equal(legacyView.budget.used,1);
  const ui=fs.readFileSync('public/admin/editorial/editorial.js','utf8');assert(!ui.includes('innerHTML'));assert(!ui.includes('setInterval'));assert(!ui.includes('GEMINI_API_KEY'));assert(ui.includes('textContent'));assert(ui.includes("confirm('"));assert(!fs.readFileSync('src/components/AudioEqualizer.tsx','utf8').includes('/api/admin/editorial'));
+ console.log('PASS safe HTTP/network/actual-signal timeout/finishReason diagnostics; unknown finishReason redacted; legacy elapsed time read without provider call; old ledger preserved.');
  console.log('PASS 2048 combined ceiling, no thinking override, configuration read consumes no provider call, old usage=900 records supported.');
  console.log('PASS editorial: owner auth/CSRF, default-off, validation, dedup, atomic reservations, rolling 15/24h, 60s gap, single in-flight including stale, errors counted, 429 stop, one provider fetch/no retry, draft approval without publishing, public AI paused, text-only UI. Provider calls are mocked.');
 }finally{globalThis.fetch=originalFetch;db.close()}

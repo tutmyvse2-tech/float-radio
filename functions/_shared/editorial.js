@@ -46,19 +46,44 @@ async function boundedJson(response){
  try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>65536){await reader.cancel();throw Error('provider_format')}chunks.push(value)}}finally{reader.releaseLock()}
  const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length}return JSON.parse(new TextDecoder().decode(bytes));
 }
+// Numeric/enumerated metadata only. Never store provider error text, headers, key or prompt.
+export const PROVIDER_TIMEOUT_MS=40000;
+const FINISH_REASONS=new Set(['STOP','MAX_TOKENS','SAFETY','RECITATION','LANGUAGE','OTHER','BLOCKLIST','PROHIBITED_CONTENT','SPII','MALFORMED_FUNCTION_CALL','IMAGE_SAFETY','UNEXPECTED_TOOL_CALL','NO_IMAGE','FINISH_REASON_UNSPECIFIED']);
+const TOKEN_FIELDS=['promptTokenCount','candidatesTokenCount','totalTokenCount','thoughtsTokenCount'];
+export function attemptView(row){
+ const raw=row.usage?JSON.parse(row.usage):null,usage={};
+ for(const key of TOKEN_FIELDS)if(Number.isSafeInteger(raw?.[key])&&raw[key]>=0)usage[key]=raw[key];
+ const legacyDuration=Number.isSafeInteger(row.started)&&Number.isSafeInteger(row.finished)&&row.finished>=row.started?row.finished-row.started:null;
+ return {...row,input:JSON.parse(row.input),result:row.result?JSON.parse(row.result):null,usage:Object.keys(usage).length?usage:null,
+  diagnostics:raw?.__diagnostic|| (row.started!==null&&row.started!==undefined?{source:'legacy_timestamps',durationMs:legacyDuration,httpStatus:null,finishReason:null,kind:'legacy_unknown'}:null)};
+}
 export async function generate(env,input){
- // Fixed host/model; key goes in a header, never in URL/logs. One fetch, no retries/fallbacks.
- const response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{
-  method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},redirect:'manual',signal:AbortSignal.timeout(40000),
-  body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents:[{role:'user',parts:[{text:JSON.stringify(input)}]}],generationConfig:{maxOutputTokens:MAX_OUTPUT_TOKENS,responseMimeType:'application/json'}})
- });
- if(!response.ok){await response.body?.cancel();throw Error(response.status===429?'provider_rate_limit':'provider_error')}
- const raw=await boundedJson(response),candidate=raw.candidates?.[0];
- const usage={};for(const key of ['promptTokenCount','candidatesTokenCount','totalTokenCount','thoughtsTokenCount'])if(Number.isSafeInteger(raw.usageMetadata?.[key])&&raw.usageMetadata[key]>=0)usage[key]=raw.usageMetadata[key];
- const savedUsage=Object.keys(usage).length?usage:null;
- const fail=message=>{const error=Error(message);error.usage=savedUsage;throw error;};
- if(candidate?.finishReason!=='STOP')fail('provider_incomplete');
- const text=candidate.content?.parts?.filter(p=>!p.thought&&typeof p.text==='string').map(p=>p.text).join('');
- let result;try{result=validateOutput(JSON.parse(text))}catch{fail('provider_format')}
- return {result,usage:savedUsage};
+ const started=Date.now(),signal=AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
+ let usage=null,phase='request',httpStatus=null,finishReason=null;
+ const diagnostic=kind=>({source:'provider_request',durationMs:Math.max(0,Date.now()-started),timeoutMs:PROVIDER_TIMEOUT_MS,httpStatus,finishReason,phase,kind});
+ try{
+  // Fixed host/model; key only in a header. One fetch, no retries or fallback.
+  const response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{
+   method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},redirect:'manual',signal,
+   body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents:[{role:'user',parts:[{text:JSON.stringify(input)}]}],generationConfig:{maxOutputTokens:MAX_OUTPUT_TOKENS,responseMimeType:'application/json'}})
+  });
+  httpStatus=response.status;
+  if(!response.ok){try{await response.body?.cancel()}catch{}throw Error(response.status===429?'provider_rate_limit':'provider_http_error')}
+  phase='body';
+  const raw=await boundedJson(response);if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('provider_format');
+  const candidate=raw.candidates?.[0],tokens={};
+  for(const key of TOKEN_FIELDS)if(Number.isSafeInteger(raw.usageMetadata?.[key])&&raw.usageMetadata[key]>=0)tokens[key]=raw.usageMetadata[key];
+  usage=Object.keys(tokens).length?tokens:null;
+  finishReason=typeof candidate?.finishReason==='string'?(FINISH_REASONS.has(candidate.finishReason)?candidate.finishReason:'UNRECOGNIZED'):null;
+  if(finishReason!=='STOP')throw Error('provider_incomplete');
+  if(!Array.isArray(candidate.content?.parts))throw Error('provider_format');
+  const text=candidate.content.parts.filter(p=>p&&!p.thought&&typeof p.text==='string').map(p=>p.text).join('');
+  phase='validate';let result;try{result=validateOutput(JSON.parse(text))}catch{throw Error('provider_format')}
+  phase='done';return {result,usage,diagnostics:diagnostic(result.status)};
+ }catch(cause){
+  const known=['provider_rate_limit','provider_http_error','provider_incomplete','provider_format'];
+  // Only the abort of OUR signal proves the configured deadline fired.
+  const kind=signal.aborted?'provider_timeout':known.includes(cause?.message)?cause.message:cause instanceof SyntaxError?'provider_format':'provider_network_error';
+  const error=Error(kind);error.usage=usage;error.diagnostics=diagnostic(kind);throw error;
+ }
 }
