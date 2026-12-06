@@ -2,6 +2,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const metadata=JSON.parse(fs.readFileSync(new URL('./home-metadata.json',import.meta.url),'utf8'));
+// FIX51: owner-approved English homepage copy; RU and non-home pages stay unchanged.
+assert.deepEqual(metadata.en, {
+ title: 'Float Radio — Online Radio by Country and Genre',
+ description: 'Listen to internet radio in your browser with Float Radio. Find stations by country and genre, save favorites, and switch between English and Russian.',
+});
+assert.equal(metadata.en.title.length,47);
+assert.equal(metadata.en.description.length,150);
 const dist=process.argv.includes('--dist');
 const decode=s=>s.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 for(const lang of ['ru','en']){
