@@ -1,3 +1,4 @@
+import { openAnalyticsSettings, type SiteInfoSelection } from '../utils/siteInfo';
 import React, { useEffect, useId, useRef } from 'react';
 import { CheckCircle2, ChevronDown, Radio } from 'lucide-react';
 import type { GenreSelection } from './GenreDetails';
@@ -50,6 +51,7 @@ const COUNTRIES: Array<{ code: string; label: string }> = [
 );
 
 type FooterProps = {
+  onOpenInfo?: (selected: SiteInfoSelection) => void;
   onUploadM3U?: () => void;
   onSuggestStation?: () => void;
   onSuggestGenre?: () => void;
@@ -58,7 +60,7 @@ type FooterProps = {
 };
 const normalClick = (e: React.MouseEvent) => e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
 
-export const SiteFooter: React.FC<FooterProps> = ({ onUploadM3U, onSuggestStation, onSuggestGenre, onOpenGenre, onOpenCountry }) => {
+export const SiteFooter: React.FC<FooterProps> = ({ onUploadM3U, onSuggestStation, onSuggestGenre, onOpenGenre, onOpenCountry, onOpenInfo }) => {
   const { t, isEn } = useI18n();
   const footer = useRef<HTMLElement>(null);
   const genreDetails = useRef<HTMLDetailsElement>(null);
@@ -67,6 +69,15 @@ export const SiteFooter: React.FC<FooterProps> = ({ onUploadM3U, onSuggestStatio
   const copy = INTRODUCTION[isEn ? 'en' : 'ru'];
   const countries = COUNTRIES.slice(0, 24);
   const text = (ru: string, en: string) => isEn ? en : ru;
+  const infoClick = (e: React.MouseEvent, selected: SiteInfoSelection, settings = false) => {
+    // Do not let the legacy document-level settings handler hijack modified clicks.
+    if (settings) e.stopPropagation();
+    if (!normalClick(e)) return;
+    if (settings) {
+      e.preventDefault();
+      if (!openAnalyticsSettings()) onOpenInfo?.({kind:'privacy',section:'choices'});
+    } else if (onOpenInfo) { e.preventDefault(); onOpenInfo(selected); }
+  };
   const genreHref = (slug: string) => `${isEn ? '/en' : ''}/genre/${encodeURIComponent(slug)}/`;
   const countryHref = (code: string) => countryPageHref(code, isEn);
 
@@ -133,20 +144,20 @@ export const SiteFooter: React.FC<FooterProps> = ({ onUploadM3U, onSuggestStatio
       </div>
 
       <nav className="fr-footer-actions" aria-label={text('Информация и участие', 'Information and contributions')}>
-        <a href={isEn ? '/en/about/' : '/about/'}>{t('О проекте')}</a>
+        <a href={isEn ? '/en/about/' : '/about/'} data-footer-info="about" onClick={e => infoClick(e,{kind:'about'})}>{t('О проекте')}</a>
         <button type="button" data-footer-action="upload" onClick={onUploadM3U}>{text('Загрузить M3U', 'Upload M3U')}</button>
         <button type="button" data-footer-action="station" onClick={onSuggestStation}>{text('Предложить станцию', 'Suggest a station')}</button>
         <button type="button" data-footer-action="genre" onClick={onSuggestGenre}>{text('Предложить жанр', 'Suggest a genre')}</button>
-        <a href="/sitemap.xml">{t('Карта сайта')}</a>
+        <a href="/sitemap.xml" data-footer-info="sitemap" onClick={e => infoClick(e,{kind:'sitemap'})}>{t('Карта сайта')}</a>
       </nav>
       <div className="fr-footer-source"><Radio aria-hidden="true" /><p>{t('Каталог станций — открытые данные')}{' '}<a href="https://www.radio-browser.info" target="_blank" rel="noopener nofollow">Radio Browser</a>.{' '}{t('Сайт не хранит и не транслирует аудио: права принадлежат радиостанциям.')}</p></div>
       <div className="fr-footer-bottom">
         <span>© {new Date().getFullYear()} Float Radio</span>
         <nav className="fr-footer-legal" aria-label={text('Правовая информация', 'Legal information')}>
-          <a href={isEn ? '/en/about/#contacts' : '/about/#contacts'}>{t('Контакты')}</a>
-          <a href={isEn ? '/en/about/#dmca' : '/about/#dmca'}>DMCA</a>
-          <a href={isEn ? '/en/privacy/' : '/privacy/'}>{text('Приватность (черновик)', 'Privacy (draft)')}</a>
-          <a href={isEn ? '/en/privacy/#choices' : '/privacy/#choices'} data-fr-consent-open>{text('Настройки аналитики', 'Analytics settings')}</a>
+          <a href={isEn ? '/en/about/#contacts' : '/about/#contacts'} data-footer-info="contacts" onClick={e => infoClick(e,{kind:'about',section:'contacts'})}>{t('Контакты')}</a>
+          <a href={isEn ? '/en/about/#dmca' : '/about/#dmca'} data-footer-info="dmca" onClick={e => infoClick(e,{kind:'about',section:'dmca'})}>DMCA</a>
+          <a href={isEn ? '/en/privacy/' : '/privacy/'} data-footer-info="privacy" onClick={e => infoClick(e,{kind:'privacy'})}>{text('Приватность (черновик)', 'Privacy (draft)')}</a>
+          <a href={isEn ? '/en/privacy/#choices' : '/privacy/#choices'} data-fr-consent-open data-footer-info="settings" onClick={e => infoClick(e,{kind:'privacy',section:'choices'},true)}>{text('Настройки аналитики', 'Analytics settings')}</a>
         </nav>
       </div>
     </div>

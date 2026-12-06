@@ -1,3 +1,5 @@
+import { SiteInfo } from './components/SiteInfo';
+import type { SiteInfoSelection } from './utils/siteInfo';
 import { withoutFrequency, normalizedStationName } from './utils/stationSearch';
 import { StationDetailsProvider } from './context/StationDetailsContext';
 import { CatalogSuggestion } from './components/CatalogSuggestion';
@@ -43,6 +45,7 @@ import { ExternalLink, Radio, UploadCloud } from 'lucide-react';
 
 const RadioAppInner: React.FC = () => {
   const { t, isEn } = useI18n();
+  const [siteInfo, setSiteInfo] = useState<SiteInfoSelection | null>(null);
   const [genreDetails, setGenreDetails] = useState<GenreSelection | null>(null);
   const [countryDetails, setCountryDetails] = useState<CountrySelection | null>(null);
 
@@ -770,7 +773,7 @@ const RadioAppInner: React.FC = () => {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      inert={genreDetails || countryDetails ? true : undefined}
+      inert={genreDetails || countryDetails || siteInfo ? true : undefined}
       className="radio-app-viewport flex flex-col overflow-hidden bg-[var(--bg)] ocean-canvas text-[var(--text)] select-none"
     >
       {/* Top Header */}
@@ -855,7 +858,7 @@ const RadioAppInner: React.FC = () => {
             <button className="underline mr-4" onClick={() => setSuggestion('station')}>{isEn ? 'Suggest a station' : 'Предложить станцию'}</button>
             <button className="underline" onClick={() => setSuggestion('genre')}>{isEn ? 'Suggest a genre' : 'Предложить жанр'}</button>
           </section>}
-          <SiteFooter onSuggestStation={() => setSuggestion('station')} onOpenGenre={setGenreDetails} onOpenCountry={setCountryDetails} onUploadM3U={() => m3uFileRef.current?.click()} onSuggestGenre={() => setSuggestion('genre')} />
+          <SiteFooter onOpenInfo={setSiteInfo} onSuggestStation={() => setSuggestion('station')} onOpenGenre={setGenreDetails} onOpenCountry={setCountryDetails} onUploadM3U={() => m3uFileRef.current?.click()} onSuggestGenre={() => setSuggestion('genre')} />
         </section>
 
         {/* Right/Full Column: Expandable Player Panel */}
@@ -943,6 +946,7 @@ const RadioAppInner: React.FC = () => {
         pipWindow.document.body
       )}
     </div>
+    {siteInfo && createPortal(<SiteInfo selected={siteInfo} onClose={() => setSiteInfo(null)} onOpen={setSiteInfo} />, document.body)}
     {countryDetails && createPortal(<CountryDetails selected={countryDetails} onClose={() => setCountryDetails(null)} onSelect={country => {
       setCountryDetails(null);
       const code = country.code.toUpperCase();
