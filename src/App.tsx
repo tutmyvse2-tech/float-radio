@@ -136,7 +136,7 @@ const RadioAppInner: React.FC = () => {
         // Provider effects create the shared audio element after child effects.
         // Defer built-in deep links until that element exists (no remount needed).
         queueMicrotask(() => playStation(builtinMatch));
-        window.history.replaceState({}, '', isEn ? '/?lang=en' : '/');
+        window.history.replaceState({}, '', isEn ? '/en/' : '/');
         return;
       }
 
@@ -148,7 +148,7 @@ const RadioAppInner: React.FC = () => {
         })
         .catch(() => {})
         .finally(() => {
-          window.history.replaceState({}, '', isEn ? '/?lang=en' : '/');
+          window.history.replaceState({}, '', isEn ? '/en/' : '/');
         });
     }
   }, [playStation, isEn]);
@@ -422,7 +422,7 @@ const RadioAppInner: React.FC = () => {
     setSelectedGenre('');
     setSourceTab('all');
     setActiveView('stations');
-    window.history.replaceState({}, '', isEn ? '/?lang=en' : '/');
+    window.history.replaceState({}, '', isEn ? '/en/' : '/');
     document.querySelector('.station-scroll-container')?.scrollTo({ top: 0, behavior: 'instant' });
     loadApiStations(true, { q: '', country: null, genre: '', offset: 0 });
   }, [searchQuery, sourceTab, isEn, loadApiStations]);

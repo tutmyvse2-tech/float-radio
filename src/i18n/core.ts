@@ -17,6 +17,7 @@ export type Lang = 'ru' | 'en';
 /* ─────────────────────────── словарь RU → EN ─────────────────────────── */
 
 const EN: Record<string, string> = {
+  '{0} стилей': '{0} styles',
   "Бесплатное интернет-радио с плавающим окном поверх других программ. Тысячи станций мира, без регистрации и рекламы в эфире.": "Free internet radio in a floating player above other apps. Thousands of stations worldwide, with no sign-up or ads added by Float Radio.",
   "Каталог станций — открытые данные": "Station catalogue — open data from",
   "Сайт не хранит и не транслирует аудио: права принадлежат радиостанциям.": "This site does not store or retransmit audio; rights belong to the radio stations.",
@@ -485,7 +486,7 @@ export function pluralStations(n: number, lang: Lang): string {
 /* ───────────────────────── определение языка ───────────────────────── */
 
 /**
- * Язык берётся ТОЛЬКО из адреса: ?lang=en.
+ * Язык: явный ?lang= для совместимости, затем /en/ или русская главная /.
  * Никакого авторедиректа по стране или Accept-Language — Googlebot приходит
  * из США без Accept-Language, и редирект отрезал бы его от английской версии.
  * Подсказку для гостей показывает отдельный компонент LangNotice.
@@ -497,10 +498,8 @@ export function detectLang(): Lang {
     try { localStorage.setItem('fr_lang', fromQuery); } catch { /* приватный режим */ }
     return fromQuery;
   }
-  try {
-    const saved = localStorage.getItem('fr_lang');
-    if (saved === 'en' || saved === 'ru') return saved as Lang;
-  } catch { /* приватный режим */ }
+  // Canonical entry paths override an earlier stored UI preference.
+  if (/^\/en(?:\/|$)/.test(window.location.pathname)) return 'en';
   return 'ru';
 }
 
@@ -508,6 +507,16 @@ export const isEn = (): boolean => detectLang() === 'en';
 
 /** Ссылка на тот же экран на другом языке (без перезагрузки, если есть навигация). */
 export function langHref(lang: Lang): string {
-  if (lang === 'en') return '/?lang=en';
+  if (lang === 'en') return '/en/';
   return '/';
+}
+
+/** Keep live filters/hash when switching home language; never reload the document. */
+export function languageLocation(lang: Lang, href: string): string {
+  const url = new URL(href);
+  if (url.pathname === '/' || /^\/en\/?$/.test(url.pathname)) {
+    url.pathname = langHref(lang);
+    url.searchParams.delete('lang');
+  } else url.searchParams.set('lang', lang);
+  return url.pathname + url.search + url.hash;
 }

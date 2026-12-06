@@ -62,10 +62,22 @@ export function attemptView(row){
  return {...row,input:JSON.parse(row.input),result:row.result?JSON.parse(row.result):null,usage:Object.keys(usage).length?usage:null,
   diagnostics:raw?.__diagnostic|| (row.started!==null&&row.started!==undefined?{source:'legacy_timestamps',durationMs:legacyDuration,httpStatus:null,finishReason:null,kind:'legacy_unknown'}:null)};
 }
+const API_STATUSES=new Set(['UNAVAILABLE','RESOURCE_EXHAUSTED','INVALID_ARGUMENT','FAILED_PRECONDITION','PERMISSION_DENIED','UNAUTHENTICATED','NOT_FOUND','INTERNAL','DEADLINE_EXCEEDED','CANCELLED','UNKNOWN']);
+async function safeProviderError(response){
+ const diagnostic={providerStatus:null,providerErrorCode:null,retryAfterSeconds:null};
+ const seconds=response.headers.get('Retry-After');
+ if(seconds&&/^\d{1,5}$/.test(seconds)&&Number(seconds)<=86400)diagnostic.retryAfterSeconds=Number(seconds);
+ try{
+  const raw=await boundedJson(response),error=raw?.error;
+  if(typeof error?.status==='string')diagnostic.providerStatus=API_STATUSES.has(error.status)?error.status:'UNRECOGNIZED';
+  if(Number.isInteger(error?.code)&&error.code>=400&&error.code<=599)diagnostic.providerErrorCode=error.code;
+ }catch{ /* Error text/headers/message/stack are NEVER persisted. Preserve the known HTTP failure. */ }
+ return diagnostic;
+}
 export async function generate(env,input){
  const started=Date.now(),signal=AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
- let usage=null,phase='request',httpStatus=null,finishReason=null;
- const diagnostic=kind=>({source:'provider_request',durationMs:Math.max(0,Date.now()-started),timeoutMs:PROVIDER_TIMEOUT_MS,httpStatus,finishReason,phase,kind});
+ let usage=null,phase='request',httpStatus=null,finishReason=null,providerError={providerStatus:null,providerErrorCode:null,retryAfterSeconds:null};
+ const diagnostic=kind=>({source:'provider_request',durationMs:Math.max(0,Date.now()-started),timeoutMs:PROVIDER_TIMEOUT_MS,httpStatus,finishReason,phase,kind,...providerError});
  try{
   // Fixed host/model; key only in a header. One fetch, no retries or fallback.
   const response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{
@@ -73,7 +85,7 @@ export async function generate(env,input){
    body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents:[{role:'user',parts:[{text:JSON.stringify(input)}]}],generationConfig:{maxOutputTokens:MAX_OUTPUT_TOKENS,responseMimeType:'application/json'}})
   });
   httpStatus=response.status;
-  if(!response.ok){try{await response.body?.cancel()}catch{}throw Error(response.status===429?'provider_rate_limit':'provider_http_error')}
+  if(!response.ok){providerError=await safeProviderError(response);throw Error(response.status===429?'provider_rate_limit':'provider_http_error')}
   phase='body';
   const raw=await boundedJson(response);if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('provider_format');
   const candidate=raw.candidates?.[0],tokens={};

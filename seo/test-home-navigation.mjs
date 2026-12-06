@@ -74,7 +74,7 @@ for(const [query,en] of [['?genre=jazz&lang=en',true],['?q=radio&country=US&genr
    const request=state.requests.at(-1);assert.equal(request.name,undefined);assert.equal(request.countrycode,undefined);assert.equal(request.tag,undefined);assert.equal(request.offset,0);
    assert.equal(state.filters.searchQuery,'');assert.equal(state.filters.selectedCountry,null);assert.equal(state.filters.selectedGenre,'');assert.equal(state.filters.sourceTab,'all');
    assert(document.querySelector('[data-featured="35"]'));
-   assert.equal(window.location.pathname+window.location.search,en?'/?lang=en':'/');
+   assert.equal(window.location.pathname+window.location.search,en?'/en/':'/');
    assert.equal(state.mounts,providerMounts);assert.equal(state.unmounts,0);
  }
  await home();

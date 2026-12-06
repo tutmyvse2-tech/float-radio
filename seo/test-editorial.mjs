@@ -96,6 +96,16 @@ try{
  // An old generic failure can show its stored elapsed time without claiming a cause.
  reset();const legacy=await create('Legacy failure');const started=Date.now()-60000;db.prepare("INSERT INTO editorial_attempts(job_id,started,finished,model,outcome) VALUES(?,?,?,?,?)").run(legacy,started,started+40025,MODEL,'provider_error_or_timeout');db.prepare("UPDATE editorial_jobs SET status='error',error='provider_error_or_timeout' WHERE id=?").run(legacy);
  const beforeRead=providerCalls,legacyView=await(await call()).json();assert.equal(providerCalls,beforeRead);assert.equal(legacyView.items[0].diagnostics.source,'legacy_timestamps');assert.equal(legacyView.items[0].diagnostics.durationMs,40025);assert.equal(legacyView.items[0].diagnostics.httpStatus,null);assert.equal(legacyView.items[0].usage,null);assert.equal(legacyView.budget.used,1);
+ // Structured enum/numeric error diagnostics only; never raw provider messages.
+ for(const [mock,status,apiStatus,retry] of [
+  [()=>Response.json({error:{code:503,status:'UNAVAILABLE',message:'PRIVATE '+env.GEMINI_API_KEY,details:[{secret:'PRIVATE'}]}},{status:503,headers:{'Retry-After':'15'}}),503,'UNAVAILABLE',15],
+  [()=>Response.json({error:{code:403,status:'PERMISSION_DENIED',message:'PRIVATE'}},{status:403}),403,'PERMISSION_DENIED',null],
+  [()=>Response.json({error:{code:'PRIVATE',status:'PRIVATE_STATUS'}},{status:503,headers:{'Retry-After':'https://PRIVATE.test'}}),503,'UNRECOGNIZED',null],
+  [()=>new Response('x'.repeat(65537),{status:503}),503,null,null]
+ ]){
+  reset();const id=await create();provider=mock;const before=providerCalls;const response=await call({action:'run',id,confirm:true});const result=await response.json();assert.equal(result.error,'provider_http_error');assert.equal(result.diagnostics.httpStatus,status);assert.equal(result.diagnostics.providerStatus,apiStatus);assert.equal(result.diagnostics.retryAfterSeconds,retry);assert.equal(providerCalls,before+1);const listing=await(await call()).json();assert.deepEqual(listing.items[0].diagnostics,result.diagnostics);assert(!JSON.stringify(listing).includes('PRIVATE'));assert(!JSON.stringify(listing).includes(env.GEMINI_API_KEY));assert.equal((await call({action:'run',id,confirm:true})).status,409);
+ }
+ console.log('PASS diagnostic v2 safe provider status/code/Retry-After, old records preserved, HTTP503/403 remain single counted attempts, no raw error text or retry.');
  // Minsk midnight, UTC midnight, year boundary, leap dates; UI/server algorithm parity.
  assert.equal(PROVIDER_TIMEOUT_MS,120000);assert.equal(EDITORIAL_TIME_ZONE,'Europe/Minsk');
  const uiCalendar=fs.readFileSync('public/admin/editorial/editorial.js','utf8');

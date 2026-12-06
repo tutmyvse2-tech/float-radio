@@ -60,7 +60,7 @@
          уже кладут нужный язык в localStorage, а главная раньше ничего не
          делала — поэтому после перехода со страницы станции плеер мог
          открыться не на том языке, что страница.
-         Правило: ?lang= в адресе → он; иначе localStorage; иначе ru.
+         Правило: явный ?lang= → он; иначе /en/ → en, / → ru. Сохранённый язык не переопределяет адрес.
          Никакого авторедиректа по стране/браузеру — Googlebot приходит из США. -->
     <script>
       (function () {
@@ -70,8 +70,7 @@
             localStorage.setItem('fr_lang', q);
             document.documentElement.lang = q;
           } else {
-            var saved = localStorage.getItem('fr_lang');
-            if (saved === 'en' || saved === 'ru') document.documentElement.lang = saved;
+            document.documentElement.lang = /^\/en(?:\/|$)/.test(location.pathname) ? 'en' : 'ru';
           }
         } catch (e) {}
       })();

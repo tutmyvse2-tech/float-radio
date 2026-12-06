@@ -13,9 +13,10 @@
  */
 
 import { createContext, useContext, useMemo, useState, useCallback, useEffect, type ReactNode, createElement } from 'react';
-import { translate, detectLang, pluralStations, type Lang } from './core';
+import { updateHomeMetadata } from './homeMetadata';
+import { translate, detectLang, pluralStations, languageLocation, type Lang } from './core';
 
-export { translate, detectLang, pluralStations, langHref } from './core';
+export { translate, detectLang, pluralStations, langHref, languageLocation } from './core';
 export type { Lang } from './core';
 
 interface I18nValue {
@@ -41,12 +42,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const setLang = useCallback((next: Lang) => {
     if (next !== 'ru' && next !== 'en') return;
     // Keep query/filter parameters, hash, React tree and the shared audio alive.
-    const url = new URL(window.location.href);
-    if (url.searchParams.get('lang') !== next) {
-      url.searchParams.set('lang', next);
-      // Remember the original language even if the starting URL had no ?lang.
+    const target = languageLocation(next, window.location.href);
+    if (target !== window.location.pathname + window.location.search + window.location.hash) {
       window.history.replaceState({ ...window.history.state, frLang: lang }, '');
-      window.history.pushState({ ...window.history.state, frLang: next }, '', url.pathname + url.search + url.hash);
+      window.history.pushState({ ...window.history.state, frLang: next }, '', target);
     }
     try { localStorage.setItem('fr_lang', next); } catch { /* private mode */ }
     setLangState(next);
@@ -55,7 +54,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const onPopState = (event: PopStateEvent) => {
       const query = new URLSearchParams(window.location.search).get('lang');
-      const next = query === 'ru' || query === 'en' ? query : event.state?.frLang;
+      const next = query === 'ru' || query === 'en' ? query : detectLang();
       setLangState(next === 'ru' || next === 'en' ? next : detectLang());
     };
     window.addEventListener('popstate', onPopState);
@@ -64,6 +63,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    updateHomeMetadata(lang);
     try { localStorage.setItem('fr_lang', lang); } catch { /* private mode */ }
   }, [lang]);
 

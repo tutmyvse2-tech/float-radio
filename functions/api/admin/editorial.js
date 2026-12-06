@@ -9,7 +9,7 @@ export async function onRequest({request,env}){
   if(request.method==='GET'){
    const rows=await db.prepare('SELECT j.*,a.started,a.finished,a.model,a.usage,a.outcome FROM editorial_jobs j LEFT JOIN editorial_attempts a ON a.job_id=j.id ORDER BY j.created DESC,j.id DESC LIMIT 100').all();
    const stopped=!!await db.prepare("SELECT job_id FROM editorial_attempts WHERE outcome='provider_rate_limit' LIMIT 1").first();
-   return json({enabled:executionEnabled(env)&&!stopped,configured:executionEnabled(env),stoppedAfter429:stopped,model:MODEL,maxOutputTokens:MAX_OUTPUT_TOKENS,thinking:'provider_default',diagnosticsVersion:1,providerTimeoutMs:PROVIDER_TIMEOUT_MS,editorialTimeZone:EDITORIAL_TIME_ZONE,budget:await budget(db,Date.now()),items:rows.results.map(attemptView)});
+   return json({enabled:executionEnabled(env)&&!stopped,configured:executionEnabled(env),stoppedAfter429:stopped,model:MODEL,maxOutputTokens:MAX_OUTPUT_TOKENS,thinking:'provider_default',diagnosticsVersion:2,providerTimeoutMs:PROVIDER_TIMEOUT_MS,editorialTimeZone:EDITORIAL_TIME_ZONE,budget:await budget(db,Date.now()),items:rows.results.map(attemptView)});
   }
   let data;try{data=await readJson(request)}catch{return json({error:'invalid'},400)}
   if(!data||!['create','run','approve'].includes(data.action))return json({error:'invalid'},400);

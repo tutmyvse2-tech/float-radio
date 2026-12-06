@@ -1,6 +1,7 @@
 import { MobileInstallButton } from './MobileInstallButton';
 import { isMobileBrowser } from '../services/appInstall';
 import { useI18n } from '../i18n';
+import { languageLocation } from '../i18n/core';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -457,7 +458,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Real links for new tabs; an ordinary click updates the mounted app. */}
         <a
-          href={(() => { const url = new URL(window.location.href); url.searchParams.set('lang', isEn ? 'ru' : 'en'); return url.pathname + url.search + url.hash; })()}
+          href={languageLocation(isEn ? 'ru' : 'en', window.location.href)}
           data-language-switch
           onClick={e => {
             if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;

@@ -15,11 +15,13 @@ let mounts=0,unmounts=0,context;
 function Player(){context=mod.exports.useI18n();useEffect(()=>{mounts++;return()=>{unmounts++}},[]);return React.createElement('span',null,context.t('Избранное'))}
 const root=createRoot(document.getElementById('root'));
 await act(async()=>root.render(React.createElement(mod.exports.I18nProvider,null,React.createElement(Player))));
-const sentinel=document.querySelector('span');assert.equal(context.lang,'ru');
-for(const lang of ['en','ru','en','ru']){await act(async()=>context.setLang(lang));assert.equal(context.lang,lang);assert.equal(document.documentElement.lang,lang);assert.equal(localStorage.getItem('fr_lang'),lang);assert.equal(document.querySelector('span'),sentinel);assert.equal(new URL(window.location.href).searchParams.get('q'),'jazz');assert.equal(window.location.hash,'#catalog');}
+const sentinel=document.querySelector('span');assert.equal(mod.exports.langHref('en'),'/en/');assert.equal(context.lang,'ru');
+for(const lang of ['en','ru','en','ru']){await act(async()=>context.setLang(lang));assert.equal(context.lang,lang);assert.equal(window.location.pathname,lang==='en'?'/en/':'/');assert.equal(document.documentElement.lang,lang);assert.equal(localStorage.getItem('fr_lang'),lang);assert.equal(document.querySelector('span'),sentinel);assert.equal(new URL(window.location.href).searchParams.get('q'),'jazz');assert.equal(window.location.hash,'#catalog');}
 assert.equal(mounts,1);assert.equal(unmounts,0);
 await act(async()=>{window.history.replaceState({frLang:'ru'},'', '/?q=jazz#catalog');window.dispatchEvent(new dom.window.PopStateEvent('popstate',{state:{frLang:'ru'}}))});assert.equal(context.lang,'ru');
 await act(async()=>{window.history.replaceState({frLang:'en'},'', '/?lang=en&q=jazz#catalog');window.dispatchEvent(new dom.window.PopStateEvent('popstate',{state:{frLang:'en'}}))});assert.equal(context.lang,'en');assert.equal(mounts,1);assert.equal(unmounts,0);
+await act(async()=>{window.history.replaceState({},'', '/en/?q=jazz#catalog');localStorage.setItem('fr_lang','ru');window.dispatchEvent(new dom.window.PopStateEvent('popstate'))});assert.equal(context.lang,'en');assert.equal(mounts,1);assert.equal(unmounts,0);
+await act(async()=>{window.history.replaceState({},'', '/?q=jazz#catalog');localStorage.setItem('fr_lang','en');window.dispatchEvent(new dom.window.PopStateEvent('popstate'))});assert.equal(context.lang,'ru');assert.equal(mounts,1);assert.equal(unmounts,0);
 await act(async()=>root.unmount());dom.window.close();
 const {code}=await transform(fs.readFileSync('src/utils/playerWindowLayout.ts','utf8'),{loader:'ts',format:'cjs'});const layoutMod={exports:{}};new Function('module','exports',code)(layoutMod,layoutMod.exports);const {floatingBubblePosition,applyPlayerWindowLayout,playerWindowLayout}=layoutMod.exports;
 for(const width of [390,768,1440]){const pos=floatingBubblePosition(width,900,180,220,110);assert.equal(pos.y,122);assert.equal(pos.x,width-180-12);assert(pos.y<450)}
