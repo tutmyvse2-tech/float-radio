@@ -10,7 +10,7 @@ declare global {
     FloatPrivacy?: { granted: () => boolean; open: () => void };
   }
 }
-const ALLOWED_GOALS = new Set(['play', 'favorite', 'search', 'share']);
+const ALLOWED_GOALS = new Set(['play', 'playback_started', 'favorite', 'search', 'share']);
 
 export function trackGoal(name: string, _params?: Record<string, unknown>): void {
   try {
