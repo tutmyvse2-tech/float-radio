@@ -1,0 +1,20 @@
+{
+  "ru": {
+    "heading": "Float Radio — интернет-радио в браузере",
+    "intro": "Float Radio — сайт для поиска и прослушивания интернет-радиостанций в браузере. В каталоге можно выбрать эфир для прослушивания, а сам интерфейс доступен на русском и английском языках.",
+    "bullets": [
+      "Поиск по каталогу позволяет находить радиостанции.",
+      "Фильтры по стране и жанру помогают подобрать станции.",
+      "Выбранные радиостанции можно сохранять в избранное."
+    ]
+  },
+  "en": {
+    "heading": "Float Radio — internet radio in your browser",
+    "intro": "Float Radio is a website for finding and listening to internet radio stations in your browser. You can choose a broadcast to listen to in the catalogue, and the interface is available in Russian and English.",
+    "bullets": [
+      "Catalogue search lets you find radio stations.",
+      "Country and genre filters help you select stations.",
+      "You can save selected radio stations to your favourites."
+    ]
+  }
+}

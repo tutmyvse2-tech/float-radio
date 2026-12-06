@@ -1,27 +1,15 @@
+import React, { useEffect, useId, useRef } from 'react';
+import { CheckCircle2, ChevronDown, Radio } from 'lucide-react';
 import type { GenreSelection } from './GenreDetails';
 import { countryPageHref, type CountrySelection } from '../utils/countryPages';
 import STYLE_LINKS from '../data/styleLinks.json';
+import INTRODUCTION from '../data/siteIntroduction.json';
 import { useI18n } from '../i18n';
-/**
- * SiteFooter — SEO-подвал приложения Float Radio.
- *
- * Зачем нужен:
- *  - внутренние ссылки с главной на все настроенные страницы стилей и страны
- *    (без них эти страницы «сиротские» — Google их не ценит);
- *  - ссылка на /about/, /m3u/ и sitemap.xml;
- *  - блок «Источники данных» с честным указанием Radio Browser.
- *
- * Важно: все ссылки — настоящие <a href>{translate(", а не")} <button onClick>,
- * иначе поисковые роботы их не увидят.
- */
 
-import React from 'react';
-
-/** All style pages have RU and EN counterparts. */
+// Owner-approved AS-001 copy is part of the existing footer, never an extra hero.
 const GENRES = STYLE_LINKS;
-const GENRE_SPLIT = Math.ceil(GENRES.length / 2);
+const QUICK_LINKS = 6;
 
-/** 50 стран из sitemap — только те, для которых реально есть страница */
 const COUNTRIES: Array<{ code: string; label: string }> = [
   { code: 'ru', label: 'Россия' },
   { code: 'us', label: 'США' },
@@ -51,7 +39,7 @@ const COUNTRIES: Array<{ code: string; label: string }> = [
   { code: 'cn', label: 'Китай' },
   { code: 'au', label: 'Австралия' },
 ].filter((c) =>
-  // Оставляем только страны, для которых есть статическая страница
+  // Keep the existing static-page coverage and route fallback unchanged.
   [
     'ae', 'ar', 'at', 'au', 'ba', 'be', 'bg', 'br', 'ca', 'ch', 'cl', 'cn',
     'co', 'cz', 'de', 'dk', 'es', 'fr', 'gb', 'gh', 'gr', 'hr', 'hu', 'id',
@@ -61,128 +49,106 @@ const COUNTRIES: Array<{ code: string; label: string }> = [
   ].includes(c.code)
 );
 
-const linkCls =
-  'text-xs text-[var(--dim)] hover:text-[var(--primary)] transition-colors leading-relaxed';
-const headCls =
-  'text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]/70 mb-2.5';
+type FooterProps = {
+  onUploadM3U?: () => void;
+  onSuggestStation?: () => void;
+  onSuggestGenre?: () => void;
+  onOpenGenre?: (genre: GenreSelection) => void;
+  onOpenCountry?: (country: CountrySelection) => void;
+};
+const normalClick = (e: React.MouseEvent) => e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
 
-export const SiteFooter: React.FC<{ onUploadM3U?: () => void; onSuggestStation?: () => void; onSuggestGenre?: () => void; onOpenGenre?: (genre: GenreSelection) => void; onOpenCountry?: (country: CountrySelection) => void }> = ({ onUploadM3U, onSuggestStation, onSuggestGenre, onOpenGenre, onOpenCountry }) => {
+export const SiteFooter: React.FC<FooterProps> = ({ onUploadM3U, onSuggestStation, onSuggestGenre, onOpenGenre, onOpenCountry }) => {
   const { t, isEn } = useI18n();
-  // All configured styles have bilingual pages; countries retain the existing coverage.
-  const genreHref = (slug: string) =>
-    `${isEn ? "/en" : ""}/genre/${encodeURIComponent(slug)}/`;
+  const footer = useRef<HTMLElement>(null);
+  const genreDetails = useRef<HTMLDetailsElement>(null);
+  const countryDetails = useRef<HTMLDetailsElement>(null);
+  const id = useId();
+  const copy = INTRODUCTION[isEn ? 'en' : 'ru'];
+  const countries = COUNTRIES.slice(0, 24);
+  const text = (ru: string, en: string) => isEn ? en : ru;
+  const genreHref = (slug: string) => `${isEn ? '/en' : ''}/genre/${encodeURIComponent(slug)}/`;
   const countryHref = (code: string) => countryPageHref(code, isEn);
-  return (
-  <footer className="mt-8 mb-4 px-3 sm:px-4">
-    <div className="max-w-6xl mx-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)]/60 backdrop-blur-sm p-5 sm:p-6">
-      <div className="grid gap-6 sm:gap-8 grid-cols-2 md:grid-cols-4">
-        {/* Бренд */}
-        <div className="col-span-2 md:col-span-1">
-          <div className="flex items-center gap-2 mb-2.5">
-            <img src="/logo-44.png" srcSet="/logo-44@2x.png 2x, /logo-44@3x.png 3x" width={24} height={24} alt="" aria-hidden="true" className="w-6 h-6 shrink-0 object-contain" />
-            <span className="text-sm font-extrabold text-[var(--text)]">
-              Float Radio
-            </span>
-          </div>
-          <p className="text-xs text-[var(--dim)] leading-relaxed mb-3">
-            {t('Бесплатное интернет-радио с плавающим окном поверх других программ. Тысячи станций мира, без регистрации и рекламы в эфире.')}
-          </p>
-          <div className="flex flex-col gap-1.5">
-            <a href={isEn ? '/en/about/' : '/about/'} className={linkCls}>{t("О проекте")}</a>
-            <button type="button" onClick={onUploadM3U} className={`${linkCls} text-left`}>{isEn ? 'Upload M3U playlist' : 'Загрузить плейлист M3U'}</button>
-            <button type="button" onClick={onSuggestStation} className={`${linkCls} text-left`}>{isEn ? 'Suggest a station' : 'Предложить станцию'}</button>
-            <button type="button" onClick={onSuggestGenre} className={`${linkCls} text-left`}>{isEn ? 'Suggest a genre' : 'Предложить жанр'}</button>
-            <a href="/sitemap.xml" className={linkCls}>{t("Карта сайта")}</a>
-          </div>
-        </div>
 
-        {/* Жанры — первая половина */}
-        <div>
-          <div className={headCls}>{t("Жанры")}</div>
-          <div className="grid grid-cols-1 gap-1.5">
-            {GENRES.slice(0, GENRE_SPLIT).map((g) => (
-              <a key={g.slug} href={genreHref(g.slug)} className={linkCls} onClick={e => {
-                if (onOpenGenre && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
-                  e.preventDefault(); onOpenGenre({ slug: g.slug, name: isEn ? g.labelEn : g.label, href: genreHref(g.slug) });
-                }
-              }}>
-                {isEn ? g.labelEn : g.label}
-              </a>
-            ))}
-          </div>
-        </div>
+  useEffect(() => {
+    const element = footer.current;
+    if (!element) return;
+    let previousWide: boolean | undefined;
+    const update = () => {
+      // Use the actual footer width, including the desktop player/sidebar layout.
+      const wide = element.getBoundingClientRect().width >= 800;
+      if (wide === previousWide) return;
+      previousWide = wide;
+      if (genreDetails.current) genreDetails.current.open = wide;
+      if (countryDetails.current) countryDetails.current.open = wide;
+    };
+    update();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    observer?.observe(element);
+    window.addEventListener('resize', update);
+    return () => { observer?.disconnect(); window.removeEventListener('resize', update); };
+  }, []);
 
-        {/* Жанры — вторая половина */}
-        <div>
-          <div className={`${headCls} sm:mt-0`}>&nbsp;</div>
-          <div className="grid grid-cols-1 gap-1.5">
-            {GENRES.slice(GENRE_SPLIT).map((g) => (
-              <a key={g.slug} href={genreHref(g.slug)} className={linkCls} onClick={e => {
-                if (onOpenGenre && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
-                  e.preventDefault(); onOpenGenre({ slug: g.slug, name: isEn ? g.labelEn : g.label, href: genreHref(g.slug) });
-                }
-              }}>
-                {isEn ? g.labelEn : g.label}
-              </a>
-            ))}
-          </div>
-        </div>
+  const genreLink = (g: typeof GENRES[number]) => <a key={g.slug} data-footer-genre={g.slug} href={genreHref(g.slug)} onClick={e => {
+    if (onOpenGenre && normalClick(e)) {
+      e.preventDefault(); onOpenGenre({ slug: g.slug, name: isEn ? g.labelEn : g.label, href: genreHref(g.slug) });
+    }
+  }}>{isEn ? g.labelEn : g.label}</a>;
+  const countryLink = (c: typeof COUNTRIES[number]) => <a key={c.code} data-footer-country={c.code} href={countryHref(c.code)} onClick={e => {
+    if (onOpenCountry && normalClick(e)) {
+      e.preventDefault(); onOpenCountry({ code: c.code, name: t(c.label), href: countryHref(c.code) });
+    }
+  }}>{t(c.label)}</a>;
 
-        {/* Страны */}
+  return <footer ref={footer} data-site-footer className="fr-site-footer" aria-label={text('Информация о сайте и навигация', 'Site information and navigation')}>
+    <div className="fr-footer-card">
+      <section className="fr-footer-about" aria-labelledby={`${id}-about`}>
         <div>
-          <div className={headCls}>{t("Страны")}</div>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
-            {COUNTRIES.slice(0, 24).map((c) => (
-              <a key={c.code} data-footer-country={c.code} href={countryHref(c.code)} className={linkCls} onClick={e => {
-                if (onOpenCountry && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
-                  e.preventDefault(); onOpenCountry({ code: c.code, name: t(c.label), href: countryHref(c.code) });
-                }
-              }}>
-                {t(c.label)}
-              </a>
-            ))}
+          <div className="fr-footer-brand">
+            <img src="/logo-44.png" srcSet="/logo-44@2x.png 2x, /logo-44@3x.png 3x" width={34} height={34} alt="" aria-hidden="true" />
+            <h2 id={`${id}-about`} data-footer-intro-heading>{copy.heading}</h2>
           </div>
+          <p className="fr-footer-intro" data-footer-intro>{copy.intro}</p>
         </div>
+        <ul className="fr-footer-features" data-footer-features>{copy.bullets.map(bullet => <li key={bullet}><CheckCircle2 aria-hidden="true" /><span>{bullet}</span></li>)}</ul>
+      </section>
+
+      <div className="fr-footer-navigation">
+        <nav className="fr-footer-navgroup" aria-labelledby={`${id}-genres`}>
+          <div className="fr-footer-navhead"><h3 id={`${id}-genres`}>{text('Радио по жанрам', 'Radio by genre')}</h3><span className="fr-footer-count" aria-hidden="true">{GENRES.length}</span></div>
+          <div className="fr-footer-links">{GENRES.slice(0, QUICK_LINKS).map(genreLink)}</div>
+          <details ref={genreDetails} className="fr-footer-details" data-footer-expand="genres">
+            <summary><span>{text('Ещё жанры', 'More genres')}</span><ChevronDown aria-hidden="true" /></summary>
+            <div className="fr-footer-links">{GENRES.slice(QUICK_LINKS).map(genreLink)}</div>
+          </details>
+        </nav>
+        <nav className="fr-footer-navgroup" aria-labelledby={`${id}-countries`}>
+          <div className="fr-footer-navhead"><h3 id={`${id}-countries`}>{text('Радио по странам', 'Radio by country')}</h3><span className="fr-footer-count" aria-hidden="true">{countries.length}</span></div>
+          <div className="fr-footer-links">{countries.slice(0, QUICK_LINKS).map(countryLink)}</div>
+          <details ref={countryDetails} className="fr-footer-details" data-footer-expand="countries">
+            <summary><span>{text('Ещё страны', 'More countries')}</span><ChevronDown aria-hidden="true" /></summary>
+            <div className="fr-footer-links">{countries.slice(QUICK_LINKS).map(countryLink)}</div>
+          </details>
+        </nav>
       </div>
 
-      {/* Нижняя строка */}
-      <div className="mt-6 pt-4 border-t border-[var(--line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <p className="text-[11px] text-[var(--dim)] leading-relaxed">
-          © {new Date().getFullYear()} Float Radio.{' '}
-          {t('Каталог станций — открытые данные')}{' '}
-          <a
-            href="https://www.radio-browser.info"
-            target="_blank"
-            rel="noopener nofollow"
-            className="underline hover:text-[var(--primary)]"
-          >
-            Radio Browser
-          </a>
-          . {t('Сайт не хранит и не транслирует аудио: права принадлежат радиостанциям.')}
-        </p>
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={isEn ? '/en/about/#contacts' : '/about/#contacts'}
-            className="text-[11px] text-[var(--dim)] hover:text-[var(--primary)] transition-colors"
-          >
-            {t("Контакты")}
-          </a>
-          <a
-            href={isEn ? '/en/about/#dmca' : '/about/#dmca'}
-            className="text-[11px] text-[var(--dim)] hover:text-[var(--primary)] transition-colors"
-          >
-            DMCA
-          </a>
-          <a href={isEn ? '/en/privacy/' : '/privacy/'} className="text-[11px] text-[var(--dim)] hover:text-[var(--primary)]">
-            {isEn ? 'Privacy (draft)' : 'Приватность (черновик)'}
-          </a>
-          <a href={isEn ? '/en/privacy/#choices' : '/privacy/#choices'} data-fr-consent-open className="text-[11px] text-[var(--dim)] hover:text-[var(--primary)]">
-            {isEn ? 'Analytics settings' : 'Настройки аналитики'}
-          </a>
-        </div>
+      <nav className="fr-footer-actions" aria-label={text('Информация и участие', 'Information and contributions')}>
+        <a href={isEn ? '/en/about/' : '/about/'}>{t('О проекте')}</a>
+        <button type="button" data-footer-action="upload" onClick={onUploadM3U}>{text('Загрузить M3U', 'Upload M3U')}</button>
+        <button type="button" data-footer-action="station" onClick={onSuggestStation}>{text('Предложить станцию', 'Suggest a station')}</button>
+        <button type="button" data-footer-action="genre" onClick={onSuggestGenre}>{text('Предложить жанр', 'Suggest a genre')}</button>
+        <a href="/sitemap.xml">{t('Карта сайта')}</a>
+      </nav>
+      <div className="fr-footer-source"><Radio aria-hidden="true" /><p>{t('Каталог станций — открытые данные')}{' '}<a href="https://www.radio-browser.info" target="_blank" rel="noopener nofollow">Radio Browser</a>.{' '}{t('Сайт не хранит и не транслирует аудио: права принадлежат радиостанциям.')}</p></div>
+      <div className="fr-footer-bottom">
+        <span>© {new Date().getFullYear()} Float Radio</span>
+        <nav className="fr-footer-legal" aria-label={text('Правовая информация', 'Legal information')}>
+          <a href={isEn ? '/en/about/#contacts' : '/about/#contacts'}>{t('Контакты')}</a>
+          <a href={isEn ? '/en/about/#dmca' : '/about/#dmca'}>DMCA</a>
+          <a href={isEn ? '/en/privacy/' : '/privacy/'}>{text('Приватность (черновик)', 'Privacy (draft)')}</a>
+          <a href={isEn ? '/en/privacy/#choices' : '/privacy/#choices'} data-fr-consent-open>{text('Настройки аналитики', 'Analytics settings')}</a>
+        </nav>
       </div>
     </div>
-  </footer>
-  );
+  </footer>;
 };
-
