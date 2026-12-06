@@ -15,6 +15,7 @@ import { subscribeUserLikedTrackKeys } from '../services/trackLikesDb';
 import { subscribeUserLikedStationKeys } from '../services/stationLikesDb';
 import { trackGoal } from '../services/analytics';
 import { observePlaybackStarted } from '../services/playbackStarted';
+import { observePlayback30s } from '../services/playback30s';
 import { translate } from '../i18n/core';
 
 interface RadioContextType {
@@ -282,6 +283,11 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     audio.muted = muted;
     audioRef.current = audio;
     const stopPlaybackStarted = observePlaybackStarted(audio, () => trackGoal('playback_started'));
+    const stopPlayback30s = observePlayback30s(
+      audio,
+      () => trackGoal('playback_30s'),
+      () => window.FloatPrivacy?.granted() === true
+    );
 
     const onPlay = () => setStatus('playing');
     const onPause = () => setStatus(prev => (prev === 'loading' ? prev : 'paused'));
@@ -308,6 +314,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     return () => {
       stopPlaybackStarted();
+      stopPlayback30s();
       audio.removeEventListener('playing', onPlay);
       audio.removeEventListener('pause', onPause);
       audio.removeEventListener('waiting', onWaiting);
