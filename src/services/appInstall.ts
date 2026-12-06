@@ -3,8 +3,14 @@ export interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
-let pending: InstallPromptEvent | null = null;
-let installed = false;
+declare global {
+  interface Window {
+    __floatInstall?: { pending: InstallPromptEvent | null; installed: boolean; worker: Promise<unknown> | null };
+  }
+}
+const bridge = typeof window !== 'undefined' ? window.__floatInstall : undefined;
+let pending: InstallPromptEvent | null = bridge?.pending || null;
+let installed = bridge?.installed || false;
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach(listener => listener());
 export const subscribeInstall = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
@@ -31,7 +37,7 @@ export function isAppleMobile() {
 export async function requestAppInstall(): Promise<'accepted' | 'dismissed' | 'manual' | 'error'> {
   const event = pending;
   if (!event) return 'manual';
-  pending = null; notify();
+  pending = null; if (bridge) bridge.pending = null; notify();
   try {
     // Must be called directly from the user's click, without a preceding await.
     await event.prompt();
@@ -39,21 +45,27 @@ export async function requestAppInstall(): Promise<'accepted' | 'dismissed' | 'm
   } catch { return 'error'; }
 }
 if (typeof window !== 'undefined') {
-  window.addEventListener('beforeinstallprompt', event => {
-    // Desktop retains its existing UI and the browser's own install promotion.
-    if (!isMobileBrowser()) return;
-    event.preventDefault();
-    pending = event as InstallPromptEvent;
-    notify();
-  });
-  window.addEventListener('appinstalled', () => { installed = true; pending = null; notify(); });
+  if (bridge) {
+    window.addEventListener('float-install-change', () => {
+      pending = bridge.pending; installed = bridge.installed; notify();
+    });
+  } else {
+    window.addEventListener('beforeinstallprompt', event => {
+      // Fallback for an old cached page without the early head bootstrap.
+      if (!isMobileBrowser()) return;
+      event.preventDefault(); pending = event as InstallPromptEvent; notify();
+    });
+    window.addEventListener('appinstalled', () => { installed = true; pending = null; notify(); });
+  }
   window.matchMedia?.('(display-mode: standalone)').addEventListener?.('change', notify);
 }
 export function registerAppWorker() {
   if (!isMobileBrowser() || !('serviceWorker' in navigator) || !window.isSecureContext) return;
-  const register = () => { void navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
-    // Installation help still works if the browser disallows service workers.
-  }); };
-  if (document.readyState === 'complete') register();
-  else window.addEventListener('load', register, { once: true });
+  if (bridge?.worker) return;
+  try {
+    const registration = navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
+      // Installation help still works when the browser disallows service workers.
+    });
+    if (bridge) bridge.worker = registration;
+  } catch { /* Some embedded browsers expose a blocked serviceWorker API. */ }
 }

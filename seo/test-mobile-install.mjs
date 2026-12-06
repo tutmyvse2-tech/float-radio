@@ -9,14 +9,14 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 const source=readFileSync('src/services/appInstall.ts','utf8');
 const {code}=await transform(source,{loader:'ts',format:'cjs'});
-function environment(ua,{touch=0,coarse=false,standalone=false,appleStandalone=false}={}) {
+function environment(ua,{touch=0,coarse=false,standalone=false,appleStandalone=false,bootstrap=false,beforeModule=null}={}) {
  const win=new EventTarget(),media=new EventTarget(),doc=new EventTarget();
  media.matches=standalone;const registrations=[];
  Object.assign(win,{location:{origin:'https://float-radio.com',hostname:'float-radio.com',href:'https://float-radio.com/'},matchMedia:q=>q.includes('pointer')?{matches:coarse}:media,isSecureContext:true});
  Object.assign(doc,{readyState:'complete',querySelector:()=>null});
  const navigator={userAgent:ua,platform:ua.includes('Mac')?'MacIntel':'',maxTouchPoints:touch,standalone:appleStandalone,serviceWorker:{register:async(...args)=>registrations.push(args)}};
  const context={window:win,document:doc,navigator,screen:{width:390,height:844},module:{exports:{}},Event,EventTarget,Set,console};context.exports=context.module.exports;
- vm.runInNewContext(code,context);return {api:context.module.exports,win,media,registrations,context};
+ if(bootstrap)vm.runInNewContext(readFileSync('public/install-bootstrap.js','utf8'),context);if(beforeModule)beforeModule(win);vm.runInNewContext(code,context);return {api:context.module.exports,win,media,registrations,context};
 }
 for(const [ua,opts,expected] of [
  ['Mozilla Android Mobile',{touch:5,coarse:true},true],['Mozilla iPhone',{touch:5},true],['Mozilla Macintosh',{touch:5},true],
@@ -29,6 +29,15 @@ p=promptEvent('dismissed');e.win.dispatchEvent(p.event);assert.equal(await e.api
 p=promptEvent();p.event.prompt=async()=>{throw Error('blocked');};e.win.dispatchEvent(p.event);assert.equal(await e.api.requestAppInstall(),'error');
 p=promptEvent();e.win.dispatchEvent(p.event);e.win.dispatchEvent(new Event('appinstalled'));assert(e.api.isInstalledApp());assert(!e.api.hasInstallPrompt());
 console.log('PASS early install event capture, one-shot prompt, accept/dismiss/error, appinstalled, subscriptions.');
+// Browser fires BEFORE the heavy app service evaluates: early head bridge retains it.
+const early=promptEvent();e=environment('Android Mobile',{bootstrap:true,beforeModule:win=>win.dispatchEvent(early.event)});assert(early.event.defaultPrevented);assert(e.api.hasInstallPrompt());assert.equal(e.registrations.length,1);e.api.registerAppWorker();assert.equal(e.registrations.length,1);assert.equal(await e.api.requestAppInstall(),'accepted');assert.equal(early.count(),1);assert.equal(e.win.__floatInstall.pending,null);assert.equal(await e.api.requestAppInstall(),'manual');
+// Late availability updates the mounted UI store, but NEVER auto-prompts.
+e=environment('Android Mobile',{bootstrap:true});assert.equal(await e.api.requestAppInstall(),'manual');p=promptEvent();let lateChanges=0;e.api.subscribeInstall(()=>lateChanges++);e.win.dispatchEvent(p.event);assert(e.api.hasInstallPrompt());assert.equal(p.count(),0);assert(lateChanges>0);assert.equal(await e.api.requestAppInstall(),'accepted');assert.equal(p.count(),1);e.win.dispatchEvent(new Event('appinstalled'));assert(e.api.isInstalledApp());
+e=environment('Android Mobile',{bootstrap:true,beforeModule:win=>win.dispatchEvent(new Event('appinstalled'))});assert(e.api.isInstalledApp());
+e=environment('Windows NT',{bootstrap:true});p=promptEvent();e.win.dispatchEvent(p.event);assert(!p.event.defaultPrevented);assert(!e.api.hasInstallPrompt());assert.equal(e.registrations.length,0);
+assert(readFileSync('index.html','utf8').indexOf('src="/install-bootstrap.js"')<readFileSync('index.html','utf8').indexOf('src="/src/main.tsx"'));
+for(const html of ['index.html','public/en/index.html'].filter(existsSync)){const entry=readFileSync(html,'utf8');assert.equal((entry.match(/src="\/install-bootstrap\.js"/g)||[]).length,1,html+' has exactly one early bootstrap');}
+console.log('PASS bootstrap captures before bundle evaluation, worker starts once before load, late availability needs explicit click, installed-before-app retained, desktop promotion untouched.');
 e=environment('Windows NT');p=promptEvent();e.win.dispatchEvent(p.event);assert(!p.event.defaultPrevented);assert(!e.api.hasInstallPrompt());assert(environment('iPhone',{appleStandalone:true}).api.isInstalledApp());assert(environment('Android',{standalone:true}).api.isInstalledApp());
 e=environment('Android');e.api.registerAppWorker();assert.equal(e.registrations[0][0],'/sw.js');assert.equal(e.registrations[0][1].scope,'/');e=environment('Android');e.win.isSecureContext=false;e.api.registerAppWorker();assert.equal(e.registrations.length,0);
 e=environment('Windows NT');e.api.registerAppWorker();assert.equal(e.registrations.length,0);

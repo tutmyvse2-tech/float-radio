@@ -23,7 +23,7 @@ export const MobileInstallButton: React.FC = () => {
     const keydown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setOpen(false); }
       if (e.key === 'Tab') {
-        const nodes = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button,a[href]') || []);
+        const nodes = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],summary') || []);
         const first = nodes[0], last = nodes[nodes.length - 1];
         if (!first) { e.preventDefault(); return; }
         if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) { e.preventDefault(); last.focus(); }
@@ -38,6 +38,7 @@ export const MobileInstallButton: React.FC = () => {
   const install = async () => {
     if (busy) return;
     setBusy(true);
+    setOpen(false);
     const result = await requestAppInstall();
     setBusy(false);
     // A dismissed native prompt stays dismissed; do not nag or open help.
@@ -59,18 +60,23 @@ export const MobileInstallButton: React.FC = () => {
           <h2 id={titleId} className="text-lg font-bold">{isEn ? 'Float Radio on your phone' : 'Float Radio на телефоне'}</h2>
           <button type="button" onClick={() => setOpen(false)} aria-label={isEn ? 'Close' : 'Закрыть'} className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center hover:bg-[var(--surface2)]"><X className="w-5 h-5" /></button>
         </div>
-        <p className="text-sm mb-3">{isEn ? 'Add Float Radio to your Home Screen to open it like an app. No app store download is needed.' : 'Добавьте Float Radio на главный экран, чтобы открывать его как приложение. Скачивать из магазина приложений не нужно.'}</p>
-        {apple ? <ol className="list-decimal pl-5 space-y-2 text-sm">
-          <li>{isEn ? 'Open float-radio.com in Safari. If you are inside another app, open the site in Safari first.' : 'Откройте float-radio.com в Safari. Если сайт открыт внутри другого приложения, сначала перейдите в Safari.'}</li>
-          <li>{isEn ? 'Open the Share menu and choose Add to Home Screen. If offered, leave Open as Web App enabled.' : 'Откройте меню «Поделиться» и выберите «На экран “Домой”». Если доступен переключатель «Открывать как веб-приложение», оставьте его включённым.'}</li>
-          <li>{isEn ? 'Confirm adding it, then launch Float Radio using the new icon.' : 'Подтвердите добавление и запускайте Float Radio с новой иконки.'}</li>
-        </ol> : <ol className="list-decimal pl-5 space-y-2 text-sm">
-          <li>{isEn ? 'Open float-radio.com in a browser that supports web app installation, such as Chrome on Android.' : 'Откройте float-radio.com в браузере с установкой веб-приложений, например Chrome на Android.'}</li>
-          <li>{isEn ? 'Open the browser menu and find the installation or Home Screen option. The exact name depends on your browser; some browsers add a shortcut only.' : 'В меню браузера найдите установку приложения или добавление на главный экран. Название зависит от браузера; некоторые добавляют только ярлык.'}</li>
-          <li>{isEn ? 'Confirm the action, then open Float Radio using the new icon.' : 'Подтвердите действие и открывайте Float Radio с новой иконки.'}</li>
-        </ol>}
-        <p className="mt-4 text-xs text-[var(--dim)]">{isEn ? 'An internet connection is required for radio. Installation does not enable a floating window over other apps or guarantee background playback. If the option is missing, installation may be unavailable in this browser or restricted on this device.' : 'Для радио нужен интернет. Установка не добавляет плавающее окно поверх других приложений и не гарантирует фоновое воспроизведение. Если пункта нет, установка может не поддерживаться браузером или быть запрещена на устройстве.'}</p>
-        <button type="button" onClick={() => setOpen(false)} className="mt-4 min-h-11 w-full rounded-xl bg-[var(--primary)] text-[var(--primary-ink)] font-bold">{isEn ? 'Got it' : 'Понятно'}</button>
+        {available ? <>
+          <p className="text-sm mb-3">{isEn ? 'Your browser is ready. Tap Install and confirm in the system window.' : 'Браузер готов. Нажмите «Установить» и подтвердите в системном окне.'}</p>
+          <button type="button" data-install-confirm disabled={busy} onClick={install} className="min-h-11 w-full rounded-xl bg-[var(--primary)] text-[var(--primary-ink)] font-bold">{isEn ? 'Install' : 'Установить'}</button>
+        </> : <>
+          <p className="text-sm mb-3">{isEn ? 'If the system install window is not available, use this short browser-menu path:' : 'Если системное окно установки недоступно, используйте короткий путь в меню браузера:'}</p>
+          <p className="text-base font-bold mb-3" data-install-menu-path>{apple
+            ? (isEn ? 'Share → Add to Home Screen → Add' : 'Поделиться → На экран «Домой» → Добавить')
+            : (isEn ? 'Browser menu ⋮ → Install app → Install' : 'Меню браузера ⋮ → Установить приложение → Установить')}</p>
+          <p className="text-sm">{apple
+            ? (isEn ? 'On iPhone or iPad, open the site in Safari if this option is missing.' : 'На iPhone или iPad откройте сайт в Safari, если такого пункта нет.')
+            : (isEn ? 'The menu item may be called Add to Home screen. If you opened this page inside another app, open it in Chrome first.' : 'Пункт может называться «Добавить на главный экран». Если сайт открыт внутри другого приложения, сначала откройте его в Chrome.')}</p>
+          <button type="button" onClick={() => setOpen(false)} className="mt-4 min-h-11 w-full rounded-xl bg-[var(--primary)] text-[var(--primary-ink)] font-bold">{isEn ? 'Got it' : 'Понятно'}</button>
+        </>}
+        <details className="mt-4 text-xs text-[var(--dim)]">
+          <summary className="cursor-pointer">{isEn ? 'Installation details' : 'Об установке'}</summary>
+          <p className="mt-2">{isEn ? 'Radio needs an internet connection. Installation availability is controlled by your browser; some browsers add only a shortcut. Installation does not enable a floating window over other apps or guarantee background playback.' : 'Для радио нужен интернет. Возможность установки определяет браузер; некоторые добавляют только ярлык. Установка не добавляет окно поверх других приложений и не гарантирует фоновое воспроизведение.'}</p>
+        </details>
       </section>
     </div>, document.body)}
   </>;
