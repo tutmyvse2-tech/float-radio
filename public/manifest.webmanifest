@@ -52,5 +52,13 @@
       "url": "/genre/jazz/",
       "description": "Популярные жанры радио"
     }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "/manifest.webmanifest",
+      "id": "/"
+    }
   ]
 }

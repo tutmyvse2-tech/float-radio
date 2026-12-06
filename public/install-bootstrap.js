@@ -11,6 +11,7 @@
   window.addEventListener('beforeinstallprompt', function (event) {
     if (!mobile()) return; // Keep the desktop browser's own promotion unchanged.
     event.preventDefault();
+    state.installed = false;
     state.pending = event;
     window.dispatchEvent(new Event('float-install-change'));
   });

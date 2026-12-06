@@ -9,13 +9,14 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 const source=readFileSync('src/services/appInstall.ts','utf8');
 const {code}=await transform(source,{loader:'ts',format:'cjs'});
-function environment(ua,{touch=0,coarse=false,standalone=false,appleStandalone=false,bootstrap=false,beforeModule=null}={}) {
+function environment(ua,{touch=0,coarse=false,standalone=false,appleStandalone=false,bootstrap=false,beforeModule=null,relatedApps=null}={}) {
  const win=new EventTarget(),media=new EventTarget(),doc=new EventTarget();
  media.matches=standalone;const registrations=[];
  Object.assign(win,{location:{origin:'https://float-radio.com',hostname:'float-radio.com',href:'https://float-radio.com/'},matchMedia:q=>q.includes('pointer')?{matches:coarse}:media,isSecureContext:true});
  Object.assign(doc,{readyState:'complete',querySelector:()=>null});
  const navigator={userAgent:ua,platform:ua.includes('Mac')?'MacIntel':'',maxTouchPoints:touch,standalone:appleStandalone,serviceWorker:{register:async(...args)=>registrations.push(args)}};
- const context={window:win,document:doc,navigator,screen:{width:390,height:844},module:{exports:{}},Event,EventTarget,Set,console};context.exports=context.module.exports;
+ if(relatedApps)navigator.getInstalledRelatedApps=relatedApps;
+ const context={window:win,document:doc,navigator,URL,setTimeout,clearTimeout,screen:{width:390,height:844},module:{exports:{}},Event,EventTarget,Set,console};context.exports=context.module.exports;
  if(bootstrap)vm.runInNewContext(readFileSync('public/install-bootstrap.js','utf8'),context);if(beforeModule)beforeModule(win);vm.runInNewContext(code,context);return {api:context.module.exports,win,media,registrations,context};
 }
 for(const [ua,opts,expected] of [
@@ -42,7 +43,20 @@ e=environment('Windows NT');p=promptEvent();e.win.dispatchEvent(p.event);assert(
 e=environment('Android');e.api.registerAppWorker();assert.equal(e.registrations[0][0],'/sw.js');assert.equal(e.registrations[0][1].scope,'/');e=environment('Android');e.win.isSecureContext=false;e.api.registerAppWorker();assert.equal(e.registrations.length,0);
 e=environment('Windows NT');e.api.registerAppWorker();assert.equal(e.registrations.length,0);
 console.log('PASS desktop native promotion untouched; installed/standalone detection; HTTPS-only worker registration.');
-const manifest=JSON.parse(readFileSync('public/manifest.webmanifest','utf8'));assert.equal(manifest.id,'/');assert.equal(manifest.start_url,'/');assert.equal(manifest.scope,'/');assert.equal(manifest.display,'standalone');
+// Existing installations must be confirmed by the browser, not inferred from
+// missing beforeinstallprompt or a sticky localStorage flag.
+e=environment('Android Mobile',{relatedApps:async()=>[{platform:'webapp',url:'https://float-radio.com/manifest.webmanifest',id:'https://float-radio.com/'}]});let installedUpdates=0;e.api.subscribeInstall(()=>installedUpdates++);await e.api.refreshInstalledApp();assert(e.api.isInstalledApp());assert(installedUpdates>0);assert.equal(await e.api.requestAppInstall(),'installed');
+e=environment('Android Mobile',{relatedApps:async()=>[{platform:'webapp',url:'/manifest.webmanifest'}]});await e.api.refreshInstalledApp();assert(e.api.isInstalledApp());
+for(const apps of [[],[{platform:'play',id:'com.example'}],[{platform:'webapp',url:'https://other.example/manifest.webmanifest'}],[{platform:'webapp',url:'/other.webmanifest',id:'/'}],[{platform:'webapp',url:'/manifest.webmanifest',id:'/other'}],[{platform:'webapp',url:'https://[broken'}]]){e=environment('Android Mobile',{relatedApps:async()=>apps});await e.api.refreshInstalledApp();assert(!e.api.isInstalledApp());assert.equal(await e.api.requestAppInstall(),'manual');}
+for(const relatedApps of [null,async()=>{throw Error('blocked')},()=>{throw Error('sync blocked')}]){e=environment('Android Mobile',{relatedApps});await e.api.refreshInstalledApp();assert(!e.api.isInstalledApp());assert.equal(await e.api.requestAppInstall(),'manual');}
+// Re-check after return from OS settings: do not persist a stale positive forever.
+let apps=[{platform:'webapp',url:'/manifest.webmanifest'}];e=environment('Android Mobile',{relatedApps:async()=>apps});await e.api.refreshInstalledApp();assert(e.api.isInstalledApp());apps=[];await e.api.refreshInstalledApp();assert(!e.api.isInstalledApp());
+// A newer native browser event must win over stale related-apps results.
+let resolveRelated;e=environment('Android Mobile',{bootstrap:true,relatedApps:()=>new Promise(resolve=>resolveRelated=resolve)});const checking=e.api.refreshInstalledApp();p=promptEvent();e.win.dispatchEvent(p.event);resolveRelated([{platform:'webapp',url:'/manifest.webmanifest'}]);await checking;assert(!e.api.isInstalledApp());assert(e.api.hasInstallPrompt());assert.equal(await e.api.requestAppInstall(),'accepted');assert.equal(p.count(),1);
+e=environment('Android Mobile',{relatedApps:()=>new Promise(()=>{})});const started=Date.now();await e.api.refreshInstalledApp();assert(Date.now()-started<3000);assert(!e.api.isInstalledApp());
+let desktopChecks=0;e=environment('Windows NT',{relatedApps:async()=>{desktopChecks++;return[]}});await e.api.refreshInstalledApp();assert.equal(desktopChecks,0);
+console.log('PASS confirmed installed PWA, exact self-app matching, no absent-event assumptions, API absent/error/timeout, uninstall refresh, stale-response race and desktop untouched.');
+const manifest=JSON.parse(readFileSync('public/manifest.webmanifest','utf8'));assert.equal(manifest.id,'/');assert.equal(manifest.start_url,'/');assert.equal(manifest.scope,'/');assert.equal(manifest.display,'standalone');assert.equal(manifest.prefer_related_applications,false);assert.deepEqual(manifest.related_applications,[{platform:'webapp',url:'/manifest.webmanifest',id:'/'}]);
 for(const icon of manifest.icons){assert(existsSync('public'+icon.src));const image=readFileSync('public'+icon.src);const [w,h]=icon.sizes.split('x').map(Number);assert.equal(image.readUInt32BE(16),w);assert.equal(image.readUInt32BE(20),h);}
 assert(existsSync('public/apple-touch-icon.png'));assert(readFileSync('index.html','utf8').includes('apple-mobile-web-app-capable'));
 console.log('PASS stable PWA identity/start URL, standalone manifest, real correctly sized icons and Apple metadata.');

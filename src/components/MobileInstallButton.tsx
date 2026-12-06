@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom';
 import { Download, X } from 'lucide-react';
 import { useI18n } from '../i18n';
-import { hasInstallPrompt, isAppleMobile, isInstalledApp, requestAppInstall, subscribeInstall } from '../services/appInstall';
+import { hasInstallPrompt, isAppleMobile, isInstalledApp, requestAppInstall, refreshInstalledApp, subscribeInstall } from '../services/appInstall';
 
 export const MobileInstallButton: React.FC = () => {
   const { isEn } = useI18n();
@@ -10,6 +10,8 @@ export const MobileInstallButton: React.FC = () => {
   const available = useSyncExternalStore(subscribeInstall, hasInstallPrompt, () => false);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<'manual' | 'error' | null>(null);
+  useEffect(() => { void refreshInstalledApp(); }, []);
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLElement>(null);
   const titleId = React.useId();
@@ -33,26 +35,40 @@ export const MobileInstallButton: React.FC = () => {
     document.addEventListener('keydown', keydown, true);
     return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', keydown, true); if (before?.isConnected) before.focus(); };
   }, [open]);
-  useEffect(() => { if (installed) setOpen(false); }, [installed]);
+  useEffect(() => { if (installed) setOpen(false); if (installed || available) setNotice(null); }, [installed, available]);
   if (installed) return null;
   const install = async () => {
     if (busy) return;
     setBusy(true);
     setOpen(false);
+    setNotice(null);
     const result = await requestAppInstall();
     setBusy(false);
     // A dismissed native prompt stays dismissed; do not nag or open help.
-    if (result === 'manual' || result === 'error') setOpen(true);
+    if ((result === 'manual' || result === 'error') && !isInstalledApp() && !hasInstallPrompt()) {
+      if (apple) setOpen(true);
+      else setNotice(result);
+    }
   };
   const label = isEn ? 'Install' : 'Установить';
   return <>
     <button ref={trigger} type="button" data-mobile-install disabled={busy} onClick={install}
       aria-label={isEn ? 'Install Float Radio on your phone' : 'Установить Float Radio на телефон'}
       title={isEn ? 'Install Float Radio on your phone' : 'Установить Float Radio на телефон'}
-      aria-haspopup={available ? undefined : 'dialog'}
+      aria-haspopup={!available && apple ? 'dialog' : undefined}
       className="min-h-9 px-2 sm:px-3 text-[11px] sm:text-xs font-bold rounded-full bg-[var(--primary)] text-[var(--primary-ink)] flex items-center justify-center gap-1 shrink-0 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text)]">
       <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /><span>{label}</span>
     </button>
+    {notice && createPortal(<div data-install-status role="status"
+      className="fixed bottom-24 left-4 right-4 mx-auto z-[90] max-w-sm p-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] shadow-xl">
+      <p className="text-sm">{notice === 'error'
+        ? (isEn ? 'The system install window could not be opened.' : 'Не удалось открыть системное окно установки.')
+        : (isEn ? 'Your browser is not offering installation right now. Float Radio may already be installed; open it from its app icon.' : 'Браузер сейчас не предлагает установку. Возможно, Float Radio уже установлен — откройте его с иконки приложения.')}</p>
+      <div className="flex gap-4 mt-2">
+        <button type="button" data-install-help onClick={() => { setNotice(null); setOpen(true); }} className="min-h-11 text-sm underline">{isEn ? 'Help' : 'Справка'}</button>
+        <button type="button" onClick={() => setNotice(null)} className="min-h-11 text-sm">{isEn ? 'Close' : 'Закрыть'}</button>
+      </div>
+    </div>, document.body)}
     {open && createPortal(<div className="fixed inset-0 z-[100] bg-black/60 p-4 flex items-center justify-center" onClick={e => { if (e.target === e.currentTarget) setOpen(false); }}>
       <section ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={titleId}
         className="w-full max-w-sm max-h-[85dvh] overflow-y-auto rounded-2xl p-5 border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] shadow-2xl focus:outline-none">
