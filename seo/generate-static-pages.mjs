@@ -81,9 +81,9 @@ ${alternates}
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+<link href="/fonts/jakarta.css" rel="stylesheet" />
 ${extraLd}
 <style>
 :root{--bg:#050B18;--panel:#0B1424;--line:rgba(255,255,255,.08);--text:#E8EEF7;--muted:#93A3B8;--accent:#00E5CC}

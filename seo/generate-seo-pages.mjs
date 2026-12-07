@@ -1434,9 +1434,9 @@ ${hreflangBlock(canonical)}
     <!-- фиксируем язык плеера по адресу страницы, чтобы кнопка
          «Открыть плеер» открыла его на языке той страницы, откуда пришли -->
     <script>try{var m=location.pathname.indexOf("/en/")===0||location.pathname==="/en/"||location.pathname==="/en"?"en":"ru";localStorage.setItem("fr_lang",m)}catch(e){}</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    
+    <link href="/fonts/jakarta.css" rel="stylesheet" />
     ${jsonLdHtml}
     <style>${SHARED_CSS}</style>${METRIKA_HEAD}
   </head>

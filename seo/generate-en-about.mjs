@@ -236,9 +236,9 @@ const html = `<!doctype html>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <script>try{localStorage.setItem("fr_lang","en")}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+<link href="/fonts/jakarta.css" rel="stylesheet" />
 ${ld.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`).join("\n")}
 <style>${CSS}</style>
 ${METRIKA}

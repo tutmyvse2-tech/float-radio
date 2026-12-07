@@ -404,9 +404,9 @@ try{localStorage.setItem("fr_lang","${T.lang}")}catch(e){}
   }catch(e){}
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+<link href="/fonts/jakarta.css" rel="stylesheet" />
 ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`).join("\n")}
 <style>${CSS}</style>${media ? `\n<style>${STATION_MEDIA_CSS}</style>` : ""}${editorial ? "" : `\n<style>@media(max-width:360px){.topbar-inner{flex-wrap:wrap;gap:8px}.head-right{width:100%;justify-content:space-between}}</style>`}
 </head>
@@ -652,9 +652,9 @@ function render404(T) {
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+<link href="/fonts/jakarta.css" rel="stylesheet" />
 <style>
 ${CSS}
 .error-art{display:block;width:100%;max-width:960px;height:auto;aspect-ratio:1672/941;margin:24px auto;border-radius:20px;border:1px solid rgba(148,163,184,.18);background:#050B18}

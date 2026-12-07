@@ -153,9 +153,9 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script>try{var m=location.pathname.indexOf("/en/")===0||location.pathname==="/en/"||location.pathname==="/en"?"en":"ru";localStorage.setItem("fr_lang",m)}catch(e){}</script>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        
+    
+    <link href="/fonts/jakarta.css" rel="stylesheet" />
     ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`).join("\n    ")}
     <style>${CSS}</style>
     ${METRIKA}
