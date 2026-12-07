@@ -106,7 +106,7 @@ try {
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'float-editorial-fixture-'));
  try {
   fs.mkdirSync(path.join(temp,'seo'),{recursive:true});fs.mkdirSync(path.join(temp,'src/data'),{recursive:true});
-  for(const name of ['generate-station-pages.mjs','station-catalog.mjs'])fs.copyFileSync(new URL('./'+name,import.meta.url),path.join(temp,'seo',name));
+  for(const name of ['generate-station-pages.mjs','station-catalog.mjs','service-copy.mjs'])fs.copyFileSync(new URL('./'+name,import.meta.url),path.join(temp,'seo',name));
   fs.writeFileSync(path.join(temp,'src/data/curatedStations.json'),'[]');
   const differentUuid='abcdef01-0000-4000-8000-000000000000';
   const stations=[uuid,differentUuid].map(stationuuid=>({name:'Peace FM',stationuuid,url:'https://example.invalid/stream.mp3',countrycode:'GH',country:'Ghana',tags:'news',votes:1}));

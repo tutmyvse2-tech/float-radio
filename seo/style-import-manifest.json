@@ -2318,8 +2318,8 @@
       "expectedNumericTokensEn": []
     }
   ],
-  "countryHashRu": "dd92035d6c9264ab7ca15675d2179cb906c30be02606de5f79cb14d8b4d5da11",
-  "countryHashEn": "e02d76ebc53ed83e7914aecbf3e968c9e25b9bc04c7ad1c4f7b196eb50f34fb8",
+  "countryHashRu": "938d08f9bdf30aa3b48ac5a8433e8106bab5fa5ccd6399ca9aa237dbd4032662",
+  "countryHashEn": "9bea3298aabd46bffce65e22c14a80a352fb31bf009ac41463328f1799e85610",
   "editorialRevision": {
     "id": "natural-editorial-ru-en-v1",
     "promptFile": "for human text.txt",
@@ -2337,5 +2337,6 @@
       "representativeLines": 418
     },
     "factCheck": "Editorial comparison with the previous supplied texts, not an independent external verification of every historical or musicological statement."
-  }
+  },
+  "countryServiceRevision": "FIX56: only service startup/window/advertising copy updated; country and genre inventories and genre editorial unchanged"
 }

@@ -21,6 +21,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync
 import path from "node:path";
 import { loadStationCatalog, buildStationSlugs, countryHref } from "./station-catalog.mjs";
 
+import { SERVICE_COPY } from './service-copy.mjs';
+
 const SITE = "https://float-radio.com";
 const CACHE = "seo/stations.json";
 const TEXTS_EN = "seo/texts.en.json";
@@ -174,20 +176,20 @@ const RU = {
   h1: (n) => `${n} — слушать онлайн`,
   aboutTitle: (n) => `Что за станция ${n}`,
   about: (n, g, c) =>
-    `${n}${g ? ` — радиостанция в жанре ${g.toLowerCase()}` : " — радиостанция"}${c ? ` из страны ${c}` : ""}. Поток идёт по HTTPS и открывается прямо в браузере: регистрация не нужна, рекламу сайт не вставляет. Нажмите «Слушать в плеере» — станция запустится в плавающем окне Float Radio, которое можно оставить поверх других программ.`,
+    `${n}${g ? ` — радиостанция в жанре ${g.toLowerCase()}` : " — радиостанция"}${c ? ` из страны ${c}` : ""}. Поток открывается по HTTPS в браузерном плеере. ${SERVICE_COPY.ru.ads} ${SERVICE_COPY.ru.playback} ${SERVICE_COPY.ru.pip}`,
   faqTitle: "Частые вопросы",
   faq: (n) => [
     {
       q: `Как слушать ${n} бесплатно?`,
-      a: `Откройте плеер Float Radio по кнопке выше — станция запустится сразу, без регистрации и подписки. Плеер работает в браузере на компьютере и телефоне.`
+      a: `Слушать можно без регистрации. ${SERVICE_COPY.ru.playback}`
     },
     {
       q: "Нужна ли регистрация?",
-      a: "Нет. Каталог и плеер открыты всем. Регистрация нужна только для избранного и лайков."
+      a: SERVICE_COPY.ru.account
     },
     {
       q: "Почему поток иногда не запускается?",
-      a: "Станция может быть временно недоступна или вещать только в своей стране. Это ограничение самой радиостанции, а не плеера."
+      a: SERVICE_COPY.ru.unavailable
     }
   ],
   footer: "© Float Radio — каталог интернет-радио. Сайт не хранит и не транслирует аудио: права принадлежат радиостанциям.",
@@ -213,20 +215,20 @@ const EN = {
   h1: (n) => `${n} — listen online`,
   aboutTitle: (n) => `About ${n}`,
   about: (n, g, c) =>
-    `${n} is a radio station${c ? ` from ${c}` : ""}${g ? ` with a focus on ${g.toLowerCase()}` : ""}. The stream runs over HTTPS and opens straight in your browser — no signup, and we add no ads of our own. Press “Listen in the player” and it starts inside the Float Radio floating window, which can stay on top of other apps.`,
+    `${n} is a radio station${c ? ` from ${c}` : ""}${g ? ` with a focus on ${g.toLowerCase()}` : ""}. The stream opens over HTTPS in the browser player. ${SERVICE_COPY.en.ads} ${SERVICE_COPY.en.playback} ${SERVICE_COPY.en.pip}`,
   faqTitle: "Frequently asked questions",
   faq: (n) => [
     {
       q: `How can I listen to ${n} for free?`,
-      a: `Open the Float Radio player with the button above — the station starts right away, with no account or subscription. The player runs in the browser on desktop and mobile.`
+      a: `No account is needed to listen. ${SERVICE_COPY.en.playback}`
     },
     {
       q: "Do I need an account?",
-      a: "No. The catalogue and the player are open to everyone. An account is only needed for favourites and likes."
+      a: SERVICE_COPY.en.account
     },
     {
       q: "Why does the stream sometimes fail to start?",
-      a: "The station may be temporarily offline or may only broadcast inside its own country. That limit comes from the broadcaster, not from the player."
+      a: SERVICE_COPY.en.unavailable
     }
   ],
   footer: "© Float Radio — internet radio catalogue. The site does not host or stream audio: all rights belong to the radio stations.",
@@ -406,7 +408,7 @@ try{localStorage.setItem("fr_lang","${T.lang}")}catch(e){}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`).join("\n")}
-<style>${CSS}</style>${media ? `\n<style>${STATION_MEDIA_CSS}</style>` : ""}
+<style>${CSS}</style>${media ? `\n<style>${STATION_MEDIA_CSS}</style>` : ""}${editorial ? "" : `\n<style>@media(max-width:360px){.topbar-inner{flex-wrap:wrap;gap:8px}.head-right{width:100%;justify-content:space-between}}</style>`}
 </head>
 <body${media ? ' class="station-has-media"' : ""}>
 <header class="topbar">

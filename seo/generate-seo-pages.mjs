@@ -1994,7 +1994,7 @@ async function main() {
       .map((s) => cleanStationTitle(s.name))
       .join(", ");
     const subtitle = stationPreviewNames
-      ? `Ведущие радиостанции ${cInfo.genitive}, включая ${stationPreviewNames}, в прямом HTTPS-эфире без рекламы.`
+      ? `Радиостанции ${cInfo.genitive}, включая ${stationPreviewNames}, с HTTPS-потоками. Float Radio не добавляет рекламу; в эфире станции она возможна.`
       : `Лучшие FM и онлайн-радиостанции ${cInfo.genitive} в прямом эфире на Float Radio.`;
 
     const paragraphs = cleanCountryProseParagraphs(cInfo.paragraphs);

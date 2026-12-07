@@ -1,3 +1,4 @@
+import { SERVICE_COPY, aboutFaq, faqSchema } from './service-copy.mjs';
 // Генератор англоязычной страницы «About / Contacts / DMCA»: /en/about/
 // Запуск: node seo/generate-en-about.mjs   (после generate-static-pages.mjs)
 //
@@ -81,7 +82,7 @@ const BODY = `
 <main class="wrap">
   <nav class="crumbs"><a href="/en/">Home</a> / About</nav>
   <h1>About Float Radio</h1>
-  <p class="lead">Float Radio is free internet radio that lives in a floating window on top of your other programs. Thousands of stations from around the world, browsing by genre and country, your own M3U playlists and now-playing detection — no sign-up, no ads in the stream.</p>
+  <p class="lead">Float Radio is a browser player for internet radio with country and genre search, local M3U playlists and track titles when supplied by the station. No account is needed to listen. ${SERVICE_COPY.en.ads}</p>
 
   <img class="hero-img" src="/about-hero.jpg" width="1200" height="520" loading="eager" decoding="async"
        alt="Float Radio logo — a neon circle with the letters FR in teal and violet" />
@@ -90,7 +91,7 @@ const BODY = `
   <div class="grid g3">
     <div class="card">
       <h3>Floating window</h3>
-      <p>The mini player stays on top of your windows without getting in the way. Controls, volume and the track title are always at hand.</p>
+      <p>You can detach the player when your browser supports it. Staying above other apps requires Picture-in-Picture support.</p>
     </div>
     <div class="card">
       <h3>Station catalog</h3>
@@ -102,7 +103,7 @@ const BODY = `
     </div>
     <div class="card">
       <h3>Favorites and history</h3>
-      <p>Save stations and keep your listening history; sign in to sync them across devices.</p>
+      <p>${SERVICE_COPY.en.account}</p>
     </div>
     <div class="card">
       <h3>Now playing</h3>
@@ -118,11 +119,11 @@ const BODY = `
     </div>
     <div class="card">
       <h3>2. Press play</h3>
-      <p>The stream starts right in the browser: no sign-up, no app to install, no waiting.</p>
+      <p>${SERVICE_COPY.en.playback}</p>
     </div>
     <div class="card">
       <h3>3. Pop it out</h3>
-      <p>Send the player to a small always-on-top window and keep listening while you work.</p>
+      <p>${SERVICE_COPY.en.pip}</p>
     </div>
   </div>
 
@@ -137,7 +138,7 @@ const BODY = `
   <ul>
     <li><strong>Radio Browser</strong> — a non-commercial open catalog of internet radio stations (API <a href="https://api.radio-browser.info" rel="nofollow noopener" target="_blank">api.radio-browser.info</a>). It stores names, genres, countries, bitrates and stream URLs.</li>
     <li><strong>Public station streams</strong> — SomaFM, Radio Paradise, Radio France, KEXP, SRG SSR and other broadcasters that publish their own listening URLs.</li>
-    <li><strong>Your own playlists</strong> — M3U files and direct links you add manually. They stay in your browser (or in your account).</li>
+    <li><strong>Your own playlists</strong> — M3U files and direct links you add manually. They are saved in this browser.</li>
   </ul>
   <p>We check stream availability automatically and hide stations that stopped responding, but the catalog is maintained by a third party — so some links may go stale. If a station does not play, try another one from the same <a href="/?genre=pop&amp;lang=en">genre</a> or <a href="/en/country/gb/">country</a>.</p>
 
@@ -161,10 +162,7 @@ const BODY = `
   <p>For connections from the 27 EU countries, analytics requires consent; outside the EU it is on by default with an opt-out. Unknown location requires consent. Session replay is disabled. See the <a href="/en/privacy/">draft privacy policy</a> for data and service details. <a href="/en/privacy/#choices" data-fr-consent-open>Analytics settings</a>.</p>
 
   <h2>FAQ</h2>
-  <details><summary>Is Float Radio legal?</summary><p>The site does not host or rebroadcast audio. It is a player that opens public streams from the open Radio Browser catalog. Rights to the music belong to the stations and rights holders.</p></details>
-  <details><summary>Do I need an account?</summary><p>No. Favorites, history and M3U playlists are stored in your browser; if you sign in, they sync across devices.</p></details>
-  <details><summary>Why does a station not play?</summary><p>The station is temporarily offline or changed its stream URL. Try another station in the same genre.</p></details>
-  <details><summary>How do I add my own station?</summary><p>Open “Custom” and paste a direct stream URL (MP3, AAC or HLS), or upload an M3U playlist.</p></details>
+  ${aboutFaq("en").map(({q,a}) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n  ")}
 
   <p style="margin-top:24px"><a class="btn btn-primary" href="/?lang=en">Start listening</a></p>
 </main>
@@ -202,6 +200,8 @@ const ld = [
     ],
   },
 ];
+
+ld.push(faqSchema(aboutFaq("en")));
 
 const escJson = (o) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
 
