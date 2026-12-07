@@ -1,0 +1,402 @@
+[
+  {
+    "code": "ru",
+    "label": "Россия",
+    "labelEn": "Russia"
+  },
+  {
+    "code": "us",
+    "label": "США",
+    "labelEn": "United States"
+  },
+  {
+    "code": "de",
+    "label": "Германия",
+    "labelEn": "Germany"
+  },
+  {
+    "code": "fr",
+    "label": "Франция",
+    "labelEn": "France"
+  },
+  {
+    "code": "gb",
+    "label": "Великобритания",
+    "labelEn": "United Kingdom"
+  },
+  {
+    "code": "ua",
+    "label": "Украина",
+    "labelEn": "Ukraine"
+  },
+  {
+    "code": "au",
+    "label": "Австралия",
+    "labelEn": "Australia"
+  },
+  {
+    "code": "ca",
+    "label": "Канада",
+    "labelEn": "Canada"
+  },
+  {
+    "code": "nz",
+    "label": "Новая Зеландия",
+    "labelEn": "New Zealand"
+  },
+  {
+    "code": "ie",
+    "label": "Ирландия",
+    "labelEn": "Ireland"
+  },
+  {
+    "code": "nl",
+    "label": "Нидерланды",
+    "labelEn": "Netherlands"
+  },
+  {
+    "code": "it",
+    "label": "Италия",
+    "labelEn": "Italy"
+  },
+  {
+    "code": "es",
+    "label": "Испания",
+    "labelEn": "Spain"
+  },
+  {
+    "code": "gr",
+    "label": "Греция",
+    "labelEn": "Greece"
+  },
+  {
+    "code": "br",
+    "label": "Бразилия",
+    "labelEn": "Brazil"
+  },
+  {
+    "code": "mx",
+    "label": "Мексика",
+    "labelEn": "Mexico"
+  },
+  {
+    "code": "gh",
+    "label": "Гана",
+    "labelEn": "Ghana"
+  },
+  {
+    "code": "pl",
+    "label": "Польша",
+    "labelEn": "Poland"
+  },
+  {
+    "code": "by",
+    "label": "Беларусь",
+    "labelEn": "Belarus"
+  },
+  {
+    "code": "cz",
+    "label": "Чехия",
+    "labelEn": "Czechia"
+  },
+  {
+    "code": "sk",
+    "label": "Словакия",
+    "labelEn": "Slovakia"
+  },
+  {
+    "code": "at",
+    "label": "Австрия",
+    "labelEn": "Austria"
+  },
+  {
+    "code": "ch",
+    "label": "Швейцария",
+    "labelEn": "Switzerland"
+  },
+  {
+    "code": "be",
+    "label": "Бельгия",
+    "labelEn": "Belgium"
+  },
+  {
+    "code": "pt",
+    "label": "Португалия",
+    "labelEn": "Portugal"
+  },
+  {
+    "code": "ro",
+    "label": "Румыния",
+    "labelEn": "Romania"
+  },
+  {
+    "code": "cn",
+    "label": "Китай",
+    "labelEn": "China"
+  },
+  {
+    "code": "ar",
+    "label": "Аргентина",
+    "labelEn": "Argentina"
+  },
+  {
+    "code": "tr",
+    "label": "Турция",
+    "labelEn": "Turkey"
+  },
+  {
+    "code": "in",
+    "label": "Индия",
+    "labelEn": "India"
+  },
+  {
+    "code": "ph",
+    "label": "Филиппины",
+    "labelEn": "Philippines"
+  },
+  {
+    "code": "co",
+    "label": "Колумбия",
+    "labelEn": "Colombia"
+  },
+  {
+    "code": "id",
+    "label": "Индонезия",
+    "labelEn": "Indonesia"
+  },
+  {
+    "code": "ae",
+    "label": "ОАЭ",
+    "labelEn": "United Arab Emirates"
+  },
+  {
+    "code": "cl",
+    "label": "Чили",
+    "labelEn": "Chile"
+  },
+  {
+    "code": "rs",
+    "label": "Сербия",
+    "labelEn": "Serbia"
+  },
+  {
+    "code": "hu",
+    "label": "Венгрия",
+    "labelEn": "Hungary"
+  },
+  {
+    "code": "bg",
+    "label": "Болгария",
+    "labelEn": "Bulgaria"
+  },
+  {
+    "code": "hr",
+    "label": "Хорватия",
+    "labelEn": "Croatia"
+  },
+  {
+    "code": "dk",
+    "label": "Дания",
+    "labelEn": "Denmark"
+  },
+  {
+    "code": "se",
+    "label": "Швеция",
+    "labelEn": "Sweden"
+  },
+  {
+    "code": "pe",
+    "label": "Перу",
+    "labelEn": "Peru"
+  },
+  {
+    "code": "kw",
+    "label": "Кувейт",
+    "labelEn": "Kuwait"
+  },
+  {
+    "code": "za",
+    "label": "ЮАР",
+    "labelEn": "South Africa"
+  },
+  {
+    "code": "no",
+    "label": "Норвегия",
+    "labelEn": "Norway"
+  },
+  {
+    "code": "ba",
+    "label": "Босния и Герцеговина",
+    "labelEn": "Bosnia and Herzegovina"
+  },
+  {
+    "code": "il",
+    "label": "Израиль",
+    "labelEn": "Israel"
+  },
+  {
+    "code": "tw",
+    "label": "Тайвань",
+    "labelEn": "Taiwan"
+  },
+  {
+    "code": "ve",
+    "label": "Венесуэла",
+    "labelEn": "Venezuela"
+  },
+  {
+    "code": "lv",
+    "label": "Латвия",
+    "labelEn": "Latvia"
+  },
+  {
+    "code": "np",
+    "label": "Непал",
+    "labelEn": "Nepal"
+  },
+  {
+    "code": "ec",
+    "label": "Эквадор",
+    "labelEn": "Ecuador"
+  },
+  {
+    "code": "ug",
+    "label": "Уганда",
+    "labelEn": "Uganda"
+  },
+  {
+    "code": "uy",
+    "label": "Уругвай",
+    "labelEn": "Uruguay"
+  },
+  {
+    "code": "bo",
+    "label": "Боливия",
+    "labelEn": "Bolivia"
+  },
+  {
+    "code": "hn",
+    "label": "Гондурас",
+    "labelEn": "Honduras"
+  },
+  {
+    "code": "ke",
+    "label": "Кения",
+    "labelEn": "Kenya"
+  },
+  {
+    "code": "do",
+    "label": "Доминиканская Республика",
+    "labelEn": "Dominican Republic"
+  },
+  {
+    "code": "fi",
+    "label": "Финляндия",
+    "labelEn": "Finland"
+  },
+  {
+    "code": "th",
+    "label": "Таиланд",
+    "labelEn": "Thailand"
+  },
+  {
+    "code": "jp",
+    "label": "Япония",
+    "labelEn": "Japan"
+  },
+  {
+    "code": "lb",
+    "label": "Ливан",
+    "labelEn": "Lebanon"
+  },
+  {
+    "code": "ng",
+    "label": "Нигерия",
+    "labelEn": "Nigeria"
+  },
+  {
+    "code": "dz",
+    "label": "Алжир",
+    "labelEn": "Algeria"
+  },
+  {
+    "code": "py",
+    "label": "Парагвай",
+    "labelEn": "Paraguay"
+  },
+  {
+    "code": "ee",
+    "label": "Эстония",
+    "labelEn": "Estonia"
+  },
+  {
+    "code": "al",
+    "label": "Албания",
+    "labelEn": "Albania"
+  },
+  {
+    "code": "md",
+    "label": "Молдова",
+    "labelEn": "Moldova"
+  },
+  {
+    "code": "lt",
+    "label": "Литва",
+    "labelEn": "Lithuania"
+  },
+  {
+    "code": "gt",
+    "label": "Гватемала",
+    "labelEn": "Guatemala"
+  },
+  {
+    "code": "tz",
+    "label": "Танзания",
+    "labelEn": "Tanzania"
+  },
+  {
+    "code": "sv",
+    "label": "Сальвадор",
+    "labelEn": "El Salvador"
+  },
+  {
+    "code": "zm",
+    "label": "Замбия",
+    "labelEn": "Zambia"
+  },
+  {
+    "code": "pa",
+    "label": "Панама",
+    "labelEn": "Panama"
+  },
+  {
+    "code": "ni",
+    "label": "Никарагуа",
+    "labelEn": "Nicaragua"
+  },
+  {
+    "code": "my",
+    "label": "Малайзия",
+    "labelEn": "Malaysia"
+  },
+  {
+    "code": "ao",
+    "label": "Ангола",
+    "labelEn": "Angola"
+  },
+  {
+    "code": "mw",
+    "label": "Малави",
+    "labelEn": "Malawi"
+  },
+  {
+    "code": "ma",
+    "label": "Марокко",
+    "labelEn": "Morocco"
+  },
+  {
+    "code": "cy",
+    "label": "Кипр",
+    "labelEn": "Cyprus"
+  }
+]

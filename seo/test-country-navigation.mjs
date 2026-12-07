@@ -32,7 +32,7 @@ try{for(const en of [false,true]){
  let badCanonical=false,unavailable=false;const fetches=[];
  globalThis.fetch=async href=>{assert(/^\/(?:en\/)?country\/[a-z]{2}\/$/.test(href));fetches.push(href);return new Response(unavailable?'missing':`<link rel="canonical" href="https://float-radio.com${badCanonical?'/wrong/':href.replace(/\/$/,'')}"><main><section class="prose"><p>Existing country description ${href}</p><p>&lt;img src=x onerror=alert(1)&gt;</p></section></main>`,{status:unavailable?404:200});};
  const root=createRoot(document.getElementById('root'));await act(async()=>root.render(React.createElement(mod.exports.default)));await act(async()=>new Promise(r=>setTimeout(r,20)));
- const originalUrl=location.href,links=[...document.querySelectorAll('[data-footer-country]')];assert.equal(links.length,24);const initialRequests=state.requests.length;
+ const originalUrl=location.href,links=[...document.querySelectorAll('[data-footer-country]')];assert.equal(links.length,80);const initialRequests=state.requests.length;
  // Observe the React handler's decision without permitting JSDOM's unsupported navigation.
  let prevented;document.addEventListener('click',e=>{prevented=e.defaultPrevented;e.preventDefault();});
  for(const key of ['ctrlKey','metaKey','shiftKey','altKey']){await act(async()=>links[0].dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true,cancelable:true,[key]:true})));assert.equal(prevented,false);assert.equal(document.querySelector('[data-country-details]'),null);}
@@ -47,5 +47,5 @@ try{for(const en of [false,true]){
  badCanonical=false;unavailable=false;
  await act(async()=>links[2].dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true,cancelable:true})));await act(async()=>new Promise(r=>setTimeout(r,0)));
  const button=[...document.querySelectorAll('[data-country-details] button')].find(b=>/Показать станции|Show stations/.test(b.textContent));assert(button);await act(async()=>button.dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true})));assert.equal(document.querySelector('[data-country-details]'),null);assert.equal(state.filters.selectedCountry.code,'DE');assert.equal(state.mounts,1);assert.equal(state.unmounts,0);assert.equal(state.radio.status,'playing');assert.equal(state.radio.currentStation.url,'https://audio.test/live');assert(state.requests.some(r=>r.countrycode==='DE'));
- await act(async()=>root.unmount());dom.window.close();console.log(`PASS ${en?'EN':'RU'} country navigation: all 24 footer links, existing text-only descriptions, correct EN/RU fallback URLs, native modified clicks, focus/inert/Escape, safe load/canonical failures, explicit catalogue filter, audio provider retained.`);
+ await act(async()=>root.unmount());dom.window.close();console.log(`PASS ${en?'EN':'RU'} country navigation: all 80 footer links, existing text-only descriptions, correct EN/RU fallback URLs, native modified clicks, focus/inert/Escape, safe load/canonical failures, explicit catalogue filter, audio provider retained.`);
 }}finally{globalThis.fetch=originalFetch;delete globalThis.__country;}

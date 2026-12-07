@@ -4,6 +4,7 @@ import { CheckCircle2, ChevronDown, Radio } from 'lucide-react';
 import type { GenreSelection } from './GenreDetails';
 import { countryPageHref, type CountrySelection } from '../utils/countryPages';
 import STYLE_LINKS from '../data/styleLinks.json';
+import COUNTRY_LINKS from '../data/countryLinks.json';
 import INTRODUCTION from '../data/siteIntroduction.json';
 import { useI18n } from '../i18n';
 
@@ -11,44 +12,9 @@ import { useI18n } from '../i18n';
 const GENRES = STYLE_LINKS;
 const QUICK_LINKS = 6;
 
-const COUNTRIES: Array<{ code: string; label: string }> = [
-  { code: 'ru', label: 'Россия' },
-  { code: 'us', label: 'США' },
-  { code: 'de', label: 'Германия' },
-  { code: 'fr', label: 'Франция' },
-  { code: 'gb', label: 'Великобритания' },
-  { code: 'ua', label: 'Украина' },
-  { code: 'pl', label: 'Польша' },
-  { code: 'it', label: 'Италия' },
-  { code: 'es', label: 'Испания' },
-  { code: 'nl', label: 'Нидерланды' },
-  { code: 'se', label: 'Швеция' },
-  { code: 'no', label: 'Норвегия' },
-  { code: 'dk', label: 'Дания' },
-  { code: 'cz', label: 'Чехия' },
-  { code: 'at', label: 'Австрия' },
-  { code: 'ch', label: 'Швейцария' },
-  { code: 'be', label: 'Бельгия' },
-  { code: 'pt', label: 'Португалия' },
-  { code: 'gr', label: 'Греция' },
-  { code: 'tr', label: 'Турция' },
-  { code: 'ca', label: 'Канада' },
-  { code: 'br', label: 'Бразилия' },
-  { code: 'mx', label: 'Мексика' },
-  { code: 'ar', label: 'Аргентина' },
-  { code: 'in', label: 'Индия' },
-  { code: 'cn', label: 'Китай' },
-  { code: 'au', label: 'Австралия' },
-].filter((c) =>
-  // Keep the existing static-page coverage and route fallback unchanged.
-  [
-    'ae', 'ar', 'at', 'au', 'ba', 'be', 'bg', 'br', 'ca', 'ch', 'cl', 'cn',
-    'co', 'cz', 'de', 'dk', 'es', 'fr', 'gb', 'gh', 'gr', 'hr', 'hu', 'id',
-    'ie', 'il', 'in', 'it', 'kw', 'lv', 'mx', 'nl', 'no', 'np', 'nz', 'pe',
-    'ph', 'pl', 'pt', 'ro', 'rs', 'ru', 'se', 'tr', 'tw', 'ua', 'ug', 'us',
-    've', 'za',
-  ].includes(c.code)
-);
+// Complete static-page inventory, validated against both languages by the build gate.
+// Keep the familiar six quick links, then sort the rest in the interface language.
+const COUNTRIES = COUNTRY_LINKS;
 
 type FooterProps = {
   onOpenInfo?: (selected: SiteInfoSelection) => void;
@@ -64,10 +30,10 @@ export const SiteFooter: React.FC<FooterProps> = ({ onUploadM3U, onSuggestStatio
   const { t, isEn } = useI18n();
   const footer = useRef<HTMLElement>(null);
   const genreDetails = useRef<HTMLDetailsElement>(null);
-  const countryDetails = useRef<HTMLDetailsElement>(null);
   const id = useId();
   const copy = INTRODUCTION[isEn ? 'en' : 'ru'];
-  const countries = COUNTRIES.slice(0, 24);
+  const countryLabel = (c: typeof COUNTRIES[number]) => isEn ? c.labelEn : c.label;
+  const countries = [...COUNTRIES.slice(0, QUICK_LINKS), ...COUNTRIES.slice(QUICK_LINKS).sort((a, b) => countryLabel(a).localeCompare(countryLabel(b), isEn ? 'en' : 'ru'))];
   const text = (ru: string, en: string) => isEn ? en : ru;
   const infoClick = (e: React.MouseEvent, selected: SiteInfoSelection, settings = false) => {
     // Do not let the legacy document-level settings handler hijack modified clicks.
@@ -91,7 +57,6 @@ export const SiteFooter: React.FC<FooterProps> = ({ onUploadM3U, onSuggestStatio
       if (wide === previousWide) return;
       previousWide = wide;
       if (genreDetails.current) genreDetails.current.open = wide;
-      if (countryDetails.current) countryDetails.current.open = wide;
     };
     update();
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
@@ -107,9 +72,9 @@ export const SiteFooter: React.FC<FooterProps> = ({ onUploadM3U, onSuggestStatio
   }}>{isEn ? g.labelEn : g.label}</a>;
   const countryLink = (c: typeof COUNTRIES[number]) => <a key={c.code} data-footer-country={c.code} href={countryHref(c.code)} onClick={e => {
     if (onOpenCountry && normalClick(e)) {
-      e.preventDefault(); onOpenCountry({ code: c.code, name: t(c.label), href: countryHref(c.code) });
+      e.preventDefault(); onOpenCountry({ code: c.code, name: countryLabel(c), href: countryHref(c.code) });
     }
-  }}>{t(c.label)}</a>;
+  }}>{countryLabel(c)}</a>;
 
   return <footer ref={footer} data-site-footer className="fr-site-footer" aria-label={text('Информация о сайте и навигация', 'Site information and navigation')}>
     <div className="fr-footer-card">
@@ -136,8 +101,8 @@ export const SiteFooter: React.FC<FooterProps> = ({ onUploadM3U, onSuggestStatio
         <nav className="fr-footer-navgroup" aria-labelledby={`${id}-countries`}>
           <div className="fr-footer-navhead"><h3 id={`${id}-countries`}>{text('Радио по странам', 'Radio by country')}</h3><span className="fr-footer-count" aria-hidden="true">{countries.length}</span></div>
           <div className="fr-footer-links">{countries.slice(0, QUICK_LINKS).map(countryLink)}</div>
-          <details ref={countryDetails} className="fr-footer-details" data-footer-expand="countries">
-            <summary><span>{text('Ещё страны', 'More countries')}</span><ChevronDown aria-hidden="true" /></summary>
+          <details className="fr-footer-details" data-footer-expand="countries">
+            <summary><span>{text('Ещё страны', 'More countries')} ({countries.length - QUICK_LINKS})</span><ChevronDown aria-hidden="true" /></summary>
             <div className="fr-footer-links">{countries.slice(QUICK_LINKS).map(countryLink)}</div>
           </details>
         </nav>

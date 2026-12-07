@@ -9,6 +9,17 @@ import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 const require = createRequire(import.meta.url);
 const translatedCountries = Object.keys(JSON.parse(fs.readFileSync('seo/texts.en.json', 'utf8')).countries);
+const countryInventory = JSON.parse(fs.readFileSync('src/data/countryLinks.json', 'utf8'));
+const ruCountries = JSON.parse(fs.readFileSync('seo/texts.json', 'utf8')).countries;
+const enCountries = JSON.parse(fs.readFileSync('seo/texts.en.json', 'utf8')).countries;
+assert.equal(countryInventory.length, 80);
+assert.equal(new Set(countryInventory.map(c => c.code)).size, 80);
+assert.deepEqual(countryInventory.map(c => c.code).sort(), Object.keys(ruCountries).sort());
+assert.deepEqual(countryInventory.map(c => c.code).sort(), translatedCountries.slice().sort());
+for (const c of countryInventory) {
+ assert.equal(c.label, ruCountries[c.code].nameRu); assert.equal(c.labelEn, enCountries[c.code].name);
+ for (const prefix of ['', 'en/']) assert(fs.existsSync(`public/${prefix}country/${c.code}/index.html`));
+}
 const copy = JSON.parse(fs.readFileSync('src/data/siteIntroduction.json', 'utf8'));
 const genres = JSON.parse(fs.readFileSync('src/data/styleLinks.json', 'utf8'));
 const compiled = await build({ entryPoints: ['src/components/SiteFooter.tsx'], bundle: true, write: false, packages: 'external', platform: 'node', format: 'cjs', plugins: [{ name: 'footer-i18n', setup(b) {
@@ -27,12 +38,20 @@ for (const en of [false, true]) {
   assert.equal(doc.querySelector('[data-footer-intro]').textContent, copy[en ? 'en' : 'ru'].intro);
   assert.deepEqual([...doc.querySelectorAll('[data-footer-features] li span')].map(el => el.textContent), copy[en ? 'en' : 'ru'].bullets);
   const styles = [...doc.querySelectorAll('[data-footer-genre]')], countries = [...doc.querySelectorAll('[data-footer-country]')];
-  assert.equal(styles.length, 35); assert.equal(countries.length, 24);
+  assert.equal(styles.length, 35); assert.equal(countries.length, 80);
   assert.deepEqual(styles.map(a => a.dataset.footerGenre), genres.map(g => g.slug));
   for (const a of styles) assert.equal(a.getAttribute('href'), `${en ? '/en' : ''}/genre/${encodeURIComponent(a.dataset.footerGenre)}/`);
+  assert.deepEqual(countries.slice(0, 6).map(a => a.dataset.footerCountry), ['ru','us','de','fr','gb','ua']);
+  const labels = countryInventory.map(c => ({ ...c, name: en ? c.labelEn : c.label }));
+  const expectedOrder = [...labels.slice(0, 6), ...labels.slice(6).sort((a,b) => a.name.localeCompare(b.name, en ? 'en' : 'ru'))];
+  assert.deepEqual(countries.map(a => a.textContent), expectedOrder.map(c => c.name));
+  const countryNav = doc.querySelector('[data-footer-expand=countries]').closest('nav');
+  assert.equal(countryNav.querySelector('.fr-footer-count').textContent, '80');
+  assert(countryNav.querySelector('summary').textContent.includes('(74)'));
+  assert(!countryNav.querySelector('details').open);
   for (const a of countries) assert.equal(a.getAttribute('href'), `${en && translatedCountries.includes(a.dataset.footerCountry) ? '/en' : ''}/country/${a.dataset.footerCountry}/`);
   assert.equal(doc.querySelector('[data-footer-expand=genres]').querySelectorAll('a').length, 29);
-  assert.equal(doc.querySelector('[data-footer-expand=countries]').querySelectorAll('a').length, 18);
+  assert.equal(doc.querySelector('[data-footer-expand=countries]').querySelectorAll('a').length, 74);
   const hrefs = [...doc.querySelectorAll('a')].map(a => a.getAttribute('href'));
   for (const href of [`${en ? '/en' : ''}/about/`, `${en ? '/en' : ''}/about/#contacts`, `${en ? '/en' : ''}/about/#dmca`, `${en ? '/en' : ''}/privacy/`, `${en ? '/en' : ''}/privacy/#choices`, '/sitemap.xml', 'https://www.radio-browser.info']) assert(hrefs.includes(href));
   assert(doc.querySelector('[data-fr-consent-open]')); assert.equal(doc.querySelectorAll('[data-footer-action]').length, 3);
@@ -56,7 +75,7 @@ try {
     await act(async () => a.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true })));
     assert.equal(prevented, true); assert.equal(selections.at(-1).href, a.getAttribute('href'));
   }
-  assert.equal(selections.length, 59);
+  assert.equal(selections.length, 115);
   const selectedCount = selections.length;
   for (const key of ['ctrlKey', 'metaKey', 'shiftKey', 'altKey']) for (const selector of ['[data-footer-genre]', '[data-footer-country]']) {
     await act(async () => document.querySelector(selector).dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true, [key]: true })));
@@ -68,7 +87,9 @@ try {
   details[0].open = true;
   await act(async () => window.dispatchEvent(new dom.window.Event('resize'))); assert(details[0].open, 'same-width event must not close user-expanded list');
   globalThis.__footerEn = true; await act(async () => root.render(React.createElement(Footer, props))); assert(details[0].open, 'language switch keeps expanded state');
-  width = 1000; await act(async () => window.dispatchEvent(new dom.window.Event('resize'))); assert(details.every(el => el.open));
+  width = 1000; await act(async () => window.dispatchEvent(new dom.window.Event('resize'))); assert(details[0].open); assert(!details[1].open, '80-country list stays collapsed until the user expands it');
+  details[1].open = true; width = 450; await act(async () => window.dispatchEvent(new dom.window.Event('resize'))); assert(details[1].open, 'country list keeps native user state across breakpoints');
+  width = 1000; await act(async () => window.dispatchEvent(new dom.window.Event('resize')));
   details[1].open = false; await act(async () => window.dispatchEvent(new dom.window.Event('resize'))); assert(!details[1].open, 'content resize must not undo native user toggle');
   width = 450; await act(async () => window.dispatchEvent(new dom.window.Event('resize'))); assert(details.every(el => !el.open));
   await act(async () => root.unmount());
@@ -77,5 +98,5 @@ const app = fs.readFileSync('src/App.tsx', 'utf8');
 assert.equal((app.match(/<SiteFooter\s/g) || []).length, 1);
 assert(!app.includes('Know a station that is missing?'), 'duplicate suggestion card consolidated into footer action');
 assert(!app.includes('siteIntroduction'), 'no introduction block above the catalogue');
-console.log('PASS actual footer: approved RU/EN copy, all 35 genres/24 countries with original hrefs in SSR/DOM; source/legal/privacy and three callbacks retained.');
+console.log('PASS actual footer: approved RU/EN copy, all 35 genres/80 countries with original hrefs in SSR/DOM; source/legal/privacy and three callbacks retained.');
 console.log('PASS normal in-app description clicks/native modified clicks, responsive details/user state/language persistence, no duplicate intro/suggestion card and zero network calls.');
