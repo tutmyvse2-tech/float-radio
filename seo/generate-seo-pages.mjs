@@ -1355,7 +1355,7 @@ function renderFaqSection(faqItems) {
    Английские жанры берутся из texts.en.json; страны ограничены существующими страницами.
    Для остальных страниц отдаём только hreflang="ru" и x-default,
    иначе Google получит пары с 404. */
-const EN_COUNTRIES = ["us", "gb", "au", "ca", "nz", "ie"];
+const EN_COUNTRIES = JSON.parse(readFileSync("src/data/englishCountryPages.json", "utf8"));
 const EN_GENRES = Object.keys(JSON.parse(readFileSync("seo/texts.en.json", "utf8")).genres);
 
 function enUrlFor(canonical) {

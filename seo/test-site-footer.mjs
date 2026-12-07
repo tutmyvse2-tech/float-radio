@@ -8,6 +8,7 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 const require = createRequire(import.meta.url);
+const translatedCountries = Object.keys(JSON.parse(fs.readFileSync('seo/texts.en.json', 'utf8')).countries);
 const copy = JSON.parse(fs.readFileSync('src/data/siteIntroduction.json', 'utf8'));
 const genres = JSON.parse(fs.readFileSync('src/data/styleLinks.json', 'utf8'));
 const compiled = await build({ entryPoints: ['src/components/SiteFooter.tsx'], bundle: true, write: false, packages: 'external', platform: 'node', format: 'cjs', plugins: [{ name: 'footer-i18n', setup(b) {
@@ -29,7 +30,7 @@ for (const en of [false, true]) {
   assert.equal(styles.length, 35); assert.equal(countries.length, 24);
   assert.deepEqual(styles.map(a => a.dataset.footerGenre), genres.map(g => g.slug));
   for (const a of styles) assert.equal(a.getAttribute('href'), `${en ? '/en' : ''}/genre/${encodeURIComponent(a.dataset.footerGenre)}/`);
-  for (const a of countries) assert.equal(a.getAttribute('href'), `${en && ['us', 'gb', 'au', 'ca', 'nz', 'ie'].includes(a.dataset.footerCountry) ? '/en' : ''}/country/${a.dataset.footerCountry}/`);
+  for (const a of countries) assert.equal(a.getAttribute('href'), `${en && translatedCountries.includes(a.dataset.footerCountry) ? '/en' : ''}/country/${a.dataset.footerCountry}/`);
   assert.equal(doc.querySelector('[data-footer-expand=genres]').querySelectorAll('a').length, 29);
   assert.equal(doc.querySelector('[data-footer-expand=countries]').querySelectorAll('a').length, 18);
   const hrefs = [...doc.querySelectorAll('a')].map(a => a.getAttribute('href'));

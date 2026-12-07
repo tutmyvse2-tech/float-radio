@@ -7,7 +7,7 @@ import { STYLE_CATALOG, stylePath, renderStyleReferences, selectStyleStations } 
 // а в английском его нет. Отдельный генератор проще читать и править,
 // и он не может сломать 496 русских страниц.
 //
-// Выход: public/en/country/{cc}/index.html  (6 стран)
+// Выход: public/en/country/{cc}/index.html  (all reviewed translations)
 //        public/en/genre/{slug}/index.html  (all configured styles)
 //        public/en/index.html               (хаб раздела)
 
@@ -170,7 +170,7 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
           </a>
           <div style="display:flex;align-items:center;gap:4px">
             <a class="lang" href="${esc(ruPath)}" hreflang="ru" lang="ru">RU</a>
-            <a class="btn-open" href="/?lang=en">Open player</a>
+            <a class="btn-open" href="${esc(hero.playerHref || "/?lang=en")}">Open player</a>
           </div>
         </div>
       </header>
@@ -255,6 +255,10 @@ function main() {
   const en = JSON.parse(readFileSync(EN, "utf8"));
 
   const countries = Object.keys(en.countries);
+  const translatedCountryPages = JSON.parse(readFileSync("src/data/englishCountryPages.json", "utf8"));
+  if (JSON.stringify([...countries].sort()) !== JSON.stringify([...translatedCountryPages].sort())) {
+    throw new Error("EN country-page availability differs from reviewed translations");
+  }
   const genres = Object.keys(en.genres);
 
   // пул станций по стране
@@ -281,10 +285,10 @@ function main() {
 
     const mainHtml = `
       <div class="section-head">
-        <h2>Top ${stations.length} radio stations in ${esc(t.name)}</h2>
-        <span class="section-hint">Best FM and online streams over HTTPS</span>
+        <h2>${stations.length} radio stations from ${esc(t.name)}</h2>
+        <span class="section-hint">HTTPS catalogue selection — not a national audience ranking</span>
       </div>
-      ${stationCards(stations, pages)}
+      ${stations.length ? stationCards(stations, pages) : `<p>No matching HTTPS candidates in the stored catalogue yet. <a href="/?country=${encodeURIComponent(cc)}&amp;lang=en">Search in the player</a>.</p>`}
 
       <section class="prose">
         <h2>Radio in ${esc(t.name)}</h2>
@@ -334,7 +338,8 @@ function main() {
           h1: t.h1,
           subtitle: t.subtitle,
           image: existsSync(`public/country-covers/${cc}.jpg`) ? `/country-covers/${cc}.jpg` : "/seo-assets/hero-radio.jpg",
-          badges: [`${stations.length} stations`, "High bitrate HTTPS", "Floating player"],
+          playerHref: `/?country=${encodeURIComponent(cc)}&lang=en`,
+          badges: [`${stations.length} stations`, "HTTPS stream links", "Browser player"],
         },
         mainHtml,
         jsonLd,

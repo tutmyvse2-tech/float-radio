@@ -7,6 +7,7 @@ import {JSDOM} from 'jsdom';
 import React,{act} from 'react';
 import {createRoot} from 'react-dom/client';
 const require=createRequire(import.meta.url);
+const translatedCountries = Object.keys(JSON.parse(fs.readFileSync('seo/texts.en.json', 'utf8')).countries);
 const mocks={
  context:`import React from 'react';export const RadioProvider=({children})=>{React.useEffect(()=>{globalThis.__country.mounts++;return()=>globalThis.__country.unmounts++},[]);return children};export const useRadio=()=>globalThis.__country.radio;`,
  i18n:`export const I18nProvider=({children})=>children;export const useI18n=()=>({t:s=>s,isEn:globalThis.__country.en,lang:globalThis.__country.en?'en':'ru'});`,
@@ -36,7 +37,7 @@ try{for(const en of [false,true]){
  let prevented;document.addEventListener('click',e=>{prevented=e.defaultPrevented;e.preventDefault();});
  for(const key of ['ctrlKey','metaKey','shiftKey','altKey']){await act(async()=>links[0].dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true,cancelable:true,[key]:true})));assert.equal(prevented,false);assert.equal(document.querySelector('[data-country-details]'),null);}
  for(const link of links){
-  const code=link.dataset.footerCountry;assert.equal(link.getAttribute('href'),`${en&&['us','gb','au','ca','nz','ie'].includes(code)?'/en':''}/country/${code}/`);
+  const code=link.dataset.footerCountry;assert.equal(link.getAttribute('href'),`${en&&translatedCountries.includes(code)?'/en':''}/country/${code}/`);
   link.focus();await act(async()=>link.dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true,cancelable:true})));await act(async()=>new Promise(r=>setTimeout(r,0)));
   assert.equal(prevented,true);const dialog=document.querySelector('[data-country-details]');assert(dialog);assert(dialog.textContent.includes('Existing country description'));assert.equal(dialog.querySelector('img'),null);assert(document.querySelector('.radio-app-viewport').hasAttribute('inert'));assert.equal(location.href,originalUrl);assert.equal(state.mounts,1);assert.equal(state.unmounts,0);assert.equal(state.requests.length,initialRequests);
   const close=dialog.querySelector('button');await act(async()=>close.dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true})));assert.equal(document.querySelector('[data-country-details]'),null);assert.equal(document.activeElement,link);

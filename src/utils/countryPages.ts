@@ -1,5 +1,6 @@
-/** Existing generated EN coverage. All other footer countries have RU pages. */
-export const EN_COUNTRY_CODES = ['us', 'gb', 'au', 'ca', 'nz', 'ie'];
+/** Generated EN country coverage; checked against seo/texts.en.json at build time. */
+import englishCountryPages from '../data/englishCountryPages.json';
+export const EN_COUNTRY_CODES: string[] = englishCountryPages;
 export type CountrySelection = { code: string; name: string; href: string };
 export function countryPageHref(code: string, isEn: boolean) {
   return `${isEn && EN_COUNTRY_CODES.includes(code) ? '/en' : ''}/country/${encodeURIComponent(code)}/`;
