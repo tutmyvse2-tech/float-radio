@@ -198,7 +198,7 @@ const EN = {
   h1: (n) => `${n} — listen online`,
   aboutTitle: (n) => `About ${n}`,
   about: (n, g, c) =>
-    `${n} is ${g ? `a ${g.toLowerCase()} radio station` : "a radio station"}${c ? ` from ${c}` : ""}. The stream runs over HTTPS and opens straight in your browser — no signup, and we add no ads of our own. Press “Listen in the player” and it starts inside the Float Radio floating window, which can stay on top of other apps.`,
+    `${n} is a radio station${c ? ` from ${c}` : ""}${g ? ` with a focus on ${g.toLowerCase()}` : ""}. The stream runs over HTTPS and opens straight in your browser — no signup, and we add no ads of our own. Press “Listen in the player” and it starts inside the Float Radio floating window, which can stay on top of other apps.`,
   faqTitle: "Frequently asked questions",
   faq: (n) => [
     {
@@ -226,12 +226,17 @@ function countryNameFor(s, T) {
   return CC_RU[cc] || RU_NAME[s.country] || s.country || "";
 }
 
-function tagsFor(s, T) {
-  const raw = String(s.tags || "")
+// Exclude double-hash technical markers such as the observed ##browserfriendly tag.
+// Filter before selecting a genre or limiting displayed tags. Keep ordinary #80s tags.
+function publicTags(s) {
+  return String(s.tags || "")
     .split(",")
     .map((t) => t.trim())
-    .filter(Boolean)
-    .slice(0, 4);
+    .filter((t) => t && !t.startsWith("##"));
+}
+
+function tagsFor(s, T) {
+  const raw = publicTags(s).slice(0, 4);
   if (T.lang === "en") return raw.map(englishTag);
   return raw;
 }
@@ -434,11 +439,11 @@ ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`)
 
 /** Раздел «More stations in this genre / country» — только для непустых пулов */
 function extraSection(s, related, T, slugsMap) {
-  const g = String(s.tags || "").split(",")[0].trim();
+  const g = publicTags(s)[0] || "";
   const cc = String(s.countrycode || "").toLowerCase();
   const inCountry = cc ? related.filter((x) => String(x.countrycode || "").toLowerCase() === cc) : [];
   const countryUrls = new Set(inCountry.map((x) => x.stationuuid));
-  const inGenre = (g ? related.filter((x) => String(x.tags || "").split(",")[0].trim().toLowerCase() === g.toLowerCase()) : [])
+  const inGenre = (g ? related.filter((x) => (publicTags(x)[0] || "").toLowerCase() === g.toLowerCase()) : [])
     .filter((x) => !countryUrls.has(x.stationuuid));
   let html = "";
   if (inGenre.length >= 3) {
@@ -700,7 +705,7 @@ function main() {
   const byGenre = new Map();
   const byCountry = new Map();
   for (const s of sorted) {
-    const g = String(s.tags || "").split(",")[0].trim().toLowerCase();
+    const g = (publicTags(s)[0] || "").toLowerCase();
     if (g) {
       if (!byGenre.has(g)) byGenre.set(g, []);
       byGenre.get(g).push(s);
@@ -713,7 +718,7 @@ function main() {
   }
 
   const pickRelated = (s) => {
-    const g = String(s.tags || "").split(",")[0].trim().toLowerCase();
+    const g = (publicTags(s)[0] || "").toLowerCase();
     const cc = String(s.countrycode || "").toLowerCase();
     const pool = [];
     const seen = new Set([s.stationuuid]);
