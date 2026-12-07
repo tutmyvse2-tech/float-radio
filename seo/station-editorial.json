@@ -1,0 +1,93 @@
+{
+  "ce8350cc-19aa-479f-886d-a5260816469b": {
+    "source": {
+      "url": "https://www.peacefmonline.com/services/about",
+      "label": "Peace FM Online — About Us",
+      "facts": [
+        "Peace FM is located in Accra, Ghana",
+        "The station describes itself as an Akan radio station",
+        "Its official description highlights news reports, political talk programmes and interviews"
+      ]
+    },
+    "ru": {
+      "description": "Слушайте Peace FM из Аккры, Гана: новости, политические обсуждения и интервью на языке акан. Откройте прямой эфир в браузерном плеере Float Radio.",
+      "aboutTitle": "О Peace FM",
+      "paragraphs": [
+        "Peace FM — радиостанция из Аккры, столицы Ганы, с вещанием на языке акан. В официальном представлении станции особое внимание уделено новостям, политическим обсуждениям, общей информации и интервью.",
+        "Главный ориентир при выборе этого эфира — разговорное содержание. Peace FM может подойти слушателям, которым интересна общественная и политическая жизнь Ганы и которые хотят знакомиться с ней через местное радио. Если вы ищете непрерывную музыкальную подборку, учитывайте, что официальный профиль станции делает акцент прежде всего на информационных и разговорных передачах.",
+        "При выборе эфира важно учитывать язык акан, указанный самой станцией. Это характеристика её основного вещания, а не языка каждого отдельного включения. Сведения о конкретных передачах и контакты редакции следует уточнять на официальном сайте Peace FM Online."
+      ],
+      "listenTitle": "Как открыть эфир",
+      "listenText": "Нажмите «Слушать в плеере». Если воспроизведение не началось автоматически, нажмите кнопку запуска в плеере. Доступность эфира зависит от потока станции, вашего подключения и браузера.",
+      "faqTitle": "Вопросы о станции",
+      "faq": [
+        {
+          "q": "Это Peace FM из Ганы?",
+          "a": "Да. На этой странице представлена Peace FM из Аккры, Гана. Официальный сайт станции — peacefmonline.com."
+        },
+        {
+          "q": "На каком языке вещает Peace FM?",
+          "a": "Станция описывает себя как радио на языке акан. Это сведения об основном языке станции, а не о языке каждого отдельного фрагмента эфира."
+        }
+      ],
+      "sourceLabel": "Источник сведений о станции: официальный сайт Peace FM Online.",
+      "roleText": "Float Radio — независимый каталог и браузерный плеер, а не редакция Peace FM. За программу и прямой поток отвечает радиостанция."
+    },
+    "en": {
+      "description": "Listen to Peace FM from Accra, Ghana: Akan-language news, political discussion and interviews. Open the live stream in the Float Radio browser player.",
+      "aboutTitle": "About Peace FM",
+      "paragraphs": [
+        "Peace FM is an Akan-language radio station based in Accra, Ghana. Its official introduction highlights news reports, political discussion, general information and interviews, providing a useful guide to the kind of content listeners can expect.",
+        "The main reason to choose this stream is its spoken programming. Peace FM may suit listeners who follow Ghanaian public and political life and want to explore it through local radio. If you are looking for an uninterrupted music playlist, bear in mind that the station’s official profile places its emphasis on information and talk.",
+        "Language is another important consideration: the station identifies its broadcasts as Akan-language radio. This describes its main output rather than the language of every individual segment. For details about particular programmes or editorial enquiries, consult Peace FM Online’s official website."
+      ],
+      "listenTitle": "How to open the stream",
+      "listenText": "Select “Listen in the player”. If playback does not begin automatically, press the player’s play button. Availability depends on the station’s stream, your connection and your browser.",
+      "faqTitle": "Station questions",
+      "faq": [
+        {
+          "q": "Is this the Peace FM station in Ghana?",
+          "a": "Yes. This page is for Peace FM in Accra, Ghana. The station’s official website is peacefmonline.com."
+        },
+        {
+          "q": "What language does Peace FM broadcast in?",
+          "a": "The station describes itself as Akan-language radio. This identifies its main language, not the language of every individual segment."
+        }
+      ],
+      "sourceLabel": "Station information source: Peace FM Online’s official website.",
+      "roleText": "Float Radio is an independent directory and browser player, not Peace FM’s editorial team. The station supplies the programme and controls the live stream."
+    },
+    "media": {
+      "src": "/seo-assets/stations/peace-fm-ce8350cc/illustration-1200.webp",
+      "width": 1200,
+      "height": 523,
+      "smallSrc": "/seo-assets/stations/peace-fm-ce8350cc/illustration-720.webp",
+      "smallWidth": 720,
+      "smallHeight": 314,
+      "logo": {
+        "src": "https://www.peacefmonline.com/images/streaming/peacefm104.png",
+        "width": 500,
+        "height": 143
+      },
+      "alt": {
+        "ru": "Художественная сцена интервью: два микрофона и вид по фотореференсу площади Black Star Square в Аккре.",
+        "en": "An illustrated interview setting with two microphones and a view based on a photograph of Black Star Square in Accra."
+      },
+      "caption": {
+        "ru": "AI-иллюстрация: вымышленная комната для интервью с фоном по фотографии Аккры. Не настоящая студия Peace FM.",
+        "en": "AI illustration of a fictional interview room with a background based on a photograph of Accra. Not Peace FM’s real studio."
+      },
+      "creditLabel": {
+        "ru": "Фотореференс: Celestinesucess / Wikimedia Commons",
+        "en": "Photo reference: Celestinesucess / Wikimedia Commons"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Star_Square_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseLabel": "CC BY-SA 4.0",
+      "changesLabel": {
+        "ru": "Фон адаптирован с помощью ИИ; адаптация изображения — CC BY-SA 4.0.",
+        "en": "Background adapted with AI; image adaptation under CC BY-SA 4.0."
+      }
+    }
+  }
+}

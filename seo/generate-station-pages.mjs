@@ -27,8 +27,23 @@ const TEXTS_EN = "seo/texts.en.json";
 const OUT_RU = "public/station";
 const OUT_EN = "public/en/station";
 const MAP_FILE = "public/_station-slugs.json";
+// FIX54: reviewed copy is keyed by full station UUID, never by name or slug.
+// Resolve relative to this script so isolated/offline generator runs use the same copy.
+const EDITORIAL = JSON.parse(readFileSync(new URL("./station-editorial.json", import.meta.url), "utf8"));
 
 const TARGET_MIN = 30; // сколько станций с карточками стараемся показать на странице
+
+// FIX55: inserted only on the two reviewed Peace FM pages. Other station HTML stays unchanged.
+const STATION_MEDIA_CSS = `
+.station-has-media .hero>img{width:176px;height:72px;object-fit:contain;background:#fff;padding:8px;border-radius:10px;flex:0 0 auto}
+.station-has-media .station-visual{margin:24px 0;max-width:720px;border:1px solid rgba(148,163,184,.2);border-radius:16px;overflow:hidden;background:#0B1424}
+.station-has-media .station-visual img{display:block;width:100%;height:auto}
+.station-has-media .station-visual figcaption{padding:10px 14px;font-size:11px;line-height:1.5;color:#94A3B8;overflow-wrap:anywhere}
+.station-has-media .station-visual figcaption .image-credit{display:block;margin-top:6px}
+@media(max-width:600px){.station-has-media .hero>img{width:158px;height:auto;padding:7px;align-self:flex-start}.station-has-media .hero>div{flex-basis:100%!important}.station-has-media .station-visual{margin:20px 0}}
+@media(max-width:360px){.station-has-media .topbar-inner{flex-wrap:wrap;gap:8px}.station-has-media .head-right{width:100%;justify-content:space-between}}
+`;
+
 
 /* ─────────────────────── утилиты ─────────────────────── */
 
@@ -283,7 +298,26 @@ function renderStation(s, slugs, related, T) {
     codec ? [T.codec, esc(codec)] : null
   ].filter(Boolean);
 
-  const faq = T.faq(prettyName);
+  const editorialEntry = Object.hasOwn(EDITORIAL, s.stationuuid) ? EDITORIAL[s.stationuuid] : null;
+  const editorial = editorialEntry?.[T.lang];
+  const media = editorial ? editorialEntry.media : null;
+  const logo = media?.logo && isHttps(media.logo.src) ? media.logo : null;
+  const visualHtml = media
+    ? `<figure class="station-visual" data-station-visual>
+    <img src="${esc(media.src)}" srcset="${esc(media.smallSrc)} ${media.smallWidth}w, ${esc(media.src)} ${media.width}w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" width="${media.width}" height="${media.height}" decoding="async" alt="${esc(media.alt[T.lang])}" />
+    <figcaption>${esc(media.caption[T.lang])}<span class="image-credit"><a href="${esc(media.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(media.creditLabel[T.lang])}</a> · <a href="${esc(media.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(media.licenseLabel)}</a>. ${esc(media.changesLabel[T.lang])}</span></figcaption>
+  </figure>`
+    : "";
+  const faq = editorial ? editorial.faq : T.faq(prettyName);
+  const aboutHtml = editorial
+    ? editorial.paragraphs.map((text) => `<p>${esc(text)}</p>`).join("\n  ")
+    : `<p>${esc(T.about(prettyName, genre, country))}</p>`;
+  const editorialExtra = editorial
+    ? `<h2>${esc(editorial.listenTitle)}</h2>
+  <p>${esc(editorial.listenText)}</p>
+  <p style="font-size:13px;color:#94A3B8"><a href="${esc(editorialEntry.source.url)}" target="_blank" rel="noopener noreferrer">${esc(editorial.sourceLabel)}</a></p>
+  <p style="font-size:13px;color:#94A3B8">${esc(editorial.roleText)}</p>`
+    : "";
 
   const jsonLd = [
     {
@@ -302,6 +336,7 @@ function renderStation(s, slugs, related, T) {
       name: prettyName,
       url: canonical,
       ...(genre ? { genre } : {}),
+      ...(media ? { image: SITE + media.src } : {}),
       ...(country ? { areaServed: country } : {}),
       ...(isHttps(s.homepage) ? { sameAs: s.homepage } : {}),
       potentialAction: { "@type": "ListenAction", target: SITE + playerHref }
@@ -321,7 +356,7 @@ function renderStation(s, slugs, related, T) {
     T.lang === "en"
       ? `${prettyName} — listen online free | Float Radio`
       : `${prettyName} — слушать онлайн бесплатно | Float Radio`;
-  const description =
+  const description = editorial ? editorial.description :
     T.lang === "en"
       ? `Listen to ${prettyName}${country ? ` from ${country}` : ""} online. ${genre ? `${genre} radio, ` : ""}live HTTPS stream, no signup, floating player.`
       : `Слушайте ${prettyName}${country ? ` (${country})` : ""} онлайн. ${genre ? `${genre}, ` : ""}поток по HTTPS, без регистрации, с плавающим окном.`;
@@ -344,11 +379,11 @@ function renderStation(s, slugs, related, T) {
 <meta property="og:url" content="${esc(canonical)}" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(description)}" />
-<meta property="og:image" content="${SITE}/og-image-v2.jpg" />
+<meta property="og:image" content="${SITE}${esc(media ? media.src : "/og-image-v2.jpg")}" />${media ? `\n<meta property="og:image:width" content="${media.width}" />\n<meta property="og:image:height" content="${media.height}" />\n<meta property="og:image:alt" content="${esc(media.alt[T.lang])}" />` : ""}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${esc(title)}" />
 <meta name="twitter:description" content="${esc(description)}" />
-<meta name="twitter:image" content="${SITE}/og-image-v2.jpg" />
+<meta name="twitter:image" content="${SITE}${esc(media ? media.src : "/og-image-v2.jpg")}" />${media ? `\n<meta name="twitter:image:alt" content="${esc(media.alt[T.lang])}" />` : ""}
 <script>
 // Язык страницы всегда фиксируем в localStorage — иначе плеер откроется
 // на языке, выбранном когда-то раньше.
@@ -371,9 +406,9 @@ try{localStorage.setItem("fr_lang","${T.lang}")}catch(e){}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`).join("\n")}
-<style>${CSS}</style>
+<style>${CSS}</style>${media ? `\n<style>${STATION_MEDIA_CSS}</style>` : ""}
 </head>
-<body>
+<body${media ? ' class="station-has-media"' : ""}>
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="${homeHref}">
@@ -393,7 +428,7 @@ ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`)
   </nav>
 
   <div class="card hero">
-    ${isHttps(s.favicon) ? `<img src="${esc(s.favicon)}" alt="" referrerpolicy="no-referrer" />` : `<span class="ph" style="width:84px;height:84px;border-radius:16px;background:#0B1424;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;color:#94A3B8">${esc(prettyName.charAt(0).toUpperCase())}</span>`}
+    ${logo ? `<img src="${esc(logo.src)}" width="${logo.width}" height="${logo.height}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true" />` : isHttps(s.favicon) ? `<img src="${esc(s.favicon)}" alt="" referrerpolicy="no-referrer" />` : `<span class="ph" style="width:84px;height:84px;border-radius:16px;background:#0B1424;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;color:#94A3B8">${esc(prettyName.charAt(0).toUpperCase())}</span>`}
     <div style="min-width:0;flex:1">
       <h1>${esc(T.h1(prettyName))}</h1>
       <div class="meta">
@@ -402,10 +437,10 @@ ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`)
         ${br ? `<span>·</span><span>${br} kbps ${esc(codec)}</span>` : ""}
       </div>
     </div>
-  </div>
+  </div>${visualHtml ? `\n\n  ${visualHtml}` : ""}
 
-  <h2>${esc(T.aboutTitle(prettyName))}</h2>
-  <p>${esc(T.about(prettyName, genre, country))}</p>
+  <h2>${esc(editorial ? editorial.aboutTitle : T.aboutTitle(prettyName))}</h2>
+  ${aboutHtml}${editorialExtra ? `\n  ${editorialExtra}` : ""}
 
   <h2>${esc(T.specs)}</h2>
   <div class="card specs">
@@ -420,7 +455,7 @@ ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`)
 
   ${extraSection(s, related, T, slugs)}
 
-  <h2>${esc(T.faqTitle)}</h2>
+  <h2>${esc(editorial ? editorial.faqTitle : T.faqTitle)}</h2>
   ${faq.map((f) => `<div class="card" style="margin-bottom:10px"><b>${esc(f.q)}</b><p style="margin:8px 0 0;color:#94A3B8">${esc(f.a)}</p></div>`).join("\n  ")}
 </main>
 

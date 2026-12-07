@@ -80,3 +80,82 @@ try {
   }
   console.log('PASS 16 fixture pages: technical-only/empty/missing tags, unknown technical markers, filter before limit, real #80s retained, HTML escaping, optional country, visible/schema FAQ parity. No network/media/AI.');
 } finally { fs.rmSync(dir, {recursive:true,force:true}); }
+
+// FIX54: one reviewed station, shared metadata/visible FAQ, no name-based matches.
+{
+ const uuid='ce8350cc-19aa-479f-886d-a5260816469b';
+ const editorial=JSON.parse(fs.readFileSync(new URL('./station-editorial.json',import.meta.url),'utf8'));
+ assert.deepEqual(Object.keys(editorial),[uuid], 'Pilot scope must be reviewed before adding another station');
+ const entry=editorial[uuid];assert.equal(entry.source.url,'https://www.peacefmonline.com/services/about');
+ for(const lang of ['ru','en']) {
+  const copy=entry[lang];assert(copy.paragraphs.length>=3);assert(copy.description.length>0&&copy.description.length<=180);assert(copy.faq.length>=2);
+  const file=`public/${lang==='en'?'en/':''}station/${slugs.get(uuid)}/index.html`;
+  const dom=new JSDOM(fs.readFileSync(file,'utf8')),doc=dom.window.document;
+  try {
+   assert.equal(doc.querySelector('meta[name="description"]').content,copy.description);
+   for(const selector of ['meta[property="og:description"]','meta[name="twitter:description"]'])assert.equal(doc.querySelector(selector).content,copy.description);
+   const paragraphs=[...doc.querySelectorAll('p')].map(p=>p.textContent);
+   for(const text of [...copy.paragraphs,copy.listenText,copy.roleText])assert(paragraphs.includes(text));
+   const source=[...doc.querySelectorAll('a')].find(a=>a.textContent===copy.sourceLabel);assert(source);assert.equal(source.href,entry.source.url);
+   const faq=readSchema(dom.serialize()).find(x=>x['@type']==='FAQPage');
+   assert.deepEqual(faq.mainEntity.map(x=>({q:x.name,a:x.acceptedAnswer.text})),copy.faq);
+   for(const f of copy.faq)assert(doc.body.textContent.includes(f.q)&&doc.body.textContent.includes(f.a));
+   assert(!doc.body.textContent.includes(lang==='en'?'station starts right away':'станция запустится сразу'));
+  } finally {dom.window.close();}
+ }
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'float-editorial-fixture-'));
+ try {
+  fs.mkdirSync(path.join(temp,'seo'),{recursive:true});fs.mkdirSync(path.join(temp,'src/data'),{recursive:true});
+  for(const name of ['generate-station-pages.mjs','station-catalog.mjs'])fs.copyFileSync(new URL('./'+name,import.meta.url),path.join(temp,'seo',name));
+  fs.writeFileSync(path.join(temp,'src/data/curatedStations.json'),'[]');
+  const differentUuid='abcdef01-0000-4000-8000-000000000000';
+  const stations=[uuid,differentUuid].map(stationuuid=>({name:'Peace FM',stationuuid,url:'https://example.invalid/stream.mp3',countrycode:'GH',country:'Ghana',tags:'news',votes:1}));
+  fs.writeFileSync(path.join(temp,'seo/stations.json'),JSON.stringify({topStations:stations}));
+  const render=data=>{fs.writeFileSync(path.join(temp,'seo/station-editorial.json'),JSON.stringify(data));execFileSync(process.execPath,[path.join(temp,'seo/generate-station-pages.mjs')],{cwd:temp,stdio:'pipe'});};
+  const read=(id,lang)=>{const map=JSON.parse(fs.readFileSync(path.join(temp,'public/_station-slugs.json'),'utf8'));return fs.readFileSync(path.join(temp,`public/${lang==='en'?'en/':''}station/${map[id.slice(0,8)]}/index.html`),'utf8');};
+  render(editorial);
+  for(const lang of ['ru','en']) {
+   assert(read(uuid,lang).includes(entry[lang].paragraphs[0]));
+   assert(!read(differentUuid,lang).includes(entry[lang].paragraphs[0]),'Same name must not inherit editorial');
+  }
+  const partial=JSON.parse(JSON.stringify(editorial));delete partial[uuid].en;render(partial);
+  assert(read(uuid,'en').includes('with a focus on news'));assert(!read(uuid,'en').includes(entry.ru.paragraphs[0]));assert(read(uuid,'ru').includes(entry.ru.paragraphs[0]));
+  const escaped=JSON.parse(JSON.stringify(editorial));const text='Literal <img src=x onerror=alert(1)> & "quotes"';
+  escaped[uuid].ru.paragraphs=[text];escaped[uuid].ru.faq=[{q:'Literal </script><img src=x>',a:text}];render(escaped);
+  const html=read(uuid,'ru'),dom=new JSDOM(html);
+  try {assert(dom.window.document.body.textContent.includes(text));assert.equal(dom.window.document.querySelectorAll('img[src="x"]').length,0);assert.equal(readSchema(html).find(x=>x['@type']==='FAQPage').mainEntity[0].acceptedAnswer.text,text);} finally {dom.window.close();}
+ } finally {fs.rmSync(temp,{recursive:true,force:true});}
+ console.log('PASS FIX54 Peace FM RU/EN: reviewed UUID only, metadata/OG/Twitter parity, three paragraphs, official source, visible/schema FAQ parity; same-name different UUID untouched, missing-language fallback, editorial HTML/script escaping. Offline only.');
+}
+
+// FIX55: responsive, local and attributed media belongs only to the reviewed UUID.
+{
+ const uuid='ce8350cc-19aa-479f-886d-a5260816469b';
+ const entry=JSON.parse(fs.readFileSync(new URL('./station-editorial.json',import.meta.url),'utf8'))[uuid];
+ const m=entry.media;
+ assert.equal(m.width,1200);assert.equal(m.height,523);
+ for(const src of [m.src,m.smallSrc]) {
+  assert(src.startsWith('/seo-assets/stations/peace-fm-ce8350cc/'));
+  assert(fs.statSync(`public${src}`).size<40000);
+ }
+ for(const lang of ['ru','en']) {
+  const html=fs.readFileSync(`public/${lang==='en'?'en/':''}station/${slugs.get(uuid)}/index.html`,'utf8');
+  const dom=new JSDOM(html),doc=dom.window.document;
+  try {
+   const figure=doc.querySelector('figure[data-station-visual]');assert(figure);
+   const img=figure.querySelector('img');assert.equal(img.getAttribute('src'),m.src);
+   assert.equal(img.getAttribute('width'),String(m.width));assert.equal(img.getAttribute('height'),String(m.height));
+   assert.equal(img.getAttribute('alt'),m.alt[lang]);assert(img.getAttribute('srcset').includes('720w'));assert(img.getAttribute('srcset').includes('1200w'));
+   assert(figure.textContent.includes(m.caption[lang]));assert(figure.textContent.includes(m.changesLabel[lang]));
+   assert(figure.querySelector(`a[href="${m.sourceUrl}"]`));assert(figure.querySelector(`a[href="${m.licenseUrl}"]`));
+   assert.equal(doc.querySelector('meta[property="og:image"]').content,`https://float-radio.com${m.src}`);
+   const radio=readSchema(html).find(x=>x['@type']==='RadioStation');assert.equal(radio.image,`https://float-radio.com${m.src}`);
+   assert(!doc.querySelector('audio,video')); // audio behaviour remains in the app/player
+  } finally {dom.window.close();}
+ }
+ for(const [id,slug] of slugs) if(id!==uuid) for(const lang of ['ru','en']) {
+  const html=fs.readFileSync(`public/${lang==='en'?'en/':''}station/${slug}/index.html`,'utf8');
+  assert(!html.includes('data-station-visual'));assert(!html.includes('station-has-media'));
+ }
+ console.log('PASS FIX55: only reviewed UUID RU/EN gets local responsive media, truthful caption, attribution, licence, social image and schema image.');
+}
