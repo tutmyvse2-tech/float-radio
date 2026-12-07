@@ -24,6 +24,7 @@ for(const [ua,opts,expected] of [
  ['Mozilla Linux X11',{touch:5,coarse:true},true],['Mozilla Windows NT',{},false],['Mozilla Macintosh',{},false]
 ])assert.equal(environment(ua,opts).api.isMobileBrowser(),expected,ua);
 console.log('PASS mobile detection: Android, iPhone, iPadOS, touch fallback; narrow desktop is not a phone.');
+for(const [ua,opts,apple] of [['Mozilla iPhone',{},true],['Mozilla iPhone CriOS',{},true],['Mozilla iPad',{},true],['Mozilla Macintosh',{touch:5},true],['Mozilla Macintosh',{},false],['Android Mobile',{},false]]) assert.equal(environment(ua,opts).api.isAppleMobile(),apple,ua+' Apple guidance');
 function promptEvent(outcome='accepted') {const event=new Event('beforeinstallprompt',{cancelable:true});let count=0;event.prompt=async()=>{count++;};event.userChoice=Promise.resolve({outcome});return {event,count:()=>count};}
 let e=environment('Android Mobile');let p=promptEvent();let changes=0;const unsubscribe=e.api.subscribeInstall(()=>changes++);e.win.dispatchEvent(p.event);assert(p.event.defaultPrevented);assert(e.api.hasInstallPrompt());assert.equal(await e.api.requestAppInstall(),'accepted');assert.equal(p.count(),1);assert(!e.api.hasInstallPrompt());assert.equal(await e.api.requestAppInstall(),'manual');assert(changes>=2);unsubscribe();
 p=promptEvent('dismissed');e.win.dispatchEvent(p.event);assert.equal(await e.api.requestAppInstall(),'dismissed');assert.equal(p.count(),1);
@@ -78,3 +79,67 @@ for(const ua of ['Android Mobile','iPhone']){const html=renderHeader(ua);assert(
 const desktop=renderHeader('Windows NT');assert(!desktop.includes('data-mobile-install'));assert(desktop.includes('aria-label="Пузырь"'));assert(desktop.includes('aria-label="В окно"'));
 for(const file of ['BubbleVolume.tsx','BubbleClockWeather.tsx']){const s=readFileSync('src/components/'+file,'utf8');assert(s.includes('bg-[var(--surface)]/45'));assert(!s.includes('bg-[var(--surface)]/95'));}
 console.log('PASS real Header SSR: mobile replaces exactly two actions with install; desktop keeps both. Bubble plates use 45% background opacity.');
+
+// FIX53: mount the real install component with an isolated browser-capability store.
+// These are UI regressions, not a real iPhone OS installation test.
+{
+ const { JSDOM } = await import('jsdom');
+ const { createRoot } = await import('react-dom/client');
+ const uiBundle = await build({entryPoints:['src/components/MobileInstallButton.tsx'],bundle:true,write:false,platform:'node',format:'cjs',packages:'external',plugins:[{name:'isolated-install-ui',setup(b){
+  b.onResolve({filter:/services\/appInstall$/},()=>({path:'install',namespace:'ui-mock'}));
+  b.onResolve({filter:/\/i18n$/},()=>({path:'i18n',namespace:'ui-mock'}));
+  b.onLoad({filter:/.*/,namespace:'ui-mock'},args=>({contents:args.path==='i18n'
+   ? 'export const useI18n=()=>({isEn:globalThis.__floatInstallUi.en});'
+   : `const state=globalThis.__floatInstallUi; export const subscribeInstall=fn=>{state.listeners.add(fn);return()=>state.listeners.delete(fn);}; export const hasInstallPrompt=()=>state.available; export const isAppleMobile=()=>state.apple; export const isInstalledApp=()=>state.installed; export const refreshInstalledApp=async()=>{}; export const requestAppInstall=async()=>{state.requests++;if(state.available)state.prompts++;return state.result;};` }));
+ }}]});
+ const saved = new Map(['window','document','navigator','IS_REACT_ACT_ENVIRONMENT','__floatInstallUi'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+ async function scenario({en=false,apple=true,available=false,installed=false,result='manual'}={}) {
+  const dom = new JSDOM('<!doctype html><body style="overflow:auto"><div id="root"></div></body>',{url:'https://float-radio.example/'});
+  const state={en,apple,available,installed,result,requests:0,prompts:0,listeners:new Set()};
+  for(const [k,value] of Object.entries({window:dom.window,document:dom.window.document,navigator:dom.window.navigator,IS_REACT_ACT_ENVIRONMENT:true,__floatInstallUi:state})) Object.defineProperty(globalThis,k,{value,configurable:true,writable:true});
+  const mod={exports:{}};new Function('require','module','exports',uiBundle.outputFiles[0].text)(require,mod,mod.exports);
+  const root=createRoot(document.querySelector('#root'));
+  await React.act(async()=>root.render(React.createElement(mod.exports.MobileInstallButton)));
+  const button=document.querySelector('[data-mobile-install]');
+  try {
+   if(installed){assert.equal(button,null);return;}
+   button.focus();await React.act(async()=>button.click());
+   assert.equal(state.requests,1);assert.equal(state.prompts,available?1:0);
+   let dialog=document.querySelector('[role="dialog"]');
+   if(available || result==='dismissed') {assert.equal(dialog,null);assert.equal(document.querySelector('[data-install-status]'),null);return;}
+   if(!apple) {
+    assert.equal(dialog,null);assert(document.querySelector('[data-install-status]'));
+    await React.act(async()=>document.querySelector('[data-install-help]').click());
+    dialog=document.querySelector('[role="dialog"]');assert(dialog);
+    assert(!document.querySelector('[data-install-apple-help]'));
+    assert(document.querySelector('[data-install-menu-path]').textContent.includes('⋮'));
+    return;
+   }
+   assert(dialog);assert.equal(document.activeElement,dialog);assert.equal(document.body.style.overflow,'hidden');
+   assert.equal(document.querySelectorAll('[data-install-apple-steps] > li').length,4);
+   const text=dialog.textContent;
+   for(const word of en?['Safari','browser’s Share','not the share icon','Open as Web App','new Home Screen icon','Edit Actions']:['Safari','в браузере, а не значок','Открыть как веб-приложение','новой иконки','Редактировать действия'])assert(text.includes(word),word);
+   assert(!text.includes(en?'If the system install window is not available':'Если системное окно установки недоступно'));
+   assert(document.querySelector('[data-install-apple-missing]'));
+   await React.act(async()=>document.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true})));
+   assert.equal(document.querySelector('[role="dialog"]'),null);assert.equal(document.body.style.overflow,'auto');assert.equal(document.activeElement,button);
+   await React.act(async()=>button.click());
+   const close=[...document.querySelectorAll('[role="dialog"] button')].find(x=>x.textContent===(en?'Close guide':'Закрыть подсказку'));
+   assert(close);await React.act(async()=>close.click());assert.equal(document.querySelector('[role="dialog"]'),null);
+   // Browser-confirmed installed state hides both the guide and the trigger.
+   await React.act(async()=>button.click());
+   await React.act(async()=>{state.installed=true;for(const fn of state.listeners)fn();});
+   assert.equal(document.querySelector('[role="dialog"]'),null);assert.equal(document.querySelector('[data-mobile-install]'),null);
+  } finally {await React.act(async()=>root.unmount());dom.window.close();}
+ }
+ try {
+  for(const en of [false,true]) {
+   await scenario({en}); await scenario({en,result:'error'});
+   await scenario({en,installed:true});
+   await scenario({en,apple:false,available:true,result:'accepted'});
+   await scenario({en,apple:false,available:true,result:'dismissed'});
+   await scenario({en,apple:false});
+  }
+ } finally {for(const [k,descriptor] of saved) {if(descriptor)Object.defineProperty(globalThis,k,descriptor);else delete globalThis[k];}}
+ console.log('PASS FIX53 real RU/EN install UI: four Apple steps, browser/site Share distinction, optional web-app switch, missing action guidance, close/Escape/focus/scroll restore, installed hidden; Android native accept/dismiss and manual help unchanged. Mock capabilities only; no actual OS install/network.');
+}
