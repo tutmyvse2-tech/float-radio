@@ -456,6 +456,296 @@
           "a": "No. Listening and saving local favourites do not require an account. A stream can still be unavailable or restricted, and you may need to press Play. Signing in is needed for the separate station and track like features, not for listening."
         }
       ]
+    },
+    "pl": {
+      "name": "Poland",
+      "title": "Polish Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Polish radio stations online",
+      "description": "Explore Polish radio: Polish rock, alternative music, pop, disco polo, jazz and spoken programmes. Listen to available streams with Float Radio.",
+      "subtitle": "A familiar chorus, a sharper guitar sound or a conversation in Polish — find a station that draws you in.",
+      "eyebrow": "Explore Polish radio",
+      "paragraphs": [
+        "Polish radio moves easily between the broad appeal of a hit station and the more personal world of a specialist channel. Pop songs, guitar-led music and spoken programmes offer different ways into the country's sound. Warsaw, Kraków, Wrocław and Gdańsk are part of that wider landscape, with national networks alongside regional and online voices.",
+        "RMF FM, Radio ZET and Eska are familiar reference points for music radio. Antyradio points towards rock, while Radio 357 and Radio Nowy Świat suggest other approaches to musical selection and conversation. These are names from the wider scene; the list above shows the stations currently represented in this catalogue.",
+        "Polish rock and alternative music reward a little exploration beyond the most familiar chorus. Elsewhere on the dial, disco polo brings a different kind of directness, while jazz and classical channels leave more space around the music. Rather than looking for one national soundtrack, follow a style that catches your attention.",
+        "For a Polish speaker, a station can be easy company through the day; for a learner, the links between songs offer short stretches of listening practice. When a broadcaster supplies usable track information, the player can help you put a name to a discovery. Artist and title are not available for every stream.",
+        "Listen through Float Radio without creating an account. Select Listen, then press Play if needed. Stream availability, your connection and browser support affect playback. Favourites and history remain in this browser; floating options depend on support. Float Radio does not insert ads, though a station's broadcast may contain them."
+      ],
+      "faq": [
+        {
+          "q": "Which names are useful starting points for Polish radio?",
+          "a": "RMF FM, Radio ZET, Eska, Antyradio, Radio 357 and Radio Nowy Świat illustrate different parts of the scene. They are reference points, not an independently verified audience ranking or a promise that every one appears in the current list."
+        },
+        {
+          "q": "Can I find Polish rock and alternative music?",
+          "a": "Yes. Rock and alternative music are part of Poland's radio culture, with Antyradio one familiar example. Check the individual station's description and current programming to find the balance of Polish and international music you want."
+        },
+        {
+          "q": "Will the player show the artist and song title?",
+          "a": "Only when the broadcaster supplies usable metadata. A stream may play without a track title, and a title can be incomplete or delayed. This depends on the individual stream, not the country filter."
+        }
+      ]
+    },
+    "ua": {
+      "name": "Ukraine",
+      "title": "Ukrainian Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Ukrainian radio stations online",
+      "description": "Discover Ukrainian radio: Ukrainian-language pop, rock, dance music, jazz, lounge and spoken programmes. Explore available streams with Float Radio.",
+      "subtitle": "Contemporary Ukrainian songs, guitar-led favourites and electronic rhythms — explore the different voices of the dial.",
+      "eyebrow": "Explore Ukrainian radio",
+      "paragraphs": [
+        "Ukrainian radio offers more than one route into the country's music. A contemporary Ukrainian-language song may lead to a familiar rock record, a dance mix or a gentler instrumental stream. National networks and specialist online channels give those sounds different settings, from a lively music format to something more focused.",
+        "Kiss FM, Radio ROKS, Hit FM, Radio Promin and Lounge FM are familiar names across the wider broadcasting landscape. Together they suggest some of its range: electronic music, rock, pop and a quieter end of the dial. The catalogue above is a selection of available entries rather than a complete list of those broadcasters.",
+        "Part of the attraction is hearing Ukrainian songs among the records around them. A voice or phrase can stand out in a mix that also includes international music, while a more specialised channel lets a particular style unfold. Acoustic music, retro selections, jazz and lounge offer alternatives to a fast-moving pop or dance station.",
+        "The amount of conversation varies too. You can choose a stream for close listening or let it accompany the day, returning to a station that suits your taste through local favourites. A themed web channel is not automatically free of advertising or presenter links; its format remains the broadcaster's choice.",
+        "No account is needed to listen in Float Radio. Open a station and press Play if it does not start automatically. Availability, regional restrictions and browser support can affect the stream. Local lists stay in this browser, and floating playback depends on support. Float Radio adds no advertising to the stream, but the broadcaster may include it."
+      ],
+      "faq": [
+        {
+          "q": "Which Ukrainian stations can I explore?",
+          "a": "Hit FM, Radio ROKS, Kiss FM, Radio Promin and Lounge FM are examples of different approaches to Ukrainian music radio. Check the current catalogue and each station's description; this article is not a national audience chart."
+        },
+        {
+          "q": "Are there specialist music streams with less speech?",
+          "a": "Some broadcasters offer themed web channels focused on styles such as rock ballads, house, retro music or acoustic songs. The amount of speech and advertising varies, so a specialist label alone does not guarantee uninterrupted music."
+        },
+        {
+          "q": "Can I export my favourite stations as a playlist?",
+          "a": "Float Radio includes an M3U export option for local station lists. The exported file contains stream links rather than downloaded audio; whether a link plays later still depends on its availability and the player used to open it."
+        }
+      ]
+    },
+    "by": {
+      "name": "Belarus",
+      "title": "Belarusian Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Belarusian radio stations online",
+      "description": "Explore radio from Belarus: pop, retro favourites, dance music, regional voices and programmes in Belarusian and Russian. Listen with Float Radio.",
+      "subtitle": "Minsk networks and regional voices, familiar pop and older songs — discover radio from Belarus at your own pace.",
+      "eyebrow": "Explore Belarusian radio",
+      "paragraphs": [
+        "Radio from Belarus combines music, conversation and a sense of place. Minsk-based networks share the wider landscape with regional broadcasters from Brest, Vitebsk, Gomel and Mogilev. A broad pop format offers one kind of company; a local voice or a stream devoted to older songs offers another.",
+        "Russkoye Radio Minsk, Novoye Radio, Melodii Veka, Lider FM and Radius FM are familiar names in that landscape. Dance-oriented streams and retro selections point towards different listening moods, while regional stations can bring a more local perspective. The available catalogue entries, rather than a claim of national popularity, are the starting point here.",
+        "Both Belarusian and Russian are heard in the country's broadcasting. Music may move between familiar pop, older favourites, folk influences and international records, while cultural and spoken programmes make room for the language itself. The balance depends on the station: there is no single language or playlist shared by every channel.",
+        "If you are listening from elsewhere, a familiar phrase can be as much a reason to stay as a favourite song. If you are discovering the scene for the first time, try contrasting stations rather than expecting one to represent the whole country. A regional broadcast and a tightly focused music stream can give very different impressions.",
+        "Listening and saving local favourites in Float Radio do not require an account. Select Listen to open a station and press Play if necessary. Streams may be unavailable, restricted or unsupported by your browser. Floating options depend on browser support; local lists stay in this browser. Float Radio does not insert ads, but station broadcasts may contain advertising."
+      ],
+      "faq": [
+        {
+          "q": "Which Belarusian radio names might I encounter?",
+          "a": "Russkoye Radio Minsk, Novoye Radio, Melodii Veka, Lider FM and Radius FM are examples from the wider scene. This is not a verified popularity ranking. Look at the current station list to see which streams are represented in the catalogue."
+        },
+        {
+          "q": "Does Belarus have regional radio as well as Minsk networks?",
+          "a": "Yes. Broadcasters associated with Brest, Vitebsk, Mogilev and other cities are part of the wider landscape. Check the individual catalogue entries; neither representation of every region nor international stream access is guaranteed."
+        },
+        {
+          "q": "What languages will I hear?",
+          "a": "Broadcasting includes Belarusian and Russian, with the balance varying by station and programme. Music channels can also play songs in other languages. Check the actual stream rather than assuming a station uses only one language."
+        }
+      ]
+    },
+    "cz": {
+      "name": "Czechia",
+      "title": "Czech Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Czech radio stations online",
+      "description": "Explore Czech radio online: rock, alternative music, jazz, classical programmes and Czech-language voices. Listen to available streams with Float Radio.",
+      "subtitle": "Guitars, jazz and Czech voices — find a path through public, regional and independent radio.",
+      "eyebrow": "Explore Czech radio",
+      "paragraphs": [
+        "Czech radio has room for both the familiar shape of a public-service broadcast and the particular tastes of a specialist music channel. Prague, Brno and Ostrava are part of that wider landscape. Rock, jazz and electronic music offer different starting points, while spoken programmes bring the language into focus.",
+        "Radio Beat is a familiar reference for rock; Prague's Radio 1 points towards alternative and electronic sounds. Evropa 2 and Impuls suggest other approaches to music radio, while Český rozhlas channels such as D-dur, Jazz and Radio Wave open routes into classical music, jazz and newer scenes.",
+        "The contrast between those approaches is part of the pleasure. A well-known guitar record can lead you towards a rock-focused station; an unexpected rhythm may send you in another direction entirely. There is no need to choose a single version of Czech radio when the dial offers several different kinds of attention.",
+        "For a quieter session, try a jazz or classical channel; for a more direct pulse, explore rock, pop or electronic music. Presenter links can also be useful for hearing Czech in context. Save a station locally if you would like to come back, and remember that track information depends on what its stream supplies.",
+        "You can listen without an account or another app. Select Listen in Float Radio, then press Play if needed. Playback depends on stream availability, your connection and browser support. Floating playback also requires support; an ordinary separate window is not guaranteed to stay above other apps. The broadcaster may carry ads even though Float Radio does not add them."
+      ],
+      "faq": [
+        {
+          "q": "Where can I start with Czech rock and alternative radio?",
+          "a": "Radio Beat, Radio 1 and Radio Wave are useful reference points for different parts of that scene. They are examples, not a guarantee of their presence in the current list. Look at each available station's genre information and programme."
+        },
+        {
+          "q": "Are there specialist jazz and classical channels?",
+          "a": "Český rozhlas Jazz and D-dur are familiar examples of genre-focused public broadcasting. They offer a different route into the wider scene from a pop or rock station; current stream availability and programming can change."
+        },
+        {
+          "q": "How do I open a Czech station in the player?",
+          "a": "Select Listen on an available station to open Float Radio. If playback does not begin automatically, press Play. No account is needed to listen, but the stream must be available and supported by your browser."
+        }
+      ]
+    },
+    "sk": {
+      "name": "Slovakia",
+      "title": "Slovak Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Slovak radio stations online",
+      "description": "Discover Slovak radio: Slovak-language pop, rock, retro music, alternative sounds and classical programmes. Explore streams online with Float Radio.",
+      "subtitle": "Slovak songs and familiar international records, with space for alternative music, classical listening and conversation.",
+      "eyebrow": "Explore Slovak radio",
+      "paragraphs": [
+        "Slovak radio can be an easy way to spend time with the sound of the language. A chorus, a short exchange between records or a longer spoken programme gives a different sense of its rhythm. Bratislava, Košice and Žilina are part of the wider broadcasting landscape, alongside national and regional voices.",
+        "Rádio Expres and Fun Rádio are familiar reference points for music radio. Rádio Slovensko, Rádio Devín and Rádio_FM suggest other routes, from speech and cultural programming to classical music, jazz and alternative sounds. Their different identities are more useful to a listener than a claim that one station represents the whole country.",
+        "Contemporary pop sits beside older favourites, rock and music with folk influences. Some channels make room for Slovak-language songs among international records; others stay closer to a particular style. Try a contrasting pair of stations to hear how much the atmosphere can change without leaving the country filter.",
+        "There is also an interesting listening route across the Czech and Slovak scenes. Move between the two country selections to compare voices, familiar songs and approaches to programming. For one listener the connection will be linguistic; for another it will be the music that makes the comparison rewarding.",
+        "Float Radio does not require an account for listening or local favourites. Open a station and press Play if needed. Availability, restrictions and browser support can affect the stream, and floating playback depends on support. Favourites remain in this browser. Float Radio does not insert advertising, though a station's own broadcast may include it."
+      ],
+      "faq": [
+        {
+          "q": "Which names are useful starting points for Slovak radio?",
+          "a": "Rádio Expres, Fun Rádio, Europa 2, Rádio Vlna and the public radio channels are examples from the wider scene. They illustrate different formats rather than a verified current audience ranking or a fixed catalogue list."
+        },
+        {
+          "q": "Can I find alternative and classical music?",
+          "a": "Rádio_FM is a reference point for alternative and electronic music, while Rádio Devín is associated with cultural and classical programming. Check current station descriptions and availability to find the sound you want."
+        },
+        {
+          "q": "Can I explore Czech radio as well?",
+          "a": "Yes. Select Czechia in the country filter on the main player page, or open its country page separately. Viewing a country description inside the app does not itself switch the station you are listening to."
+        }
+      ]
+    },
+    "at": {
+      "name": "Austria",
+      "title": "Austrian Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Austrian radio stations online",
+      "description": "Explore Austrian radio: classical music, independent sounds, electronic music, pop and German-language programmes. Listen online with Float Radio.",
+      "subtitle": "Classical traditions and independent discoveries — explore the contrasts of Austrian radio beyond a single soundtrack.",
+      "eyebrow": "Explore Austrian radio",
+      "paragraphs": [
+        "Austria's association with classical music is an obvious place to begin, but it is not the end of the dial. Beside an orchestral recording there may be a carefully chosen electronic track, an indie song or a familiar pop chorus. That contrast makes the country's radio culture worth exploring without a fixed expectation of what comes next.",
+        "FM4, Hitradio Ö3 and Ö1 are familiar reference points in the wider Austrian landscape. They suggest different listening habits, from alternative music and mainstream hits to cultural programming and classical works. Regional and specialist channels add other perspectives, with Vienna, Salzburg and Innsbruck among the places associated with the scene.",
+        "A classical channel rewards one kind of attention: following a phrase, a texture or the movement of a longer work. An alternative station may offer the more immediate surprise of an unfamiliar song. You can move between those experiences rather than treating the country's musical traditions as separate worlds.",
+        "German-language speech is another part of the listening, while some programming brings other languages into the mix. Look for the balance of music and conversation that suits the moment. The station list is a selection from the catalogue, not a national audience chart; track details depend on the metadata supplied by each broadcaster.",
+        "Listen in your browser without creating an account. Select a station and press Play if it does not begin automatically. Streams can be unavailable or restricted, and format support varies by browser. Local favourites and history stay here; floating playback depends on support. Float Radio adds no ads, but broadcasters may include advertising."
+      ],
+      "faq": [
+        {
+          "q": "Why might I explore FM4?",
+          "a": "FM4 is associated with alternative music, including indie and electronic sounds, and with programming in English and German. It is a reference point for Austrian radio culture rather than a promise of availability in the current selection."
+        },
+        {
+          "q": "Can I find classical music from Austria?",
+          "a": "Classical music is part of Austria's wider broadcasting culture, with Ö1 one familiar reference. Look for the individual channel's description: cultural stations can mix music and speech rather than offer uninterrupted orchestral recordings."
+        },
+        {
+          "q": "Does HTTPS guarantee that a stream will play?",
+          "a": "No. HTTPS helps avoid the browser's restrictions on insecure audio, but a stream can still be offline, region-restricted or unsupported. Open the station and press Play if necessary, or try another available stream."
+        }
+      ]
+    },
+    "ch": {
+      "name": "Switzerland",
+      "title": "Swiss Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Swiss radio stations online",
+      "description": "Discover Swiss radio: jazz, classical music, pop and programmes across the country's language regions. Explore available streams with Float Radio.",
+      "subtitle": "Jazz, classical music and pop, with different languages and regional voices opening more than one way into Swiss radio.",
+      "eyebrow": "Explore Swiss radio",
+      "paragraphs": [
+        "Swiss radio invites the listener to think in more than one language and more than one musical register. A jazz channel, a classical programme and a regional voice can give very different impressions of the same country. The pleasure is in moving between them, or finding one stream that fits the shape of the day.",
+        "Radio Swiss Jazz, Radio Swiss Classic and Radio Swiss Pop are familiar reference points for music-focused listening. Elsewhere in the wider landscape, SRF, RTS and RSI reflect different language regions, while local and independent broadcasters offer their own combinations of music and speech.",
+        "German, French, Italian and Romansh are part of the country's broadcasting culture. A region's language can make a change of station feel like a change of setting, even before the next record begins. Music-focused channels offer another route in for listeners who are drawn more to a style than to conversation.",
+        "Jazz and classical music can suit a quieter session, but the right background is a matter of personal taste rather than a national quality label. Try the actual station, listen to how much speech it carries and see whether its pace suits you. Save a discovery locally if you would like to return to it.",
+        "No account is needed to listen through Float Radio. Open a station, then press Play if needed. Availability, your connection and browser support affect playback; titles appear only when usable metadata is supplied. Floating playback depends on browser support. Float Radio does not insert ads, but the amount of advertising in a broadcast is the station's decision."
+      ],
+      "faq": [
+        {
+          "q": "What draws listeners to the Radio Swiss music channels?",
+          "a": "Their jazz, classical and pop identities offer straightforward starting points for genre-focused listening. Check each channel's current programming and availability; its name is not a guarantee of uninterrupted playback or a particular advertising policy here."
+        },
+        {
+          "q": "What languages can I hear on Swiss radio?",
+          "a": "Switzerland's broadcasting culture includes German, French, Italian and Romansh. The language and amount of conversation depend on the region, station and programme; some music-focused streams contain relatively little speech."
+        },
+        {
+          "q": "Can Swiss radio suit work or study?",
+          "a": "A jazz or classical stream may suit a quieter listening session, while other formats are more conversational or energetic. Try a station and choose the balance of music, speech and pace that works for you."
+        }
+      ]
+    },
+    "be": {
+      "name": "Belgium",
+      "title": "Belgian Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Belgian radio stations online",
+      "description": "Explore Belgian radio: alternative music, electronic sounds, pop, rock and programmes in Dutch and French. Listen to available streams with Float Radio.",
+      "subtitle": "Different languages, shared musical curiosity — explore Belgian pop, alternative sounds and the electronic end of the dial.",
+      "eyebrow": "Explore Belgian radio",
+      "paragraphs": [
+        "Belgian radio brings different languages and musical traditions close together. A Dutch-language conversation can give way to a French-language station, while a guitar record or an electronic rhythm provides another point of connection. The country is small on a map, but its broadcasting does not fit neatly into one voice or format.",
+        "VRT and RTBF are reference points in the wider broadcasting landscape. Studio Brussel, MNM, Radio 1, Classic 21, Qmusic and Nostalgie suggest different approaches to music and speech. Rather than a ranking of those names, the list above is a selection of streams represented in the catalogue.",
+        "Alternative rock, pop, jazz and French-language songs offer several ways in. House, techno and new beat point towards another part of Belgium's musical identity, with specialist channels providing a more focused listening route. A broadly mixed station and a narrowly chosen sound can be equally rewarding for different moments.",
+        "Brussels, Antwerp and Ghent are useful points of reference for exploring that wider scene. You do not need to know it in advance: follow a familiar genre, then try a neighbouring one, or listen for the way the language changes the space between records. A small shift on the dial can alter the whole atmosphere.",
+        "Listen through Float Radio without signing in. Select Listen to open a station, then press Play if needed. Access depends on the stream, your connection and browser support. Favourites stay in this browser and floating options depend on support. Float Radio does not insert ads; stations may still broadcast advertising."
+      ],
+      "faq": [
+        {
+          "q": "Which Belgian radio names are useful to explore?",
+          "a": "Studio Brussel, MNM, Radio 1, Classic 21, Qmusic and Nostalgie illustrate different parts of the wider scene. They are not a verified popularity ranking or a guarantee that every broadcaster appears in the current catalogue."
+        },
+        {
+          "q": "Will programmes be in Dutch or French?",
+          "a": "Both are part of Belgian broadcasting, with Dutch-language stations associated with Flanders and French-language stations with Wallonia and parts of Brussels. Check the particular station and programme; Belgium's wider radio culture also includes German-language broadcasting."
+        },
+        {
+          "q": "Can I find electronic music from Belgium?",
+          "a": "House, techno and new beat are useful starting points for exploring Belgium's electronic music culture. Specialist channels may focus on particular sounds, while broader stations mix electronic tracks with other music."
+        }
+      ]
+    },
+    "pt": {
+      "name": "Portugal",
+      "title": "Portuguese Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Portuguese radio stations online",
+      "description": "Discover radio from Portugal: fado, Portuguese pop, alternative music, classical programmes and spoken voices. Listen online with Float Radio.",
+      "subtitle": "The shape of a fado phrase, contemporary songs and Portuguese voices — explore a radio scene with more than one mood.",
+      "eyebrow": "Explore Portuguese radio",
+      "paragraphs": [
+        "Portuguese radio can draw you in through the shape of a voice: the held emotion of a fado phrase, the directness of a pop song or the rhythm of a conversation. Those are different listening experiences, not a single national mood. Lisbon, Porto and Madeira are part of the wider landscape from which to begin exploring.",
+        "Rádio Comercial, RFM and Cidade FM are familiar names in music radio. Antena 1, Antena 2 and Antena 3 suggest other directions across public broadcasting, including speech, classical programming and newer music. Specialist channels can offer a closer focus on fado, jazz, alternative sounds or a gentler mix.",
+        "Fado is one route into Portuguese musical culture, but it need not be the only one. A listener might move from an expressive traditional vocal to an indie record or a contemporary hit and find something different in each. The contrast can be more revealing than looking for a station that represents everything at once.",
+        "For learners of European Portuguese, presenter links and spoken programmes offer a chance to hear pronunciation and cadence in context. A music-led stream gives shorter stretches of speech; a conversational programme asks for more sustained attention. Choose the pace you find comfortable and let familiarity build over time.",
+        "No account is needed to listen or save local favourites in Float Radio. Select a station and press Play if it does not start automatically. Stream availability, restrictions and browser support can affect access. Floating playback depends on support. Float Radio does not add advertising to streams, though a broadcaster may include ads."
+      ],
+      "faq": [
+        {
+          "q": "Can I explore fado on Portuguese radio?",
+          "a": "Specialist stations such as Amália are reference points for fado-focused listening. Look at the current catalogue and station description; this page does not guarantee that every named broadcaster or every style is available at all times."
+        },
+        {
+          "q": "Where can I start with contemporary music from Portugal?",
+          "a": "Rádio Comercial and RFM are familiar music-radio names, while Antena 3 is associated with newer and alternative music. These describe different approaches rather than a verified audience ranking of the current selection."
+        },
+        {
+          "q": "Can Portuguese radio help with language practice?",
+          "a": "Programmes from Portugal can provide listening practice with European Portuguese. The amount of speech, accent and pace depend on the station and programme; choose a format that matches the kind of listening you want."
+        }
+      ]
+    },
+    "ro": {
+      "name": "Romania",
+      "title": "Romanian Radio Stations Online — Listen Free | Float Radio",
+      "h1": "Romanian radio stations online",
+      "description": "Explore Romanian radio: dance-pop, house, rock, folk influences and Romanian-language programmes. Listen to available streams with Float Radio.",
+      "subtitle": "Dance rhythms, melodic pop and Romanian voices — explore the contrast between energetic hits and a quieter dial.",
+      "eyebrow": "Explore Romanian radio",
+      "paragraphs": [
+        "Romanian radio offers a direct route into melodic dance music, but its range extends beyond the club-oriented end of the dial. A bright pop chorus, a house rhythm, a rock record or a folk-inflected song can each suggest a different station to try. Bucharest, Cluj and Iași are part of that wider broadcasting landscape.",
+        "Kiss FM, Radio ZU, ProFM, Europa FM and Magic FM are familiar reference points across the scene. They suggest different balances of contemporary music, older favourites and speech. The catalogue is a selection of available entries, rather than an independent chart of national listening figures.",
+        "Romanian dance-pop and the sound often described as popcorn house offer one recognisable musical route. If that draws you in, try a dance or house-focused channel; if you prefer something less insistent, explore softer pop, rock or folk-oriented programming. The country filter brings those different tastes together without making them identical.",
+        "Romanian-language links add another texture between the songs. You can listen for the music alone or give the conversation more attention, especially if you are learning the language. Save a station locally when its balance of records and voices suits you, then return to hear how the live programme changes.",
+        "Float Radio works in the browser without an account for listening. Open a station and press Play if necessary. The stream must be available and supported; connection problems or regional restrictions can affect access. Floating playback depends on your browser. Float Radio does not insert advertising, but a station's own broadcast may contain ads."
+      ],
+      "faq": [
+        {
+          "q": "What music can I hear on Romanian radio?",
+          "a": "Dance-pop, house and contemporary hits are possible starting points, alongside rock, softer pop and music with folk influences. The balance depends on the individual station rather than the country label alone."
+        },
+        {
+          "q": "Which Romanian radio names are useful to explore?",
+          "a": "Kiss FM, Europa FM, Radio ZU, ProFM and Magic FM are examples from the wider landscape. They illustrate different formats, not a verified current ranking or a promise that every one appears in the list above."
+        },
+        {
+          "q": "Can I listen on a phone without an extra app?",
+          "a": "You can open Float Radio in a supported mobile browser and select a station, then press Play if needed. Stream availability, mobile connection, browser support and device restrictions can affect playback; continuous background listening is not guaranteed on every phone."
+        }
+      ]
     }
   },
   "genres": {

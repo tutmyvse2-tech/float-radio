@@ -1,4 +1,4 @@
-// FIX57 batch 1. Offline tests of actual generated pages and bilingual navigation.
+// FIX58 batch 2. Offline tests of actual generated pages and bilingual navigation.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,15 +7,15 @@ import {JSDOM} from 'jsdom';
 import {build} from 'esbuild';
 const root = process.argv.includes('--dist') ? 'dist' : 'public';
 const SITE = 'https://float-radio.com';
-const added = ['de','fr','nl','it','es','gr','ru','br','mx','gh'];
-const existing = ['us','gb','au','ca','nz','ie'];
+const added = ['pl','ua','by','cz','sk','at','ch','be','pt','ro'];
+const existing = ["us","gb","au","ca","nz","ie","de","fr","nl","it","es","gr","ru","br","mx","gh"];
 const en = JSON.parse(fs.readFileSync('seo/texts.en.json','utf8'));
 const ruBytes = fs.readFileSync('seo/texts.json');
 const ru = JSON.parse(ruBytes);
 const hash = value => createHash('sha256').update(value).digest('hex');
 assert.equal(hash(ruBytes),'4ec597ac54c0787bcf450eee1450232cbecaa76573b26f00bee190f51f536b4c','RU country/genre source must be byte-identical to installed FIX56');
 assert.equal(hash(JSON.stringify(en.genres)),'8a4fce2ebc6dd7ffe748dacfe179db51774bd69763cbbd45404ecb23a328dbf2','EN genre editorial must stay unchanged');
-assert.equal(hash(JSON.stringify(Object.fromEntries(existing.map(cc=>[cc,en.countries[cc]])))),'9bea3298aabd46bffce65e22c14a80a352fb31bf009ac41463328f1799e85610','Existing six EN country entries must stay unchanged');
+assert.equal(hash(JSON.stringify(Object.fromEntries(existing.map(cc=>[cc,en.countries[cc]])))),'356e69bda585d30c691f33d77bb05bebd10507a26b1f2e0b39d3388883d2d71b','All previous sixteen EN country entries must stay unchanged');
 const countries = [...existing,...added];
 const coverage = JSON.parse(fs.readFileSync('src/data/englishCountryPages.json','utf8'));
 assert.deepEqual(Object.keys(en.countries).sort(),[...countries].sort());
@@ -28,8 +28,8 @@ const runtimeHref=mod.exports.countryPageHref;
 const sitemap=fs.readFileSync(`${root}/sitemap.xml`,'utf8');
 const allUrls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(allUrls).size,allUrls.length);
-assert.equal(allUrls.length,3794);
-assert.equal(allUrls.filter(x=>x.includes('/en/country/')).length,16);
+assert.equal(allUrls.length,3804);
+assert.equal(allUrls.filter(x=>x.includes('/en/country/')).length,26);
 assert.equal(allUrls.filter(x=>x.startsWith(SITE+'/country/')).length,80);
 const titles=new Set(),descriptions=new Set();
 for(const cc of countries){
@@ -77,4 +77,4 @@ for(const cc of Object.keys(ru.countries).filter(x=>!countries.includes(x))){
  assert.equal(runtimeHref(cc,true),`/country/${cc}/`);
  const html=fs.readFileSync(`${root}/country/${cc}/index.html`,'utf8');assert(!html.includes(`hreflang="en" href="${SITE}/en/country/${cc}/"`),cc);
 }
-console.log(`PASS FIX57 batch 1: ${added.length} new EN translations; 16 EN/80 RU countries; reciprocal language switches/hreflang, FAQ/schema, metadata, sitemap3794, actual runtime URL helper and safe RU fallbacks. RU source, EN genres and existing six EN entries unchanged.`);
+console.log(`PASS FIX58 batch 2: ${added.length} new EN translations; 26 EN/80 RU countries; reciprocal language switches/hreflang, FAQ/schema, metadata, sitemap3804, actual runtime URL helper and safe RU fallbacks. RU source, EN genres and all previous sixteen EN entries unchanged.`);

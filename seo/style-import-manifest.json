@@ -2319,7 +2319,7 @@
     }
   ],
   "countryHashRu": "938d08f9bdf30aa3b48ac5a8433e8106bab5fa5ccd6399ca9aa237dbd4032662",
-  "countryHashEn": "356e69bda585d30c691f33d77bb05bebd10507a26b1f2e0b39d3388883d2d71b",
+  "countryHashEn": "9e52c250705fa7ce3d96296ae8b3125ba4d7f8647d48ea8078bb9788ac6218f4",
   "editorialRevision": {
     "id": "natural-editorial-ru-en-v1",
     "promptFile": "for human text.txt",
@@ -2339,5 +2339,5 @@
     "factCheck": "Editorial comparison with the previous supplied texts, not an independent external verification of every historical or musicological statement."
   },
   "countryServiceRevision": "FIX56: only service startup/window/advertising copy updated; country and genre inventories and genre editorial unchanged",
-  "countryTranslationRevision": "FIX57 batch 1: ten new reviewed EN country articles (de,fr,nl,it,es,gr,ru,br,mx,gh). Existing six EN country entries, all RU entries and all genre editorial unchanged."
+  "countryTranslationRevision": "FIX58 batch 2: ten new EN countries (pl,ua,by,cz,sk,at,ch,be,pt,ro); all previous sixteen EN country entries, all RU entries and genre editorial unchanged."
 }
