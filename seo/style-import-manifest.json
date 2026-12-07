@@ -2319,7 +2319,7 @@
     }
   ],
   "countryHashRu": "938d08f9bdf30aa3b48ac5a8433e8106bab5fa5ccd6399ca9aa237dbd4032662",
-  "countryHashEn": "9e52c250705fa7ce3d96296ae8b3125ba4d7f8647d48ea8078bb9788ac6218f4",
+  "countryHashEn": "5a5e86bc548abbd5ff57905bf1ae1ac0128459321b491141989b03ec1818cfe5",
   "editorialRevision": {
     "id": "natural-editorial-ru-en-v1",
     "promptFile": "for human text.txt",
@@ -2339,5 +2339,5 @@
     "factCheck": "Editorial comparison with the previous supplied texts, not an independent external verification of every historical or musicological statement."
   },
   "countryServiceRevision": "FIX56: only service startup/window/advertising copy updated; country and genre inventories and genre editorial unchanged",
-  "countryTranslationRevision": "FIX58 batch 2: ten new EN countries (pl,ua,by,cz,sk,at,ch,be,pt,ro); all previous sixteen EN country entries, all RU entries and genre editorial unchanged."
+  "countryTranslationRevision": "FIX59 final: all 80 EN countries complete; 54 new translations and approved literary revision of us,gb,au,ca,nz,ie; twenty accepted FIX57/FIX58 entries, all RU entries and genre editorial unchanged. Catalogue labels are not independent geography or audience verification."
 }
