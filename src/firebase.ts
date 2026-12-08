@@ -9,13 +9,10 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   signOut,
-  User
+  onAuthStateChanged
 } from 'firebase/auth';
-import {
-  getFirestore,
-  doc,
-  getDocFromServer
-} from 'firebase/firestore';
+import { getFirestore } from 'firebase/firestore';
+import type { User } from 'firebase/auth';
 import firebaseConfig from '../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
@@ -79,17 +76,13 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
-async function testConnection() {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
-  }
+export async function restoreExplicitSession(): Promise<User | null> {
+  await auth.authStateReady();
+  return auth.currentUser;
 }
-
-testConnection();
+export function observeExplicitAuth(callback: (user: User | null) => void): () => void {
+  return onAuthStateChanged(auth, callback);
+}
 
 export async function signInWithGooglePopup(): Promise<User | null> {
   const credential = await signInWithPopup(auth, googleProvider);

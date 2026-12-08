@@ -533,24 +533,24 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
   const isStationLiked = currentStationKey ? likedStationKeys.has(currentStationKey) : false;
 
   useEffect(() => {
-    if (!currentTrackKey) {
+    if (!authUser || !currentTrackKey) {
       setTrackAggregate(null);
       return;
     }
     return subscribeTrackAggregate(currentTrackKey, record => {
       setTrackAggregate(record);
     });
-  }, [currentTrackKey]);
+  }, [currentTrackKey, authUser?.uid]);
 
   useEffect(() => {
-    if (!currentStationKey) {
+    if (!authUser || !currentStationKey) {
       setStationAggregate(null);
       return;
     }
     return subscribeStationAggregate(currentStationKey, record => {
       setStationAggregate(record);
     });
-  }, [currentStationKey]);
+  }, [currentStationKey, authUser?.uid]);
 
   // Optional station description via user's AI proxy (degrades silently if unavailable)
   useEffect(() => {
@@ -1048,7 +1048,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                         <ThumbsUp className={`w-3.5 h-3.5 shrink-0 ${isStationLiked ? 'fill-current' : ''}`} />
                       )}
                       <span className="hidden sm:inline">{t("Лайк")}</span>
-                      {stationAggregate && stationAggregate.likesCount > 0 && (
+                      {authUser && stationAggregate && stationAggregate.likesCount > 0 && (
                         <span className="font-mono text-[11px] tabular-nums opacity-90">
                           {stationAggregate.likesCount}
                         </span>
@@ -1556,7 +1556,7 @@ export const PlayerPanel: React.FC<PlayerPanelProps> = ({ onBackToStations, isFu
                         <Heart className={`w-3.5 h-3.5 shrink-0 ${isTrackLiked ? 'fill-current' : ''}`} />
                       )}
                       <span>{isTrackLiked ? t('Нравится') : t('Лайк')}</span>
-                      {trackAggregate && trackAggregate.likesCount > 0 && (
+                      {authUser && trackAggregate && trackAggregate.likesCount > 0 && (
                         <span className="font-mono text-[11px] tabular-nums opacity-90">
                           {trackAggregate.likesCount}
                         </span>

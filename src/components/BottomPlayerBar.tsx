@@ -105,24 +105,24 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
   }, [eqMenuOpen]);
 
   useEffect(() => {
-    if (!currentTrackKey) {
+    if (!authUser || !currentTrackKey) {
       setTrackAggregate(null);
       return;
     }
     return subscribeTrackAggregate(currentTrackKey, record => {
       setTrackAggregate(record);
     });
-  }, [currentTrackKey]);
+  }, [currentTrackKey, authUser?.uid]);
 
   useEffect(() => {
-    if (!currentStationKey) {
+    if (!authUser || !currentStationKey) {
       setStationAggregate(null);
       return;
     }
     return subscribeStationAggregate(currentStationKey, record => {
       setStationAggregate(record);
     });
-  }, [currentStationKey]);
+  }, [currentStationKey, authUser?.uid]);
 
   if (!currentStation) return null;
 
@@ -302,7 +302,7 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
               ) : (
                 <ThumbsUp className={`w-3.5 h-3.5 shrink-0 ${isStationLiked ? 'fill-current' : ''}`} />
               )}
-              {stationAggregate && stationAggregate.likesCount > 0 && (
+              {authUser && stationAggregate && stationAggregate.likesCount > 0 && (
                 <span className="font-mono text-[11px] font-semibold tabular-nums">
                   {stationAggregate.likesCount}
                 </span>
@@ -335,7 +335,7 @@ export const BottomPlayerBar: React.FC<BottomPlayerBarProps> = ({
                 ) : (
                   <Heart className={`w-3.5 h-3.5 shrink-0 ${isTrackLiked ? 'fill-current' : ''}`} />
                 )}
-                {trackAggregate && trackAggregate.likesCount > 0 && (
+                {authUser && trackAggregate && trackAggregate.likesCount > 0 && (
                   <span className="font-mono text-[11px] font-semibold tabular-nums">
                     {trackAggregate.likesCount}
                   </span>

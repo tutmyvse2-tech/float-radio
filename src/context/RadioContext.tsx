@@ -9,8 +9,8 @@ import { Station, PlaybackStatus, TrackMetadata, ThemeMode, EqualizerStyle, Play
 import { BUILTIN_STATIONS } from '../data/builtinStations';
 import { parseM3U } from '../services/m3uParser';
 import { fetchIcyTitleDirect, isHttpsUrl } from '../services/radioApi';
-import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth, signInWithGooglePopup, signOutFirebase } from '../firebase';
+import type { User } from 'firebase/auth';
+import { useExplicitCloudAuth } from '../hooks/useExplicitCloudAuth';
 import { subscribeUserLikedTrackKeys } from '../services/trackLikesDb';
 import { subscribeUserLikedStationKeys } from '../services/stationLikesDb';
 import { trackGoal } from '../services/analytics';
@@ -161,8 +161,6 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const valid: PlayerMoodId[] = ['ocean', 'night_chill', 'aurora', 'pulse', 'sunset', 'cover'];
     return valid.includes(saved) ? saved : 'ocean';
   });
-  const [authUser, setAuthUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState(false);
   const [likedTrackKeys, setLikedTrackKeys] = useState<Set<string>>(() => new Set());
   const [likedStationKeys, setLikedStationKeys] = useState<Set<string>>(() => new Set());
 
@@ -206,14 +204,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     safeStorageSet(STORAGE_KEYS.playerMood, mood);
   }, []);
 
-  // Firebase Auth listener
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, user => {
-      setAuthUser(user);
-      setAuthReady(true);
-    });
-    return () => unsub();
-  }, []);
+  const { authUser, authReady, signInWithGoogle, signOutUser, cloudDialog } = useExplicitCloudAuth(showToast, pipWindow);
 
   // Subscribe to current user's liked tracks and liked stations separately when auth is ready
   useEffect(() => {
@@ -237,33 +228,6 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       unsubStations();
     };
   }, [authReady, authUser]);
-
-  const signInWithGoogle = useCallback(async () => {
-    try {
-      const user = await signInWithGooglePopup();
-      if (user) {
-        showToast(`Вход выполнен: ${user.displayName || user.email || 'Аккаунт Google'}`);
-      }
-      return user;
-    } catch (err) {
-      const code = (err as { code?: string })?.code;
-      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-        showToast('Вход отменён');
-      } else {
-        showToast('Не удалось войти через Google');
-      }
-      return null;
-    }
-  }, [showToast]);
-
-  const signOutUser = useCallback(async () => {
-    try {
-      await signOutFirebase();
-      showToast('Вы вышли из аккаунта');
-    } catch {
-      showToast('Ошибка при выходе из аккаунта');
-    }
-  }, [showToast]);
 
   useEffect(() => {
     setTheme(theme);
@@ -899,6 +863,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }}
     >
       {children}
+      {cloudDialog}
     </RadioContext.Provider>
   );
 };
