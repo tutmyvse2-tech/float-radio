@@ -157,7 +157,7 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
     
     <link href="/fonts/jakarta.css" rel="stylesheet" />
     ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`).join("\n    ")}
-    <style>${CSS}</style>
+    <style>${CSS}</style>${canonical === SITE + "/en/country/jp/" ? '\n    <link rel="stylesheet" href="/country-covers/jp-hero.css" />' : ""}
     ${METRIKA}
   </head>
   <body>

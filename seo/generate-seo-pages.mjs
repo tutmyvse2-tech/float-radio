@@ -1438,7 +1438,7 @@ ${hreflangBlock(canonical)}
     
     <link href="/fonts/jakarta.css" rel="stylesheet" />
     ${jsonLdHtml}
-    <style>${SHARED_CSS}</style>${METRIKA_HEAD}
+    <style>${SHARED_CSS}</style>${METRIKA_HEAD}${canonical === SITE + "/country/jp/" ? '\n    <link rel="stylesheet" href="/country-covers/jp-hero.css" />' : ""}
   </head>
   <body>
     ${METRIKA_BODY}
