@@ -1,3 +1,4 @@
+import {searchSavedCatalogue, savedCountryOptions, savedGenreOptions} from './services/catalogueFallback';
 import { SiteInfo } from './components/SiteInfo';
 import type { SiteInfoSelection } from './utils/siteInfo';
 import { withoutFrequency, normalizedStationName } from './utils/stationSearch';
@@ -87,6 +88,8 @@ const RadioAppInner: React.FC = () => {
 
   const m3uFileRef = useRef<HTMLInputElement>(null);
   const [catalogError, setCatalogError] = useState(false);
+  const [catalogFallback, setCatalogFallback] = useState<'saved' | 'builtin' | null>(null);
+  const catalogueModeRef = useRef<'live' | 'saved' | 'builtin' | null>(null);
   const [suggestion, setSuggestion] = useState<'station' | 'genre' | null>(null);
 
   const [remoteStations, setRemoteStations] = useState<Station[]>([]);
@@ -115,8 +118,8 @@ const RadioAppInner: React.FC = () => {
 
   // Load countries and top genres on mount
   useEffect(() => {
-    fetchCountries().then(setCountries).catch(() => {});
-    fetchTopGenres().then(setGenres).catch(() => {});
+    fetchCountries().catch(() => savedCountryOptions()).then(setCountries).catch(() => {});
+    fetchTopGenres().catch(() => savedGenreOptions()).then(setGenres).catch(() => {});
   }, []);
 
   // Deep links: /?play={uuid} (и /?play={uuid}&lang=en).
@@ -212,6 +215,8 @@ const RadioAppInner: React.FC = () => {
           : (selectedGenre || undefined);
 
       setCatalogError(false);
+      setCatalogFallback(null);
+      if (reset) catalogueModeRef.current = null;
       catalogAbortRef.current?.abort();
       const controller = new AbortController();
       catalogAbortRef.current = controller;
@@ -253,7 +258,52 @@ const RadioAppInner: React.FC = () => {
         });
       };
 
+      const useSavedResults = async () => {
+        const continueSaved = !reset && catalogueModeRef.current === 'saved';
+        const fallbackOffset = continueSaved ? currentOffset : 0;
+        let fallbackCandidates: Station[];
+        let saved = false;
+        let more = false;
+        try {
+          const result = await searchSavedCatalogue({name:q, countrycode:cc, tag,
+            offset:fallbackOffset, limit:60, order:orderMode}, controller.signal);
+          fallbackCandidates = result.stations;
+          more = result.hasMore;
+          saved = true;
+        } catch {
+          if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
+          // Even if the same-origin file is missing, retain the prior small built-in reserve.
+          fallbackCandidates = !continueSaved ? getBuiltinFallbackStations(q, cc, tag) : [];
+        }
+        if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
+        setCatalogError(true);
+        setCatalogFallback(saved ? 'saved' : 'builtin');
+        catalogueModeRef.current = saved ? 'saved' : 'builtin';
+        setRemoteStations(prev => !continueSaved ? mergeUniqueHttps([],fallbackCandidates) : mergeUniqueHttps(prev,fallbackCandidates));
+        markChecking(fallbackCandidates);
+        setHasMore(more);
+        setOffset(fallbackOffset + fallbackCandidates.length);
+        setIsLoading(false);
+        setInitialLoaded(true);
+        if (fallbackCandidates.length) {
+          setIsVerifyingCatalog(true);
+          await verifyStationsProgressive(fallbackCandidates, {
+            concurrency:6, timeoutMs:4500, signal:controller.signal,
+            onVerifiedBatch:(_verified,batchStatuses)=>{
+              if (!controller.signal.aborted && currentReqId === requestIdRef.current) {
+                setStreamStatuses(prev=>({...prev,...batchStatuses}));
+              }
+            }
+          }).catch(() => { /* Stream probing must not invalidate an already displayed saved result. */ });
+        }
+      };
+
       try {
+        // Keep saved pagination coherent. Retry/reset explicitly attempts the API again.
+        if (!reset && catalogueModeRef.current === 'saved') {
+          await useSavedResults();
+          return;
+        }
         const pageSize = 60;
         let activeOffset = currentOffset;
         let results = await searchStations({
@@ -262,7 +312,8 @@ const RadioAppInner: React.FC = () => {
           tag: tag || undefined,
           offset: activeOffset,
           limit: pageSize,
-          order: orderMode
+          order: orderMode,
+          signal: controller.signal
         });
 
         // If a refresh offset went past available results for a narrow filter, wrap back to 0
@@ -274,12 +325,14 @@ const RadioAppInner: React.FC = () => {
             tag: tag || undefined,
             offset: 0,
             limit: pageSize,
-            order: orderMode
+            order: orderMode,
+            signal: controller.signal
           });
         }
 
         if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
 
+        catalogueModeRef.current = 'live';
         results = results.filter(s => isHttpsUrl(s.url));
         const nextOffset = activeOffset + results.length;
         const moreAvailable = results.length >= pageSize;
@@ -351,32 +404,7 @@ const RadioAppInner: React.FC = () => {
         }
       } catch {
         if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
-        setCatalogError(true);
-        setHasMore(false);
-        setIsLoading(false);
-        setInitialLoaded(true);
-
-        if (reset) {
-          const fallbackCandidates = getBuiltinFallbackStations(q, cc, tag);
-          setRemoteStations(fallbackCandidates);
-          markChecking(fallbackCandidates);
-
-          if (fallbackCandidates.length > 0) {
-            setIsVerifyingCatalog(true);
-            await verifyStationsProgressive(fallbackCandidates, {
-              concurrency: 6,
-              timeoutMs: 4500,
-              signal: controller.signal,
-              onVerifiedBatch: (_verifiedSoFar, batchStatuses) => {
-                if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
-                setStreamStatuses(prev => ({ ...prev, ...batchStatuses }));
-              }
-            });
-            if (!controller.signal.aborted && currentReqId === requestIdRef.current) {
-              setIsVerifyingCatalog(false);
-            }
-          }
-        }
+        await useSavedResults();
       } finally {
         if (currentReqId === requestIdRef.current) {
           setIsLoading(false);
@@ -834,7 +862,10 @@ const RadioAppInner: React.FC = () => {
             />
           )}
 
-          {catalogError && sourceTab === 'all' && <div role="status" data-catalog-error className="mx-4 my-3 p-3 rounded-xl border border-amber-400/40 text-sm">{isEn ? 'The station catalogue is temporarily unavailable. Any stations shown below are local fallback entries, not a complete search result.' : 'Каталог временно недоступен. Если ниже показаны станции, это локальный резерв, а не полный результат поиска.'}<button className="underline ml-3" onClick={() => loadApiStations(true)}>{isEn ? 'Retry' : 'Повторить'}</button></div>}
+          {catalogError && sourceTab === 'all' && <div role="status" data-catalog-error data-catalog-fallback={catalogFallback || undefined} className="mx-4 my-3 p-3 rounded-xl border border-amber-400/40 text-sm">{catalogFallback === 'saved'
+            ? (isEn ? 'The live catalogue is unavailable. Showing matches from the saved catalogue; this list may be incomplete. Stream availability is not guaranteed.' : 'Внешний каталог недоступен. Показаны совпадения из сохранённого каталога; список может быть неполным. Доступность эфиров не гарантируется.')
+            : (isEn ? 'The station catalogue is temporarily unavailable. Any stations shown below are local fallback entries, not a complete search result.' : 'Каталог временно недоступен. Если ниже показаны станции, это локальный резерв, а не полный результат поиска.')}<button className="underline ml-3" onClick={() => loadApiStations(true)}>{isEn ? 'Retry' : 'Повторить'}</button></div>}
+          {catalogError && catalogFallback === 'saved' && sourceTab === 'all' && !isLoading && displayStations.length === 0 && <p data-saved-search-empty className="mx-4 my-3 text-sm">{isEn ? 'No matches in the saved catalogue. This does not mean the station does not exist. Change the filters or retry the live catalogue.' : 'В сохранённом каталоге совпадений нет. Это не означает, что станции не существует. Измените фильтры или повторите запрос к внешнему каталогу.'}</p>}
           {sourceTab === 'all' && displayStations.some(s => s.searchMatch === 'similar') && <p data-similar-search role="status" className="mx-4 my-3 p-3 rounded-xl border border-[var(--line)] text-sm">{isEn ? 'Perhaps you meant: similar entries found using a simplified name. Check the station before listening; playback has not changed.' : 'Возможно, вы искали: похожие записи по упрощённому названию. Проверьте станцию перед прослушиванием; текущий эфир не изменён.'}</p>}
           <StationList
             hideEmptyMessage

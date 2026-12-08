@@ -20,34 +20,48 @@ export function isHttpsUrl(url?: string | null): boolean {
 
 let currentMirrorIndex = 0;
 
-async function fetchFromMirrors<T>(endpoint: string, params?: Record<string, string>): Promise<T> {
+async function fetchFromMirrors<T>(endpoint: string, params?: Record<string, string>, signal?: AbortSignal): Promise<T> {
   const qs = params ? '?' + new URLSearchParams(params).toString() : '';
-  let lastError: Error | null = null;
-
+  const startMirrorIndex = currentMirrorIndex;
+  let lastError: Error = new Error('Каталог радиостанций временно недоступен');
   for (let i = 0; i < API_MIRRORS.length; i++) {
-    const mirrorIdx = (currentMirrorIndex + i) % API_MIRRORS.length;
-    const base = API_MIRRORS[mirrorIdx];
+    if (signal?.aborted) throw new DOMException('Search cancelled', 'AbortError');
+    const mirrorIdx = (startMirrorIndex + i) % API_MIRRORS.length;
+    const controller = new AbortController();
+    const forwardAbort = () => controller.abort();
+    signal?.addEventListener('abort', forwardAbort, {once:true});
+    if (signal?.aborted) controller.abort();
+    let rejectAbort: () => void = () => {};
+    const cancelled = new Promise<never>((_resolve,reject)=>{
+      rejectAbort = () => reject(new DOMException('Catalogue request cancelled or timed out', 'AbortError'));
+      controller.signal.addEventListener('abort', rejectAbort, {once:true});
+      if (controller.signal.aborted) rejectAbort();
+    });
+    // Covers both connection and JSON body. At most three 4-second attempts.
+    const timer = setTimeout(() => controller.abort(), 4000);
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
-
-      const res = await fetch(`${base}${endpoint}${qs}`, {
-        headers: { Accept: 'application/json' },
-        signal: controller.signal
-      });
-
-      clearTimeout(timeoutId);
-
-      if (res.ok) {
-        currentMirrorIndex = mirrorIdx;
-        return (await res.json()) as T;
-      }
+      const payload = await Promise.race([(async()=>{
+        const response = await fetch(`${API_MIRRORS[mirrorIdx]}${endpoint}${qs}`, {
+          headers: {Accept:'application/json'}, signal:controller.signal
+        });
+        if (!response.ok) throw new Error(`Catalogue HTTP ${response.status}`);
+        const value: unknown = await response.json();
+        if (!Array.isArray(value)) throw new Error('Invalid catalogue response');
+        return value;
+      })(), cancelled]);
+      if (signal?.aborted) throw new DOMException('Search cancelled', 'AbortError');
+      currentMirrorIndex = mirrorIdx;
+      return payload as T;
     } catch (err) {
-      lastError = err as Error;
+      if (signal?.aborted) throw new DOMException('Search cancelled', 'AbortError');
+      lastError = err instanceof Error ? err : new Error('Catalogue request failed');
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', forwardAbort);
+      controller.signal.removeEventListener('abort', rejectAbort);
     }
   }
-
-  throw lastError || new Error('Каталог радиостанций временно недоступен');
+  throw lastError;
 }
 
 export interface SearchStationParams {
@@ -57,6 +71,7 @@ export interface SearchStationParams {
   limit?: number;
   offset?: number;
   order?: 'clickcount' | 'votes' | 'bitrate' | 'name';
+  signal?: AbortSignal;
 }
 
 interface RawStation {
@@ -90,12 +105,12 @@ export async function searchStations(options: SearchStationParams): Promise<Stat
   if (options.tag?.trim()) queryParams.tag = options.tag.trim();
   if (options.countrycode?.trim()) queryParams.countrycode = options.countrycode.trim();
 
-  let raw = await fetchFromMirrors<RawStation[]>('/json/stations/search', queryParams);
+  let raw = await fetchFromMirrors<RawStation[]>('/json/stations/search', queryParams, options.signal);
   let simplified = false;
   if (options.name?.trim() && raw.length === 0 && !options.offset) {
     const wanted = normalizedStationName(withoutFrequency(options.name) || options.name);
     for (const variant of stationSearchVariants(options.name).slice(1)) {
-      const candidates = await fetchFromMirrors<RawStation[]>('/json/stations/search', { ...queryParams, name: variant });
+      const candidates = await fetchFromMirrors<RawStation[]>('/json/stations/search', { ...queryParams, name: variant }, options.signal);
       raw = candidates.filter(s => { const n = normalizedStationName(withoutFrequency(s.name) || s.name); return n.includes(wanted) || (n.length >= 5 && wanted.includes(n)); });
       if (raw.length) { simplified = true; break; }
     }
