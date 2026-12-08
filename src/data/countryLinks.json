@@ -398,5 +398,100 @@
     "code": "cy",
     "label": "Кипр",
     "labelEn": "Cyprus"
+  },
+  {
+    "code": "bd",
+    "label": "Бангладеш",
+    "labelEn": "Bangladesh"
+  },
+  {
+    "code": "eg",
+    "label": "Египет",
+    "labelEn": "Egypt"
+  },
+  {
+    "code": "et",
+    "label": "Эфиопия",
+    "labelEn": "Ethiopia"
+  },
+  {
+    "code": "hk",
+    "label": "Гонконг",
+    "labelEn": "Hong Kong"
+  },
+  {
+    "code": "iq",
+    "label": "Ирак",
+    "labelEn": "Iraq"
+  },
+  {
+    "code": "ir",
+    "label": "Иран",
+    "labelEn": "Iran"
+  },
+  {
+    "code": "jm",
+    "label": "Ямайка",
+    "labelEn": "Jamaica"
+  },
+  {
+    "code": "kg",
+    "label": "Кыргызстан",
+    "labelEn": "Kyrgyzstan"
+  },
+  {
+    "code": "kr",
+    "label": "Южная Корея",
+    "labelEn": "South Korea"
+  },
+  {
+    "code": "kz",
+    "label": "Казахстан",
+    "labelEn": "Kazakhstan"
+  },
+  {
+    "code": "mk",
+    "label": "Северная Македония",
+    "labelEn": "North Macedonia"
+  },
+  {
+    "code": "mu",
+    "label": "Маврикий",
+    "labelEn": "Mauritius"
+  },
+  {
+    "code": "mz",
+    "label": "Мозамбик",
+    "labelEn": "Mozambique"
+  },
+  {
+    "code": "nc",
+    "label": "Новая Каледония",
+    "labelEn": "New Caledonia"
+  },
+  {
+    "code": "qa",
+    "label": "Катар",
+    "labelEn": "Qatar"
+  },
+  {
+    "code": "sa",
+    "label": "Саудовская Аравия",
+    "labelEn": "Saudi Arabia"
+  },
+  {
+    "code": "sy",
+    "label": "Сирия",
+    "labelEn": "Syria"
+  },
+  {
+    "code": "tn",
+    "label": "Тунис",
+    "labelEn": "Tunisia"
+  },
+  {
+    "code": "ye",
+    "label": "Йемен",
+    "labelEn": "Yemen"
   }
 ]

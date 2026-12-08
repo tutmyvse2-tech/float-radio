@@ -1,0 +1,69 @@
+{
+  "repository": "https://github.com/lipis/flag-icons",
+  "commit": "4612960fd030e9e37648ec0f0cd19a663e27831e",
+  "license": "MIT",
+  "rawBase": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e",
+  "codes": [
+    {
+      "code": "bd",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e/flags/4x3/bd.svg",
+      "sourceSha256": "1aabb4a772651fb9a673660233d5bc6f3d78dfc71df09d567769bc97b9eb554f",
+      "pngSha256": "66be88b6a2170cfc596dcbd2f0991cf6d8a763e63b5092e7ef53e257b742ac1f"
+    },
+    {
+      "code": "et",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e/flags/4x3/et.svg",
+      "sourceSha256": "a136cd1152e5ab4b02f2ff2eab4f5ae5b48ed3594afd7f3160899f12575b41c7",
+      "pngSha256": "2aa77d7f2958e7fae8945e65a7b44e3cd398b8c134df315d3f78d7b01e747e6d"
+    },
+    {
+      "code": "hk",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e/flags/4x3/hk.svg",
+      "sourceSha256": "d9d142b2b97ec3b8190bff3802072c1b4f15573a679eead89a0ce59986dcad0c",
+      "pngSha256": "c81ee9837de71d0d8afdebbdc118d5f5c706526f4e3f6410682390a65d4c8dbd"
+    },
+    {
+      "code": "kr",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e/flags/4x3/kr.svg",
+      "sourceSha256": "7a6cd5b51d0e2841ed8b79b1147ad8a66cf3c09f6344d4a63b5e4413ffa5d15b",
+      "pngSha256": "587505367c83e6feb18bd22df0dd46f3aefa247dc430a5a5bf14316798d683bd"
+    },
+    {
+      "code": "mk",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e/flags/4x3/mk.svg",
+      "sourceSha256": "22488dc890fe1e5f7a8bea423dfe2e74f8ccf04402e75090cdeca030b12ca010",
+      "pngSha256": "e7754e2a17d0c16abe52436f1380ab3e773a86e070920fb97a8cfdaf1942cb6c"
+    },
+    {
+      "code": "mu",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e/flags/4x3/mu.svg",
+      "sourceSha256": "51f86810118855ca9a0b0501f3d363e0556fe74f429a66d1be9af5c027b3b593",
+      "pngSha256": "7b912401a0afb95e4504f1b1c43c68e7c45c209412b9a0c67fa92cca7f2b79e9"
+    },
+    {
+      "code": "mz",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e/flags/4x3/mz.svg",
+      "sourceSha256": "ad91c2f8e6d6f80f19dca1fb080488539e2e39a4670ead32169d491bc88c3c03",
+      "pngSha256": "0488328cd9ecb41569edaf51be248d7dc49498eace5042e8808fcf6639c61378"
+    },
+    {
+      "code": "qa",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e/flags/4x3/qa.svg",
+      "sourceSha256": "fb955ef352ff3ba1ea980090c31d5cf15257729d32949d04b18402651e93b986",
+      "pngSha256": "84c357a98f22407a12d6ecd73d48c6590ea1bce44dbb80a410d2ba50275a1c42"
+    },
+    {
+      "code": "sy",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e/flags/4x3/sy.svg",
+      "sourceSha256": "04c5e853ade8f2e5585a3c42e9c1a1a80248125acf6a44afa85e9bbf36cd96c5",
+      "pngSha256": "0fee5ada9c73657f333ab90e6da061fce9fd55a167da2cb8131fb39cc404f00d"
+    },
+    {
+      "code": "ye",
+      "source": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e/flags/4x3/ye.svg",
+      "sourceSha256": "ead644b90bc8cc74407d5f4680ada429bf0dc3d0dbd1e8a11fbfc7663a2d7fc2",
+      "pngSha256": "3b7c6714f8fbb1a9c6e816352d85dc8a3460fc95ded32070757e2ed3cc692ac5"
+    }
+  ],
+  "transform": "Circular 40x40 SVG, centre-cropped 4:3 artwork, r=19; transparent 80x80 PNG; existing player assets untouched."
+}

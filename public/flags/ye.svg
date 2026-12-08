@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 0 40 40"><defs><clipPath id="fc"><circle cx="20" cy="20" r="19"/></clipPath></defs><g clip-path="url(#fc)"><g transform="translate(-6.666666666666664,0) scale(0.08333333333333333)"><ns0:g xmlns:ns0="http://www.w3.org/2000/svg" fill-rule="evenodd" stroke-width="1pt">
+    <ns0:path fill="#fff" d="M0 0h640v480H0z" />
+    <ns0:path fill="#f10600" d="M0 0h640v160H0z" />
+    <ns0:path fill="#000001" d="M0 320h640v160H0z" />
+  </ns0:g>
+</g></g><circle cx="20" cy="20" r="19" fill="none" stroke="#94A3B8" stroke-opacity=".5" stroke-width="1.5"/></svg>

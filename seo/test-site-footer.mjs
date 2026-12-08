@@ -12,8 +12,8 @@ const translatedCountries = Object.keys(JSON.parse(fs.readFileSync('seo/texts.en
 const countryInventory = JSON.parse(fs.readFileSync('src/data/countryLinks.json', 'utf8'));
 const ruCountries = JSON.parse(fs.readFileSync('seo/texts.json', 'utf8')).countries;
 const enCountries = JSON.parse(fs.readFileSync('seo/texts.en.json', 'utf8')).countries;
-assert.equal(countryInventory.length, 80);
-assert.equal(new Set(countryInventory.map(c => c.code)).size, 80);
+assert.equal(countryInventory.length, 99);
+assert.equal(new Set(countryInventory.map(c => c.code)).size, 99);
 assert.deepEqual(countryInventory.map(c => c.code).sort(), Object.keys(ruCountries).sort());
 assert.deepEqual(countryInventory.map(c => c.code).sort(), translatedCountries.slice().sort());
 for (const c of countryInventory) {
@@ -38,7 +38,7 @@ for (const en of [false, true]) {
   assert.equal(doc.querySelector('[data-footer-intro]').textContent, copy[en ? 'en' : 'ru'].intro);
   assert.deepEqual([...doc.querySelectorAll('[data-footer-features] li span')].map(el => el.textContent), copy[en ? 'en' : 'ru'].bullets);
   const styles = [...doc.querySelectorAll('[data-footer-genre]')], countries = [...doc.querySelectorAll('[data-footer-country]')];
-  assert.equal(styles.length, 35); assert.equal(countries.length, 80);
+  assert.equal(styles.length, 35); assert.equal(countries.length, 99);
   assert.deepEqual(styles.map(a => a.dataset.footerGenre), genres.map(g => g.slug));
   for (const a of styles) assert.equal(a.getAttribute('href'), `${en ? '/en' : ''}/genre/${encodeURIComponent(a.dataset.footerGenre)}/`);
   assert.deepEqual(countries.slice(0, 6).map(a => a.dataset.footerCountry), ['ru','us','de','fr','gb','ua']);
@@ -46,12 +46,12 @@ for (const en of [false, true]) {
   const expectedOrder = [...labels.slice(0, 6), ...labels.slice(6).sort((a,b) => a.name.localeCompare(b.name, en ? 'en' : 'ru'))];
   assert.deepEqual(countries.map(a => a.textContent), expectedOrder.map(c => c.name));
   const countryNav = doc.querySelector('[data-footer-expand=countries]').closest('nav');
-  assert.equal(countryNav.querySelector('.fr-footer-count').textContent, '80');
-  assert(countryNav.querySelector('summary').textContent.includes('(74)'));
+  assert.equal(countryNav.querySelector('.fr-footer-count').textContent, '99');
+  assert(countryNav.querySelector('summary').textContent.includes('(93)'));
   assert(!countryNav.querySelector('details').open);
   for (const a of countries) assert.equal(a.getAttribute('href'), `${en && translatedCountries.includes(a.dataset.footerCountry) ? '/en' : ''}/country/${a.dataset.footerCountry}/`);
   assert.equal(doc.querySelector('[data-footer-expand=genres]').querySelectorAll('a').length, 29);
-  assert.equal(doc.querySelector('[data-footer-expand=countries]').querySelectorAll('a').length, 74);
+  assert.equal(doc.querySelector('[data-footer-expand=countries]').querySelectorAll('a').length, 93);
   const hrefs = [...doc.querySelectorAll('a')].map(a => a.getAttribute('href'));
   for (const href of [`${en ? '/en' : ''}/about/`, `${en ? '/en' : ''}/about/#contacts`, `${en ? '/en' : ''}/about/#dmca`, `${en ? '/en' : ''}/privacy/`, `${en ? '/en' : ''}/privacy/#choices`, '/sitemap.xml', 'https://www.radio-browser.info']) assert(hrefs.includes(href));
   assert(doc.querySelector('[data-fr-consent-open]')); assert.equal(doc.querySelectorAll('[data-footer-action]').length, 3);
@@ -75,7 +75,7 @@ try {
     await act(async () => a.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true })));
     assert.equal(prevented, true); assert.equal(selections.at(-1).href, a.getAttribute('href'));
   }
-  assert.equal(selections.length, 115);
+  assert.equal(selections.length, 134);
   const selectedCount = selections.length;
   for (const key of ['ctrlKey', 'metaKey', 'shiftKey', 'altKey']) for (const selector of ['[data-footer-genre]', '[data-footer-country]']) {
     await act(async () => document.querySelector(selector).dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true, [key]: true })));
@@ -87,7 +87,7 @@ try {
   details[0].open = true;
   await act(async () => window.dispatchEvent(new dom.window.Event('resize'))); assert(details[0].open, 'same-width event must not close user-expanded list');
   globalThis.__footerEn = true; await act(async () => root.render(React.createElement(Footer, props))); assert(details[0].open, 'language switch keeps expanded state');
-  width = 1000; await act(async () => window.dispatchEvent(new dom.window.Event('resize'))); assert(details[0].open); assert(!details[1].open, '80-country list stays collapsed until the user expands it');
+  width = 1000; await act(async () => window.dispatchEvent(new dom.window.Event('resize'))); assert(details[0].open); assert(!details[1].open, '99-country list stays collapsed until the user expands it');
   details[1].open = true; width = 450; await act(async () => window.dispatchEvent(new dom.window.Event('resize'))); assert(details[1].open, 'country list keeps native user state across breakpoints');
   width = 1000; await act(async () => window.dispatchEvent(new dom.window.Event('resize')));
   details[1].open = false; await act(async () => window.dispatchEvent(new dom.window.Event('resize'))); assert(!details[1].open, 'content resize must not undo native user toggle');
@@ -98,5 +98,5 @@ const app = fs.readFileSync('src/App.tsx', 'utf8');
 assert.equal((app.match(/<SiteFooter\s/g) || []).length, 1);
 assert(!app.includes('Know a station that is missing?'), 'duplicate suggestion card consolidated into footer action');
 assert(!app.includes('siteIntroduction'), 'no introduction block above the catalogue');
-console.log('PASS actual footer: approved RU/EN copy, all 35 genres/80 countries with original hrefs in SSR/DOM; source/legal/privacy and three callbacks retained.');
+console.log('PASS actual footer: approved RU/EN copy, all 35 genres/99 countries with original hrefs in SSR/DOM; source/legal/privacy and three callbacks retained.');
 console.log('PASS normal in-app description clicks/native modified clicks, responsive details/user state/language persistence, no duplicate intro/suggestion card and zero network calls.');

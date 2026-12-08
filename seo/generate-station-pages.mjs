@@ -237,6 +237,12 @@ const EN = {
 
 /* ─────────────────────── рендер страницы станции ─────────────────────── */
 
+function countryFlag(code) {
+  const cc = String(code || "").toLowerCase();
+  if (!/^[a-z]{2}$/.test(cc) || !existsSync(`public/flags/${cc}.png`)) return "";
+  return `<img src="/flags/${cc}.png" alt="" width="20" height="20" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;border-radius:50%;background:transparent;border:0" loading="lazy" /> `;
+}
+
 function countryNameFor(s, T) {
   const cc = String(s.countrycode || "").toLowerCase();
   if (T.lang === "en") return CC_EN[cc] || s.country || "";
@@ -434,7 +440,7 @@ ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`)
     <div style="min-width:0;flex:1">
       <h1>${esc(T.h1(prettyName))}</h1>
       <div class="meta">
-        ${country ? `<span>${esc(country)}</span>` : ""}
+        ${country ? `<span>${countryFlag(cc)}${esc(country)}</span>` : ""}
         ${genre ? `<span>·</span><span>${esc(genre)}</span>` : ""}
         ${br ? `<span>·</span><span>${br} kbps ${esc(codec)}</span>` : ""}
       </div>

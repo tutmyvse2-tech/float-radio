@@ -2289,6 +2289,538 @@
           "a": "Yes. Listening and local favourites do not require sign-in in Float Radio. Separate station and track likes require Google sign-in, and playback still depends on availability and browser support."
         }
       ]
+    },
+    "bd": {
+      "name": "Bangladesh",
+      "title": "Bangladesh radio online — catalogue selection | Float Radio",
+      "h1": "Bangladesh radio online",
+      "description": "Explore Bangladesh radio catalogue entries: A2Z RADIO. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Bangladesh in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Bangladesh selection includes catalogue entries named A2Z RADIO. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the BD country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Bangladesh selection?",
+          "a": "The stored catalogue includes A2Z RADIO. These are entries carrying the BD code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "eg": {
+      "name": "Egypt",
+      "title": "Egypt radio online — catalogue selection | Float Radio",
+      "h1": "Egypt radio online",
+      "description": "Explore Egypt radio catalogue entries: Nogoum FM, On Sport FM, OM Kalthom. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Egypt in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Egypt selection includes catalogue entries named Nogoum FM, On Sport FM, OM Kalthom. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the EG country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Egypt selection?",
+          "a": "The stored catalogue includes Nogoum FM, On Sport FM, OM Kalthom. These are entries carrying the EG code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "et": {
+      "name": "Ethiopia",
+      "title": "Ethiopia radio online — catalogue selection | Float Radio",
+      "h1": "Ethiopia radio online",
+      "description": "Explore Ethiopia radio catalogue entries: Tizta ትዝታ FM. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Ethiopia in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Ethiopia selection includes catalogue entries named Tizta ትዝታ FM. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the ET country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Ethiopia selection?",
+          "a": "The stored catalogue includes Tizta ትዝታ FM. These are entries carrying the ET code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "hk": {
+      "name": "Hong Kong",
+      "title": "Hong Kong radio online — catalogue selection | Float Radio",
+      "h1": "Hong Kong radio online",
+      "description": "Explore Hong Kong radio catalogue entries: 香港電台第一台, 香港新城电台财经台. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Hong Kong in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Hong Kong selection includes catalogue entries named 香港電台第一台, 香港新城电台财经台. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the HK country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Hong Kong selection?",
+          "a": "The stored catalogue includes 香港電台第一台, 香港新城电台财经台. These are entries carrying the HK code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "iq": {
+      "name": "Iraq",
+      "title": "Iraq radio online — catalogue selection | Float Radio",
+      "h1": "Iraq radio online",
+      "description": "Explore Iraq radio catalogue entries: SumerFm Iraq, . القارئ محمد أيوب. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Iraq in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Iraq selection includes catalogue entries named SumerFm Iraq, . القارئ محمد أيوب. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the IQ country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Iraq selection?",
+          "a": "The stored catalogue includes SumerFm Iraq, . القارئ محمد أيوب. These are entries carrying the IQ code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "ir": {
+      "name": "Iran",
+      "title": "Iran radio online — catalogue selection | Float Radio",
+      "h1": "Iran radio online",
+      "description": "Explore Iran radio catalogue entries: Iran International, Radio Navahang, Radio Yar Plus2. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Iran in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Iran selection includes catalogue entries named Iran International, Radio Navahang, Radio Yar Plus2. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "The Iranian selection groups entries carrying the IR code, including projects aimed at Persian-speaking listeners outside the country. This code does not establish that a newsroom is located in Iran. A target audience and a physical broadcasting location are different things; consult the selected broadcaster for its schedule and editorial information.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Iran selection?",
+          "a": "The stored catalogue includes Iran International, Radio Navahang, Radio Yar Plus2. These are entries carrying the IR code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "jm": {
+      "name": "Jamaica",
+      "title": "Jamaica radio online — catalogue selection | Float Radio",
+      "h1": "Jamaica radio online",
+      "description": "Explore Jamaica radio catalogue entries: ghetto vibes radio. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Jamaica in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Jamaica selection includes catalogue entries named ghetto vibes radio. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the JM country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Jamaica selection?",
+          "a": "The stored catalogue includes ghetto vibes radio. These are entries carrying the JM code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "kg": {
+      "name": "Kyrgyzstan",
+      "title": "Kyrgyzstan radio online — catalogue selection | Float Radio",
+      "h1": "Kyrgyzstan radio online",
+      "description": "Explore Kyrgyzstan radio catalogue entries: Coldstar Radio (low quality). Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Kyrgyzstan in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Kyrgyzstan selection includes catalogue entries named Coldstar Radio (low quality). These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the KG country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Kyrgyzstan selection?",
+          "a": "The stored catalogue includes Coldstar Radio (low quality). These are entries carrying the KG code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "kr": {
+      "name": "South Korea",
+      "title": "South Korea radio online — catalogue selection | Float Radio",
+      "h1": "South Korea radio online",
+      "description": "Explore South Korea radio catalogue entries: SBS Power FM, KBS Classic FM, KBS Cool FM. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under South Korea in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The South Korea selection includes catalogue entries named SBS Power FM, KBS Classic FM, KBS Cool FM. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the KR country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the South Korea selection?",
+          "a": "The stored catalogue includes SBS Power FM, KBS Classic FM, KBS Cool FM. These are entries carrying the KR code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "kz": {
+      "name": "Kazakhstan",
+      "title": "Kazakhstan radio online — catalogue selection | Float Radio",
+      "h1": "Kazakhstan radio online",
+      "description": "Explore Kazakhstan radio catalogue entries: Russian Dance Radio, Palmera Blanca radio - Daystream. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Kazakhstan in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Kazakhstan selection includes catalogue entries named Russian Dance Radio, Palmera Blanca radio - Daystream. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the KZ country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Kazakhstan selection?",
+          "a": "The stored catalogue includes Russian Dance Radio, Palmera Blanca radio - Daystream. These are entries carrying the KZ code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "mk": {
+      "name": "North Macedonia",
+      "title": "North Macedonia radio online — catalogue selection | Float Radio",
+      "h1": "North Macedonia radio online",
+      "description": "Explore North Macedonia radio catalogue entries: Just Music Radio. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under North Macedonia in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The North Macedonia selection includes catalogue entries named Just Music Radio. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the MK country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the North Macedonia selection?",
+          "a": "The stored catalogue includes Just Music Radio. These are entries carrying the MK code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "mu": {
+      "name": "Mauritius",
+      "title": "Mauritius radio online — catalogue selection | Float Radio",
+      "h1": "Mauritius radio online",
+      "description": "Explore Mauritius radio catalogue entries: Radio Plus Mauritius. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Mauritius in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Mauritius selection includes catalogue entries named Radio Plus Mauritius. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the MU country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Mauritius selection?",
+          "a": "The stored catalogue includes Radio Plus Mauritius. These are entries carrying the MU code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "mz": {
+      "name": "Mozambique",
+      "title": "Mozambique radio online — catalogue selection | Float Radio",
+      "h1": "Mozambique radio online",
+      "description": "Explore Mozambique radio catalogue entries: Rádio Moçambique Antena Nacional. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Mozambique in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Mozambique selection includes catalogue entries named Rádio Moçambique Antena Nacional. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the MZ country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Mozambique selection?",
+          "a": "The stored catalogue includes Rádio Moçambique Antena Nacional. These are entries carrying the MZ code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "nc": {
+      "name": "New Caledonia",
+      "title": "New Caledonia radio online — catalogue selection | Float Radio",
+      "h1": "New Caledonia radio online",
+      "description": "Explore New Caledonia radio catalogue entries: NIA Radio Lo-Fi. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under New Caledonia in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The New Caledonia selection includes catalogue entries named NIA Radio Lo-Fi. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the NC country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the New Caledonia selection?",
+          "a": "The stored catalogue includes NIA Radio Lo-Fi. These are entries carrying the NC code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "qa": {
+      "name": "Qatar",
+      "title": "Qatar radio online — catalogue selection | Float Radio",
+      "h1": "Qatar radio online",
+      "description": "Explore Qatar radio catalogue entries: الجزيرة صوت. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Qatar in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Qatar selection includes catalogue entries named الجزيرة صوت. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the QA country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Qatar selection?",
+          "a": "The stored catalogue includes الجزيرة صوت. These are entries carrying the QA code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "sa": {
+      "name": "Saudi Arabia",
+      "title": "Saudi Arabia radio online — catalogue selection | Float Radio",
+      "h1": "Saudi Arabia radio online",
+      "description": "Explore Saudi Arabia radio catalogue entries: Al Arabiya FM, القارئ علي الحذيفي رواية قالون. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Saudi Arabia in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Saudi Arabia selection includes catalogue entries named Al Arabiya FM, القارئ علي الحذيفي رواية قالون. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the SA country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Saudi Arabia selection?",
+          "a": "The stored catalogue includes Al Arabiya FM, القارئ علي الحذيفي رواية قالون. These are entries carrying the SA code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "sy": {
+      "name": "Syria",
+      "title": "Syria radio online — catalogue selection | Float Radio",
+      "h1": "Syria radio online",
+      "description": "Explore Syria radio catalogue entries: Radio Nasaem راديو نسائم. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Syria in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Syria selection includes catalogue entries named Radio Nasaem راديو نسائم. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the SY country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Syria selection?",
+          "a": "The stored catalogue includes Radio Nasaem راديو نسائم. These are entries carrying the SY code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "tn": {
+      "name": "Tunisia",
+      "title": "Tunisia radio online — catalogue selection | Float Radio",
+      "h1": "Tunisia radio online",
+      "description": "Explore Tunisia radio catalogue entries: Diwan FM, Mosaique FM Tarab, تراتيل. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Tunisia in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Tunisia selection includes catalogue entries named Diwan FM, Mosaique FM Tarab, تراتيل. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the TN country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Tunisia selection?",
+          "a": "The stored catalogue includes Diwan FM, Mosaique FM Tarab, تراتيل. These are entries carrying the TN code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
+    },
+    "ye": {
+      "name": "Yemen",
+      "title": "Yemen radio online — catalogue selection | Float Radio",
+      "h1": "Yemen radio online",
+      "description": "Explore Yemen radio catalogue entries: Sana’a Radio راديو صنعاء, Huna Aden FM, صوت المقاومة. Choose an HTTPS stream and listen in your browser without a required account.",
+      "subtitle": "Browse entries grouped under Yemen in the catalogue. Stream availability and programme content depend on the broadcaster.",
+      "eyebrow": "Catalogue selection",
+      "paragraphs": [
+        "The Yemen selection includes catalogue entries named Sana’a Radio راديو صنعاء, Huna Aden FM, صوت المقاومة. These names come from the stored Float Radio catalogue. They provide a starting point for choosing a stream, rather than a complete directory of broadcasters or a ranking of national audiences.",
+        "This section uses the YE country or territory code supplied in catalogue metadata. That grouping helps you find related entries, but it does not establish a studio address, transmitter location or reception area. Check the broadcaster’s own information for programme language and format; a stream name is not a programme schedule.",
+        "Open a station card and choose Listen to continue to the player. An account is not required for ordinary listening. If your browser prevents automatic playback, press Play in the player. HTTPS describes a secure connection address; it does not guarantee availability, audio quality or an advertisement-free broadcast.",
+        "The catalogue can contain separate records for the same brand or similarly named streams. Compare the name, format and listed bitrate rather than relying on card position. If a stream fails to start, try another entry: its address, network restrictions and browser codec support can change independently of Float Radio."
+      ],
+      "faq": [
+        {
+          "q": "Which stations are included in the Yemen selection?",
+          "a": "The stored catalogue includes Sana’a Radio راديو صنعاء, Huna Aden FM, صوت المقاومة. These are entries carrying the YE code, not a complete directory or listener ranking."
+        },
+        {
+          "q": "Is an account required for listening?",
+          "a": "No account is required for ordinary listening. Open a station card and start the stream in the player."
+        },
+        {
+          "q": "Does HTTPS guarantee that a station is playing now?",
+          "a": "No. HTTPS describes the connection method. Availability depends on the broadcaster, network, regional restrictions and browser format support."
+        }
+      ]
     }
   },
   "genres": {

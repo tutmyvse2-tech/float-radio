@@ -1777,8 +1777,9 @@ async function collectAllData(countryCodes, opts = {}) {
     );
   }
 
-  // Сохраняем компактный кэш в seo/stations.json
-  try {
+  // FIX63: do not rewrite stored records/timestamps in a fully cached build.
+  // Explicit refresh, missing-country fetches and initial cache creation still persist.
+  if (forceRefresh || onlyCountries || targetCountryFetch.length > 0 || !cached) try {
     const compactGenreCache = { ...(cached?.genres || {}) };
     for (const slug of GENRE_SLUGS) {
       if (genrePools[slug]) compactGenreCache[slug] = genrePools[slug].slice(0, 20);
@@ -1964,6 +1965,7 @@ async function main() {
       };
     }
 
+    const isCatalogueAddition = ["bd", "eg", "et", "hk", "iq", "ir", "jm", "kg", "kr", "kz", "mk", "mu", "mz", "nc", "qa", "sa", "sy", "tn", "ye"] .includes(cc);
     const pool = countryPools[cc] || [];
     const top10 = dedupeStations(pool, 10);
     if (top10.length === 0) zeroStationCountries.push(cc);
@@ -2001,13 +2003,13 @@ async function main() {
 
     const mainHtml = `
     <div class="section-head">
-      <h2>Топ-${top10.length} радиостанций ${esc(cInfo.genitive)}</h2>
-      <span class="section-hint">Лучшие FM и онлайн-потоки ${esc(cInfo.genitive)} по HTTPS</span>
+      <h2>${isCatalogueAddition ? `${top10.length} станций в подборке: ${esc(cInfo.nameRu)}` : `Топ-${top10.length} радиостанций ${esc(cInfo.genitive)}`}</h2>
+      <span class="section-hint">${isCatalogueAddition ? "Подборка HTTPS-потоков из каталога, не рейтинг аудитории" : `Лучшие FM и онлайн-потоки ${esc(cInfo.genitive)} по HTTPS`}</span>
     </div>
     ${renderStationCardsGrid(top10)}
 
     <section class="block prose">
-      <h2>Радиовещание ${esc(cInfo.genitive)}</h2>
+      <h2>${isCatalogueAddition ? "О подборке" : `Радиовещание ${esc(cInfo.genitive)}`}</h2>
       ${paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n      ")}
     </section>
 
@@ -2031,11 +2033,11 @@ async function main() {
         { name: cInfo.nameRu, path: `/country/${cc}/` },
       ],
       hero: {
-        eyebrow: `${flagImg(cc)} ${esc(cInfo.nameRu)} · Топ-${top10.length} эфира`,
+        eyebrow: `${flagImg(cc)} ${esc(cInfo.nameRu)} · ${isCatalogueAddition ? "Подборка каталога" : `Топ-${top10.length} эфира`}`,
         h1: `Радио ${cInfo.genitive} онлайн`,
         subtitle,
         image: countryCover,
-        badges: [`${top10.length} лучших станций`, "Высокий битрейт HTTPS", "Плавающее окно"],
+        badges: isCatalogueAddition ? [`${top10.length} станций в подборке`, "HTTPS-ссылки", "Браузерный плеер"] : [`${top10.length} лучших станций`, "Высокий битрейт HTTPS", "Плавающее окно"],
       },
       ogImage: countryCover === DEFAULT_HERO ? undefined : countryCover,
       mainHtml,
