@@ -1,7 +1,27 @@
 {
   "version": 1,
   "ownerApprovedAsIs": true,
+  "revision": "FIX69",
+  "note": "48 country covers, 96 existing RU/EN pages. Legacy FIX68 filenames retained for compatibility. Japan unchanged; Slovenia asset only, no new routes.",
   "covers": [
+    {
+      "code": "ae",
+      "width": 1376,
+      "height": 768,
+      "sha256": "4bac9e95e7cacdd301e7ee553c01392d34c02027e297761d0205ab4bfa9b0f5c"
+    },
+    {
+      "code": "ar",
+      "width": 1376,
+      "height": 768,
+      "sha256": "2ebd865da75e57217f6f23d9b49206af087b62fd750cd634c820b046b8921240"
+    },
+    {
+      "code": "at",
+      "width": 1376,
+      "height": 768,
+      "sha256": "39cb74ad2338953533e47de80aa74e7bbf8c1e130feb2156cd77661eeec79c09"
+    },
     {
       "code": "au",
       "width": 1376,
@@ -9,70 +29,276 @@
       "sha256": "5954fbab116da4b377084d943efe277fda6f5c0e1fc6a5206401bb2ab35de4df"
     },
     {
+      "code": "ba",
+      "width": 1376,
+      "height": 768,
+      "sha256": "dccf8376adde83815f0c4b75db2d3a581c416662b24452d49bd454e5bf14fd5f"
+    },
+    {
       "code": "be",
       "width": 1376,
       "height": 768,
-      "sha256": "e67620a65add2e9c4e31cf5e3f3a0b39120998a2dbd236f65a854c9bd499824e"
+      "sha256": "f38ead0e04854ea061b425cacd6bbc4363c695c3bd6ec1d2b2d3b7b7b72a67fb"
+    },
+    {
+      "code": "bg",
+      "width": 1376,
+      "height": 768,
+      "sha256": "2fdd84da858e77dc8cdceff0343c030546cfb0637485079b6f6658900ced78e1"
+    },
+    {
+      "code": "br",
+      "width": 1376,
+      "height": 768,
+      "sha256": "4ec9b146bf65ac970a0680bdfd6da35d0ba31efe697db435fdf6ac510234efbc"
+    },
+    {
+      "code": "by",
+      "width": 1376,
+      "height": 768,
+      "sha256": "b63eec4e691c4be283f040b77e94dee3081e7e8da4a28deaba97884c9a522d40"
     },
     {
       "code": "ca",
       "width": 1376,
       "height": 768,
-      "sha256": "cdbdadd69631a5cce60fd0a3b2a87fb6f8442086c3a9269aa086cad7f9050b16"
+      "sha256": "a1d893a44870517c44c6565a1dd2edf3524d3607e86eab77eaed6bf116774cd1"
+    },
+    {
+      "code": "ch",
+      "width": 1376,
+      "height": 768,
+      "sha256": "b2b3b6108c91e3efb0055e022ced495c125594fa94b590dfd9560b6af8f328f8"
+    },
+    {
+      "code": "cl",
+      "width": 1376,
+      "height": 768,
+      "sha256": "e3ae8addd4e886dface9e7c61648b70e2b9abdb78b37ac70e6e2c51b53ebbacf"
+    },
+    {
+      "code": "cn",
+      "width": 1376,
+      "height": 768,
+      "sha256": "2b25aa959a2d0c030fd4440272fadfa4496baef7bc9b38b395148f0722687302"
+    },
+    {
+      "code": "co",
+      "width": 1376,
+      "height": 768,
+      "sha256": "27410a2f2fc9b306db9e383ddfb565877eaface41404a1cab4fbec8c4745277d"
+    },
+    {
+      "code": "cz",
+      "width": 1376,
+      "height": 768,
+      "sha256": "cac17e5d0aabce240c33522b6a5954181d149eb7984089c28dcd0ed02dda0f1a"
+    },
+    {
+      "code": "de",
+      "width": 1376,
+      "height": 768,
+      "sha256": "686e641c55915fe3117d1af09ad6739ae2c8b3dce138fa8b011331b2e15bd1f1"
+    },
+    {
+      "code": "ec",
+      "width": 1376,
+      "height": 768,
+      "sha256": "2577b4dd81d549d359ee563d999e490937eb1e2b667bf58a3dbc4cc49490bbe2"
+    },
+    {
+      "code": "es",
+      "width": 1376,
+      "height": 768,
+      "sha256": "4332efbee1f767f2f6e70d5156e1f9cd4b0d8586e90313bdc4045a801af340cc"
+    },
+    {
+      "code": "fr",
+      "width": 1376,
+      "height": 768,
+      "sha256": "3e40a424032bc5bdfed64071b7f915dfe17ca629d3a1c8159197146c123668f2"
     },
     {
       "code": "gb",
       "width": 1376,
       "height": 768,
-      "sha256": "2013632254d80e1852c85a555d25715991aca30837bb72895bf6905a34158138"
+      "sha256": "7dadfd800a7f40cc68ac38b21e988627cde23c6fc73fd35b7a165841b2ab5d15"
+    },
+    {
+      "code": "gh",
+      "width": 1376,
+      "height": 768,
+      "sha256": "c5e18f5a4fd3ef244cc44e8290148ef50323ed72562cf96d476468b9af100667"
+    },
+    {
+      "code": "gr",
+      "width": 1376,
+      "height": 768,
+      "sha256": "9fdba7dc61dd02e283777dc79e56a38b069101d983b18af68585ab6629584307"
+    },
+    {
+      "code": "hk",
+      "width": 1376,
+      "height": 768,
+      "sha256": "8d209024e686de1b44e988ac2fffcdb5125734702e548e7d3a667d79f3ca87f3"
+    },
+    {
+      "code": "hr",
+      "width": 1376,
+      "height": 768,
+      "sha256": "242fe5149da30521e4a99749ccbe670ec264e3de25084b8b1e4653128ee78a7f"
+    },
+    {
+      "code": "hu",
+      "width": 1376,
+      "height": 768,
+      "sha256": "3e952969d16bacd497c67fcb334aae974288fb0e061f41a9cc0afaadd244026c"
     },
     {
       "code": "id",
       "width": 1376,
       "height": 768,
-      "sha256": "42201a8637a6fdee6546a45e02c6b68e300fb9569e88f707c165f8ce967bebf3"
+      "sha256": "5ce59188a8ba70d94b6d4d157b3ad61190c97bfb8e33ffb857ce70b3223bd824"
+    },
+    {
+      "code": "ie",
+      "width": 1376,
+      "height": 768,
+      "sha256": "99b6e3c0983b44250e43492b07a2b8b803d95afdf4392a420d24686f9fb5539b"
+    },
+    {
+      "code": "il",
+      "width": 1376,
+      "height": 768,
+      "sha256": "471d981f338a00ac32ce49c912e0738f1b2ff4db7cb410d3aa4e2344c14aa5e0"
     },
     {
       "code": "in",
       "width": 1376,
       "height": 768,
-      "sha256": "fe0b3dc7c5d0d24d1f26be5bdac378bb7ebc63ded2e612692237a59f10de3bba"
+      "sha256": "5caf37163798973454040c07514b2ebf5560bf3d428604bc840004083ce5a1d1"
+    },
+    {
+      "code": "it",
+      "width": 1376,
+      "height": 768,
+      "sha256": "a415e0f69d403ce78e30ccc93b6694a9ebea0e4aeebe87bac3e49a9744d4e0f6"
+    },
+    {
+      "code": "mx",
+      "width": 1376,
+      "height": 768,
+      "sha256": "d3cb278390ccac3a130794ec505bc8345429b72e35a3ffd3c2aba07f15854d8b"
     },
     {
       "code": "my",
       "width": 1376,
       "height": 768,
-      "sha256": "c48386c0bfda5e99ae629b45fb5e6df514a5579e7a73b6c3938821241e57e511"
+      "sha256": "ef043d080efa6377b7ca758a42eb99651f090d89e808642fed4627c4c4e95edd"
+    },
+    {
+      "code": "nl",
+      "width": 1376,
+      "height": 768,
+      "sha256": "4fb4b2dc53843dd086a46e2004f4cbed12bc316abf69108ba294760c57f1475a"
     },
     {
       "code": "no",
       "width": 1376,
       "height": 768,
-      "sha256": "4389e0c3aab15a31e83f4bfe5796a91f6987b297c88fa76b5ed1e649730f24b5"
+      "sha256": "3b1b48b1dc98c0560200dec6bfde84a9d9fb9bae24cb30cc78f2553b85afea1b"
+    },
+    {
+      "code": "nz",
+      "width": 1376,
+      "height": 768,
+      "sha256": "ea9cc831307ce2297c225a1151a648c755543acba14c7300524913a099870067"
+    },
+    {
+      "code": "pe",
+      "width": 1376,
+      "height": 768,
+      "sha256": "763dbb00dd209c66200bcd4237a4efaddbcbed6eeca6db0aa14157dc43ef5806"
+    },
+    {
+      "code": "ph",
+      "width": 1376,
+      "height": 768,
+      "sha256": "aa7d3d37faeeb0e942b2a64cb3331b8dad6e10da75487b424265f1e291b79a1b"
+    },
+    {
+      "code": "pl",
+      "width": 1376,
+      "height": 768,
+      "sha256": "0ee5b49ad9717d257760e64a9f1059b06dfcdfb8647403fa5a07336f0fba52e3"
+    },
+    {
+      "code": "pt",
+      "width": 1376,
+      "height": 768,
+      "sha256": "f38f6bfb677faf1620798612b11bb40f900466592c2996b299d6c63f904b92de"
     },
     {
       "code": "ro",
       "width": 1376,
       "height": 768,
-      "sha256": "8daf8ba232efe8046dbade441bed4622359da822d8ca26ee87efca5468b6c081"
+      "sha256": "08284fea68284f54fc3966674cf9a8e1c40d8e5b66541b2e81fe27044e78b22f"
+    },
+    {
+      "code": "rs",
+      "width": 1376,
+      "height": 768,
+      "sha256": "7b73dc7d76ae85010a9a3da06b454978373a0364f70c0322cac2141d1ca1a8fb"
     },
     {
       "code": "ru",
       "width": 1376,
       "height": 768,
-      "sha256": "e35a9c403c3ef811166b6bd497067b22b18b8c4adb4c56adcc2dbb71309ae2bc"
+      "sha256": "008ce9644dfe2f83636c532428b0a9f100a58df3322e91908dd414424e5fac83"
     },
     {
       "code": "se",
       "width": 1376,
       "height": 768,
-      "sha256": "2faa86b4ca722a5b35c7a14c35bc2802e376b63ae3aafa3cdcf6e41375131d36"
+      "sha256": "dc217ae61a4401f53cd75c5de55bb118edc731dd46c4848fb13521d5412a0e2f"
+    },
+    {
+      "code": "sk",
+      "width": 1376,
+      "height": 768,
+      "sha256": "46eadeb4b2bfa55817542d9cf46d02014f2bb8256d69549ea9961f722a376183"
+    },
+    {
+      "code": "tr",
+      "width": 1376,
+      "height": 768,
+      "sha256": "bcd12c3141965436cf6de52cd6cb5758a8e2137992c8edb025d83a61040adba6"
     },
     {
       "code": "ua",
       "width": 1376,
       "height": 768,
-      "sha256": "e094ac0624c8609da352353b624b594f9d16efa0a8129f3c698487e12e8b18a8"
+      "sha256": "b605d5adcbec45234ae4d4b123af2ea09c8f5c1172e60a40c36dcfee211c1ca8"
+    },
+    {
+      "code": "ug",
+      "width": 1376,
+      "height": 768,
+      "sha256": "14f95d24c8361f42eb91ab4d32730e81fad85d7ba3eaa982c76a47ed196c26ca"
+    },
+    {
+      "code": "us",
+      "width": 1376,
+      "height": 768,
+      "sha256": "1561dfa6e0738faf9e638a952ba6958932a6de6d887441859591915acb18f07f"
+    }
+  ],
+  "imageOnly": [
+    {
+      "code": "si",
+      "width": 1376,
+      "height": 768,
+      "sha256": "587c7fa4f607b402c57a2e29e4e7458fc8abda8a1323955b3f21712b388dcddf"
     }
   ]
 }
