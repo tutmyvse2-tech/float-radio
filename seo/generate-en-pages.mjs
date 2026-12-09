@@ -17,6 +17,8 @@ import { loadStationCatalog, buildStationSlugs, stationHref } from "./station-ca
 
 const HOME_METADATA = JSON.parse(readFileSync(new URL("./home-metadata.json", import.meta.url), "utf8")).en;
 const SITE = "https://float-radio.com";
+// FIX68: explicit owner-approved original images; no other country layouts change.
+const APPROVED_COVERS_FIX68 = JSON.parse(readFileSync(new URL("./country-covers-fix68.json", import.meta.url), "utf8")).covers;
 const CACHE = "seo/stations.json";
 const EN = "seo/texts.en.json";
 const OUT = "public/en";
@@ -115,6 +117,7 @@ h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;font-weight:800;margin:0 0 1
 const METRIKA = ""; // Analytics is managed only by privacy-consent.js after consent.
 
 function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, mainHtml, jsonLd }) {
+  const fix68Cover = APPROVED_COVERS_FIX68.find(c => canonical === SITE + "/en/country/" + c.code + "/");
   const crumbs = breadcrumbs
     .map((b, i) =>
       i === breadcrumbs.length - 1
@@ -143,8 +146,8 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:image" content="${esc(hero.image ? (hero.image.startsWith("http") ? hero.image : SITE + hero.image) : SITE + "/og-image-v2.jpg")}" />
-    <meta property="og:image:width" content="${esc(hero.imageWidth || 1200)}" />
-    <meta property="og:image:height" content="${esc(hero.imageHeight || 630)}" />
+    <meta property="og:image:width" content="${esc(fix68Cover?.width || hero.imageWidth || 1200)}" />
+    <meta property="og:image:height" content="${esc(fix68Cover?.height || hero.imageHeight || 630)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
@@ -157,7 +160,7 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
     
     <link href="/fonts/jakarta.css" rel="stylesheet" />
     ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`).join("\n    ")}
-    <style>${CSS}</style>${canonical === SITE + "/en/country/jp/" ? '\n    <link rel="stylesheet" href="/country-covers/jp-hero.css" />' : ""}
+    <style>${CSS}</style>${canonical === SITE + "/en/country/jp/" ? '\n    <link rel="stylesheet" href="/country-covers/jp-hero.css" />' : ""}${fix68Cover ? '\n    <link rel="stylesheet" href="/country-covers/approved-12-hero.css" />' : ""}
     ${METRIKA}
   </head>
   <body>
@@ -179,7 +182,7 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
         <nav class="breadcrumbs" aria-label="Breadcrumbs">${crumbs}</nav>
 
         <section class="hero-card">
-          ${hero.image ? `<img class="hero-art" src="${esc(hero.image)}" alt="${esc(hero.h1)}" />` : ""}
+          ${hero.image ? `<img class="hero-art" src="${esc(hero.image)}" alt="${esc(hero.h1)}"${fix68Cover ? ` width="${fix68Cover.width}" height="${fix68Cover.height}"` : ""} />` : ""}
           <div class="hero-mask"></div>
           <div class="hero-content">
             ${hero.eyebrow ? `<div class="eyebrow">${hero.eyebrow}</div>` : ""}

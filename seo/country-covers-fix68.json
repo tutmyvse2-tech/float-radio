@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "ownerApprovedAsIs": true,
+  "covers": [
+    {
+      "code": "au",
+      "width": 1376,
+      "height": 768,
+      "sha256": "5954fbab116da4b377084d943efe277fda6f5c0e1fc6a5206401bb2ab35de4df"
+    },
+    {
+      "code": "be",
+      "width": 1376,
+      "height": 768,
+      "sha256": "e67620a65add2e9c4e31cf5e3f3a0b39120998a2dbd236f65a854c9bd499824e"
+    },
+    {
+      "code": "ca",
+      "width": 1376,
+      "height": 768,
+      "sha256": "cdbdadd69631a5cce60fd0a3b2a87fb6f8442086c3a9269aa086cad7f9050b16"
+    },
+    {
+      "code": "gb",
+      "width": 1376,
+      "height": 768,
+      "sha256": "2013632254d80e1852c85a555d25715991aca30837bb72895bf6905a34158138"
+    },
+    {
+      "code": "id",
+      "width": 1376,
+      "height": 768,
+      "sha256": "42201a8637a6fdee6546a45e02c6b68e300fb9569e88f707c165f8ce967bebf3"
+    },
+    {
+      "code": "in",
+      "width": 1376,
+      "height": 768,
+      "sha256": "fe0b3dc7c5d0d24d1f26be5bdac378bb7ebc63ded2e612692237a59f10de3bba"
+    },
+    {
+      "code": "my",
+      "width": 1376,
+      "height": 768,
+      "sha256": "c48386c0bfda5e99ae629b45fb5e6df514a5579e7a73b6c3938821241e57e511"
+    },
+    {
+      "code": "no",
+      "width": 1376,
+      "height": 768,
+      "sha256": "4389e0c3aab15a31e83f4bfe5796a91f6987b297c88fa76b5ed1e649730f24b5"
+    },
+    {
+      "code": "ro",
+      "width": 1376,
+      "height": 768,
+      "sha256": "8daf8ba232efe8046dbade441bed4622359da822d8ca26ee87efca5468b6c081"
+    },
+    {
+      "code": "ru",
+      "width": 1376,
+      "height": 768,
+      "sha256": "e35a9c403c3ef811166b6bd497067b22b18b8c4adb4c56adcc2dbb71309ae2bc"
+    },
+    {
+      "code": "se",
+      "width": 1376,
+      "height": 768,
+      "sha256": "2faa86b4ca722a5b35c7a14c35bc2802e376b63ae3aafa3cdcf6e41375131d36"
+    },
+    {
+      "code": "ua",
+      "width": 1376,
+      "height": 768,
+      "sha256": "e094ac0624c8609da352353b624b594f9d16efa0a8129f3c698487e12e8b18a8"
+    }
+  ]
+}

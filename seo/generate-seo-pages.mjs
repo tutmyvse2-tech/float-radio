@@ -17,6 +17,8 @@ import path from "node:path";
 import { loadStationCatalog, buildStationSlugs, stationHref } from "./station-catalog.mjs";
 
 const SITE = "https://float-radio.com";
+// FIX68: explicit owner-approved original images; no other country layouts change.
+const APPROVED_COVERS_FIX68 = JSON.parse(readFileSync(new URL("./country-covers-fix68.json", import.meta.url), "utf8")).covers;
 const DEFAULT_HERO = "/seo-assets/hero-radio.jpg";
 const API_MIRRORS = [
   "https://de1.api.radio-browser.info/json",
@@ -1396,6 +1398,7 @@ function langSwitchHtml(canonical) {
 }
 
 function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml, jsonLdList, ogImage, ogImageWidth = 1200, ogImageHeight = 520 }) {
+  const fix68Cover = APPROVED_COVERS_FIX68.find(c => canonical === SITE + "/country/" + c.code + "/");
   const crumbsHtml = breadcrumbs
     .map((b, i) =>
       i === breadcrumbs.length - 1
@@ -1425,8 +1428,8 @@ ${hreflangBlock(canonical)}
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:image" content="${esc(ogImage ? (ogImage.startsWith("http") ? ogImage : SITE + ogImage) : `${SITE}/og-image-v2.jpg`)}" />
-    <meta property="og:image:width" content="${esc(ogImageWidth)}" />
-    <meta property="og:image:height" content="${esc(ogImageHeight)}" />
+    <meta property="og:image:width" content="${esc(fix68Cover?.width || ogImageWidth)}" />
+    <meta property="og:image:height" content="${esc(fix68Cover?.height || ogImageHeight)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
@@ -1438,7 +1441,7 @@ ${hreflangBlock(canonical)}
     
     <link href="/fonts/jakarta.css" rel="stylesheet" />
     ${jsonLdHtml}
-    <style>${SHARED_CSS}</style>${METRIKA_HEAD}${canonical === SITE + "/country/jp/" ? '\n    <link rel="stylesheet" href="/country-covers/jp-hero.css" />' : ""}
+    <style>${SHARED_CSS}</style>${METRIKA_HEAD}${canonical === SITE + "/country/jp/" ? '\n    <link rel="stylesheet" href="/country-covers/jp-hero.css" />' : ""}${fix68Cover ? '\n    <link rel="stylesheet" href="/country-covers/approved-12-hero.css" />' : ""}
   </head>
   <body>
     ${METRIKA_BODY}
@@ -1461,7 +1464,7 @@ ${hreflangBlock(canonical)}
         </nav>
 
         <section class="hero-card">
-          ${hero.image ? `<img class="hero-art" src="${esc(hero.image)}" alt="${esc(hero.h1)}" />` : ""}
+          ${hero.image ? `<img class="hero-art" src="${esc(hero.image)}" alt="${esc(hero.h1)}"${fix68Cover ? ` width="${fix68Cover.width}" height="${fix68Cover.height}"` : ""} />` : ""}
           <div class="hero-mask"></div>
           <div class="hero-content">
             ${hero.eyebrow ? `<div class="eyebrow">${hero.eyebrow}</div>` : ""}

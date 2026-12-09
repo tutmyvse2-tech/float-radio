@@ -68,3 +68,6 @@ const sitemap=fs.readFileSync(`${out}/sitemap.xml`,'utf8');
 assert.equal([...sitemap.matchAll(/<loc>/g)].length,3896);
 assert(!/\/country\/um\//.test(sitemap));
 console.log(`PASS FIX63 ${out}: ${pages} new country pages, ${stationChecks} station flag placements, 10 PNG+SVG pairs, 99 country links, 3896 sitemap URLs; 1812 station objects/slugs and all original cache pools unchanged. UM explicitly excluded.`);
+
+// FIX68 cover checks run in the existing public/dist build gate.
+await import('./test-country-covers-fix68.mjs');
