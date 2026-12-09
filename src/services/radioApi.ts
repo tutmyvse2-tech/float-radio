@@ -1,3 +1,4 @@
+import { stationAlias } from '../utils/stationAliases';
 import { stationSearchVariants, normalizedStationName, withoutFrequency } from '../utils/stationSearch';
 import CURATED_STATIONS from '../data/curatedStations.json';
 /**
@@ -53,13 +54,16 @@ export async function searchStations(options: SearchStationParams): Promise<Stat
     reverse: 'true'
   };
 
-  if (options.name?.trim()) queryParams.name = options.name.trim();
+  const alias = stationAlias(options.name || '');
+  if (options.name?.trim()) queryParams.name = alias?.searchName || options.name.trim();
   if (options.tag?.trim()) queryParams.tag = options.tag.trim();
   if (options.countrycode?.trim()) queryParams.countrycode = options.countrycode.trim();
 
   let raw = await fetchFromMirrors<RawStation[]>('/json/stations/search', queryParams, options.signal);
+  // An alias may select only the existing station, never a similarly named channel.
+  if (alias) raw = raw.filter(s => s.stationuuid === alias.stationuuid);
   let simplified = false;
-  if (options.name?.trim() && raw.length === 0 && !options.offset) {
+  if (!alias && options.name?.trim() && raw.length === 0 && !options.offset) {
     const wanted = normalizedStationName(withoutFrequency(options.name) || options.name);
     for (const variant of stationSearchVariants(options.name).slice(1)) {
       const candidates = await fetchFromMirrors<RawStation[]>('/json/stations/search', { ...queryParams, name: variant }, options.signal);

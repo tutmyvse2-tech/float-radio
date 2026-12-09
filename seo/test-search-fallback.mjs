@@ -43,6 +43,7 @@ try {
 
 } finally {globalThis.fetch=native.fetch;globalThis.setTimeout=native.setTimeout;globalThis.clearTimeout=native.clearTimeout;}
 await import('./test-catalogue-transport.mjs');
+await import('./test-station-aliases.mjs');
 if(root==='dist'){
  const scripts=fs.readdirSync('dist/assets').filter(p=>p.endsWith('.js')).map(p=>fs.readFileSync('dist/assets/'+p,'utf8')).join('\n');
  // The large station list lives in a separate JSON, never a Vite JS import.

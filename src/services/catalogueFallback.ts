@@ -1,3 +1,4 @@
+import {stationAlias} from '../utils/stationAliases';
 // FIX64: saved catalogue only. Never treat this subset as a live or complete result.
 import type {Station, CountryItem, GenreItem} from '../types';
 import {getCountryFlag, getTagRussianLabel} from '../data/builtinStations';
@@ -71,6 +72,7 @@ export async function searchSavedCatalogue(options: SavedSearchOptions, signal?:
   const all=await loadSavedCatalogue(signal);
   if (signal?.aborted) throw abortError();
   const q=normalize(options.name||'');
+  const alias=stationAlias(options.name||'');
   const nameNeedle=normalizedStationName(withoutFrequency(q)||q);
   const cc=(options.countrycode||'').trim().toUpperCase();
   const tag=normalize(options.tag||'');
@@ -79,6 +81,7 @@ export async function searchSavedCatalogue(options: SavedSearchOptions, signal?:
     const rawTags=tags(s);
     // Exact raw tag or its localized label; never a substring such as rock -> hardrock.
     if (tag && !rawTags.some(t=>normalize(t)===tag||normalize(getTagRussianLabel(t))===tag)) return false;
+    if (alias) return s.stationuuid===alias.stationuuid;
     if (!q) return true;
     const hay=normalize([s.name,s.genre,s.genreTags,s.country,s.countryName].join(' '));
     const name=normalizedStationName(withoutFrequency(s.name)||s.name);
