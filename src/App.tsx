@@ -1,3 +1,4 @@
+import { startCatalogueRecovery } from './services/catalogueRecovery';
 import {searchSavedCatalogue, savedCountryOptions, savedGenreOptions} from './services/catalogueFallback';
 import { SiteInfo } from './components/SiteInfo';
 import type { SiteInfoSelection } from './utils/siteInfo';
@@ -105,6 +106,7 @@ const RadioAppInner: React.FC = () => {
   streamStatusesRef.current = streamStatuses;
   const requestIdRef = useRef(0);
   const catalogAbortRef = useRef<AbortController | null>(null);
+  const recoveryAbortRef = useRef<AbortController | null>(null);
   const skipNextAllEffectRef = useRef(false);
   const lastVerifiedTabRef = useRef<SourceTab>('all');
   const hasMountedSearchEffectRef = useRef(false);
@@ -202,6 +204,7 @@ const RadioAppInner: React.FC = () => {
         genre?: string;
         offset?: number;
         order?: 'clickcount' | 'votes' | 'bitrate' | 'name';
+        recovery?: boolean;
       }
     ) => {
       const q = overrideParams?.q !== undefined ? overrideParams.q : searchQuery;
@@ -214,12 +217,19 @@ const RadioAppInner: React.FC = () => {
           ? (overrideParams.genre || undefined)
           : (selectedGenre || undefined);
 
-      setCatalogError(false);
-      setCatalogFallback(null);
-      if (reset) catalogueModeRef.current = null;
+      const recovering = overrideParams?.recovery === true;
+      if (recovering && catalogueModeRef.current !== 'saved' && catalogueModeRef.current !== 'builtin') return;
+      // Background recovery keeps the visible reserve and its honest warning until success.
+      const savedPagination = !reset && catalogueModeRef.current === 'saved';
+      if (!recovering && !savedPagination) {
+        setCatalogError(false);
+        setCatalogFallback(null);
+      }
+      if (reset && !recovering) catalogueModeRef.current = null;
       catalogAbortRef.current?.abort();
       const controller = new AbortController();
       catalogAbortRef.current = controller;
+      recoveryAbortRef.current = recovering ? controller : null;
 
       const currentReqId = ++requestIdRef.current;
       const currentOffset =
@@ -228,7 +238,7 @@ const RadioAppInner: React.FC = () => {
 
       setIsLoading(true);
       setIsVerifyingCatalog(false);
-      if (reset) {
+      if (reset && !recovering) {
         setOffset(currentOffset);
         setRemoteStations([]);
       }
@@ -333,6 +343,8 @@ const RadioAppInner: React.FC = () => {
         if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
 
         catalogueModeRef.current = 'live';
+        setCatalogError(false);
+        setCatalogFallback(null);
         results = results.filter(s => isHttpsUrl(s.url));
         const nextOffset = activeOffset + results.length;
         const moreAvailable = results.length >= pageSize;
@@ -404,7 +416,8 @@ const RadioAppInner: React.FC = () => {
         }
       } catch {
         if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
-        await useSavedResults();
+        if (!recovering) await useSavedResults();
+        // A failed automatic attempt does not clear/reload the saved list or change its pagination.
       } finally {
         if (currentReqId === requestIdRef.current) {
           setIsLoading(false);
@@ -415,6 +428,17 @@ const RadioAppInner: React.FC = () => {
     },
     [offset, searchQuery, selectedCountry?.code, selectedGenre, getBuiltinFallbackStations]
   );
+
+  // The scheduler reads fresh callbacks without restarting on offset/probe rerenders.
+  const recoveryLoadRef = useRef<() => Promise<void>>(async () => {});
+  recoveryLoadRef.current = () => loadApiStations(true, { recovery: true });
+  const catalogueBusyRef = useRef(false);
+  catalogueBusyRef.current = isLoading;
+  useEffect(() => {
+    if (sourceTab !== 'all' || !catalogFallback) return;
+    const stop = startCatalogueRecovery(() => recoveryLoadRef.current(), () => catalogueBusyRef.current);
+    return () => { stop(); recoveryAbortRef.current?.abort(); recoveryAbortRef.current = null; };
+  }, [catalogFallback, sourceTab, searchQuery, selectedCountry?.code, selectedGenre]);
 
   // User selects country: immediately reassemble station list
   const handleSelectCountry = useCallback(

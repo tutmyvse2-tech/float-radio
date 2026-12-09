@@ -8,61 +8,13 @@ import CURATED_STATIONS from '../data/curatedStations.json';
 import { Station, CountryItem, GenreItem } from '../types';
 import { RU_NAME, CC_EN, getCountryFlag, getTagRussianLabel } from '../data/builtinStations';
 
-const API_MIRRORS = [
-  'https://de1.api.radio-browser.info',
-  'https://de2.api.radio-browser.info',
-  'https://all.api.radio-browser.info'
-];
+import { fetchCatalogueArray } from './catalogueTransport';
 
 export function isHttpsUrl(url?: string | null): boolean {
   return Boolean(url && /^https:\/\//i.test(url.trim()));
 }
 
-let currentMirrorIndex = 0;
-
-async function fetchFromMirrors<T>(endpoint: string, params?: Record<string, string>, signal?: AbortSignal): Promise<T> {
-  const qs = params ? '?' + new URLSearchParams(params).toString() : '';
-  const startMirrorIndex = currentMirrorIndex;
-  let lastError: Error = new Error('Каталог радиостанций временно недоступен');
-  for (let i = 0; i < API_MIRRORS.length; i++) {
-    if (signal?.aborted) throw new DOMException('Search cancelled', 'AbortError');
-    const mirrorIdx = (startMirrorIndex + i) % API_MIRRORS.length;
-    const controller = new AbortController();
-    const forwardAbort = () => controller.abort();
-    signal?.addEventListener('abort', forwardAbort, {once:true});
-    if (signal?.aborted) controller.abort();
-    let rejectAbort: () => void = () => {};
-    const cancelled = new Promise<never>((_resolve,reject)=>{
-      rejectAbort = () => reject(new DOMException('Catalogue request cancelled or timed out', 'AbortError'));
-      controller.signal.addEventListener('abort', rejectAbort, {once:true});
-      if (controller.signal.aborted) rejectAbort();
-    });
-    // Covers both connection and JSON body. At most three 4-second attempts.
-    const timer = setTimeout(() => controller.abort(), 4000);
-    try {
-      const payload = await Promise.race([(async()=>{
-        const response = await fetch(`${API_MIRRORS[mirrorIdx]}${endpoint}${qs}`, {
-          headers: {Accept:'application/json'}, signal:controller.signal
-        });
-        if (!response.ok) throw new Error(`Catalogue HTTP ${response.status}`);
-        const value: unknown = await response.json();
-        if (!Array.isArray(value)) throw new Error('Invalid catalogue response');
-        return value;
-      })(), cancelled]);
-      if (signal?.aborted) throw new DOMException('Search cancelled', 'AbortError');
-      currentMirrorIndex = mirrorIdx;
-      return payload as T;
-    } catch (err) {
-      if (signal?.aborted) throw new DOMException('Search cancelled', 'AbortError');
-      lastError = err instanceof Error ? err : new Error('Catalogue request failed');
-    } finally {
-      clearTimeout(timer);
-      signal?.removeEventListener('abort', forwardAbort);
-      controller.signal.removeEventListener('abort', rejectAbort);
-    }
-  }
-  throw lastError;
-}
+const fetchFromMirrors = fetchCatalogueArray;
 
 export interface SearchStationParams {
   name?: string;

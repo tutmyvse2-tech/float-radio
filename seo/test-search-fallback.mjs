@@ -40,25 +40,9 @@ try {
   const service=load(savedCode);let n=0;globalThis.fetch=async()=>++n===1?bad:new Response(JSON.stringify(snapshot));await assert.rejects(service.searchSavedCatalogue({}));assert.equal((await service.searchSavedCatalogue({countrycode:'KZ'})).total,2,'failed download can retry');
  }
  console.log('PASS saved failure paths: missing/non-JSON/wrong-version/unsafe record rejected; failure is not cached and next request can recover.');
- // Tiny controlled timers: no real 4-second waits, and assert every timer is cleared.
- function timers(){let id=0;const live=new Map();globalThis.setTimeout=(fn,ms)=>{const key=++id;live.set(key,{fn,ms});return key;};globalThis.clearTimeout=key=>live.delete(key);return {live,fire(){const [key,{fn}]=live.entries().next().value;live.delete(key);fn();}};}
- const tick=async()=>{for(let i=0;i<12;i++)await Promise.resolve();};
- let clock=timers();
- const timeoutSaved=load(savedCode);globalThis.fetch=async(_url,options)=>new Promise((_resolve,reject)=>options.signal.addEventListener('abort',()=>reject(new DOMException('timeout','AbortError')),{once:true}));
- const localTimed=timeoutSaved.searchSavedCatalogue({});const localTimeoutCheck=assert.rejects(localTimed);assert.equal(clock.live.size,1);assert.equal([...clock.live.values()][0].ms,6000);clock.fire();await localTimeoutCheck;assert.equal(clock.live.size,0);
- let calls=[];
- let api=load(apiCode);globalThis.fetch=async url=>{calls.push(String(url));if(calls.length===1)return new Response('down',{status:503});if(calls.length===2)return new Response('<html>not JSON</html>');return new Response('[]');};
- assert.deepEqual(await api.searchStations({countrycode:'KZ'}),[]);assert.equal(calls.length,3);assert(calls[0].startsWith('https://de1.'));assert(calls[1].startsWith('https://de2.'));assert(calls[2].startsWith('https://all.'));assert(calls.every(s=>new URL(s).searchParams.get('countrycode')==='KZ'));assert.equal(clock.live.size,0);
- api=load(apiCode);calls=[];globalThis.fetch=async url=>{calls.push(String(url));return new Response(JSON.stringify({error:'not an array'}));};await assert.rejects(api.searchStations({}));assert.equal(calls.length,3);assert.equal(clock.live.size,0);
- api=load(apiCode);calls=[];globalThis.fetch=async url=>{calls.push(String(url));return new Promise(()=>{});};const ctl=new AbortController();const cancelled=api.searchStations({signal:ctl.signal});const cancelCheck=assert.rejects(cancelled,{name:'AbortError'});ctl.abort();await cancelCheck;assert.equal(calls.length,1);assert.equal(clock.live.size,0);
- const before=calls.length;await assert.rejects(api.searchStations({signal:ctl.signal}),{name:'AbortError'});assert.equal(calls.length,before);
- api=load(apiCode);calls=[];globalThis.fetch=async url=>{calls.push(String(url));return new Response('[]');};await api.searchStations({});assert.equal(calls.length,1);assert.equal(clock.live.size,0);
- api=load(apiCode);calls=[];globalThis.fetch=async url=>{calls.push(String(url));return {ok:true,json:()=>new Promise(()=>{})};};const timed=api.searchStations({});const timeoutCheck=assert.rejects(timed);for(let i=0;i<3;i++){await tick();assert.equal(clock.live.size,1);assert.equal([...clock.live.values()][0].ms,4000);clock.fire();}await timeoutCheck;assert.equal(calls.length,3);assert.equal(clock.live.size,0,'timeout covers stalled JSON body and leaves no timers');
- // Another request may change the preferred mirror without changing this request's iteration order.
- api=load(apiCode);let release;calls=[];globalThis.fetch=async url=>{calls.push(String(url));const u=new URL(url);if(u.pathname.includes('/stations/')){if(u.hostname.startsWith('de1'))return new Promise(r=>{release=r;});return new Response('[]');}return new Response(u.hostname.startsWith('de1')?'down':'[]',{status:u.hostname.startsWith('de1')?503:200});};
- const first=api.searchStations({});await tick();await api.fetchCountries();release(new Response('down',{status:503}));await first;assert(calls.filter(s=>s.includes('/stations/'))[1].startsWith('https://de2.'));assert.equal(clock.live.size,0);
- console.log('PASS real mirror service: HTTP503/non-JSON/non-array failover, successful empty response, caller cancellation/no extra mirrors, bounded stalled-body timeouts, concurrent stable mirror order, all timers/listeners cleaned.');
+
 } finally {globalThis.fetch=native.fetch;globalThis.setTimeout=native.setTimeout;globalThis.clearTimeout=native.clearTimeout;}
+await import('./test-catalogue-transport.mjs');
 if(root==='dist'){
  const scripts=fs.readdirSync('dist/assets').filter(p=>p.endsWith('.js')).map(p=>fs.readFileSync('dist/assets/'+p,'utf8')).join('\n');
  // The large station list lives in a separate JSON, never a Vite JS import.
