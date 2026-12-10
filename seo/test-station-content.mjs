@@ -159,3 +159,50 @@ try {
  }
  console.log('PASS FIX55: only reviewed UUID RU/EN gets local responsive media, truthful caption, attribution, licence, social image and schema image.');
 }
+
+// FIX70: six-page metadata experiment. Head only; UUID/player/schema/body invariants remain above.
+{
+ const expected = {
+  "en/station/jojo-fm-8c4771e5/index.html": {
+    "title": "JoJo FM Malawi — Listen Live | Float Radio",
+    "description": "Listen to JoJo FM from Malawi in the Float Radio browser player. The catalogue lists news, sports and talk. No account is needed to listen."
+  },
+  "en/station/cool-fahrenheit-80526599/index.html": {
+    "title": "Cool Fahrenheit Thailand — Listen Live | Float Radio",
+    "description": "Listen to Cool Fahrenheit from Thailand in the Float Radio browser player. Open the station stream without creating an account."
+  },
+  "en/station/asempa-fm-68dd5238/index.html": {
+    "title": "Asempa FM Ghana — Listen Live | Float Radio",
+    "description": "Listen to Asempa FM from Ghana in your browser. The catalogue lists news, politics, sports and entertainment. No listening account is required."
+  },
+  "en/genre/jazz/index.html": {
+    "title": "Jazz Radio Online: Listen to Jazz Stations | Float Radio",
+    "description": "Explore jazz radio stations in the Float Radio catalogue, including smooth jazz and instrumental selections. Choose a station and open the browser player."
+  },
+  "en/station/peace-fm-ce8350cc/index.html": {
+    "title": "Peace FM Ghana — Listen Live | Float Radio"
+  },
+  "station/aaj-tak-news-radio-live-35753750/index.html": {
+    "description": "Слушайте Aaj Tak News Radio Live из Индии в браузерном плеере Float Radio. Для прослушивания не нужна обязательная регистрация."
+  }
+};
+ for (const [relative, fields] of Object.entries(expected)) {
+  const dom = new JSDOM(fs.readFileSync('public/'+relative,'utf8'));
+  const doc = dom.window.document;
+  try {
+   if (fields.title) {
+    assert.equal(doc.title,fields.title);
+    assert.equal(doc.querySelector('meta[property="og:title"]').content,fields.title);
+    assert.equal(doc.querySelector('meta[name="twitter:title"]').content,fields.title);
+   }
+   if (fields.description) {
+    assert.equal(doc.querySelector('meta[name="description"]').content,fields.description);
+    assert.equal(doc.querySelector('meta[property="og:description"]').content,fields.description);
+    assert.equal(doc.querySelector('meta[name="twitter:description"]').content,fields.description);
+   }
+   assert.equal(doc.querySelectorAll('h1').length,1);
+   assert.equal(doc.querySelector('link[rel="canonical"]').href,'https://float-radio.com/'+relative.replace(/index\.html$/,''));
+  } finally {dom.window.close();}
+ }
+ console.log('PASS FIX70: exact title/description/social parity on six scoped locale pages; unchanged player IDs tested above.');
+}

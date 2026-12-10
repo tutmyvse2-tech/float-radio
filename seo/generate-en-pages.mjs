@@ -403,8 +403,9 @@ function main() {
     write(
       `${OUT}/genre/${slug}/index.html`,
       renderPage({
-        title: t.title,
-        description: t.description,
+        // FIX70: metadata-only jazz experiment; accepted editorial source/body stays byte-identical.
+        title: slug === "jazz" ? "Jazz Radio Online: Listen to Jazz Stations | Float Radio" : t.title,
+        description: slug === "jazz" ? "Explore jazz radio stations in the Float Radio catalogue, including smooth jazz and instrumental selections. Choose a station and open the browser player." : t.description,
         canonical,
         ruPath,
         breadcrumbs: [

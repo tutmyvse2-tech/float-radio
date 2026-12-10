@@ -33,6 +33,38 @@ const MAP_FILE = "public/_station-slugs.json";
 // Resolve relative to this script so isolated/offline generator runs use the same copy.
 const EDITORIAL = JSON.parse(readFileSync(new URL("./station-editorial.json", import.meta.url), "utf8"));
 
+// FIX70: metadata only, scoped by exact UUID and locale. Existing editorial bodies and facts stay unchanged.
+const STATION_METADATA_FIX70 = {
+  "8c4771e5-ac71-488a-bf14-0f6232191450": {
+    "en": {
+      "title": "JoJo FM Malawi — Listen Live | Float Radio",
+      "description": "Listen to JoJo FM from Malawi in the Float Radio browser player. The catalogue lists news, sports and talk. No account is needed to listen."
+    }
+  },
+  "80526599-1594-4b1b-acf9-eda123899ab1": {
+    "en": {
+      "title": "Cool Fahrenheit Thailand — Listen Live | Float Radio",
+      "description": "Listen to Cool Fahrenheit from Thailand in the Float Radio browser player. Open the station stream without creating an account."
+    }
+  },
+  "68dd5238-3809-4a00-abae-247b0ac08003": {
+    "en": {
+      "title": "Asempa FM Ghana — Listen Live | Float Radio",
+      "description": "Listen to Asempa FM from Ghana in your browser. The catalogue lists news, politics, sports and entertainment. No listening account is required."
+    }
+  },
+  "ce8350cc-19aa-479f-886d-a5260816469b": {
+    "en": {
+      "title": "Peace FM Ghana — Listen Live | Float Radio"
+    }
+  },
+  "35753750-c632-4790-a42b-f591b254dd3f": {
+    "ru": {
+      "description": "Слушайте Aaj Tak News Radio Live из Индии в браузерном плеере Float Radio. Для прослушивания не нужна обязательная регистрация."
+    }
+  }
+};
+
 const TARGET_MIN = 30; // сколько станций с карточками стараемся показать на странице
 
 // FIX55: inserted only on the two reviewed Peace FM pages. Other station HTML stays unchanged.
@@ -360,14 +392,15 @@ function renderStation(s, slugs, related, T) {
     }
   ];
 
-  const title =
+  const metadataOverride = STATION_METADATA_FIX70[s.stationuuid]?.[T.lang];
+  const title = metadataOverride?.title || (
     T.lang === "en"
       ? `${prettyName} — listen online free | Float Radio`
-      : `${prettyName} — слушать онлайн бесплатно | Float Radio`;
-  const description = editorial ? editorial.description :
+      : `${prettyName} — слушать онлайн бесплатно | Float Radio`);
+  const description = metadataOverride?.description || (editorial ? editorial.description :
     T.lang === "en"
       ? `Listen to ${prettyName}${country ? ` from ${country}` : ""} online. ${genre ? `${genre} radio, ` : ""}live HTTPS stream, no signup, floating player.`
-      : `Слушайте ${prettyName}${country ? ` (${country})` : ""} онлайн. ${genre ? `${genre}, ` : ""}поток по HTTPS, без регистрации, с плавающим окном.`;
+      : `Слушайте ${prettyName}${country ? ` (${country})` : ""} онлайн. ${genre ? `${genre}, ` : ""}поток по HTTPS, без регистрации, с плавающим окном.`);
 
   return `<!doctype html>
 <html lang="${T.lang}">
