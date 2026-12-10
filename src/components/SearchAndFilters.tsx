@@ -228,10 +228,10 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
         {/* Hero Foreground Content */}
         <div className="relative z-20 max-w-2xl flex flex-col gap-3 sm:gap-4">
           <div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-none">
+            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-none">
               <span className="text-white">Float </span>
               <span className="text-[#14F1D9]">Radio</span>
-            </h2>
+            </h1>
             <p className="text-xs sm:text-base text-slate-200/90 font-medium mt-1.5">
               {t("Твоя музыка. Всегда с тобой.")}
             </p>
