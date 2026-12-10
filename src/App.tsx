@@ -131,6 +131,10 @@ const RadioAppInner: React.FC = () => {
   // Exact-UUID handoff. Keep country, language and other catalogue parameters.
   const [handoffError,setHandoffError]=useState(false);
   const playHandledRef = useRef('');
+  // RadioProvider's playStation changes with station/status/volume/mute.
+  // A handoff is a navigation event, NOT a subscription to those playback changes.
+  const handoffPlayRef=useRef(playStation);
+  handoffPlayRef.current=playStation;
   useEffect(() => {
     let cancelled=false,sequence=0;
     const run=async()=>{
@@ -145,7 +149,7 @@ const RadioAppInner: React.FC = () => {
         const current=new URLSearchParams(window.location.search);
         if(cancelled||runId!==sequence||current.get('play')!==uuid||readCatalogFilters(window.location.search).country?.code!==cc)return;
         if(station&&(station.stationuuid||station.id)===uuid&&isHttpsUrl(station.url)){
-          queueMicrotask(()=>{if(!cancelled&&runId===sequence&&new URLSearchParams(window.location.search).get('play')===uuid)playStation(station);});
+          queueMicrotask(()=>{if(!cancelled&&runId===sequence&&new URLSearchParams(window.location.search).get('play')===uuid)handoffPlayRef.current(station);});
         }else setHandoffError(true);
       }catch{if(!cancelled&&runId===sequence&&new URLSearchParams(window.location.search).get('play')===uuid)setHandoffError(true);}
       // Retain play too: reload and back must still resolve the exact requested station.
@@ -154,7 +158,7 @@ const RadioAppInner: React.FC = () => {
     const pop=()=>{++sequence;playHandledRef.current='';setHandoffError(false);void run();};
     window.addEventListener('popstate',pop);
     return()=>{cancelled=true;window.removeEventListener('popstate',pop);playHandledRef.current='';};
-  }, [playStation]);
+  }, []);
 
   // Cleanup active catalog probe on unmount
   useEffect(() => {
