@@ -520,7 +520,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [status, currentStation, activeQueue, playStation, showToast]);
 
   const nextStation = useCallback(() => {
-    const list = activeQueue.length > 0 ? activeQueue : BUILTIN_STATIONS;
+    const list = activeQueue; // An explicitly empty/filtered queue must never become the world catalogue.
     if (!list.length) return;
     const curIdx = currentStation ? list.findIndex(s => s.url === currentStation.url) : -1;
     const nextIdx = (curIdx + 1) % list.length;
@@ -528,7 +528,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [activeQueue, currentStation, playStation]);
 
   const prevStation = useCallback(() => {
-    const list = activeQueue.length > 0 ? activeQueue : BUILTIN_STATIONS;
+    const list = activeQueue; // An explicitly empty/filtered queue must never become the world catalogue.
     if (!list.length) return;
     const curIdx = currentStation ? list.findIndex(s => s.url === currentStation.url) : 0;
     const prevIdx = (curIdx - 1 + list.length) % list.length;

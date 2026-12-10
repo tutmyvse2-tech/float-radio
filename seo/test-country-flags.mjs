@@ -45,7 +45,7 @@ for(const cc of codes){
   assert(!d.querySelector('meta[name=robots]')?.content.includes('noindex'));
   assert.deepEqual([...d.querySelectorAll('.prose p')].map(x=>x.textContent),info.paragraphs);
   assert.equal(d.querySelectorAll(lang==='en'?'.faq details':'.faq-item').length,info.faq.length);
-  const cards=[...d.querySelectorAll(lang==='en'?'.cards a.card':'.cards-grid a')];assert(cards.length>0,url);
+  const cards=[...d.querySelectorAll('[data-country-station] [data-country-info]')];assert(cards.length>0,url);
   for(const a of cards){const href=a.getAttribute('href');if(href.includes('/station/'))assert(fs.existsSync(path.join(out,href,'index.html')),href);}
   dom.window.close();pages++;
  }

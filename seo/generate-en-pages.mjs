@@ -1,3 +1,4 @@
+import {countryCandidates,renderCountryBrowser} from './country-browser.mjs';
 import { STYLE_CATALOG, stylePath, renderStyleReferences, selectStyleStations } from './genre-content.mjs';
 // Генератор англоязычного раздела /en/ для float-radio.com
 // Запуск: node seo/generate-en-pages.mjs
@@ -160,7 +161,7 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
     
     <link href="/fonts/jakarta.css" rel="stylesheet" />
     ${jsonLd.map((o) => `<script type="application/ld+json">${escJson(o)}</script>`).join("\n    ")}
-    <style>${CSS}</style>${canonical === SITE + "/en/country/jp/" ? '\n    <link rel="stylesheet" href="/country-covers/jp-hero.css" />' : ""}${fix68Cover ? '\n    <link rel="stylesheet" href="/country-covers/approved-12-hero.css" />' : ""}
+    ${/^https:\/\/float-radio\.com\/en\/country\/[a-z]{2}\/$/.test(canonical) ? '<link rel="stylesheet" href="/country-browse.css" /><script type="module" src="/country-browse.js"></script>\n    ' : ''}<style>${CSS}</style>${canonical === SITE + "/en/country/jp/" ? '\n    <link rel="stylesheet" href="/country-covers/jp-hero.css" />' : ""}${fix68Cover ? '\n    <link rel="stylesheet" href="/country-covers/approved-12-hero.css" />' : ""}
     ${METRIKA}
   </head>
   <body>
@@ -279,7 +280,7 @@ function main() {
   // ── страны
   countries.forEach((cc, i) => {
     const t = en.countries[cc];
-    const stations = pool(cc);
+    const stations = countryCandidates(cc);
     const pages = stationPages();
     const canonical = `${SITE}/en/country/${cc}/`;
     const ruPath = `/country/${cc}/`;
@@ -287,11 +288,7 @@ function main() {
     const neighbors = countries.filter((x) => x !== cc).slice(0, 4);
 
     const mainHtml = `
-      <div class="section-head">
-        <h2>${stations.length} radio stations from ${esc(t.name)}</h2>
-        <span class="section-hint">HTTPS catalogue selection — not a national audience ranking</span>
-      </div>
-      ${stations.length ? stationCards(stations, pages) : `<p>No matching HTTPS candidates in the stored catalogue yet. <a href="/?country=${encodeURIComponent(cc)}&amp;lang=en">Search in the player</a>.</p>`}
+      ${renderCountryBrowser(stations,cc,'en',stationSlugs)}
 
       <section class="prose">
         <h2>Radio in ${esc(t.name)}</h2>

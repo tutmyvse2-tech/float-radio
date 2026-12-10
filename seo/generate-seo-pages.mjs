@@ -1,3 +1,4 @@
+import {countryCandidates,renderCountryBrowser,prepareCountryBrowserAssets} from './country-browser.mjs';
 import { STYLE_CATALOG, stylePath, renderStyleReferences, selectStyleStations } from './genre-content.mjs';
 // Генератор SEO-страниц для float-radio.com по утверждённому эталонному шаблону:
 // - 24 жанра: public/genre/{slug}/index.html
@@ -1394,7 +1395,7 @@ function langSwitchHtml(canonical) {
     : "/?lang=en");
   // ?lang=ru фиксирует русский язык плеера, даже если гость раньше
   // переключался на английский — иначе кнопка ведёт «не туда, куда обещает».
-  return `<div class="head-right"><a class="lang" href="${esc(en)}" hreflang="en" lang="en" title="Switch to English">EN</a><a class="btn-open" href="/?lang=ru">Открыть плеер</a></div>`;
+  return `<div class="head-right"><a class="lang" href="${esc(en)}" hreflang="en" lang="en" title="Switch to English">EN</a><a class="btn-open" href="${esc(match?.[1] === 'country' ? `/?country=${match[2].toUpperCase()}&lang=ru` : '/?lang=ru')}">Открыть плеер</a></div>`;
 }
 
 function renderPage({ title, description, canonical, breadcrumbs, hero, mainHtml, jsonLdList, ogImage, ogImageWidth = 1200, ogImageHeight = 520 }) {
@@ -1441,7 +1442,7 @@ ${hreflangBlock(canonical)}
     
     <link href="/fonts/jakarta.css" rel="stylesheet" />
     ${jsonLdHtml}
-    <style>${SHARED_CSS}</style>${METRIKA_HEAD}${canonical === SITE + "/country/jp/" ? '\n    <link rel="stylesheet" href="/country-covers/jp-hero.css" />' : ""}${fix68Cover ? '\n    <link rel="stylesheet" href="/country-covers/approved-12-hero.css" />' : ""}
+    ${/^https:\/\/float-radio\.com\/country\/[a-z]{2}\/$/.test(canonical) ? '<link rel="stylesheet" href="/country-browse.css" /><script type="module" src="/country-browse.js"></script>\n    ' : ''}<style>${SHARED_CSS}</style>${METRIKA_HEAD}${canonical === SITE + "/country/jp/" ? '\n    <link rel="stylesheet" href="/country-covers/jp-hero.css" />' : ""}${fix68Cover ? '\n    <link rel="stylesheet" href="/country-covers/approved-12-hero.css" />' : ""}
   </head>
   <body>
     ${METRIKA_BODY}
@@ -1831,6 +1832,7 @@ async function main() {
     onlyCountries,
   });
   stationSlugs = buildStationSlugs(loadStationCatalog());
+  await prepareCountryBrowserAssets();
 
   if (!onlyCountries) {
     // Очищаем старые папки в public/genre, public/country, public/station только при полной пересборке
@@ -1970,7 +1972,7 @@ async function main() {
 
     const isCatalogueAddition = ["bd", "eg", "et", "hk", "iq", "ir", "jm", "kg", "kr", "kz", "mk", "mu", "mz", "nc", "qa", "sa", "sy", "tn", "ye"] .includes(cc);
     const pool = countryPools[cc] || [];
-    const top10 = dedupeStations(pool, 10);
+    const top10 = countryCandidates(cc);
     if (top10.length === 0) zeroStationCountries.push(cc);
     batchCountryStats.push(`${cc}:${top10.length}`);
     const canonical = `${SITE}/country/${cc}/`;
@@ -2005,11 +2007,7 @@ async function main() {
     const paragraphs = cleanCountryProseParagraphs(cInfo.paragraphs);
 
     const mainHtml = `
-    <div class="section-head">
-      <h2>${isCatalogueAddition ? `${top10.length} станций в подборке: ${esc(cInfo.nameRu)}` : `Топ-${top10.length} радиостанций ${esc(cInfo.genitive)}`}</h2>
-      <span class="section-hint">${isCatalogueAddition ? "Подборка HTTPS-потоков из каталога, не рейтинг аудитории" : `Лучшие FM и онлайн-потоки ${esc(cInfo.genitive)} по HTTPS`}</span>
-    </div>
-    ${renderStationCardsGrid(top10)}
+    ${renderCountryBrowser(top10,cc,'ru',stationSlugs)}
 
     <section class="block prose">
       <h2>${isCatalogueAddition ? "О подборке" : `Радиовещание ${esc(cInfo.genitive)}`}</h2>
@@ -2036,11 +2034,11 @@ async function main() {
         { name: cInfo.nameRu, path: `/country/${cc}/` },
       ],
       hero: {
-        eyebrow: `${flagImg(cc)} ${esc(cInfo.nameRu)} · ${isCatalogueAddition ? "Подборка каталога" : `Топ-${top10.length} эфира`}`,
+        eyebrow: `${flagImg(cc)} ${esc(cInfo.nameRu)} · Подборка каталога`,
         h1: `Радио ${cInfo.genitive} онлайн`,
         subtitle,
         image: countryCover,
-        badges: isCatalogueAddition ? [`${top10.length} станций в подборке`, "HTTPS-ссылки", "Браузерный плеер"] : [`${top10.length} лучших станций`, "Высокий битрейт HTTPS", "Плавающее окно"],
+        badges: [`${top10.length} станций в подборке`, "HTTPS-ссылки", "Браузерный плеер"],
       },
       ogImage: countryCover === DEFAULT_HERO ? undefined : countryCover,
       mainHtml,

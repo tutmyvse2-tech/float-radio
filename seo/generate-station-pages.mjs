@@ -320,7 +320,7 @@ function renderStation(s, slugs, related, T) {
   const prefix = T.lang === "en" ? `${SITE}/en` : SITE;
   const canonical = `${prefix}/station/${slug}/`;
   const otherLang = T.lang === "en" ? `${SITE}/station/${slug}/` : `${SITE}/en/station/${slug}/`;
-  const playerHref = `/?play=${encodeURIComponent(s.stationuuid)}${T.lang === "en" ? "&lang=en" : "&lang=ru"}`;
+  const playerHref = `/?play=${encodeURIComponent(s.stationuuid)}${T.lang === "en" ? "&lang=en" : "&lang=ru"}${/^[a-z]{2}$/.test(cc) ? `&country=${cc.toUpperCase()}` : ""}`;
   const homeHref = T.lang === "en" ? "/en/" : "/";
   const countryPath = countryHref(cc, T.lang);
 

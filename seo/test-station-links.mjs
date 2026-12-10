@@ -44,10 +44,12 @@ assert.equal(api.getStationSeoHref({...known,m3u:true}),null);
 assert.equal(api.getStationSeoHref({id:'',name:'Empty'}),null);
 assert.equal(api.getStationSeoHref({id:'ABCDEF01-0000-0000-0000-000000000000',name:'Different name'}),'/station/accent-normalized-abcdef01-2/');
 assert.equal(api.getStationSeoHref({id:'fallback',stationuuid:known.id,name:'Name'}),`/station/${slug}/`);
-assert.equal(api.getStationPlayHref(sportiva),`/?play=${sportiva.id}`);
+assert.equal(api.getStationPlayHref(sportiva),`/?play=${sportiva.id}&lang=ru`);
 assert.equal(api.getStationPlayHref(sportiva,true),`/?play=${sportiva.id}&lang=en`);
+assert.equal(api.getStationPlayHref({...sportiva,country:'it'}),`/?play=${sportiva.id}&lang=ru&country=IT`);
+assert.equal(api.getStationPlayHref({...sportiva,country:'it'},true),`/?play=${sportiva.id}&lang=en&country=IT`);
 await act(async()=>root.unmount());dom.window.close();
-console.log('PASS delayed map updates both RU/EN consumers in StrictMode without clicks; one shared fetch; unknown stations have no invented pages; play links unchanged.');
+console.log('PASS delayed map updates both RU/EN consumers in StrictMode without clicks; one shared fetch; unknown stations have no invented pages; explicit playback language retained.');
 for(const response of [
   ()=>Promise.reject(new Error('offline')),
   ()=>Promise.resolve({ok:false,json:()=>{throw Error('must not parse');}}),

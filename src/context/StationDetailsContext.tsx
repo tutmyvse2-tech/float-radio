@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import {resolveCountryStation} from '../services/countryCatalogue';
+import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import type { Station } from '../types';
 import { useRadio } from './RadioContext';
@@ -8,7 +9,8 @@ import { fetchStationByUuid, isHttpsUrl } from '../services/radioApi';
 import { stationGenre, localizeCountryName } from '../utils/localize';
 
 type Selection = { name: string; href: string; station: Station | null };
-const Context = createContext<{ open: (station: Station | null, href: string, name?: string) => void }>({ open() {} });
+type CountryListen=(station:Station)=>void;
+const Context = createContext<{ open: (station: Station | null, href: string, name?: string) => void; listen:(station:Station)=>void; registerCountryListen:(handler:CountryListen)=>()=>void }>({ open() {},listen(){},registerCountryListen(){return ()=>{};} });
 export const useStationDetails = () => useContext(Context);
 const safePath = (value: string) => /^\/(?:en\/)?station\/[a-z0-9-]+\/$/.test(value);
 
@@ -21,6 +23,12 @@ export function StationDetailsProvider({ children }: { children: React.ReactNode
   const [related, setRelated] = useState<{ name: string; href: string }[]>([]);
   const [loading, setLoading] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
+  const countryListenRef=useRef<CountryListen|null>(null);
+  const registerCountryListen=useCallback((handler:CountryListen)=>{countryListenRef.current=handler;return ()=>{if(countryListenRef.current===handler)countryListenRef.current=null;};},[]);
+  const listen=(station:Station)=>{
+    countryListenRef.current?.(station);
+    if(!(currentStation?.url===station.url&&(status==='playing'||status==='loading')))playStation(station);
+  };
   const panel = useRef<HTMLDivElement>(null);
   const active = Boolean(selected);
 
@@ -50,7 +58,8 @@ export function StationDetailsProvider({ children }: { children: React.ReactNode
         if (!selected.station) {
           const href = doc.querySelector('a.btn-open')?.getAttribute('href');
           const uuid = href ? new URL(href, location.origin).searchParams.get('play') : null;
-          const next = uuid ? await fetchStationByUuid(uuid) : null;
+          const code=href?new URL(href,location.origin).searchParams.get('country'):null;
+          const next=uuid?(code?await resolveCountryStation(uuid,code,controller.signal):await fetchStationByUuid(uuid)):null;
           if (!controller.signal.aborted) setStation(next);
         }
       } catch {
@@ -62,7 +71,7 @@ export function StationDetailsProvider({ children }: { children: React.ReactNode
 
   const close = () => setSelected(null);
   const homepage = getSafeHomepageUrl(station?.homepage);
-  return <Context.Provider value={{ open: (st, href, name) => { if (safePath(href)) setSelected({ name: st?.name || name || (isEn ? "Station" : "Станция"), href, station: st }); } }}>
+  return <Context.Provider value={{ listen,registerCountryListen, open: (st, href, name) => { if (safePath(href)) setSelected({ name: st?.name || name || (isEn ? "Station" : "Станция"), href, station: st }); } }}>
     <div style={{ display: 'contents' }} inert={active || undefined}>{children}</div>
     {selected && createPortal(<div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onClick={e => { if (e.target === e.currentTarget) close(); }}>
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="station-details-title" data-station-details className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] p-5 shadow-2xl" onKeyDown={e => {
@@ -81,7 +90,7 @@ export function StationDetailsProvider({ children }: { children: React.ReactNode
         {unavailable && <p role="status" className="mt-4 text-[var(--dim)]">{isEn ? 'Extended description is unavailable. Available station information is shown below.' : 'Расширенное описание недоступно. Ниже показаны доступные сведения о станции.'}</p>}
         {station && <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 my-5 text-sm"><dt>{isEn ? 'Genre' : 'Жанр'}</dt><dd className="break-words">{stationGenre(station, isEn) || '—'}</dd><dt>{isEn ? 'Country' : 'Страна'}</dt><dd>{localizeCountryName(station, isEn) || '—'}</dd><dt>{isEn ? 'Quality' : 'Качество'}</dt><dd>{station.bitrate || '—'} kbps {station.codec || ''}</dd></dl>}
         <div className="flex flex-wrap gap-3 my-4 items-center">
-          <button type="button" disabled={!station || !isHttpsUrl(station.url)} onClick={() => { if (station && isHttpsUrl(station.url) && !(currentStation?.url === station.url && (status === 'playing' || status === 'loading'))) playStation(station); }} className="rounded-xl px-4 py-2 bg-[var(--primary)] text-[var(--primary-ink)] font-bold disabled:opacity-40">{isEn ? 'Listen to this station' : 'Слушать эту станцию'}</button>
+          <button type="button" disabled={!station || !isHttpsUrl(station.url)} onClick={() => { if (station && isHttpsUrl(station.url)) listen(station); }} className="rounded-xl px-4 py-2 bg-[var(--primary)] text-[var(--primary-ink)] font-bold disabled:opacity-40">{isEn ? 'Listen to this station' : 'Слушать эту станцию'}</button>
           {homepage && <a href={homepage} target="_blank" rel="noopener noreferrer" className="underline">{isEn ? 'Official website' : 'Официальный сайт'}</a>}
           <a href={selected.href} target="_blank" rel="noopener noreferrer" className="underline text-sm">{isEn ? 'Open separate page' : 'Открыть отдельную страницу'}</a>
         </div>

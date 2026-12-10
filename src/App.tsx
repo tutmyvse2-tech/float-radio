@@ -1,3 +1,5 @@
+import {countryCandidates,resolveCountryStation} from './services/countryCatalogue';
+import {useStationDetails} from './context/StationDetailsContext';
 import { startCatalogueRecovery } from './services/catalogueRecovery';
 import {searchSavedCatalogue, savedCountryOptions, savedGenreOptions} from './services/catalogueFallback';
 import { SiteInfo } from './components/SiteInfo';
@@ -47,11 +49,13 @@ import { ExternalLink, Radio, UploadCloud } from 'lucide-react';
 
 const RadioAppInner: React.FC = () => {
   const { t, isEn } = useI18n();
+  const {registerCountryListen} = useStationDetails();
   const [siteInfo, setSiteInfo] = useState<SiteInfoSelection | null>(null);
   const [genreDetails, setGenreDetails] = useState<GenreSelection | null>(null);
   const [countryDetails, setCountryDetails] = useState<CountrySelection | null>(null);
 
   const {
+    currentStation,
     favorites,
     history,
     m3uStations,
@@ -124,42 +128,33 @@ const RadioAppInner: React.FC = () => {
     fetchTopGenres().catch(() => savedGenreOptions()).then(setGenres).catch(() => {});
   }, []);
 
-  // Deep links: /?play={uuid} (и /?play={uuid}&lang=en).
-  // Адреса /station/… и /en/station/… сюда не попадают: для каждой станции из
-  // каталога теперь сгенерирована настоящая статическая страница, а для
-  // несуществующей честно отдаётся 404.html. Поэтому «нашлась похожая станция
-  // вместо запрошенной» больше не случается.
-  const playHandledRef = useRef(false);
+  // Exact-UUID handoff. Keep country, language and other catalogue parameters.
+  const [handoffError,setHandoffError]=useState(false);
+  const playHandledRef = useRef('');
   useEffect(() => {
-    if (playHandledRef.current || typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    const playUuid = params.get('play')?.trim();
-
-    if (playUuid) {
-      playHandledRef.current = true;
-      const builtinMatch = BUILTIN_STATIONS.find(
-        s => (s.id === playUuid || s.stationuuid === playUuid) && isHttpsUrl(s.url)
-      );
-      if (builtinMatch) {
-        // Provider effects create the shared audio element after child effects.
-        // Defer built-in deep links until that element exists (no remount needed).
-        queueMicrotask(() => playStation(builtinMatch));
-        window.history.replaceState({}, '', isEn ? '/en/' : '/');
-        return;
-      }
-
-      fetchStationByUuid(playUuid)
-        .then(st => {
-          if (st && isHttpsUrl(st.url)) {
-            playStation(st);
-          }
-        })
-        .catch(() => {})
-        .finally(() => {
-          window.history.replaceState({}, '', isEn ? '/en/' : '/');
-        });
-    }
-  }, [playStation, isEn]);
+    let cancelled=false,sequence=0;
+    const run=async()=>{
+      const params=new URLSearchParams(window.location.search),uuid=params.get('play')?.trim();
+      if(!uuid||playHandledRef.current===uuid)return;
+      const runId=++sequence;
+      playHandledRef.current=uuid;setHandoffError(false);
+      const cc=readCatalogFilters(window.location.search).country?.code;
+      const builtin=BUILTIN_STATIONS.find(s=>(s.stationuuid===uuid||s.id===uuid)&&isHttpsUrl(s.url)&&(!cc||s.country===cc));
+      try{
+        const station=builtin || (cc ? await resolveCountryStation(uuid,cc) : await fetchStationByUuid(uuid));
+        const current=new URLSearchParams(window.location.search);
+        if(cancelled||runId!==sequence||current.get('play')!==uuid||readCatalogFilters(window.location.search).country?.code!==cc)return;
+        if(station&&(station.stationuuid||station.id)===uuid&&isHttpsUrl(station.url)){
+          queueMicrotask(()=>{if(!cancelled&&runId===sequence&&new URLSearchParams(window.location.search).get('play')===uuid)playStation(station);});
+        }else setHandoffError(true);
+      }catch{if(!cancelled&&runId===sequence&&new URLSearchParams(window.location.search).get('play')===uuid)setHandoffError(true);}
+      // Retain play too: reload and back must still resolve the exact requested station.
+    };
+    void run();
+    const pop=()=>{++sequence;playHandledRef.current='';setHandoffError(false);void run();};
+    window.addEventListener('popstate',pop);
+    return()=>{cancelled=true;window.removeEventListener('popstate',pop);playHandledRef.current='';};
+  }, [playStation]);
 
   // Cleanup active catalog probe on unmount
   useEffect(() => {
@@ -205,6 +200,7 @@ const RadioAppInner: React.FC = () => {
         offset?: number;
         order?: 'clickcount' | 'votes' | 'bitrate' | 'name';
         recovery?: boolean;
+        preserve?: boolean;
       }
     ) => {
       const q = overrideParams?.q !== undefined ? overrideParams.q : searchQuery;
@@ -240,14 +236,17 @@ const RadioAppInner: React.FC = () => {
       setIsVerifyingCatalog(false);
       if (reset && !recovering) {
         setOffset(currentOffset);
-        setRemoteStations([]);
+        if (!overrideParams?.preserve) setRemoteStations([]);
       }
 
       const mergeUniqueHttps = (base: Station[], incoming: Station[]): Station[] => {
+        if (cc) return countryCandidates([...base,...incoming],cc);
+        const seenIds = new Set(base.map(s=>s.stationuuid||s.id));
         const seen = new Set(base.map(s => s.url));
         const next = [...base];
         for (const st of incoming) {
-          if (!isHttpsUrl(st.url) || seen.has(st.url)) continue;
+          if (!isHttpsUrl(st.url) || seen.has(st.url) || seenIds.has(st.stationuuid||st.id)) continue;
+          seenIds.add(st.stationuuid||st.id);
           seen.add(st.url);
           next.push(st);
         }
@@ -327,7 +326,7 @@ const RadioAppInner: React.FC = () => {
         });
 
         // If a refresh offset went past available results for a narrow filter, wrap back to 0
-        if (results.length === 0 && activeOffset > 0 && !controller.signal.aborted) {
+        if (!cc && results.length === 0 && activeOffset > 0 && !controller.signal.aborted) {
           activeOffset = 0;
           results = await searchStations({
             name: q || undefined,
@@ -342,12 +341,14 @@ const RadioAppInner: React.FC = () => {
 
         if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
 
+        if (cc && !q && !tag && results.length===0 && activeOffset===0) { await useSavedResults(); return; }
         catalogueModeRef.current = 'live';
         setCatalogError(false);
         setCatalogFallback(null);
-        results = results.filter(s => isHttpsUrl(s.url));
-        const nextOffset = activeOffset + results.length;
-        const moreAvailable = results.length >= pageSize;
+        const receivedCount=results.length;
+        results = cc ? countryCandidates(results,cc) : results.filter(s => isHttpsUrl(s.url));
+        const nextOffset = activeOffset + receivedCount;
+        const moreAvailable = receivedCount >= pageSize;
 
         if (results.length > 0) {
           setRemoteStations(prev => (reset ? mergeUniqueHttps([], results) : mergeUniqueHttps(prev, results)));
@@ -372,13 +373,13 @@ const RadioAppInner: React.FC = () => {
 
           setStreamStatuses(prev => ({ ...prev, ...statusMap }));
           // Keep verified stations prioritized; only hide confirmed offline stations when enough working streams remain
-          if (verified.length >= 10) {
+          if (!cc && verified.length >= 10) {
             const verifiedUrlSet = new Set(verified.map(s => s.url));
             setRemoteStations(prev => {
               const filtered = prev.filter(s => statusMap[s.url] !== 'offline' || verifiedUrlSet.has(s.url));
               return filtered.length > 0 ? filtered : prev;
             });
-          } else if (reset && verified.length === 0) {
+          } else if (!cc && reset && verified.length === 0) {
             // If browser audio probing blocked/timed out on all API streams, prepend curated built-in HTTPS stations
             const fallback = getBuiltinFallbackStations(q, cc, tag);
             if (fallback.length > 0) {
@@ -452,6 +453,51 @@ const RadioAppInner: React.FC = () => {
     },
     [loadApiStations, sourceTab]
   );
+
+  const pendingCountryPlayRef=useRef('');
+  const [countryListenUuid,setCountryListenUuid]=useState('');
+  useEffect(()=>registerCountryListen((station:Station)=>{
+    const country=readCatalogFilters('?country='+encodeURIComponent(station.country)).country;
+    if(!country)return;
+    pendingCountryPlayRef.current=station.stationuuid||'';setCountryListenUuid(station.stationuuid||'');
+    if(searchQuery!==''||sourceTab!=='all')skipNextAllEffectRef.current=true;
+    setSearchQuery('');setSelectedGenre('');setSelectedCountry(country);setSourceTab('all');setActiveView('stations');
+    loadApiStations(true,{q:'',genre:'',country:country.code,offset:0});
+  }),[registerCountryListen,loadApiStations,searchQuery,sourceTab]);
+
+  // Mirror supported catalogue filters without dropping an exact playback handoff.
+  const restoringFiltersRef=useRef<string|null>(null);
+  const previousFiltersRef=useRef(JSON.stringify([initialFilters.q,initialFilters.country?.code||'',initialFilters.genre]));
+  useEffect(()=>{
+    const key=JSON.stringify([searchQuery,selectedCountry?.code||'',selectedGenre]);
+    const url=new URL(window.location.href);
+    const changed=key!==previousFiltersRef.current;
+    previousFiltersRef.current=key;
+    if(restoringFiltersRef.current===key){restoringFiltersRef.current=null;return;}
+    restoringFiltersRef.current=null;
+    for(const [name,value] of [['q',searchQuery],['country',selectedCountry?.code||''],['genre',selectedGenre]]){
+      if(value)url.searchParams.set(name,value);else url.searchParams.delete(name);
+    }
+    if(searchQuery||selectedCountry||selectedGenre||url.searchParams.has('play'))url.searchParams.set('lang',isEn?'en':'ru');
+    if(pendingCountryPlayRef.current){url.searchParams.set('play',pendingCountryPlayRef.current);pendingCountryPlayRef.current='';}
+    else if(changed)url.searchParams.delete('play');
+    const next=url.pathname+url.search+url.hash;
+    if(next!==window.location.pathname+window.location.search+window.location.hash){
+      if(changed)window.history.pushState({},'',next);else window.history.replaceState({},'',next);
+    }
+  },[searchQuery,selectedCountry?.code,selectedGenre,isEn,countryListenUuid]);
+  const restoreCatalogueRef=useRef(loadApiStations);restoreCatalogueRef.current=loadApiStations;
+  const currentFiltersRef=useRef({searchQuery,sourceTab});currentFiltersRef.current={searchQuery,sourceTab};
+  useEffect(()=>{
+    const pop=()=>{
+      const filters=readCatalogFilters(window.location.search);
+      restoringFiltersRef.current=JSON.stringify([filters.q,filters.country?.code||'',filters.genre]);
+      if(currentFiltersRef.current.searchQuery!==filters.q||currentFiltersRef.current.sourceTab!=='all')skipNextAllEffectRef.current=true;
+      setSearchQuery(filters.q);setSelectedCountry(filters.country);setSelectedGenre(filters.genre);setSourceTab('all');
+      restoreCatalogueRef.current(true,{q:filters.q,country:filters.country?.code||null,genre:filters.genre,offset:0});
+    };
+    window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop);
+  },[]);
 
   // User selects genre: immediately reassemble station list
   const handleSelectGenre = useCallback(
@@ -557,6 +603,12 @@ const RadioAppInner: React.FC = () => {
       });
     }
 
+    if(selectedCountry){
+      const matches=(s:Station)=>String(s.country||'').toUpperCase()===selectedCountry.code&&isHttpsUrl(s.url);
+      const rows=remoteStations.filter(matches);
+      const withCurrent=currentStation&&matches(currentStation)&&(!q||currentStation.name.toLowerCase().includes(q))&&(!selectedGenre||currentStation.genre.toLowerCase().includes(selectedGenre.toLowerCase()))?[currentStation,...rows]:rows;
+      return countryCandidates(withCurrent,selectedCountry.code);
+    }
     const httpsRemote = remoteStations.filter(s => isHttpsUrl(s.url));
     if (httpsRemote.length > 0) {
       return httpsRemote;
@@ -578,6 +630,7 @@ const RadioAppInner: React.FC = () => {
     m3uStations,
     customStations,
     remoteStations,
+    currentStation,
     isLoading,
     initialLoaded,
     searchQuery,
@@ -661,6 +714,7 @@ const RadioAppInner: React.FC = () => {
   // Explicit refresh button handler for both global catalog and saved lists
   const handleRefreshStations = useCallback(async () => {
     if (sourceTab === 'all') {
+      if(selectedCountry){await loadApiStations(true,{country:selectedCountry.code,offset:0,order:'clickcount',preserve:true});return;}
       refreshCycleRef.current += 1;
       const cycle = refreshCycleRef.current;
       const orders: Array<'clickcount' | 'votes' | 'bitrate'> = ['clickcount', 'votes', 'bitrate'];
@@ -711,13 +765,11 @@ const RadioAppInner: React.FC = () => {
     if (runId === savedVerifyRunIdRef.current) {
       setIsVerifyingSaved(false);
     }
-  }, [sourceTab, loadApiStations, favorites, history, m3uStations, customStations]);
+  }, [sourceTab, selectedCountry, loadApiStations, favorites, history, m3uStations, customStations]);
 
   // Keep active queue in sync for prev/next controls
   useEffect(() => {
-    if (displayStations.length > 0) {
-      setActiveQueue(displayStations);
-    }
+    setActiveQueue(displayStations);
   }, [displayStations, setActiveQueue]);
 
   // Global Keyboard shortcuts
@@ -891,6 +943,7 @@ const RadioAppInner: React.FC = () => {
             : (isEn ? 'The station catalogue is temporarily unavailable. Any stations shown below are local fallback entries, not a complete search result.' : 'Каталог временно недоступен. Если ниже показаны станции, это локальный резерв, а не полный результат поиска.')}<button className="underline ml-3" onClick={() => loadApiStations(true)}>{isEn ? 'Retry' : 'Повторить'}</button></div>}
           {catalogError && catalogFallback === 'saved' && sourceTab === 'all' && !isLoading && displayStations.length === 0 && <p data-saved-search-empty className="mx-4 my-3 text-sm">{isEn ? 'No matches in the saved catalogue. This does not mean the station does not exist. Change the filters or retry the live catalogue.' : 'В сохранённом каталоге совпадений нет. Это не означает, что станции не существует. Измените фильтры или повторите запрос к внешнему каталогу.'}</p>}
           {sourceTab === 'all' && displayStations.some(s => s.searchMatch === 'similar') && <p data-similar-search role="status" className="mx-4 my-3 p-3 rounded-xl border border-[var(--line)] text-sm">{isEn ? 'Perhaps you meant: similar entries found using a simplified name. Check the station before listening; playback has not changed.' : 'Возможно, вы искали: похожие записи по упрощённому названию. Проверьте станцию перед прослушиванием; текущий эфир не изменён.'}</p>}
+          {handoffError&&<p role="status" data-country-handoff-error className="mx-4 my-3 text-sm text-[var(--dim)]">{isEn?'The requested station could not be opened. No other station was substituted.':'Не удалось открыть запрошенную станцию. Другой эфир не подставлен.'}</p>}
           <StationList
             hideEmptyMessage
             stations={displayStations}

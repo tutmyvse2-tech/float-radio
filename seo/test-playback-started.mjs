@@ -191,6 +191,19 @@ try {
     assert.equal(goalCount('playback_started'), 4, 'failed start must not count');
     assert.equal(radio.status, 'error');
     assert(events.every(args => args[0] === YM_COUNTER_ID && args.length === 3));
+    // FIX71: an empty country queue must not silently play a built-in world station.
+    await act(async()=>radio.setActiveQueue([]));
+    const emptyQueueCalls=audio.playCalls;
+    await act(async()=>{radio.nextStation();radio.prevStation();});
+    assert.equal(audio.playCalls,emptyQueueCalls);
+    const countryQueue=[{...station,id:'cn-1',country:'CN',url:'https://audio.example/cn-1'},{...station,id:'cn-2',country:'CN',url:'https://audio.example/cn-2'}];
+    audio.rejectPlay=false;
+    await act(async()=>radio.setActiveQueue(countryQueue));
+    await act(async()=>radio.playStation(countryQueue[0]));
+    await act(async()=>radio.nextStation());assert.equal(radio.currentStation.id,'cn-2');
+    await act(async()=>radio.prevStation());assert.equal(radio.currentStation.id,'cn-1');
+    assert.equal(audioInstances.at(-1),audio);
+    console.log(`PASS FIX71 ${lang} real RadioProvider: empty next/prev is a no-op, country next/prev stays in the exact queue and reuses the same audio.`);
     const countBeforeUnmount = events.length;
     await act(async () => root.unmount());
     audio.paused = false; audio.emit('play'); audio.playing();

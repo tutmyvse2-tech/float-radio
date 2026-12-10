@@ -87,13 +87,12 @@ export function getStationSeoHref(
 }
 
 export function getStationPlayHref(
-  station: Pick<Station, 'id' | 'stationuuid'>,
+  station: Pick<Station, 'id' | 'stationuuid'> & Partial<Pick<Station,'country'>>,
   isEn = false
 ): string {
   const uuid = getStationUuid(station);
-  return isEn
-    ? `/?play=${encodeURIComponent(uuid)}&lang=en`
-    : `/?play=${encodeURIComponent(uuid)}`;
+  const country=/^[A-Z]{2}$/i.test(station.country||'')?`&country=${station.country!.toUpperCase()}`:'';
+  return `/?play=${encodeURIComponent(uuid)}&lang=${isEn?'en':'ru'}${country}`;
 }
 
 export function getSafeHomepageUrl(url?: string | null): string | null {
