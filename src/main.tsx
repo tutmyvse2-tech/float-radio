@@ -1,4 +1,5 @@
 import { registerAppWorker } from './services/appInstall';
+import { initTelegramMiniApp, isTelegramMiniApp } from './services/telegramMiniApp';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
@@ -8,7 +9,10 @@ import './index.css';
 // Googlebot), но пока приложение не готово, она скрыта классом
 // fr-shell-pending на <html>. Без этого гость успевал увидеть её на долю
 // секунды — «мелькнула какая-то заглушка».
-registerAppWorker();
+initTelegramMiniApp();
+if (!isTelegramMiniApp()) {
+  registerAppWorker();
+}
 
 const rootEl = document.getElementById('root')!;
 createRoot(rootEl).render(<App />);
