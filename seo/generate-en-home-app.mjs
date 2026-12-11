@@ -17,7 +17,7 @@ html=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(
 // Only use approved homepage facts; retain links to existing English SEO pages.
 const countries=Object.entries(texts.countries||{}).filter(([code])=>fs.existsSync(`public/en/country/${code}/index.html`)).map(([code,data])=>`<a class="chip" href="/en/country/${esc(code)}/">${esc(data.name||code.toUpperCase())}</a>`).join('\n');
 const genres=Object.entries(STYLE_CATALOG).map(([slug,data])=>`<a class="chip" href="${esc(stylePath(slug,'en'))}">${esc(texts.genres?.[slug]?.label||data.labelEn||slug)}</a>`).join('\n');
-const shell=`<div id="root"><div class="shell" id="seo-shell" lang="en"><h1>${esc(metadata.title)}</h1><p class="lead">${esc(metadata.description)}</p><h2>Radio by country</h2><div class="chips">${countries}</div><h2>Radio by genre</h2><div class="chips">${genres}</div></div></div>\n    `;
+const shell=`<div id="root"><div class="shell" id="seo-shell" lang="en"><h1>${esc(metadata.title)}</h1><p class="lead">${esc(metadata.description)} Listen in the background while you work or study, with a floating player close at hand.</p><h2>Radio by country</h2><div class="chips">${countries}</div><h2>Radio by genre</h2><div class="chips">${genres}</div></div></div>\n    `;
 const rootStart=html.indexOf('<div id="root">');
 if(rootStart<0)throw Error('English home: source application root not found');
 const bodyEntry=html.indexOf('<script type="module"',rootStart), legal=html.indexOf('<!-- FR LEGAL START -->',rootStart);

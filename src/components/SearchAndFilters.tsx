@@ -235,6 +235,9 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
             <p className="text-xs sm:text-base text-slate-200/90 font-medium mt-1.5">
               {t("Твоя музыка. Всегда с тобой.")}
             </p>
+            <p className="text-xs sm:text-sm text-slate-300/90 font-medium mt-1.5 leading-snug max-w-xl">
+              {t("Слушай радио фоном во время работы или учёбы — плавающий плеер под рукой.")}
+            </p>
           </div>
 
           {/* Pill Search Bar */}

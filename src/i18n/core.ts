@@ -379,6 +379,7 @@ const EN: Record<string, string> = {
   'Системное меню…': 'System menu…',
   'Студия эфира': 'On-air studio',
   'Твоя музыка. Всегда с тобой.': 'Your music. Always with you.',
+  'Слушай радио фоном во время работы или учёбы — плавающий плеер под рукой.': 'Listen to radio in the background while you work or study, with a floating player close at hand.',
   'Фон': 'Background',
   'Карта сайта': 'Sitemap',
   'Контакты': 'Contacts',
