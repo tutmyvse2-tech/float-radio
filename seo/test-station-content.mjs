@@ -184,6 +184,14 @@ try {
   },
   "station/aaj-tak-news-radio-live-35753750/index.html": {
     "description": "Слушайте Aaj Tak News Radio Live из Индии в браузерном плеере Float Radio. Для прослушивания не нужна обязательная регистрация."
+  },
+  "en/station/ok-radio-c97e2821/index.html": {
+    "title": "OK Radio Serbia — Listen Live Online | Float Radio",
+    "description": "Listen to OK Radio from Serbia live in your browser on Float Radio. No signup required."
+  },
+  "station/ok-radio-c97e2821/index.html": {
+    "title": "OK radio — слушать онлайн бесплатно | Float Radio",
+    "description": "Слушайте OK radio (Сербия) онлайн. поток по HTTPS, без регистрации, с плавающим окном."
   }
 };
  for (const [relative, fields] of Object.entries(expected)) {

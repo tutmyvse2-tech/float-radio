@@ -62,6 +62,12 @@ const STATION_METADATA_FIX70 = {
     "ru": {
       "description": "Слушайте Aaj Tak News Radio Live из Индии в браузерном плеере Float Radio. Для прослушивания не нужна обязательная регистрация."
     }
+  },
+  "c97e2821-9f9e-4ee3-b043-25823e459832": {
+    "en": {
+      "title": "OK Radio Serbia — Listen Live Online | Float Radio",
+      "description": "Listen to OK Radio from Serbia live in your browser on Float Radio. No signup required."
+    }
   }
 };
 
