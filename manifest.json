@@ -1,0 +1,32 @@
+{
+  "fix": "FIX-77",
+  "title": "Telegram channel link in Float Radio shared app footer",
+  "status": "prepared_not_deployed",
+  "repository": "https://github.com/tutmyvse2-tech/float-radio",
+  "base_commit": "59d0c6ae30038878b59d85f285f3e5252da00c9d",
+  "previously_verified_source_commit": "9cf497442d2b3f3f0dae51d2e87c5197a9af310d",
+  "changed_files": [
+    "src/components/SiteFooter.tsx",
+    "seo/test-site-footer.mjs"
+  ],
+  "link": "https://t.me/floatradio_music",
+  "labels": {
+    "ru": "Канал в Telegram",
+    "en": "Telegram channel"
+  },
+  "deployment": "none; manual only",
+  "checks": {
+    "live_ru_en_html_and_current_bundle_do_not_contain_channel_link": "PASS",
+    "npm_run_lint_node_24_12_0": "PASS",
+    "npm_run_build_node_24_12_0": "PASS",
+    "targeted_footer_regression_ru_en": "PASS",
+    "git_diff_check": "PASS",
+    "patch_forward_reverse_roundtrip": "PASS",
+    "local_built_bundle_contains_channel_url_and_both_labels": "PASS",
+    "seo_release_gates": "PASS"
+  },
+  "warnings_not_caused_by_patch": [
+    "npm ci reported 6 audit findings: 1 low and 5 high.",
+    "Build emitted the existing large-chunk warning and Vite configLoader warning."
+  ]
+}

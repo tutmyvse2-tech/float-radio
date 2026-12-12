@@ -110,6 +110,7 @@ export const SiteFooter: React.FC<FooterProps> = ({ onUploadM3U, onSuggestStatio
 
       <nav className="fr-footer-actions" aria-label={text('Информация и участие', 'Information and contributions')}>
         <a href={isEn ? '/en/about/' : '/about/'} data-footer-info="about" onClick={e => infoClick(e,{kind:'about'})}>{t('О проекте')}</a>
+        <a href="https://t.me/floatradio_music" target="_blank" rel="noopener noreferrer" data-footer-telegram-channel>{text('Канал в Telegram', 'Telegram channel')}</a>
         <button type="button" data-footer-action="upload" onClick={onUploadM3U}>{text('Загрузить M3U', 'Upload M3U')}</button>
         <button type="button" data-footer-action="station" onClick={onSuggestStation}>{text('Предложить станцию', 'Suggest a station')}</button>
         <button type="button" data-footer-action="genre" onClick={onSuggestGenre}>{text('Предложить жанр', 'Suggest a genre')}</button>

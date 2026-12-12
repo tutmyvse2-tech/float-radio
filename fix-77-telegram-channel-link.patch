@@ -1,0 +1,28 @@
+diff --git a/seo/test-site-footer.mjs b/seo/test-site-footer.mjs
+index 9f0e78c..5b751af 100644
+--- a/seo/test-site-footer.mjs
++++ b/seo/test-site-footer.mjs
+@@ -53,7 +53,10 @@ for (const en of [false, true]) {
+   assert.equal(doc.querySelector('[data-footer-expand=genres]').querySelectorAll('a').length, 29);
+   assert.equal(doc.querySelector('[data-footer-expand=countries]').querySelectorAll('a').length, 93);
+   const hrefs = [...doc.querySelectorAll('a')].map(a => a.getAttribute('href'));
+-  for (const href of [`${en ? '/en' : ''}/about/`, `${en ? '/en' : ''}/about/#contacts`, `${en ? '/en' : ''}/about/#dmca`, `${en ? '/en' : ''}/privacy/`, `${en ? '/en' : ''}/privacy/#choices`, '/sitemap.xml', 'https://www.radio-browser.info']) assert(hrefs.includes(href));
++  for (const href of [`${en ? '/en' : ''}/about/`, `${en ? '/en' : ''}/about/#contacts`, `${en ? '/en' : ''}/about/#dmca`, `${en ? '/en' : ''}/privacy/`, `${en ? '/en' : ''}/privacy/#choices`, '/sitemap.xml', 'https://www.radio-browser.info', 'https://t.me/floatradio_music']) assert(hrefs.includes(href));
++  const channelLink = doc.querySelector('[data-footer-telegram-channel]');
++  assert(channelLink); assert.equal(channelLink.textContent, en ? 'Telegram channel' : 'Канал в Telegram');
++  assert.equal(channelLink.target, '_blank'); assert.equal(channelLink.rel, 'noopener noreferrer');
+   assert(doc.querySelector('[data-fr-consent-open]')); assert.equal(doc.querySelectorAll('[data-footer-action]').length, 3);
+   assert(!markup.includes('Тысячи станций мира')); assert(!markup.includes('без регистрации и рекламы'));
+ }
+diff --git a/src/components/SiteFooter.tsx b/src/components/SiteFooter.tsx
+index 5982986..642ac02 100644
+--- a/src/components/SiteFooter.tsx
++++ b/src/components/SiteFooter.tsx
+@@ -110,6 +110,7 @@ export const SiteFooter: React.FC<FooterProps> = ({ onUploadM3U, onSuggestStatio
+ 
+       <nav className="fr-footer-actions" aria-label={text('Информация и участие', 'Information and contributions')}>
+         <a href={isEn ? '/en/about/' : '/about/'} data-footer-info="about" onClick={e => infoClick(e,{kind:'about'})}>{t('О проекте')}</a>
++        <a href="https://t.me/floatradio_music" target="_blank" rel="noopener noreferrer" data-footer-telegram-channel>{text('Канал в Telegram', 'Telegram channel')}</a>
+         <button type="button" data-footer-action="upload" onClick={onUploadM3U}>{text('Загрузить M3U', 'Upload M3U')}</button>
+         <button type="button" data-footer-action="station" onClick={onSuggestStation}>{text('Предложить станцию', 'Suggest a station')}</button>
+         <button type="button" data-footer-action="genre" onClick={onSuggestGenre}>{text('Предложить жанр', 'Suggest a genre')}</button>

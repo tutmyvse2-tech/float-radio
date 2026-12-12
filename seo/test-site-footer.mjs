@@ -53,7 +53,10 @@ for (const en of [false, true]) {
   assert.equal(doc.querySelector('[data-footer-expand=genres]').querySelectorAll('a').length, 29);
   assert.equal(doc.querySelector('[data-footer-expand=countries]').querySelectorAll('a').length, 93);
   const hrefs = [...doc.querySelectorAll('a')].map(a => a.getAttribute('href'));
-  for (const href of [`${en ? '/en' : ''}/about/`, `${en ? '/en' : ''}/about/#contacts`, `${en ? '/en' : ''}/about/#dmca`, `${en ? '/en' : ''}/privacy/`, `${en ? '/en' : ''}/privacy/#choices`, '/sitemap.xml', 'https://www.radio-browser.info']) assert(hrefs.includes(href));
+  for (const href of [`${en ? '/en' : ''}/about/`, `${en ? '/en' : ''}/about/#contacts`, `${en ? '/en' : ''}/about/#dmca`, `${en ? '/en' : ''}/privacy/`, `${en ? '/en' : ''}/privacy/#choices`, '/sitemap.xml', 'https://www.radio-browser.info', 'https://t.me/floatradio_music']) assert(hrefs.includes(href));
+  const channelLink = doc.querySelector('[data-footer-telegram-channel]');
+  assert(channelLink); assert.equal(channelLink.textContent, en ? 'Telegram channel' : 'Канал в Telegram');
+  assert.equal(channelLink.target, '_blank'); assert.equal(channelLink.rel, 'noopener noreferrer');
   assert(doc.querySelector('[data-fr-consent-open]')); assert.equal(doc.querySelectorAll('[data-footer-action]').length, 3);
   assert(!markup.includes('Тысячи станций мира')); assert(!markup.includes('без регистрации и рекламы'));
 }
