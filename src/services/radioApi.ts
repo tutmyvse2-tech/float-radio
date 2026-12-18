@@ -1,5 +1,6 @@
 import { stationAlias } from '../utils/stationAliases';
 import { stationSearchVariants, normalizedStationName, withoutFrequency } from '../utils/stationSearch';
+import { genreTagSearchPrefix, topicTagPrefix } from '../utils/stationTopicSearch';
 import CURATED_STATIONS from '../data/curatedStations.json';
 /**
  * @license
@@ -16,6 +17,12 @@ export function isHttpsUrl(url?: string | null): boolean {
 }
 
 const fetchFromMirrors = fetchCatalogueArray;
+const normalizeStationTag = (tag: string): string => tag
+  .normalize('NFKC')
+  .toLocaleLowerCase('ru')
+  .replace(/ё/g, 'е')
+  .replace(/\s+/g, ' ')
+  .trim();
 
 export interface SearchStationParams {
   name?: string;
@@ -69,6 +76,36 @@ export async function searchStations(options: SearchStationParams): Promise<Stat
       const candidates = await fetchFromMirrors<RawStation[]>('/json/stations/search', { ...queryParams, name: variant }, options.signal);
       raw = candidates.filter(s => { const n = normalizedStationName(withoutFrequency(s.name) || s.name); return n.includes(wanted) || (n.length >= 5 && wanted.includes(n)); });
       if (raw.length) { simplified = true; break; }
+    }
+  }
+
+  // Only recognized business/finance/economy topics broaden to station tags.
+  // Ordinary station-name searches and exact UUID aliases retain their old scope.
+  const topicTag = !alias && raw.length === 0 && options.name?.trim()
+    ? topicTagPrefix(options.name)
+    : undefined;
+  if (topicTag) {
+    const tagParams: Record<string, string> = { ...queryParams, tag: topicTag };
+    delete tagParams.name;
+    const requestedOffset = Math.max(0, Math.trunc(options.offset || 0));
+    const requestedLimit = Math.max(1, Math.trunc(options.limit || 60));
+    if (options.tag?.trim()) {
+      // The API has one tag filter. Fetch the prefix candidates, then preserve
+      // the separately selected genre locally before applying pagination.
+      tagParams.offset = '0';
+      tagParams.limit = String(requestedOffset + requestedLimit);
+    }
+    const candidates = await fetchFromMirrors<RawStation[]>('/json/stations/search', tagParams, options.signal);
+    if (options.tag?.trim()) {
+      const wantedTag = normalizeStationTag(options.tag);
+      raw = candidates
+        .filter(s => (s.tags || '').split(',').some(tag => {
+          const value = normalizeStationTag(tag);
+          return value === wantedTag || normalizeStationTag(getTagRussianLabel(tag)) === wantedTag;
+        }))
+        .slice(requestedOffset, requestedOffset + requestedLimit);
+    } else {
+      raw = candidates;
     }
   }
 
@@ -218,6 +255,31 @@ export async function fetchTopGenres(): Promise<GenreItem[]> {
       tag: t.name.toLowerCase().trim(),
       nameRu: getTagRussianLabel(t.name),
       count: t.stationcount
+    }));
+}
+
+/** Search less-common tags on demand instead of inflating the initial top-300 list. */
+export async function searchGenres(query: string, signal?: AbortSignal): Promise<GenreItem[]> {
+  const prefix = genreTagSearchPrefix(query);
+  if (!prefix) return [];
+  const raw = await fetchFromMirrors<{ name: string; stationcount: number }[]>(
+    `/json/tags/${encodeURIComponent(prefix)}`,
+    undefined,
+    signal
+  );
+  const unique = new Map<string, { name: string; stationcount: number }>();
+  for (const tag of raw || []) {
+    const name = tag.name?.trim();
+    const count = Number(tag.stationcount) || 0;
+    if (!name || name.length > 32 || count <= 0) continue;
+    unique.set(name.toLowerCase(), { name, stationcount: count });
+  }
+  return [...unique.values()]
+    .sort((a, b) => b.stationcount - a.stationcount || a.name.localeCompare(b.name))
+    .map(tag => ({
+      tag: tag.name.toLowerCase(),
+      nameRu: getTagRussianLabel(tag.name),
+      count: tag.stationcount
     }));
 }
 

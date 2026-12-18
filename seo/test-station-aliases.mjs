@@ -52,4 +52,83 @@ try{
  await api.searchStations({name:'100.9'});assert.equal(requests.at(-1).searchParams.get('name'),'100.9');
  const before=requests.length;await assert.rejects(api.searchStations({name:aliases[0],signal:controller.signal}),{name:'AbortError'});assert.equal(requests.length,before);
  console.log('PASS FIX67 live: canonical server query, UUID-only identity, HTTPS/country/tag/order/offset retained; empty and wrong UUID stay empty; ordinary queries unchanged; cancellation retained.');
+ const topicSearch=await load('src/utils/stationTopicSearch.ts');
+ assert.equal(topicSearch.topicTagPrefix('Финансы'),'financ');
+ assert.equal(topicSearch.topicTagPrefix('ЭКОНОМИКА'),'econom');
+ assert.equal(topicSearch.topicTagPrefix('Бизнес'),'business');
+ assert.equal(topicSearch.topicTagPrefix('KAN Bet'),undefined,'ordinary station searches never broaden to tags');
+ for(const [query,prefix] of [
+  ['finance','financ'],['finances','financ'],['financial','financ'],
+  ['economy','econom'],['economics','econom'],['economic','econom'],
+  ['business','business'],['business news','business']
+ ])assert.equal(topicSearch.topicTagPrefix(query),prefix,query);
+ assert.equal(topicSearch.genreTagSearchPrefix('financial'),'financial');
+ assert.equal(topicSearch.genreTagSearchPrefix('фин'),undefined);
+ requests=[];
+ const financeRows=[
+  {stationuuid:'finance-news',name:'Finance Radio',url:'https://audio.test/finance',url_resolved:'https://audio.test/finance',countrycode:'CA',country:'Canada',tags:'finance, news',language:'english',bitrate:128,votes:8,clickcount:3},
+  {stationuuid:'finance-crypto',name:'Bitcoin Radio',url:'https://audio.test/bitcoin',url_resolved:'https://audio.test/bitcoin',countrycode:'CA',country:'Canada',tags:'finance, crypto',language:'english',bitrate:128,votes:4,clickcount:1}
+ ];
+ const economyRows=[
+  {stationuuid:'economy-radio',name:'Economy Radio',url:'https://audio.test/economy',url_resolved:'https://audio.test/economy',countrycode:'CA',country:'Canada',tags:'economics, news',language:'english',bitrate:128,votes:7,clickcount:2}
+ ];
+ const businessRows=[
+  {stationuuid:'business-radio',name:'Business Radio',url:'https://audio.test/business',url_resolved:'https://audio.test/business',countrycode:'CA',country:'Canada',tags:'business, news',language:'english',bitrate:128,votes:6,clickcount:2}
+ ];
+ const stationsByTopic={financ:financeRows,econom:economyRows,business:businessRows};
+ globalThis.fetch=async href=>{
+  const u=new URL(href);
+  if(u.pathname.endsWith('/json/servers'))return Response.json([]);
+  requests.push(u);
+  if(u.pathname==='/json/stations/search'){
+   if(u.searchParams.has('name'))return Response.json([]);
+   return Response.json(stationsByTopic[u.searchParams.get('tag')]||[]);
+  }
+  if(u.pathname==='/json/tags/finance')return Response.json([{name:'finance',stationcount:8}]);
+  if(u.pathname==='/json/tags/financial')return Response.json([{name:'financial news',stationcount:5}]);
+  if(u.pathname==='/json/tags/economics')return Response.json([{name:'economics',stationcount:57}]);
+  if(u.pathname==='/json/tags/econom')return Response.json([{name:'economics',stationcount:57},{name:'economy',stationcount:6}]);
+  if(u.pathname==='/json/tags/business')return Response.json([{name:'business',stationcount:22},{name:'business news',stationcount:3}]);
+  return Response.json([]);
+ };
+ for(const [query,prefix,expectedId] of [
+  ['Финансы','financ','finance-news'],['finance','financ','finance-news'],['finances','financ','finance-news'],['financial','financ','finance-news'],
+  ['Экономика','econom','economy-radio'],['economy','econom','economy-radio'],['economics','econom','economy-radio'],['economic','econom','economy-radio'],
+  ['Бизнес','business','business-radio'],['business','business','business-radio'],['business news','business','business-radio']
+ ]){
+  const found=await api.searchStations({name:query,countrycode:'CA',limit:60});
+  assert(found.some(s=>s.id===expectedId),`${query} finds tagged stations`);
+  const tagRequest=requests.filter(u=>u.pathname==='/json/stations/search'&&u.searchParams.get('tag')===prefix).at(-1);
+  assert(tagRequest,`${query} uses the ${prefix} tag fallback`);
+  assert.equal(tagRequest.searchParams.has('name'),false);
+  assert.equal(tagRequest.searchParams.get('countrycode'),'CA');
+ }
+ const ordinaryRequestCount=requests.length;
+ assert.deepEqual(await api.searchStations({name:'KAN Bet'}),[]);
+ assert.equal(requests.length,ordinaryRequestCount+1,'ordinary name search does not add a tag request');
+ assert.equal(requests.at(-1).searchParams.has('tag'),false);
+ const financeFound=await api.searchStations({name:'Финансы',countrycode:'CA',limit:60});
+ assert.deepEqual(financeFound.map(s=>s.id),['finance-news','finance-crypto']);
+ assert.equal(requests.at(-1).searchParams.get('tag'),'financ');
+ assert.equal(requests.at(-1).searchParams.get('countrycode'),'CA');
+ const financeAndNews=await api.searchStations({name:'finance',countrycode:'CA',tag:'news',limit:60});
+ assert.deepEqual(financeAndNews.map(s=>s.id),['finance-news'],'topic lookup keeps the independently selected genre filter');
+ assert.equal(requests.at(-1).searchParams.get('tag'),'financ');
+ const financeGenres=await api.searchGenres('Финансы');
+ assert.deepEqual(financeGenres.map(g=>[g.tag,g.nameRu,g.count]),[['finance','Финансы',8]]);
+ assert.equal(requests.at(-1).pathname,'/json/tags/finance');
+ const financialGenres=await api.searchGenres('financial');
+ assert.deepEqual(financialGenres.map(g=>g.tag),['financial news']);
+ const economyGenres=await api.searchGenres('Экономика');
+ assert.deepEqual(economyGenres.map(g=>g.tag),['economics'],'a full Russian query avoids duplicate Economy/Economics labels');
+ assert.equal(requests.at(-1).pathname,'/json/tags/economics');
+ const partialEconomyGenres=await api.searchGenres('эконом');
+ assert.deepEqual(partialEconomyGenres.map(g=>g.tag),['economics','economy']);
+ const businessGenres=await api.searchGenres('Бизнес');
+ assert.deepEqual(businessGenres.map(g=>g.tag),['business','business news']);
+ const genreRequestCount=requests.filter(u=>u.pathname.startsWith('/json/tags/')).length;
+ const noRareLookup=await api.searchGenres('ab');assert.deepEqual(noRareLookup,[]);
+ assert.equal(requests.filter(u=>u.pathname.startsWith('/json/tags/')).length,genreRequestCount,'short/no-op searches do not hit the tags endpoint');
+ console.log('PASS topic-tag search: RU/EN finance, economy and business aliases; tag fallback preserves country/genre filters; rare genre lookup bypasses top-300 without broadening ordinary names.');
 }finally{globalThis.fetch=originalFetch;}
+await import('./test-topic-tag-search-ui.mjs');

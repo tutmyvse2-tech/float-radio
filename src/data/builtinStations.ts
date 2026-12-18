@@ -419,6 +419,10 @@ export const TAG_RU: Record<string, string> = {
   'ambient': 'Эмбиент', 'chillout': 'Чилаут', 'lounge': 'Лаунж', 'easy listening': 'Лёгкая музыка',
   'oldies': 'Ретро', 'hits': 'Хиты', 'top40': 'Топ-40', 'classical': 'Классика', 'opera': 'Опера',
   'soundtrack': 'Саундтреки', 'synthwave': 'Синтвейв', 'lofi': 'Lo-Fi', 'lo-fi': 'Lo-Fi',
+  'business': 'Бизнес', 'business news': 'Бизнес-новости', 'business talk': 'Деловой эфир',
+  'economics': 'Экономика', 'economy': 'Экономика', 'economic': 'Экономический',
+  'economic news': 'Экономические новости', 'economia': 'Экономика', 'ekonomi': 'Экономика',
+  'finance': 'Финансы', 'financial news': 'Финансовые новости',
   'downtempo': 'Даунтемпо', 'acoustic': 'Акустика', 'relax': 'Релакс', 'sleep': 'Для сна',
   'study': 'Для учёбы', 'workout': 'Для тренировок', 'eclectic': 'Эклектика', 'variety': 'Разное',
   '80s': '80-е', '90s': '90-е', '00s': '2000-е', '70s': '70-е'

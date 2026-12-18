@@ -10,7 +10,21 @@ import { CountryItem, GenreItem, SourceTab } from '../types';
 import { localizeCountryItem, localizeGenreLabel } from '../utils/localize';
 import { useRadio } from '../context/RadioContext';
 import { GenreIcon } from './GenreIcon';
+import { searchGenres } from '../services/radioApi';
 import heroRadioImg from '../assets/images/hero_radio_listener_1795785327290.jpg';
+
+const normalizeGenreSearchText = (value: string): string => value
+  .normalize('NFKD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLocaleLowerCase('ru')
+  .replace(/ё/g, 'е')
+  .trim();
+
+const genreMatchesSearch = (genre: GenreItem, query: string): boolean => {
+  const q = normalizeGenreSearchText(query);
+  return !q || [genre.tag, genre.nameRu, localizeGenreLabel(genre.tag, true)]
+    .some(value => normalizeGenreSearchText(value).includes(q));
+};
 
 interface SearchAndFiltersProps {
   searchQuery: string;
@@ -52,6 +66,9 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
   const [genreDropOpen, setGenreDropOpen] = useState(false);
   const [countrySearch, setCountrySearch] = useState('');
   const [genreSearch, setGenreSearch] = useState('');
+  const [remoteGenreResults, setRemoteGenreResults] = useState<GenreItem[]>([]);
+  const [remoteGenreQuery, setRemoteGenreQuery] = useState('');
+  const [remoteGenreLoading, setRemoteGenreLoading] = useState(false);
   const [favoriteCountryCodes, setFavoriteCountryCodes] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('float_fav_countries');
@@ -173,23 +190,54 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
     return { favs, rest };
   }, [countries, countrySearch, favoriteCountryCodes]);
 
-  // Filtered genres with favorites pinned top
-  const filteredGenres = useMemo(() => {
-    const q = genreSearch.trim().toLowerCase();
-    const matches = genres.filter(g => {
-      if (!q) return true;
-      return (
-        g.tag.includes(q) ||
-        g.nameRu.toLowerCase().includes(q) ||
-        localizeGenreLabel(g.tag, true).toLowerCase().includes(q)
-      );
-    });
+  const activeRemoteGenreResults = remoteGenreQuery === genreSearch.trim() ? remoteGenreResults : [];
+  const genreItems = useMemo(() => {
+    const unique = new Map<string, GenreItem>();
+    for (const item of [...genres, ...activeRemoteGenreResults]) unique.set(item.tag.toLowerCase(), item);
+    return [...unique.values()];
+  }, [genres, activeRemoteGenreResults]);
 
+  // Search the full Radio Browser tag index on demand and merge it with the top-300 list.
+  useEffect(() => {
+    const query = genreSearch.trim();
+    if (!genreDropOpen || query.length < 3) {
+      setRemoteGenreResults([]);
+      setRemoteGenreQuery('');
+      setRemoteGenreLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    let active = true;
+    setRemoteGenreResults([]);
+    setRemoteGenreQuery(query);
+    setRemoteGenreLoading(true);
+    const timer = setTimeout(() => {
+      void searchGenres(query, controller.signal).then(results => {
+        if (!active || controller.signal.aborted) return;
+        setRemoteGenreResults(results);
+        setRemoteGenreLoading(false);
+      }).catch(() => {
+        if (!active || controller.signal.aborted) return;
+        setRemoteGenreResults([]);
+        setRemoteGenreLoading(false);
+      });
+    }, 250);
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [genreDropOpen, genreSearch]);
+
+  // Filter genres (including on-demand tag results) with favorites pinned top.
+  const filteredGenres = useMemo(() => {
+    const matches = genreItems.filter(g => genreMatchesSearch(g, genreSearch));
     const favs = matches.filter(g => favoriteGenreTags.includes(g.tag));
     const rest = matches.filter(g => !favoriteGenreTags.includes(g.tag));
-
     return { favs, rest };
-  }, [genres, genreSearch, favoriteGenreTags]);
+  }, [genreItems, genreSearch, favoriteGenreTags]);
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -526,6 +574,16 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
                     <div className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider text-[var(--dim)] mt-1">
                       {filteredGenres.favs.length > 0 ? t('Остальные жанры') : t('Жанры каталога')}
                     </div>
+                    {remoteGenreLoading && (
+                      <div className="px-2.5 py-2 text-xs text-[var(--dim)]">
+                        {isEn ? 'Searching tags…' : 'Ищем теги…'}
+                      </div>
+                    )}
+                    {!remoteGenreLoading && genreSearch.trim() && filteredGenres.favs.length === 0 && filteredGenres.rest.length === 0 && (
+                      <div className="px-2.5 py-2 text-xs text-[var(--dim)]">
+                        {isEn ? 'No matching tags found' : 'Подходящие теги не найдены'}
+                      </div>
+                    )}
                     {filteredGenres.rest.map(g => (
                       <button
                         type="button"
