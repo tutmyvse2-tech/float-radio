@@ -23,6 +23,11 @@ for(const lang of ['ru','en']){
  tag('property','og:url',canonical);
  const blocks=[...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>{const value=JSON.parse(x[1]);return Array.isArray(value)?value:[value]});
  const app=blocks.filter(x=>x['@type']==='WebApplication'&&x.url===canonical);assert.equal(app.length,1);assert.equal(app[0].description,expected.description);assert.equal(app[0].inLanguage,lang);
+ const websites=blocks.filter(x=>x['@type']==='WebSite');
+ if(lang==='ru'){
+  assert.equal(websites.length,1,'site-name schema appears once on the domain homepage');
+  assert.equal(websites[0].name,'Float Radio');assert.equal(websites[0].url,'https://float-radio.com/');
+ }else assert.equal(websites.length,0,'domain-level site-name schema is omitted from the /en/ subdirectory');
  assert(!expected.title.includes('M3U')&&!expected.description.includes('M3U'));
 }
 console.log('PASS homepage metadata '+(dist?'dist':'source/generated')+': approved RU/EN title+description, OG/Twitter/JSON-LD parity, lengths, unique tags and unchanged canonical/hreflang. No AI calls.');

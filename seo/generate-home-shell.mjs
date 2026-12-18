@@ -18,6 +18,12 @@ const HOME_METADATA = JSON.parse(readFileSync(new URL("./home-metadata.json", im
 import { SERVICE_COPY } from './service-copy.mjs';
 
 const SITE = "https://float-radio.com";
+const WEBSITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Float Radio",
+  "url": `${SITE}/`
+};
 const CACHE = "seo/stations.json";
 const TEXTS = "seo/texts.json";
 const TARGETS = ["index.html", "dist/index.html"];
@@ -213,13 +219,25 @@ html.fr-app-mounted,html.fr-app-mounted body{width:100%;height:100%;overflow:hid
       const pattern = new RegExp(`<meta ${attribute}="${key}" content="[^"]*"\\s*\\/?>`);
       html = html.replace(pattern, () => `<meta ${attribute}="${key}" content="${esc(value)}" />`);
     }
+    let websiteSchemaFound = false;
     html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (match, text) => {
       const data = JSON.parse(text);
+      if (data['@type'] === 'WebSite' && data.url === `${SITE}/`) {
+        websiteSchemaFound = true;
+        data.name = WEBSITE_SCHEMA.name;
+        data.url = WEBSITE_SCHEMA.url;
+        return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/</g, '\\u003c')}\n    </script>`;
+      }
       if (data['@type'] !== 'WebApplication' || data.url !== `${SITE}/`) return match;
       data.name = HOME_METADATA.title;
       data.description = HOME_METADATA.description;
       return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/</g, '\\u003c')}\n    </script>`;
     });
+    if (!websiteSchemaFound) {
+      const websiteLd = JSON.stringify(WEBSITE_SCHEMA, null, 2).split('\n').map(line => `      ${line}`).join('\n');
+      const websiteMarkup = `<script type="application/ld+json">\n${websiteLd}\n    </script>`;
+      html = html.replace('</head>', `${websiteMarkup}\n</head>`);
+    }
 
 
     html = html.replace(/<noscript id="seo-shell-noscript">[\s\S]*?<\/noscript>/g, "");
