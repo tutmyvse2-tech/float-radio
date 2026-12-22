@@ -45,7 +45,7 @@ for(const item of manifest.items){
   const html=readFileSync(file,'utf8');assert(html.includes(`<link rel="canonical" href="${url}"`),url);
   assert(html.includes(`<link rel="alternate" hreflang="ru" href="https://float-radio.com${stylePath(item.key)}"`));
   assert(html.includes(`<link rel="alternate" hreflang="en" href="https://float-radio.com${stylePath(item.key,'en')}"`));
-  assert(html.includes(`<link rel="alternate" hreflang="x-default" href="https://float-radio.com${stylePath(item.key)}"`));
+  assert(html.includes(`<link rel="alternate" hreflang="x-default" href="https://float-radio.com${stylePath(item.key,'en')}"`));
   assert(html.includes('data-style-editorial'));assert.equal((html.match(/data-style-references/g)||[]).length,1);
   for(const paragraph of info.paragraphs){assert(html.includes(`<p>${escape(paragraph)}</p>`),`${file}: missing published paragraph`);paragraphs++;}
   for(const line of info.representatives){assert.equal(html.split(`<li>${escape(line)}</li>`).length-1,1,`${file}: duplicate/missing reference`);referenceLines++;}

@@ -392,7 +392,7 @@ writePage(
     // дублями, а переключатель языка вёл на главную.
     alternates: `<link rel="alternate" hreflang="ru" href="${SITE}/about/" />
 <link rel="alternate" hreflang="en" href="${SITE}/en/about/" />
-<link rel="alternate" hreflang="x-default" href="${SITE}/about/" />`,
+<link rel="alternate" hreflang="x-default" href="${SITE}/en/about/" />`,
   }) + aboutBody + footer()
 );
 

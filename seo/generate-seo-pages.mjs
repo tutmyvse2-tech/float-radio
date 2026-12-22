@@ -1376,9 +1376,9 @@ function hreflangBlock(canonical) {
   const en = enUrlFor(canonical);
   const lines = [`    <link rel="alternate" hreflang="ru" href="${esc(self)}" />`];
   if (en) {
-    // Identical x-default on both language versions: the RU canonical.
+    // The English counterpart is the international fallback on both language versions.
     lines.push(`    <link rel="alternate" hreflang="en" href="${esc(SITE + en)}" />`);
-    lines.push(`    <link rel="alternate" hreflang="x-default" href="${esc(self)}" />`);
+    lines.push(`    <link rel="alternate" hreflang="x-default" href="${esc(SITE + en)}" />`);
   } else {
     // Английского аналога нет — не подставляем хаб, иначе Google получит
     // пару «немецкая страница ↔ английская главная» и проигнорирует разметку.

@@ -11,6 +11,7 @@ for(const [attr,key,value] of [
  ['name','description',metadata.description],['property','og:title',metadata.title],['property','og:description',metadata.description],['name','twitter:title',metadata.title],['name','twitter:description',metadata.description],['property','og:url','https://float-radio.com/en/'],['property','og:locale','en_US'],['property','og:locale:alternate','ru_RU'],
 ]) html=html.replace(new RegExp(`<meta ${attr}="${key}" content="[^"]*"\\s*\\/?>`),()=>`<meta ${attr}="${key}" content="${esc(value)}" />`);
 html=html.replace('<link rel="canonical" href="https://float-radio.com/"','<link rel="canonical" href="https://float-radio.com/en/"');
+html=html.replace('<link rel="alternate" hreflang="x-default" href="https://float-radio.com/"','<link rel="alternate" hreflang="x-default" href="https://float-radio.com/en/"');
 html=html.replace(/\s*<meta name="keywords"[^>]*>/,'');
 html=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(whole,text)=>{const data=JSON.parse(text);if(data['@type']==='WebSite'&&data.url==='https://float-radio.com/')return '';if(data['@type']!=='WebApplication')return whole;data.name=metadata.title;data.description=metadata.description;data.inLanguage='en';data.url='https://float-radio.com/en/';delete data.keywords;if(data.offers)data.offers.priceCurrency='USD';return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g,'\\u003c')}</script>`;});
 // Searchable English fallback is replaced by the real React application on mount.

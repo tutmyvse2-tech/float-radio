@@ -138,7 +138,7 @@ function renderPage({ title, description, canonical, ruPath, breadcrumbs, hero, 
     <link rel="canonical" href="${esc(canonical)}" />
     <link rel="alternate" hreflang="en" href="${esc(canonical)}" />
     <link rel="alternate" hreflang="ru" href="${esc(SITE + ruPath)}" />
-    <link rel="alternate" hreflang="x-default" href="${esc(SITE + ruPath)}" />
+    <link rel="alternate" hreflang="x-default" href="${esc(canonical)}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Float Radio" />
     <meta property="og:locale" content="en_US" />

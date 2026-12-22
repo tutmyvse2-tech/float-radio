@@ -419,7 +419,7 @@ function renderStation(s, slugs, related, T) {
 <link rel="canonical" href="${esc(canonical)}" />
 <link rel="alternate" hreflang="ru" href="${esc(T.lang === "ru" ? canonical : otherLang)}" />
 <link rel="alternate" hreflang="en" href="${esc(T.lang === "en" ? canonical : otherLang)}" />
-<link rel="alternate" hreflang="x-default" href="${esc(T.lang === "en" ? otherLang : canonical)}" />
+<link rel="alternate" hreflang="x-default" href="${esc(T.lang === "en" ? canonical : otherLang)}" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="${T.lang === "en" ? "en_US" : "ru_RU"}" />
 <meta property="og:site_name" content="Float Radio" />

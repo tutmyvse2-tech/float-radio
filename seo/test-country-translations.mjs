@@ -58,7 +58,7 @@ for(const cc of countries){
    assert.equal(doc.documentElement.lang,lang);
    assert.equal(doc.querySelector('link[rel=canonical]').href,SITE+url);
    assert.equal(doc.querySelector('link[hreflang='+ (lang==='en'?'ru':'en') +']').href,SITE+opposite);
-   assert.equal(doc.querySelector('link[hreflang=x-default]').href,SITE+counterpart);
+   assert.equal(doc.querySelector('link[hreflang=x-default]').href,SITE+relative);
    assert(doc.querySelector(`a.lang[href="${opposite}"]`));
    if(lang==='ru')continue;
    assert.equal(doc.title,info.title);assert.equal(doc.querySelector('h1').textContent,info.h1);

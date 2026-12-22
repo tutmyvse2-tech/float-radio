@@ -217,7 +217,7 @@ const html = `<!doctype html>
 <link rel="canonical" href="${CANONICAL}" />
 <link rel="alternate" hreflang="en" href="${CANONICAL}" />
 <link rel="alternate" hreflang="ru" href="${SITE}${RU_PATH}" />
-<link rel="alternate" hreflang="x-default" href="${SITE}${RU_PATH}" />
+<link rel="alternate" hreflang="x-default" href="${CANONICAL}" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Float Radio" />
 <meta property="og:locale" content="en_US" />

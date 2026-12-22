@@ -58,6 +58,7 @@ export function verifySeoLinks() {
     }
   }
   for (const [canonical, r] of records) {
+    if (r.alternate.en && r.alternate['x-default'] !== r.alternate.en) errors.add(`x-default is not the English fallback: ${canonical} -> ${r.alternate['x-default']}`);
     for (const [lang, target] of Object.entries(r.alternate)) {
       if (lang === 'x-default') continue;
       const other = records.get(target);
