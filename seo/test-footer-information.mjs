@@ -10,7 +10,7 @@ const require=createRequire(import.meta.url);
 const mocks={
  context:`import React from 'react';export const RadioProvider=({children})=>{React.useEffect(()=>{globalThis.__info.mounts++;return()=>globalThis.__info.unmounts++},[]);return children};export const useRadio=()=>globalThis.__info.radio;`,
  i18n:`export const I18nProvider=({children})=>children;export const useI18n=()=>({t:s=>s,isEn:globalThis.__info.en,lang:globalThis.__info.en?'en':'ru'});`,
- api:`export const fetchCountries=async()=>[];export const fetchTopGenres=async()=>[];export const fetchStationByUuid=async()=>null;export const searchStations=async()=>[];export const verifyStationsProgressive=async()=>({verified:[],statusMap:{}});export const probeAudioStreamCached=async()=>true;export const isHttpsUrl=u=>u?.startsWith('https://');`,
+ api:`export const fetchCountries=async()=>[];export const fetchTopGenres=async()=>[];export const fetchStationByUuid=async()=>null;export const getCachedStreamStatus=()=>undefined;export const searchStations=async()=>[];export const verifyStationsProgressive=async()=>({verified:[],statusMap:{}});export const probeAudioStreamCached=async()=>true;export const isHttpsUrl=u=>u?.startsWith('https://');`,
  analytics:'export const trackGoal=()=>{};',m3u:'export const downloadM3U=()=>{};',install:'export const isMobileBrowser=()=>false;'
 };
 const bundle=await build({entryPoints:['src/App.tsx'],bundle:true,write:false,platform:'node',format:'cjs',packages:'external',plugins:[{name:'offline-info',setup(b){

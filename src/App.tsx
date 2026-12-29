@@ -36,7 +36,7 @@ import {
   fetchTopGenres,
   searchStations,
   fetchStationByUuid,
-  verifyStationsProgressive,
+  getCachedStreamStatus,
   probeAudioStreamCached,
   isHttpsUrl
 } from './services/radioApi';
@@ -108,16 +108,43 @@ const RadioAppInner: React.FC = () => {
 
   const streamStatusesRef = useRef<Record<string, StationStreamStatus>>({});
   streamStatusesRef.current = streamStatuses;
+  const pendingStreamProbesRef = useRef(new Set<string>());
   const requestIdRef = useRef(0);
   const catalogAbortRef = useRef<AbortController | null>(null);
   const recoveryAbortRef = useRef<AbortController | null>(null);
   const skipNextAllEffectRef = useRef(false);
-  const lastVerifiedTabRef = useRef<SourceTab>('all');
   const hasMountedSearchEffectRef = useRef(false);
   const refreshCycleRef = useRef(0);
   const savedVerifyRunIdRef = useRef(0);
   const lastTrackedSearchRef = useRef('');
   const catalogHeadingRef = useRef<HTMLDivElement | null>(null);
+
+  const probeVisibleStation = useCallback((station: Station) => {
+    const url = station.url;
+    if (!isHttpsUrl(url) || sourceTab !== 'all' || currentStation?.url === url) return;
+    if (typeof document !== 'undefined' && document.hidden) return;
+
+    const cachedStatus = getCachedStreamStatus(url);
+    if (cachedStatus) {
+      if (streamStatusesRef.current[url] !== cachedStatus) {
+        setStreamStatuses(prev => prev[url] === cachedStatus ? prev : { ...prev, [url]: cachedStatus });
+      }
+      return;
+    }
+
+    if (pendingStreamProbesRef.current.has(url)) return;
+    pendingStreamProbesRef.current.add(url);
+    setStreamStatuses(prev => prev[url] === 'checking' ? prev : { ...prev, [url]: 'checking' });
+    setIsVerifyingCatalog(true);
+
+    void probeAudioStreamCached(url, 4000)
+      .then(ok => setStreamStatuses(prev => ({ ...prev, [url]: ok ? 'ok' : 'offline' })))
+      .catch(() => setStreamStatuses(prev => ({ ...prev, [url]: 'offline' })))
+      .finally(() => {
+        pendingStreamProbesRef.current.delete(url);
+        setIsVerifyingCatalog(pendingStreamProbesRef.current.size > 0);
+      });
+  }, [currentStation?.url, sourceTab]);
 
   const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
@@ -237,7 +264,7 @@ const RadioAppInner: React.FC = () => {
       const orderMode = overrideParams?.order || 'clickcount';
 
       setIsLoading(true);
-      setIsVerifyingCatalog(false);
+      setIsVerifyingCatalog(pendingStreamProbesRef.current.size > 0);
       if (reset && !recovering) {
         setOffset(currentOffset);
         if (!overrideParams?.preserve) setRemoteStations([]);
@@ -255,20 +282,6 @@ const RadioAppInner: React.FC = () => {
           next.push(st);
         }
         return next;
-      };
-
-      const markChecking = (items: Station[]) => {
-        setStreamStatuses(prev => {
-          const next = { ...prev };
-          let changed = false;
-          for (const st of items) {
-            if (isHttpsUrl(st.url) && !next[st.url]) {
-              next[st.url] = 'checking';
-              changed = true;
-            }
-          }
-          return changed ? next : prev;
-        });
       };
 
       const useSavedResults = async () => {
@@ -293,22 +306,11 @@ const RadioAppInner: React.FC = () => {
         setCatalogFallback(saved ? 'saved' : 'builtin');
         catalogueModeRef.current = saved ? 'saved' : 'builtin';
         setRemoteStations(prev => !continueSaved ? mergeUniqueHttps([],fallbackCandidates) : mergeUniqueHttps(prev,fallbackCandidates));
-        markChecking(fallbackCandidates);
         setHasMore(more);
         setOffset(fallbackOffset + fallbackCandidates.length);
         setIsLoading(false);
         setInitialLoaded(true);
-        if (fallbackCandidates.length) {
-          setIsVerifyingCatalog(true);
-          await verifyStationsProgressive(fallbackCandidates, {
-            concurrency:6, timeoutMs:4500, signal:controller.signal,
-            onVerifiedBatch:(_verified,batchStatuses)=>{
-              if (!controller.signal.aborted && currentReqId === requestIdRef.current) {
-                setStreamStatuses(prev=>({...prev,...batchStatuses}));
-              }
-            }
-          }).catch(() => { /* Stream probing must not invalidate an already displayed saved result. */ });
-        }
+        // Stream checks start only when a station row enters the scroll viewport.
       };
 
       try {
@@ -356,68 +358,22 @@ const RadioAppInner: React.FC = () => {
 
         if (results.length > 0) {
           setRemoteStations(prev => (reset ? mergeUniqueHttps([], results) : mergeUniqueHttps(prev, results)));
-          markChecking(results);
           setHasMore(moreAvailable);
           setOffset(nextOffset);
           setIsLoading(false);
           setInitialLoaded(true);
-          setIsVerifyingCatalog(true);
-
-          const { verified, statusMap } = await verifyStationsProgressive(results, {
-            concurrency: 6,
-            timeoutMs: 4500,
-            signal: controller.signal,
-            onVerifiedBatch: (_verifiedSoFar, batchStatuses) => {
-              if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
-              setStreamStatuses(prev => ({ ...prev, ...batchStatuses }));
-            }
-          });
-
-          if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
-
-          setStreamStatuses(prev => ({ ...prev, ...statusMap }));
-          // Keep verified stations prioritized; only hide confirmed offline stations when enough working streams remain
-          if (!cc && verified.length >= 10) {
-            const verifiedUrlSet = new Set(verified.map(s => s.url));
-            setRemoteStations(prev => {
-              const filtered = prev.filter(s => statusMap[s.url] !== 'offline' || verifiedUrlSet.has(s.url));
-              return filtered.length > 0 ? filtered : prev;
-            });
-          } else if (!cc && reset && verified.length === 0) {
-            // If browser audio probing blocked/timed out on all API streams, prepend curated built-in HTTPS stations
-            const fallback = getBuiltinFallbackStations(q, cc, tag);
-            if (fallback.length > 0) {
-              setRemoteStations(prev => mergeUniqueHttps(fallback, prev));
-            }
-          }
-          setIsVerifyingCatalog(false);
+          // Results are shown immediately; visible rows are probed on demand by StationList.
         } else {
           // API returned 0 results: use curated built-in HTTPS fallback stations
           const fallback = reset ? getBuiltinFallbackStations(q, cc, tag) : [];
           if (reset) {
             setRemoteStations(fallback);
-            markChecking(fallback);
           }
           setHasMore(false);
           setOffset(0);
           setIsLoading(false);
           setInitialLoaded(true);
-
-          if (fallback.length > 0) {
-            setIsVerifyingCatalog(true);
-            await verifyStationsProgressive(fallback, {
-              concurrency: 6,
-              timeoutMs: 4500,
-              signal: controller.signal,
-              onVerifiedBatch: (_verifiedSoFar, batchStatuses) => {
-                if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
-                setStreamStatuses(prev => ({ ...prev, ...batchStatuses }));
-              }
-            });
-            if (!controller.signal.aborted && currentReqId === requestIdRef.current) {
-              setIsVerifyingCatalog(false);
-            }
-          }
+          // Curated fallback rows use the same viewport-triggered stream check.
         }
       } catch {
         if (controller.signal.aborted || currentReqId !== requestIdRef.current) return;
@@ -427,7 +383,7 @@ const RadioAppInner: React.FC = () => {
         if (currentReqId === requestIdRef.current) {
           setIsLoading(false);
           setInitialLoaded(true);
-          setIsVerifyingCatalog(false);
+          setIsVerifyingCatalog(pendingStreamProbesRef.current.size > 0);
         }
       }
     },
@@ -642,11 +598,8 @@ const RadioAppInner: React.FC = () => {
     selectedGenre
   ]);
 
-  // Whenever opening any saved list (t("Избранное"), t("История"), M3U, Свои), verify every station's stream
+  // Verify saved stations when their tab opens, reusing fresh probe results until TTL expires.
   useEffect(() => {
-    const tabChanged = lastVerifiedTabRef.current !== sourceTab;
-    lastVerifiedTabRef.current = sourceTab;
-
     if (sourceTab === 'all') {
       setIsVerifyingSaved(false);
       return;
@@ -668,13 +621,19 @@ const RadioAppInner: React.FC = () => {
 
     let cancelled = false;
     const uniqueUrls = Array.from(new Set(sourceList.map(s => s.url).filter(Boolean)));
-    const forceRecheck = tabChanged;
+    const urlsToCheck = uniqueUrls.filter(url => !getCachedStreamStatus(url));
 
     setStreamStatuses(prev => {
       const next = { ...prev };
       let changed = false;
       for (const url of uniqueUrls) {
-        if (forceRecheck || !next[url]) {
+        const cachedStatus = getCachedStreamStatus(url);
+        if (cachedStatus) {
+          if (next[url] !== cachedStatus) {
+            next[url] = cachedStatus;
+            changed = true;
+          }
+        } else if (next[url] !== 'checking') {
           next[url] = 'checking';
           changed = true;
         }
@@ -685,16 +644,13 @@ const RadioAppInner: React.FC = () => {
     const runVerification = async () => {
       setIsVerifyingSaved(true);
       const concurrency = 6;
-      const urlsToCheck = forceRecheck
-        ? uniqueUrls
-        : uniqueUrls.filter(url => !streamStatusesRef.current[url]);
 
       for (let i = 0; i < urlsToCheck.length; i += concurrency) {
         if (cancelled) return;
         const batch = urlsToCheck.slice(i, i + concurrency);
         await Promise.all(
           batch.map(async url => {
-            const ok = await probeAudioStreamCached(url, 4000, forceRecheck);
+            const ok = await probeAudioStreamCached(url, 4000);
             if (cancelled) return;
             setStreamStatuses(prev => ({
               ...prev,
@@ -958,6 +914,7 @@ const RadioAppInner: React.FC = () => {
             isRefreshing={(isLoading || isVerifyingCatalog) && sourceTab === 'all' ? isLoading : isVerifyingSaved}
             listTitle={getListTitle()}
             headingRef={catalogHeadingRef}
+            onProbeStation={sourceTab === 'all' ? probeVisibleStation : undefined}
             streamStatuses={streamStatuses}
             isVerifyingStreams={((isLoading || isVerifyingCatalog) && sourceTab === 'all') || isVerifyingSaved}
           />

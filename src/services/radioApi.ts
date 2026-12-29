@@ -395,7 +395,10 @@ export function probeAudioStream(url: string, timeoutMs = 5000): Promise<boolean
   });
 }
 
-const STREAM_CACHE_TTL_MS = 3 * 60 * 1000;
+// Stream health changes quickly; keep successes briefly and failures even shorter.
+// This cache remains in memory only (custom station URLs are not persisted).
+const STREAM_SUCCESS_CACHE_TTL_MS = 5 * 60 * 1000;
+const STREAM_FAILURE_CACHE_TTL_MS = 60 * 1000;
 const streamProbeCache = new Map<string, { ok: boolean; checkedAt: number }>();
 const inFlightProbes = new Map<string, Promise<boolean>>();
 let activeProbes = 0;
@@ -409,10 +412,16 @@ async function limitedProbe(url: string, timeoutMs: number): Promise<boolean> {
   finally { activeProbes--; probeWaiters.shift()?.(); }
 }
 
+function hasFreshStreamProbe(entry: { ok: boolean; checkedAt: number }, now = Date.now()): boolean {
+  const age = now - entry.checkedAt;
+  const ttl = entry.ok ? STREAM_SUCCESS_CACHE_TTL_MS : STREAM_FAILURE_CACHE_TTL_MS;
+  return age >= 0 && age <= ttl;
+}
+
 export function getCachedStreamStatus(url: string): 'ok' | 'offline' | undefined {
   const entry = streamProbeCache.get(url);
   if (!entry) return undefined;
-  if (Date.now() - entry.checkedAt > STREAM_CACHE_TTL_MS) {
+  if (!hasFreshStreamProbe(entry)) {
     streamProbeCache.delete(url);
     return undefined;
   }
@@ -431,9 +440,10 @@ export function probeAudioStreamCached(
 
   if (!forceRecheck) {
     const cached = streamProbeCache.get(url);
-    if (cached && Date.now() - cached.checkedAt <= STREAM_CACHE_TTL_MS) {
+    if (cached && hasFreshStreamProbe(cached)) {
       return Promise.resolve(cached.ok);
     }
+    if (cached) streamProbeCache.delete(url);
   }
 
   const existing = inFlightProbes.get(url);
@@ -463,6 +473,8 @@ export async function verifyStationsProgressive(
     timeoutMs?: number;
     signal?: AbortSignal;
     forceRecheck?: boolean;
+    stopAfterVerified?: number;
+    onProbeStart?: (batch: Station[]) => void;
     onVerifiedBatch?: (
       verifiedSoFar: Station[],
       batchStatuses: Record<string, 'ok' | 'offline'>
@@ -473,6 +485,9 @@ export async function verifyStationsProgressive(
   const timeoutMs = options?.timeoutMs ?? 4500;
   const signal = options?.signal;
   const forceRecheck = options?.forceRecheck ?? false;
+  const stopAfterVerified = options?.stopAfterVerified && options.stopAfterVerified > 0
+    ? options.stopAfterVerified
+    : Number.POSITIVE_INFINITY;
 
   const seen = new Set<string>();
   const ordered: Station[] = [];
@@ -489,6 +504,7 @@ export async function verifyStationsProgressive(
     if (signal?.aborted) break;
 
     const chunk = ordered.slice(i, i + concurrency);
+    options?.onProbeStart?.(chunk);
     const results = await Promise.all(
       chunk.map(async st => {
         if (signal?.aborted) return { station: st, ok: false };
@@ -510,6 +526,7 @@ export async function verifyStationsProgressive(
     }
 
     options?.onVerifiedBatch?.([...verified], batchStatuses);
+    if (verified.length >= stopAfterVerified) break;
   }
 
   return { verified, statusMap };

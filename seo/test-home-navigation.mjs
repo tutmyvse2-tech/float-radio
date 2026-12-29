@@ -29,7 +29,7 @@ console.log('PASS 35 unique cards/tags, legacy hip-hop alias, saved 18-card orde
 const mockSources = {
  context: `import React from 'react'; export const RadioProvider=({children})=>{React.useEffect(()=>{globalThis.__homeTest.mounts++;return()=>globalThis.__homeTest.unmounts++},[]);return children};export const useRadio=()=>globalThis.__homeTest.radio;`,
  i18n: `export const I18nProvider=({children})=>children;export const useI18n=()=>({t:s=>s,isEn:globalThis.__homeTest.en,lang:globalThis.__homeTest.en?'en':'ru'});`,
- api: `export const fetchCountries=async()=>[];export const fetchTopGenres=async()=>[];export const fetchStationByUuid=async()=>null;export const searchStations=async p=>{globalThis.__homeTest.requests.push(p);return []};export const verifyStationsProgressive=async()=>({verified:[],statusMap:{}});export const probeAudioStreamCached=async()=>true;export const isHttpsUrl=u=>u?.startsWith('https://');`,
+ api: `export const fetchCountries=async()=>[];export const fetchTopGenres=async()=>[];export const fetchStationByUuid=async()=>null;export const getCachedStreamStatus=url=>globalThis.__homeTest.cached[url];export const searchStations=async p=>{globalThis.__homeTest.requests.push(p);return []};export const verifyStationsProgressive=async()=>{globalThis.__homeTest.bulkVerifies++;return {verified:[],statusMap:{}}};export const probeAudioStreamCached=async url=>{globalThis.__homeTest.probes.push(url);globalThis.__homeTest.cached[url]='ok';return true};export const isHttpsUrl=u=>u?.startsWith('https://');`,
  analytics:'export const trackGoal=()=>{};',
  m3u:'export const downloadM3U=()=>{};',
  install:'export const isMobileBrowser=()=>false;'
@@ -49,21 +49,36 @@ const bundle=await build({entryPoints:['src/App.tsx'],bundle:true,write:false,pl
    return {path:name,namespace:'child'};
  });
  b.onLoad({filter:/.*/,namespace:'mock'},args=>({contents:mockSources[args.path]}));
- b.onLoad({filter:/.*/,namespace:'child'},({path:name})=>({contents:name==='SearchAndFilters'?`export const SearchAndFilters=p=>{globalThis.__homeTest.filters=p;return null};`:name==='FeaturedStations'?`import React from 'react';export const FeaturedStations=()=>React.createElement('div',{'data-featured':'35'});`:name==='ErrorBoundary'?`export const ErrorBoundary=({children})=>children;`:`export const ${name}=()=>null;`}));
+   b.onLoad({filter:/.*/,namespace:'child'},({path:name})=>({contents:name==='SearchAndFilters'?`export const SearchAndFilters=p=>{globalThis.__homeTest.filters=p;return null};`:name==='StationList'?`export const StationList=p=>{globalThis.__homeTest.list=p;return null};`:name==='FeaturedStations'?`import React from 'react';export const FeaturedStations=()=>React.createElement('div',{'data-featured':'35'});`:name==='ErrorBoundary'?`export const ErrorBoundary=({children})=>children;`:`export const ${name}=()=>null;`}));
 }}]});
 const mod={exports:{}};new Function('require','module','exports',bundle.outputFiles[0].text)(require,mod,mod.exports);
 const noop=()=>{};
 for(const [query,en] of [['?genre=jazz&lang=en',true],['?q=radio&country=US&genre=rock',false]]){
  const dom=new JSDOM('<div id="root"></div>',{url:'https://float-radio.com/'+query});
+ Object.defineProperty(dom.window.document,'hidden',{value:false,configurable:true});
+ Object.defineProperty(dom.window.document,'visibilityState',{value:'visible',configurable:true});
  Object.assign(globalThis,{window:dom.window,document:dom.window.document,localStorage:dom.window.localStorage,IS_REACT_ACT_ENVIRONMENT:true});
  let scrolls=0;dom.window.HTMLElement.prototype.scrollTo=function(){scrolls++;this.scrollTop=0};
- const state=globalThis.__homeTest={en,requests:[],mounts:0,unmounts:0,radio:{favorites:[],history:[],m3uStations:[],customStations:[],setActiveQueue:noop,theme:'dark',status:'playing',volume:.5,playStation:()=>assert.fail('Home must not restart playback')}};
+ const state=globalThis.__homeTest={en,requests:[],mounts:0,unmounts:0,bulkVerifies:0,probes:[],cached:{},radio:{favorites:[],history:[],m3uStations:[],customStations:[],setActiveQueue:noop,theme:'dark',status:'playing',volume:.5,playStation:()=>assert.fail('Home must not restart playback')}};
  const root=createRoot(document.getElementById('root'));
  await act(async()=>root.render(React.createElement(mod.exports.default)));
  await act(async()=>new Promise(r=>setTimeout(r,15)));
  assert.equal(state.filters.selectedGenre,en?'jazz':'rock');
  assert(!document.querySelector('[data-featured]'));
  const providerMounts=state.mounts;
+ await act(async()=>root.render(React.createElement(mod.exports.default)));
+ const catalogueProbe={stationuuid:'visible-1',url:'https://stream.test/live',name:'Visible station'};
+ await act(async()=>state.list.onProbeStation(catalogueProbe));
+ await act(async()=>new Promise(r=>setTimeout(r,0)));
+ assert.deepEqual(state.probes,['https://stream.test/live'],'Visible catalogue row starts one ordinary cached probe');
+ assert.equal(state.bulkVerifies,0,'Catalogue mount does not launch the old batch verifier');
+ await act(async()=>state.list.onProbeStation(catalogueProbe));
+ assert.equal(state.probes.length,1,'Repeated visible-row events reuse in-flight/cache status');
+ assert.equal(state.list.streamStatuses['https://stream.test/live'],'ok');
+ assert.equal(state.cached['https://stream.test/live'],'ok');
+ await act(async()=>state.list.onProbeStation(catalogueProbe));
+ assert.equal(state.probes.length,1,'Fresh cached station status is reused on remount');
+ assert.equal(state.list.streamStatuses['https://stream.test/live'],'ok');
  async function home(usePill=false){
    const before=state.requests.length;
    const logo=usePill ? document.querySelector('header nav button') : [...document.querySelectorAll('header button')].find(b=>b.textContent.includes('Float'));

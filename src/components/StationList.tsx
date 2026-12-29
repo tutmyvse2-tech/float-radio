@@ -25,6 +25,7 @@ interface StationListProps {
   isRefreshing?: boolean;
   listTitle: string;
   headingRef?: React.RefObject<HTMLDivElement | null>;
+  onProbeStation?: (station: Station) => void;
   streamStatuses?: Record<string, StationStreamStatus>;
   isVerifyingStreams?: boolean;
 }
@@ -67,6 +68,7 @@ export const StationList: React.FC<StationListProps> = ({
   isRefreshing = false,
   listTitle,
   headingRef,
+  onProbeStation,
   streamStatuses,
   isVerifyingStreams = false
 }) => {
@@ -76,6 +78,7 @@ export const StationList: React.FC<StationListProps> = ({
   const { currentStation, status, playStation, toggleFavorite, isFavorite } = useRadio();
   useStationSlugMap();
   const activeStationRef = useRef<HTMLDivElement | null>(null);
+  const listRootRef = useRef<HTMLDivElement | null>(null);
   const isInitialMountRef = useRef(true);
 
   // Scroll active station into view on explicit station change (skip initial mount so Hero stays visible)
@@ -92,8 +95,27 @@ export const StationList: React.FC<StationListProps> = ({
     }
   }, [currentStation?.id]);
 
+  // Probe only station rows that actually enter the catalog scroll viewport.
+  useEffect(() => {
+    const container = listRootRef.current;
+    if (!onProbeStation || !container || typeof IntersectionObserver === 'undefined') return;
+
+    const scrollRoot = container.closest('.station-scroll-container');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const index = Number((entry.target as HTMLElement).dataset.streamProbeIndex);
+        const station = Number.isInteger(index) ? stations[index] : undefined;
+        if (station) onProbeStation(station);
+      }
+    }, { root: scrollRoot, rootMargin: '0px', threshold: 0.01 });
+
+    container.querySelectorAll<HTMLElement>('[data-stream-probe-index]').forEach(row => observer.observe(row));
+    return () => observer.disconnect();
+  }, [onProbeStation, stations]);
+
   return (
-    <div className="flex flex-col px-3 sm:px-6 pt-3 pb-6">
+    <div ref={listRootRef} className="flex flex-col px-3 sm:px-6 pt-3 pb-6">
       {/* Catalog Section Header */}
       <div
         ref={headingRef}
@@ -143,7 +165,7 @@ export const StationList: React.FC<StationListProps> = ({
         </div>
       )) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-          {stations.map(st => {
+          {stations.map((st, index) => {
             const isActive = currentStation?.url === st.url;
             const isFav = isFavorite(st);
             const isStationPlaying = isActive && status === 'playing';
@@ -158,6 +180,7 @@ export const StationList: React.FC<StationListProps> = ({
             return (
               <div
                 key={st.id || st.url}
+                data-stream-probe-index={index}
                 ref={isActive ? activeStationRef : null}
                 onClick={() => playStation(st)}
                 title={

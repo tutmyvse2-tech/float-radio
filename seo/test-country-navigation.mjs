@@ -11,7 +11,7 @@ const translatedCountries = Object.keys(JSON.parse(fs.readFileSync('seo/texts.en
 const mocks={
  context:`import React from 'react';export const RadioProvider=({children})=>{React.useEffect(()=>{globalThis.__country.mounts++;return()=>globalThis.__country.unmounts++},[]);return children};export const useRadio=()=>globalThis.__country.radio;`,
  i18n:`export const I18nProvider=({children})=>children;export const useI18n=()=>({t:s=>s,isEn:globalThis.__country.en,lang:globalThis.__country.en?'en':'ru'});`,
- api:`export const fetchCountries=async()=>[];export const fetchTopGenres=async()=>[];export const fetchStationByUuid=async()=>null;export const searchStations=async p=>{globalThis.__country.requests.push(p);return []};export const verifyStationsProgressive=async()=>({verified:[],statusMap:{}});export const probeAudioStreamCached=async()=>true;export const isHttpsUrl=u=>u?.startsWith('https://');`,
+ api:`export const fetchCountries=async()=>[];export const fetchTopGenres=async()=>[];export const fetchStationByUuid=async()=>null;export const getCachedStreamStatus=()=>undefined;export const searchStations=async p=>{globalThis.__country.requests.push(p);return []};export const verifyStationsProgressive=async()=>({verified:[],statusMap:{}});export const probeAudioStreamCached=async()=>true;export const isHttpsUrl=u=>u?.startsWith('https://');`,
  analytics:'export const trackGoal=()=>{};',m3u:'export const downloadM3U=()=>{};',install:'export const isMobileBrowser=()=>false;'
 };
 const bundle=await build({entryPoints:['src/App.tsx'],bundle:true,write:false,platform:'node',format:'cjs',packages:'external',plugins:[{name:'offline-countries',setup(b){
