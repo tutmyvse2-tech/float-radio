@@ -33,7 +33,8 @@ class TestAudio extends EventTarget {
     live++;
     maximum = Math.max(maximum, live);
     const src = this.src;
-    setTimeout(() => this.dispatchEvent(new Event(src.includes('/bad') ? 'error' : 'canplay')), 5);
+    const delay = src.includes('/slow') ? 30 : 5;
+    setTimeout(() => this.dispatchEvent(new Event(src.includes('/bad') ? 'error' : 'canplay')), delay);
   }
   pause() {
     if (this.running) { live--; this.running = false; }
@@ -55,6 +56,20 @@ assert.equal(await api.probeAudioStreamCached('https://audio.invalid/same'), tru
 assert.equal(created, beforeCacheHit, 'fresh success is served from cache');
 assert.equal(await api.probeAudioStreamCached('https://audio.invalid/bad'), false);
 assert.equal(await api.probeAudioStreamCached('http://audio.invalid/insecure'), false);
+
+const confirmedUrl = 'https://audio.invalid/bad-confirmed-by-playback';
+assert.equal(await api.probeAudioStreamCached(confirmedUrl), false);
+assert.equal(api.getCachedStreamStatus(confirmedUrl), 'offline');
+api.recordStreamPlaybackSuccess(confirmedUrl);
+assert.equal(api.getCachedStreamStatus(confirmedUrl), 'ok', 'real playback overrides a stale failed probe');
+
+const raceUrl = 'https://audio.invalid/bad-slow-playback-race';
+const racingProbe = api.probeAudioStreamCached(raceUrl);
+await new Promise(resolve => setTimeout(resolve, 5));
+api.recordStreamPlaybackSuccess(raceUrl);
+assert.equal(await racingProbe, true, 'a probe already in flight cannot overwrite a later confirmed playback');
+assert.equal(api.getCachedStreamStatus(raceUrl), 'ok');
+assert.equal(live, 0);
 
 const realNow = Date.now;
 let now = 1_800_000_000_000;
@@ -112,12 +127,12 @@ const defaultRun = await api.verifyStationsProgressive(candidates.slice(0, 5), {
 });
 assert.equal(defaultRun.verified.length, 5);
 assert.equal(defaultStarted.length, 5, 'default keeps full verification behavior for existing player callers');
-console.log('PASS stream probe service: dedup, shared concurrency, cleanup, short success/failure TTLs, bounded initial verification, unchanged default verification.');
+console.log('PASS stream probe service: dedup, shared concurrency, cleanup, TTLs, playback-success override/race handling, bounded initial verification, unchanged default verification.');
 
 const mockModules = {
   '../context/StationDetailsContext': `export const useStationDetails=()=>({open:()=>{}});`,
   '../i18n': `export const useI18n=()=>({t:value=>value,isEn:false,lang:'ru'});`,
-  '../context/RadioContext': `export const useRadio=()=>({currentStation:null,status:'paused',playStation:()=>{},toggleFavorite:()=>{},isFavorite:()=>false});`,
+  '../context/RadioContext': `export const useRadio=()=>globalThis.__streamProbeRadio||({currentStation:null,status:'paused',playStation:()=>{},toggleFavorite:()=>{},isFavorite:()=>false});`,
   '../data/builtinStations': `export const getCountryFlag=()=>'';`,
   '../utils/localize': `export const stationGenre=station=>station.genre||'';export const localizeCountryName=station=>station.countryName||'';`,
   '../utils/stationSlug': `export const useStationSlugMap=()=>{};export const getStationSeoHref=()=>null;export const getStationPlayHref=()=>'/play';export const getSafeHomepageUrl=()=>null;`
@@ -159,10 +174,12 @@ class TestIntersectionObserver {
   }
 }
 const dom = new JSDOM('<main class="station-scroll-container"><div id="root"></div></main>', { url: 'https://float-radio.test/' });
+dom.window.HTMLElement.prototype.scrollIntoView = () => {};
 const previous = {
   window: globalThis.window, document: globalThis.document,
   HTMLElement: globalThis.HTMLElement, IntersectionObserver: globalThis.IntersectionObserver,
-  IS_REACT_ACT_ENVIRONMENT: globalThis.IS_REACT_ACT_ENVIRONMENT
+  IS_REACT_ACT_ENVIRONMENT: globalThis.IS_REACT_ACT_ENVIRONMENT,
+  __streamProbeRadio: globalThis.__streamProbeRadio
 };
 Object.assign(globalThis, {
   window: dom.window, document: dom.window.document,
@@ -200,9 +217,24 @@ try {
   await act(async () => root.render(React.createElement(StationList, { ...props, onProbeStation: undefined })));
   assert.equal(observer.disconnected, true, 'observer is cleaned up when probing is disabled');
   assert.equal(TestIntersectionObserver.instances.length, 1);
+
+  const playingStation = stations[3];
+  globalThis.__streamProbeRadio = {
+    currentStation: playingStation, status: 'playing', playStation: () => {},
+    toggleFavorite: () => {}, isFavorite: () => false
+  };
+  await act(async () => root.render(React.createElement(StationList, {
+    ...props, stations: [playingStation], onProbeStation: undefined,
+    streamStatuses: { [playingStation.url]: 'offline' }
+  })));
+  assert.equal(
+    document.querySelector('[aria-label="Проверка не подтвердила доступность потока"]'),
+    null,
+    'the currently playing station never shows a stale unavailable indicator'
+  );
   await act(async () => root.unmount());
   dom.window.close();
-  console.log('PASS StationList: only intersecting rows trigger probes; observer uses the scroll root, does not prefetch off-screen rows, and cleans up.');
+  console.log('PASS StationList: viewport-only probes, observer cleanup, and no stale unavailable icon for a confirmed playing station.');
 } finally {
   for (const [key, value] of Object.entries(previous)) {
     if (value === undefined) delete globalThis[key];
@@ -214,7 +246,8 @@ const appSource = fs.readFileSync('src/App.tsx', 'utf8');
 assert(!appSource.includes('verifyStationsProgressive'), 'catalogue mount no longer bulk-verifies the full API page');
 assert(appSource.includes('getCachedStreamStatus(url)'), 'visible checks reuse fresh status cache');
 assert(appSource.includes("onProbeStation={sourceTab === 'all' ? probeVisibleStation : undefined}"));
-assert(appSource.includes('getCachedStreamStatus(url)'), 'saved lists consult fresh TTL-cached statuses');
-assert(appSource.includes('filter(url => !getCachedStreamStatus(url))'), 'saved lists only probe cache misses');
-assert(appSource.includes('probeAudioStreamCached(url, 4000, true)'), 'manual refresh still forces a new probe');
-console.log('PASS App policy: catalogue rows use viewport-triggered checks; saved lists reuse TTL and manual refresh retains force-recheck.');
+assert(appSource.includes('url !== currentlyPlayingUrl && !getCachedStreamStatus(url)'), 'saved lists skip the active station and reuse fresh cache hits');
+assert(appSource.includes('recordStreamPlaybackSuccess(url)'), 'actual playing state overrides false-negative diagnostics');
+assert(appSource.includes("status === 'playing' && isHttpsUrl(currentStation?.url)"), 'currently playing URLs are excluded from saved-list probes');
+assert(appSource.includes('probeAudioStreamCached(url, 4000, true)'), 'manual refresh still forces a new probe for other stations');
+console.log('PASS App policy: viewport probes, cache reuse, confirmed-playback override, and manual refresh semantics.');

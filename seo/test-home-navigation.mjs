@@ -29,7 +29,7 @@ console.log('PASS 35 unique cards/tags, legacy hip-hop alias, saved 18-card orde
 const mockSources = {
  context: `import React from 'react'; export const RadioProvider=({children})=>{React.useEffect(()=>{globalThis.__homeTest.mounts++;return()=>globalThis.__homeTest.unmounts++},[]);return children};export const useRadio=()=>globalThis.__homeTest.radio;`,
  i18n: `export const I18nProvider=({children})=>children;export const useI18n=()=>({t:s=>s,isEn:globalThis.__homeTest.en,lang:globalThis.__homeTest.en?'en':'ru'});`,
- api: `export const fetchCountries=async()=>[];export const fetchTopGenres=async()=>[];export const fetchStationByUuid=async()=>null;export const getCachedStreamStatus=url=>globalThis.__homeTest.cached[url];export const searchStations=async p=>{globalThis.__homeTest.requests.push(p);return []};export const verifyStationsProgressive=async()=>{globalThis.__homeTest.bulkVerifies++;return {verified:[],statusMap:{}}};export const probeAudioStreamCached=async url=>{globalThis.__homeTest.probes.push(url);globalThis.__homeTest.cached[url]='ok';return true};export const isHttpsUrl=u=>u?.startsWith('https://');`,
+ api: `export const fetchCountries=async()=>[];export const fetchTopGenres=async()=>[];export const fetchStationByUuid=async()=>null;export const getCachedStreamStatus=url=>globalThis.__homeTest.cached[url];export const recordStreamPlaybackSuccess=url=>{globalThis.__homeTest.cached[url]='ok';globalThis.__homeTest.playbackSuccesses.push(url)};export const searchStations=async p=>{globalThis.__homeTest.requests.push(p);return []};export const verifyStationsProgressive=async()=>{globalThis.__homeTest.bulkVerifies++;return {verified:[],statusMap:{}}};export const probeAudioStreamCached=async url=>{globalThis.__homeTest.probes.push(url);globalThis.__homeTest.cached[url]='ok';return true};export const isHttpsUrl=u=>u?.startsWith('https://');`,
  analytics:'export const trackGoal=()=>{};',
  m3u:'export const downloadM3U=()=>{};',
  install:'export const isMobileBrowser=()=>false;'
@@ -59,12 +59,14 @@ for(const [query,en] of [['?genre=jazz&lang=en',true],['?q=radio&country=US&genr
  Object.defineProperty(dom.window.document,'visibilityState',{value:'visible',configurable:true});
  Object.assign(globalThis,{window:dom.window,document:dom.window.document,localStorage:dom.window.localStorage,IS_REACT_ACT_ENVIRONMENT:true});
  let scrolls=0;dom.window.HTMLElement.prototype.scrollTo=function(){scrolls++;this.scrollTop=0};
- const state=globalThis.__homeTest={en,requests:[],mounts:0,unmounts:0,bulkVerifies:0,probes:[],cached:{},radio:{favorites:[],history:[],m3uStations:[],customStations:[],setActiveQueue:noop,theme:'dark',status:'playing',volume:.5,playStation:()=>assert.fail('Home must not restart playback')}};
+ const state=globalThis.__homeTest={en,requests:[],mounts:0,unmounts:0,bulkVerifies:0,probes:[],playbackSuccesses:[],cached:{},radio:{favorites:[],history:[],m3uStations:[],customStations:[],setActiveQueue:noop,theme:'dark',status:'playing',currentStation:{url:'https://audio.test/currently-playing'},volume:.5,playStation:()=>assert.fail('Home must not restart playback')}};
  const root=createRoot(document.getElementById('root'));
  await act(async()=>root.render(React.createElement(mod.exports.default)));
  await act(async()=>new Promise(r=>setTimeout(r,15)));
  assert.equal(state.filters.selectedGenre,en?'jazz':'rock');
  assert(!document.querySelector('[data-featured]'));
+ assert.deepEqual(state.playbackSuccesses,['https://audio.test/currently-playing'],'A confirmed real playback replaces stale diagnostic failure with success');
+ assert.equal(state.cached['https://audio.test/currently-playing'],'ok');
  const providerMounts=state.mounts;
  await act(async()=>root.render(React.createElement(mod.exports.default)));
  const catalogueProbe={stationuuid:'visible-1',url:'https://stream.test/live',name:'Visible station'};

@@ -268,14 +268,14 @@ const EN: Record<string, string> = {
   'Фильтр по жанру: {0}': 'Genre filter: {0}',
 
   /* ── список станций ── */
-  '{0} — поток вещания не обнаружен': '{0} — no stream found',
+  '{0} — проверка не подтвердила доступность потока': '{0} — the stream check could not confirm availability',
   'Воспроизвести: {0}': 'Play: {0}',
   'Нажмите, чтобы возобновить: {0}': 'Click to resume: {0}',
   'Нажмите, чтобы остановить: {0}': 'Click to stop: {0}',
   'Обновить список станций': 'Refresh the station list',
   'Пауза {0}': 'Pause {0}',
   'Пауза: {0}': 'Pause: {0}',
-  'Поток вещания не обнаружен': 'No stream found',
+  'Проверка не подтвердила доступность потока': 'The stream check could not confirm availability',
   'Проверка потока вещания...': 'Checking the stream...',
   'Проверка потоков': 'Checking streams',
   'Слушать: {0}': 'Listen: {0}',

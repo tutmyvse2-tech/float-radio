@@ -38,6 +38,7 @@ import {
   fetchStationByUuid,
   getCachedStreamStatus,
   probeAudioStreamCached,
+  recordStreamPlaybackSuccess,
   isHttpsUrl
 } from './services/radioApi';
 import { BUILTIN_STATIONS, getTagRussianLabel } from './data/builtinStations';
@@ -56,6 +57,7 @@ const RadioAppInner: React.FC = () => {
 
   const {
     currentStation,
+    status,
     favorites,
     history,
     m3uStations,
@@ -118,6 +120,15 @@ const RadioAppInner: React.FC = () => {
   const savedVerifyRunIdRef = useRef(0);
   const lastTrackedSearchRef = useRef('');
   const catalogHeadingRef = useRef<HTMLDivElement | null>(null);
+
+  // Real playback is definitive availability evidence; don't leave a stale
+  // failed background probe attached to a station that has started playing.
+  useEffect(() => {
+    const url = currentStation?.url;
+    if (status !== 'playing' || !url || !isHttpsUrl(url)) return;
+    recordStreamPlaybackSuccess(url);
+    setStreamStatuses(prev => prev[url] === 'ok' ? prev : { ...prev, [url]: 'ok' });
+  }, [currentStation?.url, status]);
 
   const probeVisibleStation = useCallback((station: Station) => {
     const url = station.url;
@@ -621,13 +632,18 @@ const RadioAppInner: React.FC = () => {
 
     let cancelled = false;
     const uniqueUrls = Array.from(new Set(sourceList.map(s => s.url).filter(Boolean)));
-    const urlsToCheck = uniqueUrls.filter(url => !getCachedStreamStatus(url));
+    const currentlyPlayingUrl = status === 'playing' && isHttpsUrl(currentStation?.url)
+      ? currentStation!.url
+      : undefined;
+    const urlsToCheck = uniqueUrls.filter(url =>
+      url !== currentlyPlayingUrl && !getCachedStreamStatus(url)
+    );
 
     setStreamStatuses(prev => {
       const next = { ...prev };
       let changed = false;
       for (const url of uniqueUrls) {
-        const cachedStatus = getCachedStreamStatus(url);
+        const cachedStatus = url === currentlyPlayingUrl ? 'ok' : getCachedStreamStatus(url);
         if (cachedStatus) {
           if (next[url] !== cachedStatus) {
             next[url] = cachedStatus;
@@ -669,7 +685,7 @@ const RadioAppInner: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [sourceTab, favorites, history, m3uStations, customStations]);
+  }, [sourceTab, favorites, history, m3uStations, customStations, currentStation?.url, status]);
 
   // Explicit refresh button handler for both global catalog and saved lists
   const handleRefreshStations = useCallback(async () => {
@@ -697,20 +713,29 @@ const RadioAppInner: React.FC = () => {
 
     const runId = ++savedVerifyRunIdRef.current;
     const uniqueUrls = Array.from(new Set(sourceList.map(s => s.url).filter(Boolean)));
+    const currentlyPlayingUrl = status === 'playing' && isHttpsUrl(currentStation?.url)
+      ? currentStation!.url
+      : undefined;
+    const urlsToCheck = uniqueUrls.filter(url => url !== currentlyPlayingUrl);
 
     setStreamStatuses(prev => {
       const next = { ...prev };
       for (const url of uniqueUrls) {
-        next[url] = 'checking';
+        next[url] = url === currentlyPlayingUrl ? 'ok' : 'checking';
       }
       return next;
     });
 
+    if (urlsToCheck.length === 0) {
+      setIsVerifyingSaved(false);
+      return;
+    }
+
     setIsVerifyingSaved(true);
     const concurrency = 6;
-    for (let i = 0; i < uniqueUrls.length; i += concurrency) {
+    for (let i = 0; i < urlsToCheck.length; i += concurrency) {
       if (runId !== savedVerifyRunIdRef.current) return;
-      const batch = uniqueUrls.slice(i, i + concurrency);
+      const batch = urlsToCheck.slice(i, i + concurrency);
       await Promise.all(
         batch.map(async url => {
           const ok = await probeAudioStreamCached(url, 4000, true);
@@ -725,7 +750,7 @@ const RadioAppInner: React.FC = () => {
     if (runId === savedVerifyRunIdRef.current) {
       setIsVerifyingSaved(false);
     }
-  }, [sourceTab, selectedCountry, loadApiStations, favorites, history, m3uStations, customStations]);
+  }, [sourceTab, selectedCountry, loadApiStations, favorites, history, m3uStations, customStations, currentStation?.url, status]);
 
   // Keep active queue in sync for prev/next controls
   useEffect(() => {

@@ -401,6 +401,7 @@ const STREAM_SUCCESS_CACHE_TTL_MS = 5 * 60 * 1000;
 const STREAM_FAILURE_CACHE_TTL_MS = 60 * 1000;
 const streamProbeCache = new Map<string, { ok: boolean; checkedAt: number }>();
 const inFlightProbes = new Map<string, Promise<boolean>>();
+const playbackSuccessesDuringProbe = new Map<string, number>();
 let activeProbes = 0;
 const probeWaiters: Array<() => void> = [];
 async function limitedProbe(url: string, timeoutMs: number): Promise<boolean> {
@@ -428,6 +429,15 @@ export function getCachedStreamStatus(url: string): 'ok' | 'offline' | undefined
   return entry.ok ? 'ok' : 'offline';
 }
 
+/** A successful real playback is stronger evidence than a failed background probe. */
+export function recordStreamPlaybackSuccess(url: string): void {
+  if (!isHttpsUrl(url)) return;
+  if (inFlightProbes.has(url)) {
+    playbackSuccessesDuringProbe.set(url, (playbackSuccessesDuringProbe.get(url) || 0) + 1);
+  }
+  streamProbeCache.set(url, { ok: true, checkedAt: Date.now() });
+}
+
 /**
  * Cached and deduplicated audio stream probe.
  */
@@ -449,13 +459,21 @@ export function probeAudioStreamCached(
   const existing = inFlightProbes.get(url);
   if (existing) return existing;
 
+  const playbackSuccessesAtStart = playbackSuccessesDuringProbe.get(url) || 0;
   const promise = limitedProbe(url, timeoutMs)
     .then(ok => {
+      const playbackSuccessesNow = playbackSuccessesDuringProbe.get(url) || 0;
+      if (playbackSuccessesNow !== playbackSuccessesAtStart) {
+        // A real playback succeeded while this probe was pending; don't let a
+        // slower, less reliable diagnostic overwrite that positive evidence.
+        return getCachedStreamStatus(url) === 'ok';
+      }
       streamProbeCache.set(url, { ok, checkedAt: Date.now() });
       return ok;
     })
     .finally(() => {
       inFlightProbes.delete(url);
+      playbackSuccessesDuringProbe.delete(url);
     });
 
   inFlightProbes.set(url, promise);

@@ -171,7 +171,8 @@ export const StationList: React.FC<StationListProps> = ({
             const isStationPlaying = isActive && status === 'playing';
             const isStationLoading = isActive && status === 'loading';
             const isStationPaused = isActive && status === 'paused';
-            const streamStatus = streamStatuses?.[st.url];
+            // A confirmed playing state outranks a stale negative diagnostic result.
+            const streamStatus = isStationPlaying ? 'ok' : streamStatuses?.[st.url];
             const flagCode = getNormalizedCountryCode(st.country);
             const stationHref = getStationSeoHref(st, isEn);
             const playHref = getStationPlayHref(st, isEn);
@@ -185,7 +186,7 @@ export const StationList: React.FC<StationListProps> = ({
                 onClick={() => playStation(st)}
                 title={
                   streamStatus === 'offline'
-                    ? t(`${st.name} — поток вещания не обнаружен`)
+                    ? t(`${st.name} — проверка не подтвердила доступность потока`)
                     : isStationPlaying
                     ? t(`Нажмите, чтобы остановить: ${st.name}`)
                     : isStationPaused
@@ -323,8 +324,8 @@ export const StationList: React.FC<StationListProps> = ({
                         <span className="opacity-45">·</span>
                         <span
                           className="inline-flex items-center text-rose-400 shrink-0"
-                          title={t("Поток вещания не обнаружен")}
-                          aria-label={t("Поток вещания не обнаружен")}
+                          title={t("Проверка не подтвердила доступность потока")}
+                          aria-label={t("Проверка не подтвердила доступность потока")}
                         >
                           <StreamOfflineIcon className="w-3.5 h-3.5" />
                         </span>

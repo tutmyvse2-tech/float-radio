@@ -1,17 +1,20 @@
 FLOAT RADIO — FINAL GITHUB UPDATE
 
-This is an overlay archive containing modified project files only, not a full copy of the repository.
-It combines the previously prepared x-default/SEO updates with the latest stream-probe/cache optimization.
+This is an overlay archive of modified project files, not a full repository copy.
+It combines the earlier x-default/SEO update with the stream-probe/cache optimization and the latest false-unavailable-indicator fix.
 
 APPLY
-1. Make a backup or create a working branch in your full repository.
+1. Back up your full repository or make a working branch.
 2. Extract this ZIP at the repository root, preserving the paths (index.html, seo/..., src/...).
-3. Review the replaced files and run the project checks before uploading your changes to GitHub.
+3. Review the replaced files and run the project checks before applying your changes to GitHub.
+
+LATEST FIX
+A successful real playback now overrides a stale failed background probe, including the race where the older probe finishes afterward. The currently playing station is excluded from saved-list diagnostics and never shows a stale unavailable icon. Failure wording now explains that the check could not confirm availability rather than asserting the stream is unavailable.
 
 CONTENTS
 - 13 x-default/SEO files from the earlier update.
-- 9 stream-probe/cache source and regression-test files.
-- MANIFEST.txt lists every included project file and its SHA-256 digest.
+- 10 stream-probe/cache source and regression-test files.
+- MANIFEST.txt lists every included project file and SHA-256 digest.
 
 NOT INCLUDED
 - node_modules, build output, generated public/catalogue-search.json, secrets, or unrelated project files.
@@ -19,5 +22,5 @@ NOT INCLUDED
 
 VALIDATION IN THIS WORKSPACE
 - TypeScript lint passed: npm run lint -- --pretty false.
-- Stream probe policy, home-navigation, app-viewport, saved-catalogue, and country-navigation checks passed.
-- A full Vite production build could not complete in this workspace snapshot because src/assets/images/ is absent (hero and mood image imports cannot resolve).
+- Stream probe policy, home-navigation and app-viewport checks passed.
+- A full Vite production build cannot complete in this workspace snapshot because src/assets/images/ is absent (hero and mood imports cannot resolve).
