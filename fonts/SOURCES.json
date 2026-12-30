@@ -1,0 +1,163 @@
+{
+  "license": "SIL OFL 1.1",
+  "policy": "Unmodified font binaries; no build-time network download; font family/style/weight/display/unicode ranges preserved from Google Fonts stylesheet",
+  "families": {
+    "Plus Jakarta Sans": [
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "JetBrains Mono": [
+      400,
+      500,
+      600
+    ]
+  },
+  "upstreamStylesheet": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
+  "files": [
+    {
+      "file": "jetbrains-mono-cyrillic-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2",
+      "bytes": 1640,
+      "sha256": "62213be8a78b42f1e29d1452d91e2f8b3e745572a9dd98d3941e39fa00b37d76",
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 400.0,
+          "max": 800.0
+        }
+      ]
+    },
+    {
+      "file": "jetbrains-mono-cyrillic.woff2",
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2",
+      "bytes": 8872,
+      "sha256": "e17cfd15fb96909d64095015f958207063a0c07191da3512df7d560a781aebdf",
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 400.0,
+          "max": 800.0
+        }
+      ]
+    },
+    {
+      "file": "jetbrains-mono-greek.woff2",
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2",
+      "bytes": 6836,
+      "sha256": "0a557721b1f8b36d3f3f84442689a71ca4a744300abcb46a1953f51bfc663b66",
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 400.0,
+          "max": 800.0
+        }
+      ]
+    },
+    {
+      "file": "jetbrains-mono-vietnamese.woff2",
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2",
+      "bytes": 5888,
+      "sha256": "c89b9cc0bc6262bd4f8d8494b6961601f3aefa829d08c2e3635f4d501d3a47c2",
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 400.0,
+          "max": 800.0
+        }
+      ]
+    },
+    {
+      "file": "jetbrains-mono-latin-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2",
+      "bytes": 11624,
+      "sha256": "db5ff4db83e580426280e9337a58dc57d3a83784a1b03ad80914651594441d52",
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 400.0,
+          "max": 800.0
+        }
+      ]
+    },
+    {
+      "file": "jetbrains-mono-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2",
+      "bytes": 31432,
+      "sha256": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 400.0,
+          "max": 800.0
+        }
+      ]
+    },
+    {
+      "file": "plus-jakarta-sans-cyrillic-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko70yyygA.woff2",
+      "bytes": 1716,
+      "sha256": "c46a510ab43925a55ecfe6c2d5fad0ce1902cd48ab276621d41f7afa42e4daee",
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 200.0,
+          "max": 800.0
+        }
+      ]
+    },
+    {
+      "file": "plus-jakarta-sans-vietnamese.woff2",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko50yyygA.woff2",
+      "bytes": 8352,
+      "sha256": "b275d1258601dda240fc6a1d4a6cad56e691d898f5cdf1b0e4fd6ca0022d8e40",
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 200.0,
+          "max": 800.0
+        }
+      ]
+    },
+    {
+      "file": "plus-jakarta-sans-latin-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yyygA.woff2",
+      "bytes": 21728,
+      "sha256": "38e3b8fd8045048eb311d90170a4429ed2c8f405852dc3d91b5af8452758703f",
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 200.0,
+          "max": 800.0
+        }
+      ]
+    },
+    {
+      "file": "plus-jakarta-sans-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+      "bytes": 27348,
+      "sha256": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79",
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 200.0,
+          "max": 800.0
+        }
+      ]
+    },
+    {
+      "file": "OFL-Plus-Jakarta-Sans.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/OFL.txt",
+      "bytes": 4402,
+      "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99"
+    },
+    {
+      "file": "OFL-JetBrains-Mono.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt",
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    }
+  ]
+}
