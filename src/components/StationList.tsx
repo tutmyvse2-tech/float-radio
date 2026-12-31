@@ -15,6 +15,13 @@ import { useStationSlugMap, getStationSeoHref, getStationPlayHref, getSafeHomepa
 
 export type StationStreamStatus = 'checking' | 'ok' | 'offline';
 
+// Keep oversized third-party favicons out of the initial catalog payload.
+// These are visually equivalent 96px WebP derivatives of the original square artwork.
+const OPTIMIZED_STATION_FAVICONS: Record<string, string> = {
+  'https://armisa.it/assets/favicon/android-chrome-512x512.png': '/assets/station-icons/radio-armisa.webp',
+  'https://lh3.googleusercontent.com/d/1EOvcpUDvnCzHE0D9fgaoxP-FgmVAYOil': '/assets/station-icons/pulse-1027.webp',
+};
+
 interface StationListProps {
   stations: Station[];
   hideEmptyMessage?: boolean;
@@ -174,6 +181,7 @@ export const StationList: React.FC<StationListProps> = ({
             // A confirmed playing state outranks a stale negative diagnostic result.
             const streamStatus = isStationPlaying ? 'ok' : streamStatuses?.[st.url];
             const flagCode = getNormalizedCountryCode(st.country);
+            const stationFavicon = OPTIMIZED_STATION_FAVICONS[st.favicon] || st.favicon;
             const stationHref = getStationSeoHref(st, isEn);
             const playHref = getStationPlayHref(st, isEn);
             const homepageUrl = getSafeHomepageUrl(st.homepage);
@@ -227,10 +235,15 @@ export const StationList: React.FC<StationListProps> = ({
 
                 {/* Station Avatar / Art */}
                 <div className="relative z-10 w-11 h-11 rounded-xl bg-[var(--surface2)] overflow-hidden shrink-0 flex items-center justify-center font-bold text-sm text-[var(--dim)] border border-[var(--line)]">
-                  {st.favicon ? (
+                  {stationFavicon ? (
                     <img
-                      src={st.favicon}
+                      src={stationFavicon}
                       alt={st.name}
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                       onError={e => {
