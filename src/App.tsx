@@ -2,11 +2,9 @@ import {countryCandidates,resolveCountryStation} from './services/countryCatalog
 import {useStationDetails} from './context/StationDetailsContext';
 import { startCatalogueRecovery } from './services/catalogueRecovery';
 import {searchSavedCatalogue, savedCountryOptions, savedGenreOptions} from './services/catalogueFallback';
-import { SiteInfo } from './components/SiteInfo';
 import type { SiteInfoSelection } from './utils/siteInfo';
 import { withoutFrequency, normalizedStationName } from './utils/stationSearch';
 import { StationDetailsProvider } from './context/StationDetailsContext';
-import { CatalogSuggestion } from './components/CatalogSuggestion';
 import { scrollWithinContainer } from './utils/scrollWithinContainer';
 /**
  * @license
@@ -22,14 +20,11 @@ import { LangNotice } from './i18n/LangNotice';
 import { SearchAndFilters } from './components/SearchAndFilters';
 import { FeaturedStations } from './components/FeaturedStations';
 import { StationList, StationStreamStatus } from './components/StationList';
-import { GenreDetails, type GenreSelection } from './components/GenreDetails';
-import { CountryDetails } from './components/CountryDetails';
+import type { GenreSelection } from './components/GenreDetails';
 import type { CountrySelection } from './utils/countryPages';
 import { SiteFooter } from './components/SiteFooter';
 import { BottomPlayerBar } from './components/BottomPlayerBar';
-import { PlayerPanel } from './components/PlayerPanel';
 import { FloatingBubble } from './components/FloatingBubble';
-import { CustomStationModal } from './components/CustomStationModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import {
   fetchCountries,
@@ -47,6 +42,31 @@ import { trackGoal } from './services/analytics';
 import { readCatalogFilters } from './utils/catalogFilters';
 import { CountryItem, GenreItem, SourceTab, Station, ActiveView } from './types';
 import { ExternalLink, Radio, UploadCloud } from 'lucide-react';
+
+// The player is hidden on the initial mobile stations view. Split its sizeable
+// UI bundle and request it only when the user opens the player, retaining it
+// afterwards so panel-local state still survives view switches.
+const LazyPlayerPanel = React.lazy(() =>
+  import('./components/PlayerPanel').then(({ PlayerPanel }) => ({ default: PlayerPanel }))
+);
+const LazyCatalogSuggestion = React.lazy(() =>
+  import('./components/CatalogSuggestion').then(({ CatalogSuggestion }) => ({ default: CatalogSuggestion }))
+);
+const LazyCustomStationModal = React.lazy(() =>
+  import('./components/CustomStationModal').then(({ CustomStationModal }) => ({ default: CustomStationModal }))
+);
+const LazySiteInfo = React.lazy(() =>
+  import('./components/SiteInfo').then(({ SiteInfo }) => ({ default: SiteInfo }))
+);
+const LazyCountryDetails = React.lazy(() =>
+  import('./components/CountryDetails').then(({ CountryDetails }) => ({ default: CountryDetails }))
+);
+const LazyGenreDetails = React.lazy(() =>
+  import('./components/GenreDetails').then(({ GenreDetails }) => ({ default: GenreDetails }))
+);
+
+const getStationPageSize = () =>
+  typeof window !== 'undefined' && window.innerWidth < 768 ? 24 : 60;
 
 const RadioAppInner: React.FC = () => {
   const { t, isEn } = useI18n();
@@ -82,6 +102,12 @@ const RadioAppInner: React.FC = () => {
   const [activeView, setActiveView] = useState<ActiveView>(() =>
     typeof window !== 'undefined' && window.innerWidth < 768 ? 'stations' : 'both'
   );
+  const [hasOpenedPlayerPanel, setHasOpenedPlayerPanel] = useState(() => activeView !== 'stations');
+  const shouldRenderPlayerPanel = hasOpenedPlayerPanel || activeView !== 'stations';
+
+  useEffect(() => {
+    if (activeView !== 'stations' && !hasOpenedPlayerPanel) setHasOpenedPlayerPanel(true);
+  }, [activeView, hasOpenedPlayerPanel]);
 
   const [countries, setCountries] = useState<CountryItem[]>([]);
   const [genres, setGenres] = useState<GenreItem[]>([]);
@@ -273,6 +299,7 @@ const RadioAppInner: React.FC = () => {
       const currentOffset =
         overrideParams?.offset !== undefined ? overrideParams.offset : reset ? 0 : offset;
       const orderMode = overrideParams?.order || 'clickcount';
+      const pageSize = getStationPageSize();
 
       setIsLoading(true);
       setIsVerifyingCatalog(pendingStreamProbesRef.current.size > 0);
@@ -303,7 +330,7 @@ const RadioAppInner: React.FC = () => {
         let more = false;
         try {
           const result = await searchSavedCatalogue({name:q, countrycode:cc, tag,
-            offset:fallbackOffset, limit:60, order:orderMode}, controller.signal);
+            offset:fallbackOffset, limit:pageSize, order:orderMode}, controller.signal);
           fallbackCandidates = result.stations;
           more = result.hasMore;
           saved = true;
@@ -330,7 +357,6 @@ const RadioAppInner: React.FC = () => {
           await useSavedResults();
           return;
         }
-        const pageSize = 60;
         let activeOffset = currentOffset;
         let results = await searchStations({
           name: q || undefined,
@@ -878,7 +904,11 @@ const RadioAppInner: React.FC = () => {
         const file = e.currentTarget.files?.[0]; e.currentTarget.value = '';
         if (file) void importPlaylistFile(file);
       }} />
-      {suggestion && <CatalogSuggestion kind={suggestion} initialName={suggestion === 'station' ? searchQuery : ''} onClose={() => setSuggestion(null)} />}
+      {suggestion && (
+        <React.Suspense fallback={null}>
+          <LazyCatalogSuggestion kind={suggestion} initialName={suggestion === 'station' ? searchQuery : ''} onClose={() => setSuggestion(null)} />
+        </React.Suspense>
+      )}
       {/* Main Content Workspace */}
       <main className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden relative">
         {/* Left/Primary Scrollable Column: Hero, Filters, Featured Cards, Station Catalog */}
@@ -982,12 +1012,16 @@ const RadioAppInner: React.FC = () => {
                 {t("Вернуть плеер сюда")}
               </button>
             </div>
-          ) : (
-            <PlayerPanel
-              onBackToStations={() => setActiveView('stations')}
-              isFullView={activeView === 'player'}
-            />
-          )}
+          ) : shouldRenderPlayerPanel ? (
+            <React.Suspense
+              fallback={<div className="flex-1 min-h-0 bg-[var(--surface)]" aria-busy="true" />}
+            >
+              <LazyPlayerPanel
+                onBackToStations={() => setActiveView('stations')}
+                isFullView={activeView === 'player'}
+              />
+            </React.Suspense>
+          ) : null}
         </aside>
       </main>
 
@@ -1003,10 +1037,14 @@ const RadioAppInner: React.FC = () => {
       <FloatingBubble />
 
       {/* Custom Station Modal */}
-      <CustomStationModal
-        isOpen={isCustomModalOpen}
-        onClose={() => setIsCustomModalOpen(false)}
-      />
+      {isCustomModalOpen && (
+        <React.Suspense fallback={null}>
+          <LazyCustomStationModal
+            isOpen={isCustomModalOpen}
+            onClose={() => setIsCustomModalOpen(false)}
+          />
+        </React.Suspense>
+      )}
 
       {/* Drag & Drop Overlay */}
       {isDraggingFile && (
@@ -1032,25 +1070,51 @@ const RadioAppInner: React.FC = () => {
       {/* Render Player in Document PiP window when detached */}
       {pipWindow && pipWindow.document && pipWindow.document.body && createPortal(
         <div className="h-full w-full flex flex-col bg-[var(--surface)] text-[var(--text)] overflow-hidden">
-          <PlayerPanel
-            isFullView={true}
-            onBackToStations={restorePictureInPicture}
-          />
+          <React.Suspense fallback={<div className="h-full w-full" aria-busy="true" />}>
+            <LazyPlayerPanel
+              isFullView={true}
+              onBackToStations={restorePictureInPicture}
+            />
+          </React.Suspense>
         </div>,
         pipWindow.document.body
       )}
     </div>
-    {siteInfo && createPortal(<SiteInfo selected={siteInfo} onClose={() => setSiteInfo(null)} onOpen={setSiteInfo} />, document.body)}
-    {countryDetails && createPortal(<CountryDetails selected={countryDetails} onClose={() => setCountryDetails(null)} onSelect={country => {
-      setCountryDetails(null);
-      const code = country.code.toUpperCase();
-      handleSelectCountry(countries.find(c => c.code.toUpperCase() === code) || { code, nameRu: country.name, nameEn: country.name, stationCount: 0, flag: String.fromCodePoint(...code.split('').map(c => c.charCodeAt(0) + 127397)) });
-      requestAnimationFrame(() => scrollWithinContainer(catalogHeadingRef.current));
-    }} />, document.body)}
-    {genreDetails && createPortal(<GenreDetails selected={genreDetails} onClose={() => setGenreDetails(null)} onOpen={setGenreDetails} onSelect={slug => {
-      setGenreDetails(null); handleSelectGenre(slug);
-      requestAnimationFrame(() => scrollWithinContainer(catalogHeadingRef.current));
-    }} />, document.body)}
+    {siteInfo && createPortal(
+      <React.Suspense fallback={null}>
+        <LazySiteInfo selected={siteInfo} onClose={() => setSiteInfo(null)} onOpen={setSiteInfo} />
+      </React.Suspense>,
+      document.body
+    )}
+    {countryDetails && createPortal(
+      <React.Suspense fallback={null}>
+        <LazyCountryDetails
+          selected={countryDetails}
+          onClose={() => setCountryDetails(null)}
+          onSelect={country => {
+            setCountryDetails(null);
+            const code = country.code.toUpperCase();
+            handleSelectCountry(countries.find(c => c.code.toUpperCase() === code) || { code, nameRu: country.name, nameEn: country.name, stationCount: 0, flag: String.fromCodePoint(...code.split('').map(c => c.charCodeAt(0) + 127397)) });
+            requestAnimationFrame(() => scrollWithinContainer(catalogHeadingRef.current));
+          }}
+        />
+      </React.Suspense>,
+      document.body
+    )}
+    {genreDetails && createPortal(
+      <React.Suspense fallback={null}>
+        <LazyGenreDetails
+          selected={genreDetails}
+          onClose={() => setGenreDetails(null)}
+          onOpen={setGenreDetails}
+          onSelect={slug => {
+            setGenreDetails(null); handleSelectGenre(slug);
+            requestAnimationFrame(() => scrollWithinContainer(catalogHeadingRef.current));
+          }}
+        />
+      </React.Suspense>,
+      document.body
+    )}
     </>
   );
 };
