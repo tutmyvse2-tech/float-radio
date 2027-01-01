@@ -1,9 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /search?
-Disallow: /player
-Disallow: /favorites
-Disallow: /history
-
-Sitemap: https://float-radio.com/sitemap.xml

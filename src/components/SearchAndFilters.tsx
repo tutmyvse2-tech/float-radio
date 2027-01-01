@@ -11,7 +11,9 @@ import { localizeCountryItem, localizeGenreLabel } from '../utils/localize';
 import { useRadio } from '../context/RadioContext';
 import { GenreIcon } from './GenreIcon';
 import { searchGenres } from '../services/radioApi';
-import heroRadioImg from '../assets/images/hero_radio_listener_1795785327290.jpg';
+const HERO_RADIO_IMAGE = '/assets/hero-radio-1376.webp';
+const HERO_RADIO_IMAGESET = '/assets/hero-radio-768.webp 768w, /assets/hero-radio-1376.webp 1376w';
+const HERO_RADIO_SIZES = '(min-width: 768px) 64vw, 100vw';
 
 const normalizeGenreSearchText = (value: string): string => value
   .normalize('NFKD')
@@ -255,7 +257,14 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
 
           {/* Right-side hero portrait with smooth atmospheric edge blending */}
           <img
-            src={heroRadioImg}
+            src={HERO_RADIO_IMAGE}
+            srcSet={HERO_RADIO_IMAGESET}
+            sizes={HERO_RADIO_SIZES}
+            width={1376}
+            height={768}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"
