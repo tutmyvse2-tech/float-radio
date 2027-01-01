@@ -28,16 +28,30 @@ const realFetch=globalThis.fetch;
 const flush=async(ms=20)=>act(async()=>{await new Promise(r=>setTimeout(r,ms));});
 const perform=async fn=>{await act(async()=>fn());await flush();};
 const station=(id='live')=>({id,stationuuid:id,name:'Palmera Live '+id,url:'https://audio.test/'+id,genre:'lounge',genreTags:'lounge',country:'KZ',countryName:'Казахстан',favicon:'',bitrate:128});
-async function mount(en=false,{file='ok',filtersDown=false}={}){
+async function mount(en=false,{file='ok',filtersDown=false,width=1024,search}={}){
  const dom=new JSDOM('<div id="root"></div>',{url:'https://float-radio.com/?country=KZ'+(en?'&lang=en':'')});
+ dom.window.innerWidth=width;
  Object.assign(globalThis,{window:dom.window,document:dom.window.document,location:dom.window.location,localStorage:dom.window.localStorage,DOMParser:dom.window.DOMParser,IS_REACT_ACT_ENVIRONMENT:true,requestAnimationFrame:cb=>{cb();return 1;}});
- const noop=()=>{};const state=globalThis.__search={en,filtersDown,fetches:0,mounts:0,unmounts:0,requests:[],search:async()=>{throw Error('API down')},radio:{favorites:[],history:[],m3uStations:[],customStations:[],setActiveQueue:noop,theme:'dark',status:'playing',volume:.5,currentStation:{name:'Still playing',url:'https://audio.test/current'},playStation:()=>assert.fail('Search must not start playback')}};
+ const noop=()=>{};const state=globalThis.__search={en,filtersDown,fetches:0,mounts:0,unmounts:0,requests:[],search:search || (async()=>{throw Error('API down')}),radio:{favorites:[],history:[],m3uStations:[],customStations:[],setActiveQueue:noop,theme:'dark',status:'playing',volume:.5,currentStation:{name:'Still playing',url:'https://audio.test/current'},playStation:()=>assert.fail('Search must not start playback')}};
  globalThis.fetch=async href=>{assert.equal(href,'/catalogue-search.json');state.fetches++;if(file==='deferred')return new Promise(resolve=>{state.resolveFile=resolve;});return new Response(file==='bad'?'missing':snapshot,{status:file==='bad'?404:200});};
  const mod={exports:{}};new Function('require','module','exports',bundle.outputFiles[0].text)(require,mod,mod.exports);
  const root=createRoot(document.getElementById('root'));await act(async()=>root.render(React.createElement(mod.exports.default)));await flush();
  return {state,root,dom,async close(){await act(async()=>root.unmount());assert.equal(state.unmounts,1);dom.window.close();}};
 }
 try{
+ for(const [width,pageSize] of [[390,24],[1024,60]]){
+  const fixture=await mount(false,{width,search:async params=>Array.from({length:params.limit},(_,i)=>station(`page-${(params.offset||0)+i}`))});
+  const {state}=fixture;
+  assert.equal(state.requests[0].limit,pageSize);
+  assert.equal(state.list.stations.length,pageSize);
+  assert(state.list.hasMore);
+  await perform(()=>state.list.onLoadMore());
+  assert.equal(state.requests[1].offset,pageSize);
+  assert.equal(state.requests[1].limit,pageSize);
+  assert.equal(state.list.stations.length,pageSize*2);
+  await fixture.close();
+ }
+ console.log('PASS responsive catalogue paging: 24 stations per page on mobile and 60 on desktop; offsets and load-more append without duplicates.');
  for(const en of [false,true]){
   const fixture=await mount(en,{filtersDown:true});const {state}=fixture;
   assert.equal(state.list.stations.length,2);assert(state.list.stations.every(s=>s.country==='KZ'));
